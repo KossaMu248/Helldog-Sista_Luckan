@@ -46,10 +46,10 @@ Saknas: peka på menyn (posen finns men används inte), egen rörelse för att �
 - Börje i samma detaljnivå som hunden.
 
 ## Filmscener
-Kvällen börjar utan film: kameran startar nära Roffe i spelvärlden och glider ut till spelvyn (`intro()`). Man kan inte röra sig under introt, och det väntar tills alla figurer är laddade. Närbilder i serietidningsstil visas i en liten ruta medan spelet går vidare; bara kvällens slut tar hela skärmen: slutet av varje kväll, hunden, gasmasken och Börje (en gång per kväll), samt första mötet med Kommun-Kent, Rosa Pantern och Satan (en gång per sparat spel). Manus och regi i `src/film.js`, bilden i `src/gfx.js`.
+Kvällen börjar utan film: kameran startar nära Roffe i spelvärlden och glider ut till spelvyn (`intro()`). Man kan inte röra sig under introt, och det väntar tills alla figurer är laddade. Närbilder i samma stil som spelet, framför riktiga gatan, visas i en liten ruta medan spelet går vidare; bara kvällens slut tar hela skärmen: slutet av varje kväll, hunden, gasmasken och Börje (en gång per kväll), samt första mötet med Kommun-Kent, Rosa Pantern och Satan (en gång per sparat spel). Manus och regi i `src/film.js`, bilden i `src/gfx.js`.
 
 ## Helldog tar en kund (2026-12-26)
-- `src/slakt.js`: eld, grepp, drag in över disken, bett, kvarn. Kunden blir korv och burgare i lagret. Händer sällan (`SLUMP`, aldrig två kvällar i rad) vid tre träffar i utbrottet eller tålamod noll, eller via testmenyn.
+- `src/slakt.js`: vrål, grepp, drag in över disken, bett, kvarn. Kunden blir korv och burgare i lagret. Händer sällan (`SLUMP`, aldrig två kvällar i rad) när Roffe inte lyckats lugna sig, eller via testmenyn. Han äter direkt, utan eld först.
 - Rosa Pantern, skallig i rosa t-shirt (`kind:"tee"`), pekar på korvar. Fjärde svaret ger honom en smäll. Någon i kön kan då ringa polisen. Han har ersatt Den Rosa med paraplyet, som är borttagen.
 - Ingen filmruta när Helldog sprutar eld eller äter.
 - Bränd kund springer brinnande därifrån eller blir en kolhög som måste sopas bort (E, fyra tag). Osopad hög anmäls efter en minut.
@@ -68,3 +68,7 @@ Byggt: egen vilja, minne mellan kvällar, elva föremål att stjäla, följder f
 Testat: varje stöld med spara/ladda/hämta/ersätta, 44 jakter, 20 Börje-jakter, 16 dragkamper och nio kvällar i rad utan fel. Spelat i Chrome med riktiga tangenter.
 
 Inte testat: ljud och riktig telefon. Roffe kan bara nå såser och vagn från rätt sida; spelaren stoppas vid grändernas öppning, eftersom kameran inte ser in i dem.
+
+## Lugna sig (2026-12-26)
+
+Tålamod noll startar tre andetag på tid. Missar han har han 4,8 sekunder att nå vattentunnan till höger om vagnen. Annars blir han Helldog, även ute på gatan, och springer tillbaka till vagnen. Svårigheten är inte provad av en människa: `KOK`, fältets bredd `w` och ilskans fart i `komboTick()`.

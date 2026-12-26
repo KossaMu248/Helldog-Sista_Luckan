@@ -1,6 +1,6 @@
 /* ===== SMÄLLEN ===== */
 /* smäll(c): Roffe slår över disken. G.smack är läget, smackTick() flyttar armen och huvudet, R3.draw ritar Roffe efter G.smack. Används av nemesis.js */
-function*smäll(c){yield()=>c.gone||!P.sp.dog&&!G.slakt&&!G.combo&&!G.lag&&!(G.hell>0)&&P.in&&at(c);if(c.gone)return false;P.lock=true;P.goal=null;P.mov=false;P.fuck=0;P.act=null;P.actT=P.drink=0;
+function*smäll(c){yield()=>c.gone||!P.sp.dog&&!G.slakt&&!G.combo&&!G.kok&&!G.lag&&!(G.hell>0)&&P.in&&at(c);if(c.gone)return false;P.lock=true;P.goal=null;P.mov=false;P.fuck=0;P.act=null;P.actT=P.drink=0;
  const s=G.smack={c,t:0,x:CK[0],x0:CK[0],z:0,h:0,lean:0,ry:.2,hit:0};yield()=>s.t>=1.75||G.smack!==s;slutSmack(s);return true}
 function slutSmack(s){if(G.smack===s)G.smack=null;P.lock=false;CK[0]=s.x;const c=s.c;c.pos3=null;c.lean=c.hdx=c.twist=c.shake=0;c.mood="ledsen";renderCook()}
 function smackTick(dt){const s=G.smack;if(!s)return;const c=s.c,cX=c.x-WX,cZ=Z0(c.y),t=s.t+=dt,j=(a,b)=>{const u=cl((t-a)/(b-a),0,1);return u*u*(3-2*u)};

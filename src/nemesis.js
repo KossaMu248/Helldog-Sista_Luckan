@@ -14,7 +14,7 @@ const minne=()=>S.nem||(S.nem={mot:0,stal:{},undan:0,miss:0,brak:0,slag:0,ater:0
 /* självförtroende 0-1: växer när han kommer undan eller ignoreras, krymper när han tas */
 const mod=()=>{const m=minne();return cl(.45+.09*m.undan+.05*m.strunt+.03*m.miss-.08*m.ater-.05*m.slag,.12,.92)};
 /* --- hinder och vägval --- */
-const HINDER=[[0,-60,133,72],[158,-56,8,8],[-330,-72,60,33],[900,-72,60,33],[-850,-78,28,28],[-620,-88,120,46],[-158,-165,12,12],[775,-165,12,12],[663,-205,52,18],[885,-170,42,6],...LAMPS.map(x=>[x-WX,-160,7,7])],GR=[[330,470],[1290,1450]],GRX=GR.map(g=>(g[0]+g[1])/2-WX),X0=-1140,X1=1180,ZB=-216,ZG=-300,ZN=405;
+const HINDER=[[0,-60,133,72],[158,-56,8,8],[-330,-72,60,33],[900,-72,60,33],[-850,-78,28,28],[-620,-88,120,46],[-158,-165,12,12],[775,-165,12,12],[663,-205,52,18],[885,-170,42,6],[TUNNA.X,TUNNA.Z,16,16],...LAMPS.map(x=>[x-WX,-160,7,7])],GR=[[330,470],[1290,1450]],GRX=GR.map(g=>(g[0]+g[1])/2-WX),X0=-1140,X1=1180,ZB=-216,ZG=-300,ZN=405;
 function fri(X,Z,r=15){if(X<X0||X>X1||Z>ZN||Z<ZG)return false;if(Z<ZB&&!GR.some(g=>X>g[0]-WX+r&&X<g[1]-WX-r))return false;for(const h of HINDER)if(Math.abs(X-h[0])<h[2]+r&&Math.abs(Z-h[1])<h[3]+r)return false;return true}
 const sikt=(a,b)=>{const n=Math.ceil(pick2(a,b)/12)||1;for(let i=1;i<=n;i++)if(!fri(a.X+(b.X-a.X)*i/n,a.Z+(b.Z-a.Z)*i/n))return false;return true};
 const RU=29,NX=Math.floor((X1-X0)/RU),NZ=Math.floor((ZN-ZG)/RU);let RUT=null;

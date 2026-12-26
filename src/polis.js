@@ -16,9 +16,12 @@ function*ringer(a,rad=RING){const i=G.queue.indexOf(a);if(i>=0)G.queue.splice(i,
  toast("Ett vittne ringer polisen. Hinner du ut kan du muta personen.");chat("polis",2);
  for(const s of rad){yield say(a,s)+.6;if(V.mutad)break}G.vittne=null;a.item=null;a.arm="down";a.arm2="down";
  if(V.mutad){G.pvag=0;yield say(a,"Hundra kronor? Jag såg ingenting. Jag har aldrig sett något.")}else{say(a,"De är på väg. Hej då.");toast("Polisen är på väg.");run(polis())}yield*bye(a)}
-/* bränd kund: springer brinnande därifrån eller faller ihop till en hög kol */
+/* bränd kund: springer brinnande därifrån och blir aldrig kol, eller blir stående: brinner, förkolnar sakta, stelnar och rasar till en kolhög */
 function*brannKund(c){if(G.order?.c===c)G.order.done="ut";S.rep-=3;komm(.4);if(Math.random()<.5)return yield*kolna(c);S.cash=Math.max(0,S.cash-50);kassa();toast("Ersättning för bränd jacka: −50 kr");rev(1,"Bad om en korv. Blev själv grillad. Bara på ena sidan.");head("Kund bränd i korvkö. Beställde faktiskt stark sås.");run(fly(c,1));yield 1}
-function*kolna(c){const i=G.queue.indexOf(c);if(i>=0)G.queue.splice(i,1);c.gone=true;c.tx=c.x;c.ty=c.y;c.arm=c.arm2="limp";c.sot=1;c.glod=.5;yield say(c,pick(["Jag känner mig lite torr.","Kan jag få ett glas vatten?","Jag tror jag är klar nu."]))*.8;
+function*kolna(c){const i=G.queue.indexOf(c);if(i>=0)G.queue.splice(i,1);c.gone=true;c.tx=c.x;c.ty=c.y;c.arm=c.arm2="up";c.sot=Math.min(c.sot||0,.1);c.glod=1;c.brand=1;c.hop=4;say(c,pick(["Det är lite varmt här.","SLÄCK! SLÄCK!","Är det här normalt?"]),{lv:3,d:1.5});noise(1.6,700,.2);
+ /* brinner */for(let t=0;t<1.6;t+=.05){c.shake=Math.sin(T*32)*.22;yield .05}
+ /* förkolnar */noise(2.6,420,.22);for(let u=0;u<1;u+=.02){c.sot=.1+.9*u;c.brand=1-.45*u;c.hop=4*(1-u);c.shake=Math.sin(T*32)*.22*(1-u);if(u>.55)c.arm=c.arm2="limp";yield .05}
+ /* stelnar */c.sot=1;c.hop=c.shake=0;say(c,pick(["Jag känner mig lite torr.","Kan jag få ett glas vatten?","Jag tror jag är klar nu."]),{d:1.5});for(let u=0;u<1;u+=.05){c.brand=.55*(1-u);c.glod=1-.4*u;yield .08}c.brand=0;
  noise(.9,900,.35);noise(1.1,300,.3,.15);tone(120,.8,"triangle",.1,40);for(let u=0;u<1;u+=.06){c.smul=u;yield .03}kill(c);G.kol.push({x:c.x,y:c.y,m:1,t:0,k:0,r:Math.random()*6});if(G.kol.length>4)G.kol.shift();head("Kund lämnade kön som pulver");rev(1,"Min man gick för att köpa korv. Jag fick hem en skål.");toast("En hög kol på gatan. Gå ut och sopa bort den.")}
 function sopa(k){if(P.sop>0)return;P.sop=.62;P.sopK=k;noise(.32,1800,.3);noise(.25,900,.2,.2);k.m-=.25;if(k.m<.05)run((function*(){yield .6;G.kol.splice(G.kol.indexOf(k),1);P.sop=0;S.rep++;S.xp+=15;tone(520,.1,"triangle",.1);toast("Bortsopat. Ingen har stått här.");roffe(pick(["Rent och snyggt.","Vila i pås.","Det var en torr typ."]))})())}
 /* vad E gör just nu när något av det här pågår. undefined = vanlig gata */
@@ -31,10 +34,10 @@ function gomdig(s){G.jakt.sett=ser();P.gomd=s;P.x=s.x;P.y=s.y;P.mov=false;for(co
 /* ===== POLISBILEN: kör in från höger, backar ut samma väg ===== */
 function*bilIn(X){G.bil={X:1700,mal:X,Z:84};chat("polis",3);for(let i=0;i<6;i++)tone(i%2?620:830,.36,"triangle",.07,undefined,i*.38);yield()=>!G.bil||Math.abs(G.bil.X-G.bil.mal)<4;noise(.2,300,.3)}
 function*bilUt(){if(!G.bil)return;G.bil.mal=1900;for(let i=0;i<5;i++)tone(980,.22,"square",.03,undefined,.3+i*.5);yield()=>!G.bil||G.bil.X>1650;G.bil=null}
-function*polis(nu){G.pvag=1;if(!nu)yield rnd(7,14);const ok=()=>mode==="spel"&&!G.hold&&!G.ask&&!G.combo&&!G.slakt&&!(G.hell>0)&&!G.lag&&!G.meter&&(G.open||!P.in);yield()=>G.over||G.closing||ok();if(G.over||G.closing){G.pvag=0;return}
+function*polis(nu){G.pvag=1;if(!nu)yield rnd(7,14);const ok=()=>mode==="spel"&&!G.hold&&!G.ask&&!G.combo&&!G.kok&&!G.slakt&&!(G.hell>0)&&!G.lag&&!G.meter&&(G.open||!P.in);yield()=>G.over||G.closing||ok();if(G.over||G.closing){G.pvag=0;return}
  G.hold++;yield*bilIn(370);const k=act("polis",WX+300,446,{sd:120});noise(.12,500,.4);
  const vid=()=>P.in?[WX+128,438]:[P.x+(k.x>P.x?64:-64),P.y];for(let i=0;i<600;i++){const m=vid();k.tx=m[0];k.ty=m[1];if(at(k)&&!P.sop)break;yield .1}k.tx=k.x;k.ty=k.y;k.dir=k.x>P.x?-1:1;k.arm=k.arm2="hips";
- yield()=>!G.ask&&!G.combo&&!G.slakt&&!(G.hell>0);const klar=yield*forhor(k);
+ yield()=>!G.ask&&!G.combo&&!G.kok&&!G.slakt&&!(G.hell>0);const klar=yield*forhor(k);
  if(klar){S.xp+=40;S.rep+=2;ach("forhor");head("Polisen besökte korvvagn. Hittade inget. Åt inget.");say(k,"Då så. Ha en trevlig kväll. Och släck grillen när du går.");yield 1.6;G.lag=null;P.lock=false;chat("sark",2);yield*hem(k);toast("Polisen åkte. Den här gången.")}
  else yield*jakt(k)}
 /* polisen går till bilen och åker */
@@ -66,7 +69,7 @@ function*gripen(k){G.lag="gripen";G.jakt=null;P.lock=true;P.gomd=null;P.mov=fals
  const n=beslag(),b=Math.min(S.cash,Math.max(300,Math.round(S.cash*.3/10)*10));S.cash-=b;S.rep-=6;komm(1);S.gripen=(S.gripen||0)+1;G.gripen={b,n};head("Korvgubbe förd från platsen i handklovar. Korven kvar.");rev(1,"Han greps mitt i min beställning. Fick behålla senapen.");G.over=true;endNight()}
 /* ===== VARJE BILDRUTA ===== */
 function lagTick(dt){if(P.sop>0)P.sop-=dt;const F=G.fh;if(F&&F.on&&!F.kl){F.t+=dt;const inn=(K.right?1:0)-(K.left?1:0);F.v+=(F.x*1.5+Math.sin(F.t*1.7+1)*.5+Math.sin(F.t*3.1)*.35+inn*3.4)*dt;F.v*=Math.exp(-1.25*dt);F.x+=F.v*dt;if(Math.abs(F.x)>1){F.x=Math.sign(F.x);F.v*=-.25}F.ute=Math.abs(F.x)>.42;F.m+=dt*(F.ute?G.lag==="jakt"?26:13:-3);F.m=cl(F.m,0,100);if(F.ute&&(F.t*6|0)!==F.p){F.p=F.t*6|0;tone(180,.05,"square",.04)}if(F.m>=100&&G.ask&&G.ask.res===null)G.ask.res=-1;fhRita(F)}
- if(P.led){const l=P.led,dx=l.x-P.x,dy=l.y-P.y,d=Math.hypot(dx,dy);if(d<4){P.led=null;P.mov=false}else{const v=Math.min(d,78*dt);P.x+=dx/d*v;P.y+=dy/d*v;P.dir=dx>0?1:-1;P.mov=true;P.ph+=dt*8}}
+ if(P.led){const l=P.led,dx=l.x-P.x,dy=l.y-P.y,d=Math.hypot(dx,dy);if(d<4){P.led=null;P.mov=false}else{const v=Math.min(d,(l.v||78)*dt);P.x+=dx/d*v;P.y+=dy/d*v;P.dir=dx>0?1:-1;P.mov=true;P.ph+=dt*8}}
  const B=G.bil;if(B){const d=B.mal-B.X,v=Math.min(620,Math.abs(d)*1.9+26)*dt;B.v=d;B.X+=Math.abs(d)<v?d:Math.sign(d)*v}
  for(const k of G.kol){k.t+=dt;k.k-=dt;const c=G.queue[0];if(k.k<=0&&k.t>12&&c&&at(c)&&!G.ask&&!G.lag&&!(c.sayT>0)&&dist(c.x,k.x)<140){k.k=28;say(c,pick(["Vad är det jag står i?","Högen har glasögon.","Är det där gratis?"]));S.rep--}
   if(k.t>60&&!k.anm&&!G.pvag&&!G.lag&&!G.closing&&!G.slakt){k.anm=1;toast("Någon har anmält kolhögen till polisen.");run(polis())}}}

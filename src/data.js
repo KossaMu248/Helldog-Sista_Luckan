@@ -84,7 +84,7 @@ inget:["sämsta avsnittet hittills","säg nåt då","vänta lite… nej","låt m
 tel:["RINGER IGEN","svara inte","SVARA","det var inte jag"],
 cross:["ALLA TITTAR","DET HÄNDER","jag väckte min bror för det här","SPELA IN"],
 stang:["är det stängt?","STEFAN","han står alltid där","släck lampan"],
-kombo:["OJ OJ OJ","han är igång","HAN BRISTER","spela in spela in"]};
+kombo:["andas Roffe","OJ OJ OJ","han kokar","spela in spela in"]};
 const USERS=["KorvKungen92","ForumVeteran","SwishPåMåndag","KorvArkivet","PinkAlert","Mod_Pelle","BörjeFan","KepsWatch","KoktMedBröd","SL_Inspektören","xX_senap_Xx","Gun-Britt"];
 const CALLS=[["Säljer ni korv?",["Nej. Det här är Riksbanken.","Ja."],["Jag visste det. *klick*","Oj. Jag hade inte tänkt längre än så."]],
 ["Är korven vegetarisk om man tar bort korven?",["Då är det bröd.","Fråga brödet."],["Så ja?","*lång tystnad* Det svarade inte."]],
@@ -98,7 +98,7 @@ ket:["Ketchupkrisen","Byt flaskan trots allt."],borje:["Enter Börje","Möt Bör
 fred:["Han tog den","Få någon att acceptera hamburgaren."],rosa:["Rosa larm","Se Rosa Pantern."],mott:["Granne med kaos","Prata med Rosa Pantern."],small:["Peka inte på maten","Ge Rosa Pantern en smäll."],tjuv:["Tillbaka i vagnen","Ta tillbaka något som Rosa Pantern stal."],klinch:["Två vuxna män","Hamna i dragkamp med Rosa Pantern."],borjes:["Det där är Börjes","Se Börje springa."],
 kent:["Komplettering av kompletteringen","Överlev Kommun-Kent."],
 forhor:["Inget att anmärka på","Klara ett polisförhör."],gomd:["Bara sopor","Göm dig för polisen."],gripen:["Rätten att vara tyst","Bli gripen."],
-kombo:["Bristningspunkten","Tre rena träffar i rad."],
+kombo:["Djupa andetag","Lugnade sig. Den här gången."],
 stang:["Den sista kunden","Stäng luckan för Stefan."],
 goran:["Det var en kort evighet","Göran kommer tillbaka."],bengt:["SL accepterar inte korv","Ta emot fem av Bengts betalningar."],
 pant:["Pant-Pelle","Samla tio burkar."],finger:["Internationell handsignal","Ge en kund fingret."],finger2:["Stereo","Ge fingret med båda händerna."],mask:["Gasmasken på","Ta på gasmasken och få hela gatan att dansa."],satan:["Satan står sist i kön","Servera någon som aldrig har behövt vänta."]};
