@@ -1,6 +1,6 @@
 # Sista luckan: utvecklingsstatus
 
-Version 0.1.1, grafisk ombyggnad och förvandling. 26 december 2026.
+Version 0.2, alla sex sessioner klara. 26 december 2026. Senaste läget står sist.
 
 ## Medvetna avsteg från specen
 - Roffe är ett stiliserat porträtt av spelets ägare, på ägarens egen begäran: kort, rund, skallig, grått getskägg, svart Helldog-tröja (`swp` i `gfx.js`).
@@ -123,8 +123,52 @@ Rättat: servetter som spreds låste striden, och Rosa Pantern kunde krascha spe
 
 Inte provat: Playwright (saknas), mobil, ljud och `HARDCORE_NEMESIS`.
 
-Kända brister: spelet räknar chatten som livestream, så den raden visas alltid när luckan stängs i striden.
 
 ## Styrspak för pekskärm (2026-12-26)
 
-Ersätter de fyra pilknapparna. Provad i Brave i ramar på 390x760 och 844x390 med simulerade pekare: gå, springa, gå i vagnen, hoppa och ducka, dold vid dialoger, av och på i menyerna. Inget ligger ovanpå något annat i de lägena. Inte provad på en riktig telefon.
+Ersätter de fyra pilknapparna. Provad i Brave i ramar på 390x760 och 844x390 med simulerade pekare: gå, springa, gå i vagnen, hoppa och ducka, dold vid dialoger, av och på i menyerna. Inget ligger ovanpå något annat i de lägena. Efter prov på telefon: låsningen när spaken gömdes under fingret är rättad, spaken flyttad till höger och kameran i stående läge visar hela kön. Osynliga kunder och frysningar vid dialog är rättade: figurerna byggdes mitt i spelet. Provat med fördröjda och tystade byggtrådar.
+
+## Rosa Pantern, svår fiende (session 4 av 6, 2026-12-26)
+
+Fanns redan: egen vilja, minne, elva stöldföremål med följder, jakt, dragkamp, halka och ersättning hos Grossen. Tillagt: kaststriden med åtta drag, falsk reträtt, sabotage vid disken, lös korvskylt, kunder som reagerar när Roffe springer iväg, skydd för Börjes scen i kapitel 3, händelser till livestreamen. Kapitel 1 är nu bara bakgrund, och Börje medlar bara i kapitel 3.
+
+Avsteg från specen: 12 till 18 kast i stället för 5 till 10, eftersom vanliga strider förlängdes efter provspelning. Ingen axelkamera, den är borttagen sedan tidigare.
+
+Provat i Brave: `tests/nemesis.py` fem gånger i rad utan fel (varje stöld fram och tillbaka, 105 strider, dragkamper, flykt, kapitel), `strid.py`, `customers.py` och `workday.py`, samt tre kvällar i kapitel 4 och en i kapitel 3 med automatisk spelare. En spelare som reagerar på 0,2 sekunder träffas 0 till 3 gånger, en som står still blir alltid hund.
+
+Inte provat: känslan för en människa, ljudet, och jakten med riktig spelare efter den här ändringen.
+
+## Livestream (session 5 av 6, 2026-12-26)
+
+Byggt enligt specen: inget internet i ett nytt spel, köp på dagsavslutet, av och på för hand, publik som växer och går, chatt efter händelser, donationer som egen rad, sex nivåer, kunder som känner igen Roffe, olika följder av olika slut, kapad sändning med bild i bild, sammanfattning och sparning. Kasten är samtidigt omgjorda: snabbare, fler, inget sikte, alltid mot Roffe.
+
+Avsteg från specen: mobilen kostar 900 kr i stället för 1 200, eftersom en automatisk spelare tjänar 200 till 300 kr en vanlig kväll. I äldre sparfiler försvinner de gamla följarna.
+
+Provat i Brave: `tests/live.py`, `strid.py`, `nemesis.py`, `customers.py`, `workday.py` utan fel, och nio automatiska kvällar. En automatisk spelare som reagerar på 0,25 sekunder klarar striden nästan utan träff, på 0,33 sekunder träffas den 4 till 10 gånger, står den still blir det alltid hund.
+
+Inte provat: känslan för en människa, och ljudet.
+
+## Börje, kampanjen och slutkontrollen (session 6 av 6, 2026-12-26)
+
+**Starta:** öppna `dist/index.html` i en webbläsare med WebGL och nät. Bygg om med `python3 build.py`.
+
+**Byggt** (`src/borje.js`, beskrivet i `GAME_SYSTEMS.md`): Börjes scen i kapitel 3 enligt manus, med flagga och ny chans om den avbryts. Sista kunden som väntat hela kvällen, slutfilmen med hamburgaren och titelskylten. Lättare första strid, andrum mellan stora händelser, vanliga besök av Börje efter scenen.
+
+**Borttaget:** Börjes slumpvisa medling mellan Roffe och Rosa Pantern, även i dragkampen, och den gamla scenen där han köpte en hamburgare först efter bråket.
+
+**Rättat på vägen:** avbröts Börjes scen låg grälet kvar och låste kön.
+
+**Avsteg från specen:** axelkameran är borttagen sedan tidigare på ägarens begäran. Scenen går från vanliga vinkeln, inzoomad, till närbilder. Kaststriderna är längre och snabbare än specens förslag, också på ägarens begäran.
+
+**Balans, uppmätt med automatisk spelare (en kväll per kapitel, 15 till 16 minuter):** 74 till 85 procent vanligt arbete, 14 till 18 procent samtal och gräl, 1 till 10 procent strider och jakter. Resultat 106 till 810 kr en kväll utan gripande, minus 295 kr med. Första kvällen börjar Krister kasta 16 gånger av 40 för en otrevlig spelare och 0 av 40 för en trevlig.
+
+**Inställningar:** `EKO` (pengar, andrum), `PSY` (humör), `STRID` och `KAST` (kast), `SAND` (sändning), `STRID.pant` och `regi()` (Rosa).
+
+**Provat i Brave:** alla sex testfilerna `borje.py`, `customers.py`, `workday.py`, `nemesis.py`, `live.py` och `strid.py`, körda i webbläsaren utan Playwright, utan fel. `borje.py` prövar scenen utan mobil, med mobilen avstängd och i sändning, avbrott, äldre sparfiler, slutet, huvudmenyn och de tre kedjorna i specen (strid och städning, stöld och dragkamp, sändning och stängning). Närbilderna och slutfilmens bilder är granskade på bild.
+
+**Inte provat:** ljud, riktig telefon efter den här sessionen (bara telefonstorlek i webbläsaren), Playwright, kampanjen spelad från början till slut av en människa, och om svårigheten känns rätt.
+
+**Kända brister:** Gatan ritas av många små delar, vilket kostar bildfrekvens på svaga datorer.
+
+## Gasmasken (2026-12-26)
+Filmscenen visas i helskärm varje gång hettan når 100, med dansen först efteråt. Slutet är ett efterspel på 4,6 sekunder (`HU` i `main.js`): musiken bromsar in, elden och ljuset tonar ut, gatan jublar, masken åker av och folk går hem en och en. Test: `tests/hell.py`.

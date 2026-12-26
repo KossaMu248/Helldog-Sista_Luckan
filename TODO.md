@@ -3,7 +3,7 @@
 ## Efter session 1 (arbetsdag och ekonomi, klar)
 - Provspela balansen: priser i `EKO.pris`, drift i `EKO.drift`, avdrag i `EKO.straff`, mål i `KAPITEL`.
 - Låt rykte och Savage påverka kunderna. Lyssna på händelserna i `BUSS`, se `GAME_SYSTEMS.md`.
-- Kommande sessioner, inte påbörjat: arga kunder, kaststrid, mer Rosa Pantern, köp av livestream (`EQUIPMENT_PURCHASED`, `EARLY_CLOSURE` och kategorin `utrustning` finns redan).
+- Kommande sessioner, inte påbörjat: arga kunder, kaststrid, mer Rosa Pantern.
 - Kör `tests/nights.py` och `tests/workday.py` på en dator med Playwright.
 
 ## Efter session 2 (kundernas psyke, klar)
@@ -11,10 +11,20 @@
 - Provspela: hur ofta blir det gräl (`PSY.mod.vanta`, `PSY.tr`, `PSY.paus`), och hinner man läsa åtta svar på 13 sekunder.
 
 ## Efter session 3 (kaststriden, klar)
-- Session 4: `HARDCORE_NEMESIS` och jakten efter `OBJECT_STOLEN`.
 - Provspela svårigheten: `STRID.temp`, `STRID.takt`, `flyg` i `KAST`.
-- Livestream: lyssna på stridens händelser, se `GAME_SYSTEMS.md`.
 - Slå ihop gatans fasta delar till färre ritanrop.
+
+## Efter session 4 (Rosa Pantern, klar)
+- Provspela: `STRID.pant` (drag, varsel, väntan) och hur ofta striden kommer (`W_.anfall` i `regi()`).
+
+## Efter session 5 (livestream, klar)
+- Provspela: `SAND.pris`, hur fort följarna kommer (`SAND.folj`) och hur ofta kunder känner igen Roffe (`SAND.kand`).
+- Provspela kasten: `STRID.fart`, `STRID.minst`, `STRID.temp`.
+
+## Efter session 6 (version 0.2, klar)
+- Spela hela kampanjen från början till slut, även på telefon, med ljud.
+- Provspela andrum (`EKO.andrum`) och hur svår första striden är (`STRID.lar`).
+- Senare versioner: slå ihop gatans fasta delar för bättre flyt, fler vanliga kunder (nu tolv).
 
 ## Äldre idéer (inte byggda om inget annat står)
 1. **Kropparna:** ombyggda. Se "Status" i `DEVELOPMENT_STATUS.md`.

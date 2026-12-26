@@ -6,7 +6,7 @@ let FILM=null;
 let PIP=null;
 function pip(L,done){if(PIP)pipSlut();PIP={L,i:-1,t:0,u:0};document.body.classList.add("pip");pipNext();done&&done()}
 function pipNext(){const F=PIP;if(!F)return;if(++F.i>=F.L.length)return pipSlut();F.t=0;bildStart(F,"pi",.85)}
-function pipSlut(){PIP=null;document.body.classList.remove("pip")}
+function pipSlut(){PIP=null;document.body.classList.remove("pip","narb")}
 function pipTick(dt){if(G.slakt&&PIP)pipSlut();if(!PIP)return;PIP.t+=dt;PIP.u+=dt;if(PIP.t>PIP.d)pipNext()}
 /* text, rubrik, ljud och röst när en bild börjar. Används av både rutan och helskärmen */
 function bildStart(F,id,fart=1){const s=F.L[F.i],t=s.t||"";F.d=(s.d||cl(1.5+t.length*.062,2.1,6))*fart;$(id+"N").textContent=t&&s.w?SP_(s.w).n:id==="pi"&&s.r?s.r:"";$(id+"T").textContent=t||(id==="pi"&&s.r2)||"";
@@ -18,8 +18,8 @@ function film(L,done,hel){if(!R3||!L.length||window.TEST&&!window.FILMTEST){done
  if(!hel)return pip(L,done);
  if(FILM)filmSlut();/* två filmer samtidigt låser annars spelet */
  FILM={L,i:-1,t:0,u:0,done,m:mode};mode="scen";for(const k in K)K[k]=false;G.sw=false;P.goal=null;document.body.classList.add("film");$("film").hidden=false;filmNext()}
-function filmNext(){const F=FILM;if(!F)return;if(++F.i>=F.L.length)return filmSlut();const s=F.L[F.i];F.t=0;bildStart(F,"fi");$("fiR").hidden=!s.r;$("fiR").innerHTML=s.r?`<b>${s.r}</b><span>${s.r2||""}</span>`:""}
-function filmSlut(){const F=FILM;if(!F)return;FILM=null;mode=F.m;document.body.classList.remove("film");$("film").hidden=true;F.done&&F.done()}
+function filmNext(){const F=FILM;if(!F)return;if(++F.i>=F.L.length)return filmSlut();const s=F.L[F.i];F.t=0;bildStart(F,"fi");document.body.classList.toggle("svart",!!s.svart);$("fiR").hidden=!s.r;$("fiR").innerHTML=s.r?`<b>${s.r}</b><span>${s.r2||""}</span>`:""}
+function filmSlut(){const F=FILM;if(!F)return;FILM=null;mode=F.m;document.body.classList.remove("film","svart");$("film").hidden=true;F.done&&F.done()}
 function filmTick(dt){T+=dt;FILM.t+=dt;FILM.u+=dt;if(FILM.t>FILM.d)filmNext()}
 function filmTryck(){if(FILM&&FILM.u>.6&&FILM.t>.2)filmNext()}
 const SP_=w=>SP[w]||TY[w].sp;
@@ -42,8 +42,8 @@ function bilFragor(){const alla=[...BILQ,...BILHUND],m=S.fr=(S.fr||[]).filter(i=
 const gripenFilm=n=>{const fr=(t,z=66)=>({w:"polis",z,dy:-5,bg:"bil",kup:"fram",x:-3,ry:1.85,vand:-1.2,push:.6,t}),ba=(t,i=0)=>({w:"roffe",z:[84,70,84,92][i],dy:[-19,-13,-19,-22][i],bg:"bil",kup:"bak",ry:[-.12,.1,-.05,0][i],arm:"boja",arm2:"boja",item:"boja",item2:"boja",mood:"ledsen",hdx:.12,push:.8,t});
  return[{sc:{at:[620,62,60],vh:330,el:.42},bil:960,bg:"gata",d:2.4},...bilFragor().flatMap(([f,s],i)=>[fr(f,[66,60,66][i]),ba(s,i)]),fr(pick(BILSLUT)),Object.assign(ba("",3),{t:undefined,r:n+" är över",r2:"Den slutade i arresten.",d:3.4})]};
 const hundFilm=()=>[...(S.film.hund?[]:[{w:"roffe",z:40,dy:-1,bg:"ilska",mood:"arg",ro:-.06,t:"Jag är lugn."}]),{w:"roffe",z:35,dy:-.5,bg:"ilska",mood:"rasande",sk:1,push:5,lv:4,t:"JAG ÄR LUGN!",d:1.7},{w:"hund",z:74,dy:3,bg:"ilska",ry:-.3,sk:1,push:4,lv:5,smäll:1,t:"GRRRAAAH!",d:2}];
-const maskFilm=()=>[...(S.film.mask?[]:[{w:"roffe",z:40,dy:-1,bg:"gift",mood:"irr",ry:-.25,t:"Håll i korven."}]),{w:"roffe",z:36,bg:"gift",mood:"arg",gm:1,dy:3,smäll:1,d:1.7},{w:"roffe",z:84,dy:-14,bg:"gift",gm:2,arm:"cheer",arm2:"cheer",mood:"rasande",sk:1,push:3,lv:4,t:"NU KÖR VI!",d:1.6}];
-const borjeFilm=()=>[{w:"borje",z:78,dy:-17,bg:"ljus",ry:.25,arm:"hips",arm2:"hips",push:3,d:2.2,r:"Börje",r2:"Köper åt andra."},{w:"borje",z:31,bg:"ljus",ry:.2,t:"En burgare. Den är inte till mig."},{w:"roffe",z:38,bg:"gata",mood:"irr",dy:-1,t:"Det är aldrig till dig, Börje."}];
+const maskFilm=()=>[{w:"roffe",z:40,dy:-1,bg:"gift",mood:"irr",ry:-.25,t:"Håll i korven."},{w:"roffe",z:36,bg:"gift",mood:"arg",gm:1,dy:3,smäll:1,d:1.7},{w:"roffe",z:84,dy:-14,bg:"gift",gm:2,arm:"cheer",arm2:"cheer",mood:"rasande",sk:1,push:3,lv:4,t:"NU KÖR VI!",d:1.6}];
+const borjeFilm=()=>[{w:"borje",z:78,dy:-17,bg:"ljus",ry:.25,arm:"hips",arm2:"hips",push:3,d:2.2,r:"Börje",r2:""},{w:"borje",z:31,bg:"ljus",ry:.2,t:"Två hamburgare."},{w:"roffe",z:38,bg:"gata",mood:"irr",dy:-1,t:"Han säger alltid lika mycket."}];
 const kentFilm=()=>[{w:"kent",z:39,dy:2,bg:"ljus",ry:.25,ro:-.05,t:"Kommunen. Vi har fått ett tips."},{w:"roffe",z:38,bg:"gata",mood:"irr",dy:-1,t:"Ge tillbaka det."}];
 const pantFilm=()=>[{w:"pant",z:80,dy:-15,bg:"gata",ry:1.15,arm:"peka",arm2:"down",push:3,t:"Den där.",d:2.2},{w:"pant",z:40,dy:-1,bg:"gata",ry:.3,t:"Nej. Den andra.",d:1.8},{w:"roffe",z:38,bg:"gata",mood:"irr",dy:-1,t:"Vilken jävla andra?"}];
 const satanFilm=()=>[{w:"satan",z:42,dy:4,bg:"ilska",ry:.2,smäll:1,t:"God kväll, Roffe."},{w:"roffe",z:38,bg:"gata",mood:"irr",dy:-1,t:"Jaså. Du också."}];

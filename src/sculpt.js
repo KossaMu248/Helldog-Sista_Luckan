@@ -8,7 +8,7 @@ const CP=(ax,ay,az,bx,by,bz,r,s=r)=>{const dx=bx-ax,dy=by-ay,dz=bz-az,L=dx*dx+dy
 const BX=(cx,cy,cz,a,b,c,r)=>({b:[cx-a,cy-b,cz-c,cx+a,cy+b,cz+c],f(x,y,z){x=Math.abs(x-cx)-a+r;y=Math.abs(y-cy)-b+r;z=Math.abs(z-cz)-c+r;return Math.hypot(Math.max(x,0),Math.max(y,0),Math.max(z,0))+Math.min(Math.max(x,y,z),0)-r}});
 /* prim: [form, smältning, färg, 'sub'|kapning(fn)] */
 function sculpt(pr,o={}){
- const cs=o.cell||1,R_=o.ao?2:3,ps=pr.map(p=>({f:p[0].f,b:p[0].b,k:p[1]||.01,c:typeof p[2]==="string"?hx3(p[2]):p[2],sub:p[3]==="sub",cut:typeof p[3]==="function"?p[3]:null}));
+ /* GROV: glesare nät på pekskärm (sätts i boot), bara för figurernas fina delar */const cs=(o.cell||1)*(o.cell<=1.05&&window.GROV||1),R_=o.ao?2:3,ps=pr.map(p=>({f:p[0].f,b:p[0].b,k:p[1]||.01,c:typeof p[2]==="string"?hx3(p[2]):p[2],sub:p[3]==="sub",cut:typeof p[3]==="function"?p[3]:null}));
  const lo=[1e9,1e9,1e9],hi=[-1e9,-1e9,-1e9];for(const p of ps)if(!p.sub)for(let i=0;i<3;i++){lo[i]=Math.min(lo[i],p.b[i]);hi[i]=Math.max(hi[i],p.b[i+3])}for(let i=0;i<3;i++){lo[i]-=cs*2.2;hi[i]+=cs*2.2}
  const D=(x,y,z)=>{let d=1e9;for(const p of ps){const b=p.b,qx=Math.max(b[0]-x,x-b[3],0),qy=Math.max(b[1]-y,y-b[4],0),qz=Math.max(b[2]-z,z-b[5],0),q=qx*qx+qy*qy+qz*qz;if(q>0){const m=p.sub?p.k+1:Math.max(d,0)+p.k;if(q>m*m&&d<1e8)continue}let e=p.f(x,y,z);if(p.cut)e=Math.max(e,p.cut(x,y,z));if(p.sub){const h=cl(.5-.5*(d+e)/p.k,0,1);d=d+(-e-d)*h+p.k*h*(1-h)}else{const h=cl(.5+.5*(d-e)/p.k,0,1);d=d+(e-d)*h-p.k*h*(1-h)}}return o.disp&&d<R_&&d>-R_?d+o.disp(x,y,z):d};
  if(window.BARAD)return o.par?[{D},{D}]:{D};/* bara avståndsfunktionen, för dekaler */

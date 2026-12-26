@@ -11,6 +11,8 @@ ketch:{n:"Ketchuptanten",w:1.05,h:-8,skin:"#efc4a9",coat:"#a8485a",kind:"long",l
 stefan:{n:"Stängnings-Stefan",w:1,skin:"#dba788",coat:"#2f5d73",kind:"zip",leg:"#3a3a40",hair:"#5e4630",hs:"short",v:175,b:2,ac:[["bricka","#8f3a2c"]],bx:"cargo",sk:"kanga"},
 kalle:{n:"Kokt-Kalle",w:.95,skin:"#e6b697",coat:"#c08a2e",kind:"zip",leg:"#384456",hat:"cap",hc:"#33506b",hair:"#6b5236",v:190,b:3,bx:"jeans",hk:.06,vila:["ficka","ficka"],ac:[["halsduk","#47586a","#b9a66e"]]},
 polis:{n:"Polisen",w:1.08,h:4,skin:"#dfae8e",coat:"#1f2d4a",kind:"zip",leg:"#171e2d",hat:"cap",hc:"#151d30",hair:"#4a3626",must:"#4a3626",txt:"POLIS",v:150,b:2,sc:1.03,ac:[["balte","#17171a"]],bx:"cargo",sk:"kanga",skf:"#1f1d1e",vila:[0,"hips"]},
+/* kunden som väntar hela kvällen i kapitel 4 */
+sista:{n:"Kunden",w:.97,skin:"#dca98a",coat:"#5f6b58",kind:"zip",leg:"#353a44",hair:"#6a5a48",hs:"short",v:205,b:2,hk:.06,bx:"jeans",vila:["ficka","ficka"],ac:[["halsduk","#6b6f76","#8f8a7a"]]},
 satan:{n:"Satan",w:1.1,h:8,skin:"#b8382c",coat:"#241a20",kind:"suit",leg:"#1c151a",hair:"#1b1216",hs:"slick",horn:1,must:"#1b1216",v:70,sc:1.04,ac:[["kedja","#c9a14a","30"]]},
 };
 /* tonlägen: sark, snall, konf, neka. [replik, ton, svar, 1=kunden vinner] */
@@ -50,9 +52,8 @@ turist:{sp:{n:"Turisten",w:1,skin:"#f0c3a8",coat:"#c4553d",kind:"zip",leg:"#b9a9
 };
 const CHAT={
 stold:["HAN TOG DEN","STOPPA HONOM","ROSA HAR DEN","spring gubbe spring","korven brinner sen spring","det där är stöld","han gick bara fram och TOG den"],
-mobil:["HAHAHAHA VEM STREAMAR NU","NY ADMIN","GE TILLBAKA TELEFONEN","HELLDOG JAGAR OSS","BÄSTA SÄNDNINGEN HITTILLS","jag blir åksjuk","vems tumme är det där"],
 jakt:["SPRING","han är 50 plus låt honom vara","KORVEN BRÄNNS","ta vänster","jag håller på Rosa","vem vaktar vagnen??"],
-fall:["HAN RAMLADE","aj aj aj","det där gjorde ont i mig","ingen såg det. 4000 såg det.","klipp det"],
+fall:["HAN RAMLADE","aj aj aj","det där gjorde ont i mig","ingen såg det. alla såg det.","klipp det"],
 klinch:["DE BROTTAS","TVÅ GUBBAR EN KETCHUP","är det här en dans","KNÄNA","boka ett rum"],
 hemma:["HAN FICK DEN","REKT","ordningen är återställd","korven är svart men äran är hel"],
 undan:["han kom undan","ROSA 1 KORV 0","nån såg var han gömde den","han kommer tillbaka"],
@@ -63,7 +64,6 @@ polis:["POLISEN ÄR HÄR","säg ingenting","han bjuder väl inte på korv nu","d
 slakt:["HAN ÅT HUVUDET","det där är inte livsmedelsgodkänt","ring kommunen","klippte någon det??","kunden var i alla fall varm","JAG ÄTER JU","fem av fem","han tuggar med öppen mun","står det på menyn?"],
 hund:["HAN HAR HORN","VAD ÄR DET DÄR","det där är inte samma kille","han växte precis","ring nån","är det en HUND"],
 ter:["han är tillbaka","vi låtsas som ingenting","nån som såg det där?","tröjan höll iaf"],
-amb:["är ketchupen slut igen","ljudet släpar","sluta ring honom","hej från Borlänge","vänd korven","VÄND KORVEN","den till vänster är klar","den är inte klar","varför regnar det alltid","jag har skola imorgon","han ser trött ut","klassiskt","första","kan nån klippa det där","hur är det tisdag"],
 sark:["HAHAHA","KLIPPA DET DÄR","rekt","aj","den satt","jag dör","skriv upp den"],
 tyst:["han säger inget","tystnaden…","blicken alltså","mästerklass","ljudet dog? nej"],
 lose:["HAN BLEV ÄGD","kunden vann den","Roffe 0 kunden 1","aaaaj","ta en kaffe Roffe"],
@@ -73,11 +73,11 @@ mask:["GASMASKEN ÄR PÅ","VAD HÄNDER","han dansar???","SKRUVA UPP","grannarna 
 neka:["PORTAD","hejdå","han kommer tillbaka imorgon","ännu en stjärna"],
 snall:["vem är det här","är han sjuk?","jag gillar inte det här","blev han hackad"],
 brand:["DET RYKER","den är svart","brandkåren sa hej","kol med bröd"],
-borje:["BÖRJE ÄR HÄR","VÄSTEN!!!","kolla till höger","han ska köpa en till NÅGON ANNAN","plånboken är framme"],
-offer:["DET BÖRJAR","ta bara burgaren","historia skrivs","han försöker ju hjälpa till"],
-vol:["VOLYMNIVÅ 3","VARFÖR TAR HAN DEN INTE","TA BURGAREN","han har inte ens ändrat min","förhandlingarna har brutit samman"],
+borje:["BÖRJE ÄR HÄR","VÄSTEN!!!","DET ÄR BÖRJE","han har burgarna","två hamburgare. alltid två"],
+offer:["VARFÖR TAR HAN DEN INTE","TA BURGAREN FÖR HELVETE","han bjuder på sin EGEN","historia skrivs"],
+vol:["VOLYMNIVÅ 3","FÖRHANDLINGARNA HAR BRUTIT SAMMAN","HAN HAR INTE ENS ÄNDRAT ANSIKTSUTTRYCK"],
 max:["RIP HÖRLURAR","jag har grannar","HAN HÅLLER FORTFARANDE FRAM DEN","mamma vaknade"],
-fred:["FREDEN ÄR SÄKRAD","historiskt avtal undertecknat","diplomati","tack"],
+fred:["FREDEN ÄR SÄKRAD","HISTORISKT AVTAL","diplomati","tack"],
 rosa:["ROSA!!!","ROSA PÅ HÖGER SIDA","DET ÄR HAN","Roffe titta inte","ROSA LARM"],
 kom:["är det kommunen","måttband = kommunen","GÖM SKYLTEN","han har pärm"],
 inget:["sämsta avsnittet hittills","säg nåt då","vänta lite… nej","låt människan äta"],
@@ -85,7 +85,7 @@ tel:["RINGER IGEN","svara inte","SVARA","det var inte jag"],
 cross:["ALLA TITTAR","DET HÄNDER","jag väckte min bror för det här","SPELA IN"],
 stang:["är det stängt?","STEFAN","han står alltid där","släck lampan"],
 kombo:["andas Roffe","OJ OJ OJ","han kokar","spela in spela in"]};
-const USERS=["KorvKungen92","ForumVeteran","SwishPåMåndag","KorvArkivet","PinkAlert","Mod_Pelle","BörjeFan","KepsWatch","KoktMedBröd","SL_Inspektören","xX_senap_Xx","Gun-Britt"];
+const USERS=["KorvKungen92","ExistenzVeteran","SwishPåMåndag","FlashbackFrank","KetchupTanten","PinkAlert","BörjeFan","KoktMedBröd","VästWatch","Mod_Jesper","KorvArkivet","SL_Inspektören","xX_senap_Xx","Gun-Britt"];
 const CALLS=[["Säljer ni korv?",["Nej. Det här är Riksbanken.","Ja."],["Jag visste det. *klick*","Oj. Jag hade inte tänkt längre än så."]],
 ["Är korven vegetarisk om man tar bort korven?",["Då är det bröd.","Fråga brödet."],["Så ja?","*lång tystnad* Det svarade inte."]],
 ["Har ni öppet när ni har stängt?",["Bara för dig. Så nej.","Ring igen när vi har stängt, så får du se."],["Det var elakt. Vilken tid?","Smart."]],

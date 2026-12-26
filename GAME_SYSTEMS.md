@@ -35,7 +35,20 @@ Det går inte att stänga under förhör, jakt, gasmask, när han är hund eller
 
 ## Kapitel
 
-`KAPITEL` har namn och mål. `delmal(id)` räknar upp. Är alla mål klara vid dagsavslutet börjar nästa kapitel, högst ett per dag, hur dagen än slutade. `timeline(kapitel)` lägger ouppklarade händelser först på kvällen. Efter kapitel 4 sätts `S.epilog` och spelet fortsätter.
+`KAPITEL` har namn och mål. `delmal(id)` räknar upp. Är alla mål klara vid dagsavslutet börjar nästa kapitel, högst ett per dag, hur dagen än slutade. `timeline(kapitel)` lägger ouppklarade händelser först på kvällen. Efter kapitel 4 sätts `S.epilog`, slutet visas och spelet fortsätter.
+
+| Kapitel | Inför |
+|---|---|
+| 1 Korv med bröd och personangrepp | servering, ekonomi, kundernas humör, gräl, den första kaststriden (`STRID.lar`: hälften så många kast, 30 procent långsammare, Krister första kvällen, går att prata bort), köp av streamingmobil |
+| 2 The Pink Menace | Rosa Pantern: sabotage, stöld, jakt, dragkamp |
+| 3 Mannen i den rutiga västen | Börjes scen |
+| 4 Folkhemmets undergång | allt, även Rosas kaststrid, och sist kunden som väntat hela kvällen |
+
+**Andrum:** `andrum()` är sant `EKO.andrum[kapitel]` sekunder efter en strid, jakt, dragkamp, polis eller eld (`G.storT`). Då börjar ingen ny kundstrid (`vikter()`) och Rosa dyker inte upp.
+
+**Sista kunden (`src/borje.js`):** `vantare()` ställer honom på gatan varje kväll i kapitel 4. Är allt annat klart vid stängning (`sistaDax()`) kommer `sistaKund()` i stället för Stefan. Målet `sista` klaras när han fått sin kokta med bröd. Stänger man i förtid står han kvar nästa dag.
+
+**Slutet:** `spelaSlut()` spelar `finalFilm()` en gång (`HELLDOG_FINAL_COMPLETED`), sedan kommer dagsavslutet med knapp till huvudmenyn. Avbryts filmen visas den nästa gång. Regn, regnljud och musik är borta under den.
 
 ## Händelser för andra system
 
@@ -54,7 +67,7 @@ Det går inte att stänga under förhör, jakt, gasmask, när han är hund eller
 | DAILY_SUMMARY_CREATED | hela dagsavslutet (`S.sista`) |
 | CHAPTER_STARTED | kap |
 
-En framtida livestream ska avslutas genom att lyssna på EARLY_CLOSURE och WORKDAY_ENDED.
+EARLY_CLOSURE har även `under` (`strid`, `gral` eller tomt). Livestreamen skickar STREAM_STARTED (n), STREAM_ENDED (typ, folj, rykte, bonus) och STREAM_VIRAL (k).
 
 ## Sparning
 
@@ -98,7 +111,7 @@ Besök, relation (−100 till 100), nöjda köp, bråk, återbetalningar, nekand
 | kap, dag | kapitel och arbetsdag |
 | dialog | senaste händelserna: `[svar, ämne eller ändring]` |
 
-`begarMote()` nekar Börjes typ utom under `borje1` i kapitel 3 (`G.borjeEv`), och Rosas typ för alla utom honom. Ingen skickar de två typerna än.
+`begarMote()` nekar Börjes typ utom under `borje1` i kapitel 3 (`G.borjeEv`), och Rosas typ för alla utom honom. Ingen skickar Börjes typ: hans scen går utanför striden.
 
 Övriga händelser: CONFLICT_STARTED (id, irr) och CONFLICT_RESOLVED (id, ut, irr, topp).
 
@@ -108,11 +121,11 @@ Kaststriden tar över `PROJECTILE_ENCOUNTER_REQUESTED` när Roffe står i vagnen
 
 **Förlopp (`strid(d)`):** inledning (`INTRO`), kamp (`kastare()`), slut. `D.fas` är `intro`, `kamp`, `slut`, `hund` eller `stangt`.
 
-**Kast:** kunden tittar, sträcker sig, tar, backar, laddar och kastar. `malpunkt()` väljer målet när kunden laddar, och `siktRita()` visar det: rött mot Roffe, gult när det går bredvid eller mot maten eller grillen. `taKast()` flyttar saken från disken eller lagret till handen, så den finns bara på ett ställe. `bana()` räknar ut farten och `flygSteg()` flyttar saken och känner av träffar.
+**Kast:** kunden tittar, sträcker sig, rafsar åt sig en famn saker (`D.famn`, så många som `STRID.omgang` säger), backar och kastar dem i en omgång. Alla går mot där Roffe är när saken lämnar handen, se "Kasten" längst ner.
 
 **Tre val:** A vänster, D höger, S ducka (`stridNer()`, `stridUpp()`, `rorelse()`). Hålls tangenten in stannar han kvar, högst `undan.max` eller `duck.max` sekunder.
 
-**Tempen (`D.temp`, 0–100):** startar på en del av det tålamod som redan är borta och stiger för varje träff (`varmare()`). Den sjunker aldrig, och varken andningen eller vattentunnan går att använda. Vid 100 avbryts allt av `hunden()`: `slakt(c,1,1)` sprutar eld genast och `kolna()` gör kunden till kol. Ingen flyr och ingen äts. Ryktet sjunker, vittnen kan ringa polisen. Klarar han sig sänks tålamodet till högst 100 minus tempen.
+**Tempen (`D.temp`, 0–100):** startar på en del av det tålamod som redan är borta och stiger för varje träff (`varmare()`). Den sjunker aldrig, och varken andningen eller vattentunnan går att använda. Vid 100 avbryts allt av `hunden()`: Roffe står kvar, svär (`SVOR`, först lågt, sedan vrål), blir hund på samma plats, och `slakt(c,1,1)` sprutar eld därifrån. Sedan gör `kolna()` kunden till kol. Ingen flyr och ingen äts. Ryktet sjunker, vittnen kan ringa polisen. Klarar han sig sänks tålamodet till högst 100 minus tempen.
 
 **Slut:** `perfekt` (ingen träff), `senap`, `slut`, `backar`, `stulen`, `helldog`, eller stängd lucka genom `stangDagen()`, som räknas som konflikt utan egna avdrag.
 
@@ -122,4 +135,70 @@ Kaststriden tar över `PROJECTILE_ENCOUNTER_REQUESTED` när Roffe står i vagnen
 
 **Händelser:** ENCOUNTER_STARTED, OBJECT_THROWN, OBJECT_DODGED, PLAYER_SPLASHED, EQUIPMENT_CONTAMINATED, OBJECT_STOLEN (`id, sak, vem, typ`, för jakten), ENCOUNTER_COMPLETED (`ut, kast, traff, undvek, temp, smuts, skador, mat, sek`), HATCH_CLOSED, WORKSTATION_CLEANED.
 
-**För session 4:** `HARDCORE_NEMESIS` har egna värden i `STRID.kast` och `STRID.stold` och släpps igenom av lyssnaren, men ingen skickar typen och den är inte provad. `SCRIPTED_BORJE_INTERVENTION` startar aldrig striden.
+## Rosa Pantern (`src/nemesis.js`, striden i `src/lucka.js`)
+
+Han är aldrig kund: finns inte i `TY` eller `PSYK`, står aldrig i `G.queue` och beställer aldrig. `G.nem` är han medan han är på gatan, `S.nem` minnet och `S.sak` föremålen (båda sparas).
+
+**Beteenden** (`VAD`, väljs av `regi()`): `forbi`, `titta`, `kom`, `prata`, `sabotage`, `vagnsab`, `stold`, `borjes`, `anfall`, `falsk`. Vikterna beror på kapitel, självförtroende (`mod()`, från tidigare möten), om Roffe är upptagen (`distr()`), köns längd och humör (`spand()`) och vad han gjorde senast. `NEM.lage()` är läget för andra system, även `COOLDOWN` och `DROPPING_OBJECT`.
+
+**Kapitel:** 1 går förbi och tittar. 2 sabotage, stöld, jakt och dragkamp, först ketchup eller senap. 3 samma, men `skydd()` håller honom borta från strax före `borje1` tills scenen är över. 4 och framåt även kaststriden, högst en per kväll (`G.anf`).
+
+**Kaststriden (`anfall()` → `begarMote(HARDCORE_NEMESIS)` → `strid()` → `pantKastare()`):** kräver ingen beställning. Startar av sig själv, efter ett gräl eller efter ett avbrutet stöldförsök. Medan den pågår styrs hans kropp av striden (`n.strid`, `n.las`), och `G.gral` och `G.hold` håller kön still. Dragen väljs utan att läsa vad spelaren trycker på:
+
+| Drag | Vad |
+|---|---|
+| rak | som en kund, men i ojämn takt |
+| fint, drojt | låtsas och kastar sedan, eller håller kvar |
+| dubbel | en hög långsam boll och en snabb rak |
+| kurva | skruvad bana som ändå träffar där Roffe stod |
+| stor | senapsmassakern, en gång: lång laddning, mycket senap |
+| grepp | låtsas kasta och tar något från disken. Den som redan duckat eller hoppat förlorar saken, den som står kvar slår bort handen |
+
+Lyckas greppet blir det en vanlig flykt (`fly_()`) och Roffe kan springa efter direkt. Full temp ger hunden, men Rosa springer hem brinnande och överlever. Efteråt kan han låtsas gå och komma tillbaka (`falsk()`). Inställningar: `STRID.pant`, `STRID.kast`.
+
+**Sabotage:** lösa saker på gatan (`LOS`, res upp med E) och själva disken (`vagnsab()`: välta flaskor `smuts.valt`, utdragna servetter), städas med C.
+
+**När Roffe springer iväg:** grillen, klockan och beställningarna går vidare. `lamnad()` låter kunderna kommentera det efter 3,5 sekunder, och efter 20 kan en otålig gå.
+
+**Händelser:** OBJECT_STOLEN (`id, sak, vem, typ, live`), OBJECT_RECOVERED (`sak, live`), OBJECT_RETURNED (`sak, live`), NEMESIS_ESCAPED (`sak, jagad`), CLINCH_ENDED (`ut, sak`). `live` är sant när det är telefonen som sändningen går genom: livestreamen i session 5 ska lyssna på den.
+
+## Börje (`src/borje.js`)
+
+Han löser en konflikt en enda gång: `vasten()`, händelsen `borje1` i kapitel 3. Han har då redan köpt två hamburgare och bjuder en annan kund på en av sina egna. `G.borjeEv` gäller hela händelsen (tålamodet står stilla, Rosa hålls borta, inget sparas), `G.bscen` den låsta delen med nära kamera.
+
+- **Bilder:** `narbilder()` visar närbilder över hela skärmen medan spelet och chatten går vidare (`PIP.hel`, klassen `narb`). Bilderna är `vastBilder1()` till `vastBilder4()`.
+- **Flagga:** `S.flagg.BORJE_ICONIC_INTERVENTION_COMPLETED`. Finns den körs `EV.krister` i stället.
+- **Avbruten:** `aterBorje()` lägger tillbaka händelsen 30 spelminuter senare, annars kommer den först nästa dag.
+- **Annars:** `borje2` är ett vanligt besök, två hamburgare som han äter tyst. Det kommer bara efter scenen. `borjes` (Rosa tar hans hamburgare) också.
+- **Sändning:** allt spelas likadant utan mobil. Sänds det reagerar chatten med `borje`, `offer`, `vol` och `fred`.
+
+## Livestream (`src/live.js`)
+
+`S.live` sparas: `ag` (äger mobilen), `folj` följare, `rykte` internetrykte (−100 till 100), `don` donationer totalt, `ganger`, `rekord`, `virala` (kväll och sak), `citat` (repliker kunder kan citera). `G.live` är sändningen just nu, `S.dag.live` kvällens siffror. Mobilens plats och tillstånd ligger i `S.sak.strom`, som andra stöldsaker.
+
+**Lägen** (`LIVE.status()`): UNOWNED, OWNED_OFFLINE, STARTING, LIVE, INTERRUPTED (mobilen tappad eller buren), DEVICE_STOLEN, ENDING.
+
+**Köp:** på dagsavslutet, `SAND.pris` (900 kr, ungefär tre bra kvällar). Stjäls den säljer Grossen en ny för `SAK.strom.p`.
+
+**Publik:** `viral(värde, sak)` höjer stämningen, ger följare och kan ge en donation. Värdet gånger `SAND.van` för varje gång samma sak hänt samma kväll. Tittarna rör sig mot ett mål som beror på följare, stämning och internetrykte, och går när det är lugnt.
+
+**Donationer:** bokförs en gång i `donera()` under `donationer`, med tak per kväll. Dricks från Satan ligger under `dricks`.
+
+**Chatt:** `chat(sak)` väljer ur `CHAT`, med fördröjning, väntan per sak och utan upprepning. Småpratet (`smaprat()`) utgår från det som syns.
+
+**Slut på sändningen** (`sluta(typ)`):
+
+| Typ | När | Följd |
+|---|---|---|
+| normal | Roffe trycker av, eller dagen tar slut | bonusföljare och lite internetrykte |
+| tidigt | luckan stängs i lugn och ro | −4 internetrykte, ingen bonus |
+| konflikt | luckan stängs mitt i ett bråk | −5 till −10 % följare, −10 till −20 internetrykte, ingen bonus |
+| avbrott | mobilen borta i 75 sekunder, eller polisen | inget avdrag |
+
+**Kända ansikten:** `kand()` och `fan()`: från 50 följare kan en kund känna igen Roffe, citera honom eller försöka provocera fram ett klipp. Högst fyra per kväll.
+
+**Omladdning** mitt i kvällen: siffrorna är kvar, sändningen är av och får startas igen.
+
+## Kasten (ändrat i session 5)
+
+Inget sikte visas. Varje kast går mot där Roffe är när saken lämnar handen. `STRID.omgang` är antal kast i rad, `fart` och `minst` hur snabbt de flyger. Från en hoppad ställning kan man kasta sig åt andra hållet eller ner direkt.

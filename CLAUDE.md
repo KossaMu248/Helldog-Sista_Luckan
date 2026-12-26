@@ -4,7 +4,7 @@ Svenskt mörkt komiskt webbläsarspel om korvgubben Roffe, som blir en helvetesh
 
 ## Kommandon
 - Bygg: `python3 build.py` (skriver `dist/index.html`). Ändra i `src/`, aldrig i `dist/`.
-- Testa: `pip install playwright && playwright install chromium`, sedan `python3 tests/nights.py`, `python3 tests/workday.py`, `python3 tests/customers.py`, `python3 tests/strid.py` och `python3 tests/transform.py`.
+- Testa: `pip install playwright && playwright install chromium`, sedan `python3 tests/nights.py`, `python3 tests/workday.py`, `python3 tests/customers.py`, `python3 tests/strid.py`, `python3 tests/nemesis.py`, `python3 tests/live.py`, `python3 tests/borje.py`, `python3 tests/hell.py` och `python3 tests/transform.py`.
 - Spela: öppna `dist/index.html` i webbläsaren. Kräver nät (three.js r128 och typsnitt) och WebGL.
 
 ## Källkod
@@ -20,8 +20,10 @@ Filerna slås ihop i en gemensam scope, i den här ordningen:
 - `slakt.js`: Helldog tar en kund. `slakt(c)` är hela förloppet (eld, grepp, drag över disken, bett, kvarn), `slakt(c,1)` bara elden. `slaktTick()` flyttar figurerna. `beslag()` tar köttet
 - `polis.js`: följderna. `vittnen()` (kön flyr, någon ringer), `kolna()` och `sopa()` (kolhög, `G.kol`), `polis()`, `forhor()` (frågor och balansnål, `G.fh`), `jakt()` med gömställena `GOM`, `leta()`, `gripen()`. `lagTick()` körs varje bildruta, `nara()` avgör vad E gör
 - `pantern.js`: `smäll(c)` är Roffes slag över disken, `G.smack` läget och `smackTick()` rörelsen
-- `nemesis.js`: Rosa Pantern som återkommande fiende. Allt ligger i `NEM`. Han är aldrig kund och aldrig i `G.queue`. Beteenden (`forbi`, `titta`, `kom`, `prata`, `sabotage`, `stold`, `borjes`) är generatorer som väljs av `regi()` och drivs av `NEM.tick()`. `fly_()` är flykten, `ta()`/`kamp()`/`slutKl()` dragkampen
+- `nemesis.js`: Rosa Pantern som återkommande fiende. Allt ligger i `NEM`. Han är aldrig kund och aldrig i `G.queue`. Beteenden (`forbi`, `titta`, `kom`, `prata`, `sabotage`, `stold`, `borjes`, `vagnsab`, `anfall`, `falsk`) är generatorer som väljs av `regi()` och drivs av `NEM.tick()`. `fly_()` är flykten, `ta()`/`kamp()`/`slutKl()` dragkampen
 - `lucka.js`: kaststriden, "Försvara luckan". `G.strid`, inställningar i `STRID` och `KAST`, det som blir kvar i `S.dag.smuts`. Beskrivs i `GAME_SYSTEMS.md`
+- `live.js`: livestreamen, allt i `LIVE`, inställningar i `SAND`. Köpt streamingmobil (`SAK.strom`), publik, chatt, donationer, nivåer (`NIVA`), kunder som känner igen Roffe. `viral()` och `chat()` bor här. Beskrivs i `GAME_SYSTEMS.md`
+- `borje.js`: Börjes scen i kapitel 3 (`vasten()`), hans vanliga besök, sista kunden (`sistaKund()`) och slutet (`spelaSlut()`, `finalFilm()`). Flaggor i `S.flagg`. Beskrivs i `GAME_SYSTEMS.md`
 - `gfx.js`: three.js-scen, vagn, ljus, animation, efterbehandling
 - `ui.js`: gränssnitt, dialog, chatt, karta, pratbubblor
 - `film.js`: filmscener (mellanspel) och deras manus
@@ -33,10 +35,10 @@ Filerna slås ihop i en gemensam scope, i den här ordningen:
 - Händelser är generatorer. `yield 2` väntar två sekunder, `yield()=>x` väntar tills x är sant.
 - `P.sp` växlar mellan `SP.roffe` och `SP.hund`. `P.beast` är sekunder kvar som hund.
 - Roffes humör styrs av `humor()` i `gfx.js` (tålamod, `P.glad`, `P.sad`). Gester per humör ligger i `GST`, ansiktsuttryck i `EXPR`, poser i `pose3()`.
-- Gasmasken: rätt serveringar höjer `G.heat`. På 100 kör `startHell()` 16 takter i 168 BPM (`hellTick`, `hellMusic`, `hellHit` i `main.js`, `dans()` och `gasmask()` i `gfx.js`). Alla händelser (`tick`) och klockan står stilla medan `G.hell>0`.
+- Gasmasken: rätt serveringar höjer `G.heat`. På 100 kör `startHell()` 16 takter i 168 BPM (`hellTick`, `hellMusic`, `hellHit` i `main.js`, `dans()` och `gasmask()` i `gfx.js`). Alla händelser (`tick`) och klockan står stilla medan `G.hell>0`. Den börjar alltid med `hellFilm()` (`maskFilm()` i helskärm, varje gång). De sista `HU` sekunderna är efterspelet: `hellUt()` är sekunder in i det, `hellKvar()` går från 1 till 0 för ljus, eld och dans, och `hellSlut()` har ljud och repliker. Lägg inget som slutar tvärt i `endHell()`.
 - I vagnen går Roffe med A/D (`gavagn()`), `CK[0]` är hans x. `ST` har platserna. Tangenter kräver att han står vid platsen (`har()`), klick och pekskärm går dit själv (`dit()`).
 - Färdig mat: `G.warm` (max 8 bitar, `take()`, 7/8). Raden `#klart` visar bild och antal av det som tagits upp från grillen. Det som ligger på grillen syns bara där. Man kan också klicka på köttet i vagnen (`klickMat()`). `bort()` (B) lägger tillbaka rent kött, annars slängs det.
-- Filmscener: `film(lista, klar)` eller `yield*scen(lista)` i en händelse visas som bild i bild (`PIP`, `#pip`) medan spelet går vidare, och `klar` körs direkt. Bara `film(lista, klar, 1)` tar hela skärmen (kvällens slut); då är `mode` `"scen"` och spelet står stilla. Introt går inte att röra sig i och väntar vid `G.iz` .75 tills `window.ALLA` är satt (högst 30 s). Bilderna ritas av `R3.scen()` i `gfx.js` (`narbild()`, `filmbild()`) med samma ansikten och efterbehandling (`pm`) som spelet; bakgrunden är en bild av riktiga gatan (`gatbild()`, kameror och färgton i `FBG`). `G.sedd` är sett ikväll, `S.film` sett i det sparade spelet. Med `window.TEST` hoppas de över om inte `window.FILMTEST` är satt.
+- Filmscener: `film(lista, klar)` eller `yield*scen(lista)` i en händelse visas som bild i bild (`PIP`, `#pip`) medan spelet går vidare, och `klar` körs direkt. Bara `film(lista, klar, 1)` tar hela skärmen (kvällens slut, gasmasken); då är `mode` `"scen"` och spelet står stilla. Introt går inte att röra sig i och väntar vid `G.iz` .75 tills `window.ALLA` är satt (högst 30 s). Bilderna ritas av `R3.scen()` i `gfx.js` (`narbild()`, `filmbild()`) med samma ansikten och efterbehandling (`pm`) som spelet; bakgrunden är en bild av riktiga gatan (`gatbild()`, kameror och färgton i `FBG`). `G.sedd` är sett ikväll, `S.film` sett i det sparade spelet. Med `window.TEST` hoppas de över om inte `window.FILMTEST` är satt.
 - `G.lag` är `"forhor"`, `"jakt"` eller `"gripen"` medan polisen har Roffe: kö, klocka och tålamod står stilla. `G.pvag` är satt från det att någon ringer tills polisen har åkt. `P.gomd` är gömstället han sitter i. Grips han slutar kvällen (`G.gripen`, `gripenFilm()`).
 - `finger(n)` i `main.js` ger fingret med en eller två händer (G, J).
 - Figurerna byggs på egna trådar vid start (`trad()` i `boot.js`). Trådarna får koden från `data.js` till markeringen sist i `figur.js`, så de filerna får inte röra sidan när de laddas. `R3.vanta` är de som inte är klara.
@@ -45,7 +47,12 @@ Filerna slås ihop i en gemensam scope, i den här ordningen:
 - Människornas utseende styrs av fälten i `SP`/`TY` i `data.js`: `b` mage, `ax` axelbredd, `sc` längd, `hk` framåtlutad hållning, `vila` vad händerna gör i vila (`ficka`, `hips`), `bx` byxor (`jeans`, `cargo`, `lapp`), `sk`/`skf` skor (`gympa`, `kanga`, `fin`) och färg, `lapp` armbågslappar, `ac` det de bär (`halsduk`, `handduk`, `vaska`, `ryggsack`, `kamera`, `bricka`, `kedja`, `lur`, `balte`, byggs i `tillbehor()`). Benen byggs en gång och speglas i `build()`.
 - `sculpt()`: `ao` ger skuggning i veck, `par:1` ger även spegelbilden, `cell` är upplösningen. Halverad `cell` tar ungefär fyra gånger så lång tid att bygga, så mät starttiden (`window.ALLA`) efter ändringar.
 - Blöta tyger och droppar: `vat` i `figur()`. Hunden har `vat` 0. Huden får samma smuts och ljus som gatan (`if(hud)` i `figur()`): ge den aldrig eget sken (`emissive`), då sticker huvudena ut.
-- Pekskärm: styrspaken `#spak` (längst ner i `main.js`) sätter `K.ax`/`K.ay`, `K.left` med flera och `K.shift` vid fullt utslag. I kaststriden blir svep hopp och duckning. Den syns av sig själv på pekskärm (`body.touch`) och är dold på dator. Valet i start- och pausmenyn (`spakByt()`) sparas under `sistaluckan.spak`, utanför spelet. Klassen `spak` på `body` visar den.
+- Pekskärm: styrspaken `#spak` (längst ner i `main.js`) sätter `K.ax`/`K.ay`, `K.left` med flera och `K.shift` vid fullt utslag. I kaststriden blir svep hopp och duckning. Den syns av sig själv på pekskärm (`body.touch`) och är dold på dator. Valet i start- och pausmenyn (`spakByt()`) sparas under `sistaluckan.spak`, utanför spelet. Klassen `spak` på `body` visar den. Telefoner meddelar inte alltid att fingret släppt när ett element göms, så släpp aldrig bara på elementets egen `pointerup` (se `spakKoll()` och `allt()`).
+- Pekskärmens upplägg: spaken i nedre högra hörnet i alla lägen, knapparna till vänster om den, kartan nere till vänster ute. Kön står till vänster i bild: lägg inget där. Stående bild har egen kamera i vagnen (`port` i `draw()`), så att tre kunder och Roffe ryms.
+- Pekskärm, överst: `#bStat` är en liten knapp som visar tålamodet när det är under 65 eller just fallit. Tryck ger klassen `info` på `body` (hela panelen och målet). `hudKort()` i `ui.js` visar kassa och hetta en stund när de ändras. Lägg inget nytt som alltid syns där.
+- Ljud på iPhone: `ljudVag()` i `main.js` gör att spelet hörs även med ljudlös-reglaget på, och varje tryck väcker ljudet om det stannat. I bakgrunden pausas det.
+- Bygg aldrig en figur mitt i spelet: en tar runt en sekund på telefon. `portrait()` ger null och `draw()` hoppar över den som inte är byggd (`R3.har(sp)`), och `valjKund()` väljer bara färdiga. På pekskärm (avgörs i `boot()`) är nätet glesare (`window.GROV`), kunderna byggs först, trådarna är högst tre och fotgängarna fyra (`ambient()`). En tråd som tystnar i 20 s startas om.
+- Tom ketchupflaska: `G.sw` är tangenten 4 som hålls inne, `G.swA` ett tryck på knappen (byter klart själv). Händelser som väntar på spelaren måste ha en tidsgräns och ett tips i `toast()`: målrutan är gömd på telefon.
 - Handleden styrs per pose av `HV` och `handled()` i `gfx.js`: handflatans och fingrarnas riktning. Knytnäve `kn`, pekande hand `pe`, långfinger `fi`.
 - Släck aldrig en lampa med `visible` under spelet, använd `intensity=0`. Annars kompileras alla shaders om och bilden fryser. Nya effekter och material ska med i `varma()`.
 - Skuggor och spegling ritas varannan bild, turvis (`tur`, `allt` i `draw()` i `gfx.js`). `nyR=true` tvingar fram båda nästa bild, till exempel efter kameraklipp.
@@ -60,11 +67,15 @@ Filerna slås ihop i en gemensam scope, i den här ordningen:
 - `S.night` är arbetsdagens nummer, `S.kap` kapitlet (1–4). Kapitlet går vidare vid dagsavslutet när målen i `KAPITEL` är klara, aldrig av att en dag går.
 - Ändra aldrig `S.cash` direkt: `bokfor(kategori, belopp)`. Resultatet på dagsavslutet är kassan efter minus före.
 - Ändra aldrig `c.irr` direkt: `reta(c, sak)`. Nya kunder i `TY` måste också in i `PSYK`. `G.gral` är kunden som grälar.
-- Börje löser bara en kundkonflikt i `borje1` i kapitel 3. `krister` är samma gäst utan Börje.
-- Kaststriden har bara tre val (A, D, S) och vanliga vinkeln. Tempen (`G.strid.temp`) går bara uppåt, och vid 100 tar `hunden()` över: eld direkt och kunden blir kol. Lägg inte till något sätt att lugna sig där.
+- Börje löser en konflikt en enda gång i spelet, i `borje1` i kapitel 3 (`vasten()`). Låt honom aldrig bjuda på mat någon annanstans, utom till Roffe i slutfilmen. `krister` är samma gäst utan Börje.
+- Helskärmsnärbilder utan paus: `yield*narbilder(lista)`. En bild kan ha `x` som funktion av tiden, `cx` (kameran i sidled), `sitt`, `nod`, `torr` (inget regn) och `svart` (textskylt).
+- Stora händelser ska respektera `andrum()`.
+- Livestream: utan streamingmobil (`S.live.ag`) får inget om internet synas eller räknas. `viral(värde, sak)` och `chat(sak)` gör ingenting när det inte sänds, så de kan anropas fritt. Ge alltid `viral` en sak: samma sak ger mindre för varje gång. Ändra aldrig följare eller donationer någon annanstans än i `live.js`. Chatten får bara nämna den som synts. `mobil` är vanliga telefonen, `strom` streamingmobilen.
+- Alla kast siktar på där Roffe är när saken lämnar handen (`sikta()`), även när han duckar. Kasta aldrig bredvid med flit och visa inget sikte: ägaren vill att den som står still alltid blir träffad.
+- Kaststriden har bara tre val (A, D, S) och vanliga vinkeln. Tempen (`G.strid.temp`) går bara uppåt, och vid 100 tar `hunden()` över: Roffe svär (`SVOR`), blir hund där han står, och kunden blir kol. Lägg inte till något sätt att lugna sig där.
 - En sak som kastas ska lämna lagret i `taKast()` och hamna rätt i `landat()`. Varje väntan i `kastare()` måste ha en tidsgräns.
 - Kvällen slutar alltid med `endNight(typ)`, som avräknar en gång. Stänga i förtid: `stangDagen()` (håll F i vagnen).
-- Rosa Panterns beteende följer kapitel (`S.kap`): 1 bara i bakgrunden, 2 sabotage och första stölden, 3 Börje i fokus (Rosa drar sig undan medan `G.hold` är satt), 4 och framåt allt.
+- Rosa Panterns beteende följer kapitel (`S.kap`): 1 bara i bakgrunden, 2 sabotage och första stölden, 3 Börje i fokus (`skydd()` håller Rosa borta runt `borje1`), 4 och framåt allt, även kaststriden. Medan `n.strid` är satt styrs han av `pantKastare()` i `lucka.js`: rör inte `n.g` då. Han får aldrig dö eller bli kol.
 - Tangenten ' (även § och `) öppnar och stänger testmenyn.
 - Spelet sparas i localStorage under `sistaluckan` vid dagens början, var trettionde spelminut när det är lugnt (`sparaDag()`), i pausmenyn och vid dagsavslutet. `sistaluckan.start` är dagens början, för "Börja om".
 

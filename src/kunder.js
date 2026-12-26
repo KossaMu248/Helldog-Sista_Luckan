@@ -35,7 +35,7 @@ function nyPsy(c){const id=c.id;if(!PSYK[id]||c.psy)return c;const B=S.psy[id]||
  if(m.rel<=-30&&m.sist<S.night){o.a="missnojd";for(const k of DRAG)o[k]=Math.round((o[k]*2+rnd(...ARK.missnojd[k]))/3)}
  c.psy=o;c.irr=cl(4+o.tem*.12-m.rel*.2+rnd(-3,3),0,35);c.st="ENTERING";c.hist=[];c.vT=PSY.vantT;c.arm0=c.arm;c.serv0=G.sN;c.sago=0;return c}
 /* vem som kommer härnäst. Den som gått arg ikväll eller lovat hålla sig borta kommer inte */
-function valjKund(l){const f=l.filter(k=>{const m=S.km[k];return!m||m.arg!==S.night&&!(m.borta>S.night)}),L=f.length>2?f:l;const ater=L.filter(k=>S.km[k]&&S.km[k].lov&&S.km[k].lov<S.night&&S.km[k].sist<S.night);return ater.length&&Math.random()<.35?pick(ater):pick(L)}
+function valjKund(l){/* bara den vars figur är byggd, annars står en osynlig kund i luckan */if(R3){const b=l.filter(k=>R3.har(TY[k].sp));if(b.length)l=b}const f=l.filter(k=>{const m=S.km[k];return!m||m.arg!==S.night&&!(m.borta>S.night)}),L=f.length>2?f:l;const ater=L.filter(k=>S.km[k]&&S.km[k].lov&&S.km[k].lov<S.night&&S.km[k].sist<S.night);return ater.length&&Math.random()<.35?pick(ater):pick(L)}
 /* ===== LÄGEN ===== */
 const KST=["ENTERING","QUEUEING","ORDERING","WAITING","IMPATIENT","IRRITATED","ARGUING","DEMANDING_REFUND","ESCALATING","AGGRESSIVE","CALMING_DOWN","LEAVING","REMOVED"];
 /* ingen blir aggressiv utan förvarning: AGGRESSIVE nås bara från ESCALATING, som bara nås från ett gräl */
@@ -104,8 +104,8 @@ function*grala(c,o={}){if(c.gralat&&!o.om||c.gone||G.gral)return null;c.gralat=1
 /* en runda: kunden klagar, Roffe svarar, kunden reagerar efter sin personlighet */
 function*fraga(c,A,i){const lv=c.irr>84?4:c.irr>68?3:2;say(c,A.q,{lv});const O=G.order,min=O?.c===c&&!O.done,L=["proffs","ursakt","sark","konf"];if(har_betalt(c)>0)L.push("ater");if(min)L.push("laga");L.push("ignorera");if(!c.nekad&&!c.fick)L.push("neka");
  const R={};for(const k of L)R[k]=k==="sark"?A.s:nyRep("r"+k,REP[k]);const r=yield*ask(c.sp.n,A.q,L.map(k=>k==="ignorera"||k==="laga"&&!R[k]?VAL_[k]:`${VAL_[k]}: ”${R[k]}”`),13,c);if(c.gone)return null;const v=r<0?"ignorera":L[r],f=c.irr;let ton="lugn",d=0;
- if(v==="sark"){if(A.steg){const x=CK[0]>-20?CK[0]-52:CK[0]+52;P.goal={x:cl(x,-98,78),f(){}};yield 1.1}roffe(A.s);d=reta(c,"sark");S.xp+=6;pat(2);chat("sark",2);viral(1)}
- else if(v==="konf"){roffe(R.konf);d=reta(c,"konf");S.xp+=3;S.rep-=2;pat(5);komm(.1);viral(1)}
+ if(v==="sark"){if(A.steg){const x=CK[0]>-20?CK[0]-52:CK[0]+52;P.goal={x:cl(x,-98,78),f(){}};yield 1.1}roffe(A.s);d=reta(c,"sark");S.xp+=6;pat(2);chat("sark",2);viral(2,"sark")}
+ else if(v==="konf"){roffe(R.konf);d=reta(c,"konf");S.xp+=3;S.rep-=2;pat(5);komm(.1);viral(1,"konf")}
  else if(v==="ursakt"){roffe(R.ursakt);d=reta(c,"ursakt");pat(-6);if(c.forl<2)S.rep++}
  else if(v==="proffs"){roffe(R.proffs);d=reta(c,"proffs",i?.75:1);pat(-3);S.rep++;S.xp+=3}
  else if(v==="laga"){const ok=G.tray?.it?.k===O.k||G.slots.some(s=>s&&s.k===O.k)||G.warm.some(s=>s.k===O.k);roffe(ok?R.laga:"Jag ska precis lägga på den.");d=reta(c,ok?"laga":"ingenmat")}
@@ -119,9 +119,9 @@ function*fraga(c,A,i){const lv=c.irr>84?4:c.irr>68?3:2;say(c,A.q,{lv});const O=G
  if(glad)yield say(c,rep(SVAR.road,c))*.8;else if(d>4)yield say(c,rep(SVAR.arg,c),{lv:c.irr>84?4:3})*.8;else if(d<0)yield say(c,pick(["Hm.","Ord. Det är bara ord.","Jaså. Visa det då.","Vi får väl se."]),{lv:2})*.8;return v}
 /* ===== UTFALL ===== */
 /* väljs en gång, med vikter efter personlighet och läge. Fysisk konfrontation är sällsynt och går bara för den som har det i sig */
-function vikter(c,rund){const p=c.psy,V=PSY.vikt,K=PSY.kast,D=S.dag,allv=D&&(D.allv||0)<K.perDag&&S.night>=K.fran;
+function vikter(c,rund){const p=c.psy,V=PSY.vikt,K=PSY.kast,D=S.dag,lar=c.id==="krister"&&S.kap===1&&!S.film.kast1,/* spelets första strid */allv=D&&(D.allv||0)<K.perDag&&!andrum()&&(S.night>=K.fran||lar);
  return{gar:V.gar*(1.3-p.sjalv/200),recension:V.recension*(p.a==="krav"||p.a==="passiv"?2:1),fortsatter:rund<PSY.rundor-1?V.fortsatter*p.tem/50:0,skams:V.skams*(100-p.sjalv)/45,lugnar:V.lugnar*p.hum/50*(c.irr<95?1:.4),forolampa:V.forolampa*p.tem/50*(1+p.ber/150),ater:har_betalt(c)>0?V.ater:0,
-  stor:allv&&p.agg>38?V.stor*p.agg/60:0,kast:allv&&p.agg>=K.agg&&c.irr>=K.irr?V.kast*p.agg/70:0}}
+  stor:allv&&p.agg>38?V.stor*p.agg/60:0,kast:allv&&p.agg>=K.agg&&c.irr>=K.irr?V.kast*p.agg/70*(lar?4:1):0}}
 function utfall(c,rund){const W=vikter(c,rund);let r=Math.random()*Object.values(W).reduce((a,b)=>a+b,0);for(const k in W){r-=W[k];if(r<=0&&W[k])return k}return"gar"}
 const ALDRIG=["Jag kommer aldrig tillbaka.","Det här var sista gången.","Du har sett mig för sista gången."];
 /* gå därifrån. arg: minns det, kanske lovar kunden att aldrig komma tillbaka */
@@ -151,7 +151,7 @@ function kastbart(c){const X=c.x-WX,Z=Z0(c.y),L=[];for(const k of["stor","ketchu
 /* skickar PROJECTILE_ENCOUNTER_REQUESTED. Lyssnaren tar över med d.ta(generator) och ansvarar då för kunden tills generatorn är klar.
    Tar ingen över körs reserven. Börjes typ går bara under händelsen borje1 i kapitel 3, och Rosa Pantern har en egen typ */
 function*begarMote(typ,c,o={}){if(typ===MOTE.BORJE&&!(S.kap===3&&G.borjeEv)||typ===MOTE.STANDARD&&!c.psy||typ===MOTE.HARDCORE&&c.id!=="pant"){console.warn("möte nekat",typ,c.id);return null}
- const p=c.psy||{},d={typ,id:c.id,namn:c.sp.n,vem:c,psy:Object.assign({},p),irr:Math.round(c.irr||0),svar:cl(Math.round(1+(p.agg||50)/30+(c.irr||50)/60+S.kap*.25-(p.ber||0)/90),1,5),foremal:kastbart(c),kap:S.kap,dag:S.night,dialog:(c.hist||[]).map(h=>h.slice()),gen:null,ta(g){if(!this.gen)this.gen=g}};
+ const p=c.psy||{},d={typ,id:c.id,namn:c.sp.n,vem:c,psy:Object.assign({},p),irr:Math.round(c.irr||0),svar:o.svar||cl(Math.round(1+(p.agg||50)/30+(c.irr||50)/60+S.kap*.25-(p.ber||0)/90),1,5),foremal:kastbart(c),kap:S.kap,dag:S.night,dialog:(c.hist||[]).map(h=>h.slice()),gen:null,ta(g){if(!this.gen)this.gen=g}};
  G.mote=d;BUSS.ut("PROJECTILE_ENCOUNTER_REQUESTED",d);const r=yield*(d.gen||reserv(c,d));G.mote=null;return r||"klart"}
 /* reserven när striden inte kan köras (luckan stängd, Roffe ute): kunden tar något, tittar på det och ångrar sig */
 function*reserv(c,d){c.arm="hold";c.arm2="fist";yield say(c,"Du. Nu. Jag tar den här.",{lv:4});if(c.gone)return"avbrutet";c.arm="brow";c.lean=.1;chat("sark",2);yield 1.4;roffe(pick(["Den där är pantad.","Lägg ner den. Den bor här.","Tänk efter. Det är ketchup."]));yield 2;if(c.gone)return"avbrutet";c.arm="limp";yield say(c,pick(["…Vad håller jag på med.","Den var kletig.","Jag har ett möte imorgon."]),{lv:1});return"reserv"}
@@ -172,7 +172,7 @@ function*aterblick(c){const m=kmin(c.id),N=S.night;if(m.sist>=N||!m.n)return fal
  else if(m.brak>0&&m.rel<-10&&ok("brak")){k="brak";q=pick(["Jag hoppas att det går bättre idag.","Du minns mig. Jag ser det på dig."]);o=[["ursakt","Det blev fel sist. Förlåt."],["sark","Jag hoppas samma sak om dig."],["konf","Jag har försökt glömma."]]}
  else if(m.ater>0&&ok("ater")&&Math.random()<.6){k="ater";q="Sist fick jag pengarna tillbaka. Det var det bästa på menyn.";o=[["proffs","Idag får du mat i stället."],["sark","Det var slutsålt idag."]]}
  else if(m.nojd>2&&m.rel>25&&ok("nojd")&&Math.random()<.5){k="nojd";q=pick(["Hej Roffe. Jag tänkte på din korv i tisdags.","Jag är tillbaka. Ingen är mer förvånad än jag."]);o=[["snall","Kul att se dig."],["sark","Det säger mer om tisdagen."]]}
- if(!k)return false;m.cb[k]=N;if(k==="lov")m.lov=m.borta=0;say(c,q);const r=yield*ask(c.sp.n,q,o.map(e=>e[1]),10,c);if(c.gone)return true;const v=r<0?"ignorera":o[r][0];if(r>=0)roffe(o[r][1]);const d=reta(c,v);if(v==="sark"){S.xp+=8;viral(2);chat("sark",2)}if(v==="snall"||v==="proffs"){S.rep++;relat(c.id,5)}yield 1.7;if(c.gone)return true;
+ if(!k)return false;m.cb[k]=N;if(k==="lov")m.lov=m.borta=0;say(c,q);const r=yield*ask(c.sp.n,q,o.map(e=>e[1]),10,c);if(c.gone)return true;const v=r<0?"ignorera":o[r][0];if(r>=0)roffe(o[r][1]);const d=reta(c,v);if(v==="sark"){S.xp+=8;viral(2,"sark");chat("sark",2)}if(v==="snall"||v==="proffs"){S.rep++;relat(c.id,5)}yield 1.7;if(c.gone)return true;
  yield say(c,d>4?rep(SVAR.arg,c):v==="sark"?rep(SVAR.road,c):pick(["Bra. Då börjar vi om.","Mm. Okej.","Det var ändå snällt."]),{lv:d>4?2:1})*.85;return true}
 /* ===== VARJE BILDRUTA ===== */
 /* uttrycken: suckar, stampar, tittar längs kön, trummar på disken, lutar sig fram. Ingen mätare, bara kroppen */
