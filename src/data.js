@@ -1,0 +1,105 @@
+"use strict";
+/* ===== FIGURER ===== */
+const SP={
+roffe:{n:"Roffe",w:1.2,b:8,h:-105,short:1,skin:"#dfa68c",coat:"#17181d",kind:"sweat",print:1,leg:"#2d3038",hair:"#6f6259",hs:"shaved",goat:["#9c9085","#d8d2c6"],eye:"#3f5a70",v:120},
+hund:{n:"Roffe",dog:1,h:0,v:62},
+borje:{n:"Börje",w:1.14,b:6,h:-12,hy:60.5,skin:"#e9b799",coat:"#161d30",kind:"vest",vest:["#b07c38","#55331a"],leg:"#24262e",hair:"#38281f",hs:"crop",eye:"#6b5240",ring:1,v:135,dead:1},
+pant:{n:"Rosa Pantern",w:1.1,b:4,h:-4,skin:"#e3ac90",coat:"#ee4390",kind:"tee",leg:"#2b2f3a",hair:"#75675c",hs:"shaved",gam:1,v:145},
+kent:{n:"Kommun-Kent",w:.95,skin:"#e6b797",coat:"#7f8b99",kind:"suit",leg:"#444c58",hair:"#a58a5a",hs:"side",gl:"#444",v:165,clip:1},
+krister:{n:"Krister",w:1,skin:"#dfa288",coat:"#e4ddca",kind:"suit",leg:"#33415c",hair:"#6b4a2e",hs:"slick",v:180},
+ketch:{n:"Ketchuptanten",w:1.05,h:-8,skin:"#efc4a9",coat:"#a8485a",kind:"long",leg:"#54424c",hair:"#c9c3bb",hs:"bun",gl:"#83323f",v:300},
+stefan:{n:"Stängnings-Stefan",w:1,skin:"#dba788",coat:"#2f5d73",kind:"zip",leg:"#3a3a40",hair:"#5e4630",hs:"short",v:175},
+kalle:{n:"Kokt-Kalle",w:.95,skin:"#e6b697",coat:"#c08a2e",kind:"zip",leg:"#384456",hat:"cap",hc:"#33506b",hair:"#6b5236",v:190},
+polis:{n:"Polisen",w:1.08,h:4,skin:"#dfae8e",coat:"#1f2d4a",kind:"zip",leg:"#171e2d",hat:"cap",hc:"#151d30",hair:"#4a3626",must:"#4a3626",txt:"POLIS",v:150},
+satan:{n:"Satan",w:1.1,h:8,skin:"#b8382c",coat:"#241a20",kind:"suit",leg:"#1c151a",hair:"#1b1216",hs:"slick",horn:1,must:"#1b1216",v:70},
+};
+/* tonlägen: sark, snall, konf, neka. [replik, ton, svar, 1=kunden vinner] */
+const TY={
+meny:{sp:{n:"Menyläsaren",skin:"#e2b295",coat:"#5b7285",kind:"zip",leg:"#3b3f49",hair:"#7a5a3a",hs:"short",gl:"#333",v:170},ex:[
+{q:"Jag har läst menyn nu. Vad finns det?",o:[["Korv. Och hamburgare.","snall","Jaha. Stod det?"],["Det som står på menyn du precis läste.","sark","Den var ganska lång."],["Fyra rader. Jag räknade medan du läste.","sark","Fem. Du har stavat fel på en.",1]],t:"…Jag tar väl nåt då."},
+{q:"Vad skulle du rekommendera?",o:[["Att du bestämmer dig.","sark","Du är väldigt rak."],["Korven är bra ikväll.","snall","Bara ikväll?"],["Kebaben. Där borta. Långt bort.","konf","Jag kom därifrån. De skickade mig hit.",1]],t:"Du ser osäker ut."}]},
+simon:{sp:{n:"Swish-Simon",skin:"#c98d68",coat:"#2e6e62",kind:"zip",leg:"#2c3140",hat:"cap",hc:"#d6d0c2",hair:"#2a2019",phone:1,v:200},ex:[
+{q:"Om jag tar en, vad gör vi för deal då?",o:[["Du betalar och får en korv.","sark","Så det är en grunddeal."],["På vilken prestation?","sark","Aj."],["Ingen rabatt, men jag bjuder på servett.","snall","Då kör vi. Skaka hand."]],t:"Okej okej. Fullpris. Hård förhandlare."},
+{q:"Kan jag swisha på måndag?",o:[["Kan du äta på måndag?","sark","…Touché."],["Nej. Nästa.","neka","Vilken måndag trodde du att jag menade?"],["Vilken måndag?","snall","Det får vi ta då."]],t:"Fredag? Nu? Okej, nu."}]},
+bengt:{sp:{n:"Bussrems-Bengt",w:1.05,skin:"#d79f83",coat:"#6d5a44",kind:"long",leg:"#3d3a35",hair:"#8f877c",hs:"bald",must:"#8f877c",v:140},odd:["en bussremsa från 2009","en halv trisslott","ett pantkvitto på 14 kronor","ett presentkort på en videobutik","en skärmdump på någon annans betalning"],ex:[
+{q:"Tar ni bussremsa?",o:[["Det är en korvvagn.","sark","Den har hjul."],["Visa. …Den gick ut 2011.","sark","Det gjorde vi alla."],["Kontanter eller kort.","snall","Vi börjar med korven, så ser vi."]],t:"Jag tolkar det som ett ja."},
+{q:"Jag har ett dokument här som är värt pengar.",o:[["Du har skrivit det själv.","sark","Därför vet jag att det är äkta."],["Vad står det?","snall","'Värt pengar.'"],["Ut ur kön.","neka","Det är utomhus."]],t:"Tystnad är också ett avtal."}]},
+sture:{sp:{n:"Stureplanskrigaren",w:1,skin:"#e6b18e",coat:"#26334f",kind:"suit",leg:"#e3dcc8",hair:"#b88d45",hs:"slick",v:185},hot:1,ex:[
+{q:"Bror, har du inget starkare?",o:[["Du ser ut att få halsbränna av tandkräm.","sark","Jag åt en hel jalapeño på en afterwork."],["Jag kan göra den stark.","snall","Gör den livsfarlig. Men lite sås vid sidan av."],["Drick ett glas mjölk först, så tar vi det sen.","sark","Finns det laktosfri?",1]],t:"Han stirrar. Respekt."},
+{q:"Vet du vem min pappa är?",o:[["Nej. Vet du?","sark","Alltså. Oftast."],["Han som köpte korv här klockan nio?","sark","…Sa han nåt om mig?"],["Vet han vem du är?","konf","Vi pratas vid vid jul."]],t:"Han är i alla fall i styrelsen."}]},
+viktor:{sp:{n:"Väntetids-Viktor",w:.9,h:4,skin:"#e4b498",coat:"#8b3f3a",kind:"zip",leg:"#2e3540",hair:"#3c2c20",hs:"short",v:195},ex:[
+{q:"Hur lång väntetid är det egentligen?",o:[["Just nu ungefär en idiot längre än nödvändigt.","sark","Menar du han bakom mig?"],["Två minuter från att du beställer.","snall","Så klockan har inte ens startat?"],["Du har väntat i nio sekunder.","sark","Det kändes längre."]],t:"Och nu gick det ännu mer tid."},
+{q:"Jag har stått här i tio minuter.",o:[["Du har pratat i nio.","sark","Då har jag väntat i en. Det är ändå väntan."],["Förlåt. Vad får det vara?","snall","Nu blev jag stressad."],["Då kan du gå i tio också.","neka","Det här skriver jag om."]],t:"Elva nu."}]},
+isab:{sp:{n:"Influencer-Isabelle",w:.86,skin:"#e9bd9f",coat:"#d8c9b0",kind:"long",leg:"#2f2f38",hair:"#d8b26a",hs:"long",phone:1,v:270},ex:[
+{q:"Kan jag få en gratis om jag taggar dig?",o:[["Jag kan tagga dig hos Arbetsförmedlingen.","sark","De följer mig redan."],["Hur många följare?","snall","437. Men väldigt engagerade."],["Du får exponering om du går ur ljuset.","sark","Alltså det var ganska bra."]],t:"Jag la ut din tystnad. Den går bra."},
+{q:"Kan du göra korven lite mer estetisk?",o:[["Den är böjd. Det är hela uttrycket.","sark","Rått."],["Jag kan vända den mot ljuset.","snall","Vi gör tre tagningar."],["Nej.","konf","Filmar du? Jag filmar."]],t:"Han är så autentisk att det är jobbigt."}]},
+trev:{sp:{n:"Den trevliga kunden",w:1,skin:"#cf9a76",coat:"#d6a33c",kind:"zip",leg:"#41506b",hair:"#2b211b",hs:"curl",v:220,smile:1},ex:[
+{q:"God kväll! Vilken fin vagn. Hur mår du?",o:[["Vad vill du?","sark","En korv. Och att du ska ha det bra."],["Det är okej. Tack.","snall","Vad skönt att höra!"],["Är du från kommunen?","sark","Nej, från Skarpnäck."]],t:"Ta den tid du behöver."}]},
+radd:{sp:{n:"Den konflikträdda",w:.9,skin:"#ecc5ac",coat:"#8c94a0",kind:"zip",leg:"#4d5361",hair:"#a37b4c",hs:"bob",v:240},rev:1,ex:[
+{q:"Förlåt. Nej, det var inget. Allt är jättebra.",o:[["Säg det då.","konf","Nej nej. Jag skriver det sen."],["Säkert?","snall","Absolut. Jag vill verkligen inte vara till besvär. En korv."],["900 ord eller fler?","sark","Hur visste du?"]],t:"Jag går lite åt sidan så jag inte stör."}]},
+goran:{sp:{n:"Göran",w:1.1,skin:"#d99c80",coat:"#4c5a49",kind:"zip",leg:"#38393d",hair:"#756b60",hs:"bald",v:150},ex:[
+{q:"Senapen förra gången var en skandal. Efter ikväll kommer jag aldrig tillbaka.",o:[["Ska vi skaka hand på det?","sark","Jag menar allvar."],["Tråkigt att höra.","snall","Det ska det vara."],["Lovar du?","sark","På heder och samvete. En korv."]],t:"Det är sista gången du är tyst mot mig."}]},
+jurist:{sp:{n:"Den självutnämnda juristen",w:.95,skin:"#e1ae90",coat:"#4b3a55",kind:"suit",leg:"#33303c",hair:"#5a4a3c",hs:"side",gl:"#222",v:175},ex:[
+{q:"Du är enligt lag skyldig att ge mig gratis senap.",o:[["Vilken lag?","snall","Den om senap."],["Du har läst en paragraf på toaletten.","sark","Två. Det var kö."],["Då ses vi i tingsrätten.","konf","Har de öppet nu?"]],t:"Tystnad är ett erkännande. Det har jag läst."},
+{q:"Jag har rättigheter.",o:[["Och jag har öppettider. Vi är båda besvikna.","sark","Det där går att överklaga."],["Du har rätt till en korv för 40 kronor.","snall","Jag accepterar under protest."],["Du har rätt att gå.","neka","Jag vill ha det skriftligt."]],t:"Jag åberopar servetten."}]},
+fred:{sp:{n:"Fredagsalkisen",w:1.05,skin:"#d98d78",coat:"#7a8291",kind:"zip",leg:"#3d4558",hair:"#8c6a3e",hs:"messy",v:155,sway:1},ex:[
+{q:"Brorsan. Jag känner ägaren.",o:[["Vad trevligt. Hälsa honom.","sark","Ska jag göra! Vem är du?"],["Var är din jacka?","snall","Den gick hem tidigare."],["Du håller upp vagnen just nu.","sark","Varsågod."]],t:"Fan vad du lyssnar bra."},
+{q:"Är det här taxikön?",o:[["Ja. Den kommer med bröd.","sark","Till Bagarmossen."],["Taxi är där borta. Vill du ha mat?","snall","Jag vill ha båda men samma bil."],["Nej.","konf","Är det säkert? Du har ju lampa."]],t:"Han kör inte om man inte säger adress."}]},
+turist:{sp:{n:"Turisten",w:1,skin:"#f0c3a8",coat:"#c4553d",kind:"zip",leg:"#b9a985",hat:"cap",hc:"#e6dfcd",hair:"#c79a55",v:215},ex:[
+{q:"Hello! Is this the Vasa Museum?",o:[["Yes. It sank.","sark","Oh no! Recently?"],["No. But I have korv.","snall","I will have one korv museum."],["Ja.","sark","Amazing. It is smaller than I thought."]],t:"So quiet. So Nordic."}]},
+};
+const CHAT={
+stold:["HAN TOG DEN","STOPPA HONOM","ROSA HAR DEN","spring gubbe spring","korven brinner sen spring","det där är stöld","han gick bara fram och TOG den"],
+mobil:["HAHAHAHA VEM STREAMAR NU","NY ADMIN","GE TILLBAKA TELEFONEN","HELLDOG JAGAR OSS","BÄSTA SÄNDNINGEN HITTILLS","jag blir åksjuk","vems tumme är det där"],
+jakt:["SPRING","han är 50 plus låt honom vara","KORVEN BRÄNNS","ta vänster","jag håller på Rosa","vem vaktar vagnen??"],
+fall:["HAN RAMLADE","aj aj aj","det där gjorde ont i mig","ingen såg det. 4000 såg det.","klipp det"],
+klinch:["DE BROTTAS","TVÅ GUBBAR EN KETCHUP","är det här en dans","KNÄNA","boka ett rum"],
+hemma:["HAN FICK DEN","REKT","ordningen är återställd","korven är svart men äran är hel"],
+undan:["han kom undan","ROSA 1 KORV 0","nån såg var han gömde den","han kommer tillbaka"],
+sab:["VAD GJORDE STOLEN","han välte den med FLIT","anarki","ring grannsamverkan"],
+spring:["BÖRJE HAR AKTIVERATS","DET VAR HANS BURGARE","ROSA HAR GÅTT FÖR LÅNGT","JAG HAR ALDRIG SETT HONOM RÖRA SIG SÅ FORT"],
+small:["OJ","han slog honom","den där kände jag härifrån","klipp det","peka inte på maten","rosa är nere","är det ens lagligt"],
+polis:["POLISEN ÄR HÄR","säg ingenting","han bjuder väl inte på korv nu","det var nån annan korvgubbe","jag har klippet om ni vill köpa"],
+slakt:["HAN ÅT HUVUDET","det där är inte livsmedelsgodkänt","ring kommunen","klippte någon det??","kunden var i alla fall varm","JAG ÄTER JU","fem av fem","han tuggar med öppen mun","står det på menyn?"],
+hund:["HAN HAR HORN","VAD ÄR DET DÄR","det där är inte samma kille","han växte precis","ring nån","är det en HUND"],
+ter:["han är tillbaka","vi låtsas som ingenting","nån som såg det där?","tröjan höll iaf"],
+amb:["är ketchupen slut igen","ljudet släpar","sluta ring honom","hej från Borlänge","vänd korven","VÄND KORVEN","den till vänster är klar","den är inte klar","varför regnar det alltid","jag har skola imorgon","han ser trött ut","klassiskt","första","kan nån klippa det där","hur är det tisdag"],
+sark:["HAHAHA","KLIPPA DET DÄR","rekt","aj","den satt","jag dör","skriv upp den"],
+tyst:["han säger inget","tystnaden…","blicken alltså","mästerklass","ljudet dog? nej"],
+lose:["HAN BLEV ÄGD","kunden vann den","Roffe 0 kunden 1","aaaaj","ta en kaffe Roffe"],
+finger:["HAN GAV FINGRET","internationellt språk","mamma titta inte","5/5 service","KLIPPA DET","så säger man hej i Stockholm"],
+finger2:["BÅDA HÄNDERNA","STEREO","dubbelt upp","han menar allvar","tio av tio"],
+mask:["GASMASKEN ÄR PÅ","VAD HÄNDER","han dansar???","SKRUVA UPP","grannarna ringer polisen","polisen dansar också","bästa korven i mitt liv","168 BPM"],
+neka:["PORTAD","hejdå","han kommer tillbaka imorgon","ännu en stjärna"],
+snall:["vem är det här","är han sjuk?","jag gillar inte det här","blev han hackad"],
+brand:["DET RYKER","den är svart","brandkåren sa hej","kol med bröd"],
+borje:["BÖRJE ÄR HÄR","VÄSTEN!!!","kolla till höger","han ska köpa en till NÅGON ANNAN","plånboken är framme"],
+offer:["DET BÖRJAR","ta bara burgaren","historia skrivs","han försöker ju hjälpa till"],
+vol:["VOLYMNIVÅ 3","VARFÖR TAR HAN DEN INTE","TA BURGAREN","han har inte ens ändrat min","förhandlingarna har brutit samman"],
+max:["RIP HÖRLURAR","jag har grannar","HAN HÅLLER FORTFARANDE FRAM DEN","mamma vaknade"],
+fred:["FREDEN ÄR SÄKRAD","historiskt avtal undertecknat","diplomati","tack"],
+rosa:["ROSA!!!","ROSA PÅ HÖGER SIDA","DET ÄR HAN","Roffe titta inte","ROSA LARM"],
+kom:["är det kommunen","måttband = kommunen","GÖM SKYLTEN","han har pärm"],
+inget:["sämsta avsnittet hittills","säg nåt då","vänta lite… nej","låt människan äta"],
+tel:["RINGER IGEN","svara inte","SVARA","det var inte jag"],
+cross:["ALLA TITTAR","DET HÄNDER","jag väckte min bror för det här","SPELA IN"],
+stang:["är det stängt?","STEFAN","han står alltid där","släck lampan"],
+kombo:["OJ OJ OJ","han är igång","HAN BRISTER","spela in spela in"]};
+const USERS=["KorvKungen92","ForumVeteran","SwishPåMåndag","KorvArkivet","PinkAlert","Mod_Pelle","BörjeFan","KepsWatch","KoktMedBröd","SL_Inspektören","xX_senap_Xx","Gun-Britt"];
+const CALLS=[["Säljer ni korv?",["Nej. Det här är Riksbanken.","Ja."],["Jag visste det. *klick*","Oj. Jag hade inte tänkt längre än så."]],
+["Är korven vegetarisk om man tar bort korven?",["Då är det bröd.","Fråga brödet."],["Så ja?","*lång tystnad* Det svarade inte."]],
+["Har ni öppet när ni har stängt?",["Bara för dig. Så nej.","Ring igen när vi har stängt, så får du se."],["Det var elakt. Vilken tid?","Smart."]],
+["Kan jag boka bord?",["Det finns en papperskorg med utsikt.","För hur många?"],["Fönsterplats?","En. Men jag vill sitta avskilt."]],
+["Är Börje där?",["Han äter.","Vem är det som frågar?"],["Säg att det var hans fru.","Hans fru."]]];
+const ACH={
+oppna:["Öppet tills någon förstör det","Öppna luckan."],forsta:["En korv från ett nervsammanbrott","Servera din första kund."],
+tyst:["Perfekt tystnad","Svara fem kunder med ingenting."],port:["Nästa","Porta tre kunder."],
+ket:["Ketchupkrisen","Byt flaskan trots allt."],borje:["Enter Börje","Möt Börje."],max:["RIP hörlurar","Upplev Börjes högsta volym."],
+fred:["Han tog den","Få någon att acceptera hamburgaren."],rosa:["Rosa larm","Se Rosa Pantern."],mott:["Granne med kaos","Prata med Rosa Pantern."],small:["Peka inte på maten","Ge Rosa Pantern en smäll."],tjuv:["Tillbaka i vagnen","Ta tillbaka något som Rosa Pantern stal."],klinch:["Två vuxna män","Hamna i dragkamp med Rosa Pantern."],borjes:["Det där är Börjes","Se Börje springa."],
+kent:["Komplettering av kompletteringen","Överlev Kommun-Kent."],
+forhor:["Inget att anmärka på","Klara ett polisförhör."],gomd:["Bara sopor","Göm dig för polisen."],gripen:["Rätten att vara tyst","Bli gripen."],
+kombo:["Bristningspunkten","Tre rena träffar i rad."],
+stang:["Den sista kunden","Stäng luckan för Stefan."],
+goran:["Det var en kort evighet","Göran kommer tillbaka."],bengt:["SL accepterar inte korv","Ta emot fem av Bengts betalningar."],
+pant:["Pant-Pelle","Samla tio burkar."],finger:["Internationell handsignal","Ge en kund fingret."],finger2:["Stereo","Ge fingret med båda händerna."],mask:["Gasmasken på","Ta på gasmasken och få hela gatan att dansa."],satan:["Satan står sist i kön","Servera någon som aldrig har behövt vänta."]};
+const UPS={grill:["Större grill","Åtta platser i stället för sex.",400],kaffe:["Bättre kaffe","Fem koppar per kväll, och de hjälper mer.",250],skylt:["En skylt till","Kunder väntar längre innan de klagar.",300],flaska:["Industriketchup","Dubbelt så mycket i varje flaska.",200],mick:["Bättre mikrofon","Donationerna blir större.",350],svar:["Telefonsvarare","Busringare får prata med sig själva.",300]};
