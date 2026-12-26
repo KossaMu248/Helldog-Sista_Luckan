@@ -22,7 +22,7 @@ Filerna slås ihop i en gemensam scope, i den här ordningen:
 - `gfx.js`: three.js-scen, vagn, ljus, animation, efterbehandling
 - `ui.js`: gränssnitt, dialog, chatt, karta, pratbubblor
 - `film.js`: filmscener (mellanspel) och deras manus
-- `testmeny.js`: testmenyn (pausmenyn eller §). Lägg nya händelser i `TEST()`
+- `testmeny.js`: testmenyn (pausmenyn eller '). Lägg nya händelser i `TEST()`
 - `boot.js`: start
 
 ## Bra att veta
@@ -43,7 +43,7 @@ Filerna slås ihop i en gemensam scope, i den här ordningen:
 - Rosa Pantern: `G.nem` är han medan han är på gatan (`st` läget, `sak` det han bär), `S.nem` minnet och `S.sak` föremålens tillstånd (båda sparas). Fråga alltid `NEM.finns("ketchup")` innan något på vagnen används. `P.bar` är det spelaren bär tillbaka. Nya stöldsaker: `SAK` i `nemesis.js` och `sakG()` i `gfx.js`.
 - Hinder på gatan: `HINDER` och `NEM.fri(X,Z)`. Nya fasta saker på gatan ska in där. `NEM.vag(a,b)` ger nästa punkt runt hindren.
 - Kvällarna följer kapitel: 1 bara i bakgrunden, 2 sabotage och första stölden, 3 Börje i fokus (Rosa drar sig undan medan `G.hold` är satt), 4 och framåt allt.
-- Tangenten § eller ` öppnar testmenyn.
+- Tangenten ' (även § och `) öppnar och stänger testmenyn.
 - Spelet sparas i localStorage under `sistaluckan`, mellan kvällar.
 
 Status och kända brister: `DEVELOPMENT_STATUS.md`. Nästa steg: `TODO.md`.
