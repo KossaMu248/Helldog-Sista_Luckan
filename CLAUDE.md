@@ -27,7 +27,7 @@ Filerna slås ihop i en gemensam scope, i den här ordningen:
 - `gfx.js`: three.js-scen, vagn, ljus, animation, efterbehandling
 - `ui.js`: gränssnitt, dialog, chatt, karta, pratbubblor
 - `film.js`: filmscener (mellanspel) och deras manus
-- `testmeny.js`: testmenyn (pausmenyn eller '). Lägg nya händelser i `TEST()`
+- `testmeny.js`: testmenyn (bara tangenten '). Lägg nya händelser i `TEST()`
 - `boot.js`: start
 
 ## Bra att veta
@@ -76,7 +76,7 @@ Filerna slås ihop i en gemensam scope, i den här ordningen:
 - En sak som kastas ska lämna lagret i `taKast()` och hamna rätt i `landat()`. Varje väntan i `kastare()` måste ha en tidsgräns.
 - Kvällen slutar alltid med `endNight(typ)`, som avräknar en gång. Stänga i förtid: `stangDagen()` (håll F i vagnen).
 - Rosa Panterns beteende följer kapitel (`S.kap`): 1 bara i bakgrunden, 2 sabotage och första stölden, 3 Börje i fokus (`skydd()` håller Rosa borta runt `borje1`), 4 och framåt allt, även kaststriden. Medan `n.strid` är satt styrs han av `pantKastare()` i `lucka.js`: rör inte `n.g` då. Han får aldrig dö eller bli kol.
-- Tangenten ' (även § och `) öppnar och stänger testmenyn.
+- Bara tangenten ' öppnar och stänger testmenyn. Den är dold: nämn den aldrig i spelets text, menyer eller tangenttips.
 - Spelet sparas i localStorage under `sistaluckan` vid dagens början, var trettionde spelminut när det är lugnt (`sparaDag()`), i pausmenyn och vid dagsavslutet. `sistaluckan.start` är dagens början, för "Börja om".
 
 Systemen och deras kopplingar: `GAME_SYSTEMS.md`. Status och kända brister: `DEVELOPMENT_STATUS.md`. Nästa steg: `TODO.md`.
