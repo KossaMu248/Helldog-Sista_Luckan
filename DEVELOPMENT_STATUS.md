@@ -92,7 +92,7 @@ Rättat på vägen: nästa dag ärvde klockslaget från den förra, omladdning g
 Inte provat: `tests/*.py` (Playwright saknas på datorn), mobil, ljud, kapitel 3 och 4 från början till slut, och om priserna känns rätt för en människa.
 
 Kända brister:
-- Rykte och Savage dras av men påverkar inte hur många kunder som kommer.
+- Kaxighet dras av men påverkar inget. Ryktet påverkar kundflödet sedan vagnhandeln.
 - Bidraget från Börje betalas aldrig tillbaka.
 
 ## Kundernas psyke och konflikter (session 2 av 6, 2026-12-26)
@@ -172,3 +172,21 @@ Inte provat: känslan för en människa, och ljudet.
 
 ## Gasmasken (2026-12-26)
 Filmscenen visas i helskärm varje gång hettan når 100, med dansen först efteråt. Slutet är ett efterspel på 4,6 sekunder (`HU` i `main.js`): musiken bromsar in, elden och ljuset tonar ut, gatan jublar, masken åker av och folk går hem en och en. Test: `tests/hell.py`.
+
+## Vagnhandel och affischer (2026-12-26)
+
+Fyra vagnar i Helldog-stil, köp med inbyte på dagsavslutet, åtta affischplatser som drar kunder, och "Savage" heter nu "Kaxighet". Beskrivs i `GAME_SYSTEMS.md`.
+
+Provat i Brave: alla sju tidigare testerna och `tests/vagn.py` på var och en av de fyra vagnarna, utan fel. Strid på vagn 1 och gasmask på vagn 4 i bild. Bildfrekvens 57 i vagn 4, starttid som förut.
+
+Uppmätt vinst per kväll i kapitel 2 med automatisk spelare (medel av åtta kvällar), utan och med tre affischer: vagn 1 25 och 157 kr, vagn 2 146 och 220, vagn 3 202 och 272, vagn 4 668 och 513. Spridningen mellan kvällar är stor.
+
+Inte provat: om priserna känns rätt för en människa, mobil.
+
+## Hunden och gatans saker (2026-12-26)
+
+Hunden håller på i 26 sekunder om han inte har tagit någon (förut 3 i vagnen, 8 i skuggan). I vagnen väntar han på nästa kund, och spelaren kan gå ut och leta.
+
+Containrar, bajamajor, tunnan, affischpelaren, papperskorgar, pollare, stolar och kartonger har flyttats från körbanan till kantsten, fasad, gränd eller kaj. Trottoaren har en höjd (`markH()`), så inget står nedsjunket i stenen, inte heller figurerna.
+
+Provat i Brave: `tests/hund.py` och de åtta andra testerna på vagn 1 och 3 utan fel, polisjakt till varje gömställe och tre hela kvällar.

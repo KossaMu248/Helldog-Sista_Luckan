@@ -4,7 +4,7 @@ Svenskt mörkt komiskt webbläsarspel om korvgubben Roffe, som blir en helvetesh
 
 ## Kommandon
 - Bygg: `python3 build.py` (skriver `dist/index.html`). Ändra i `src/`, aldrig i `dist/`.
-- Testa: `pip install playwright && playwright install chromium`, sedan `python3 tests/nights.py`, `python3 tests/workday.py`, `python3 tests/customers.py`, `python3 tests/strid.py`, `python3 tests/nemesis.py`, `python3 tests/live.py`, `python3 tests/borje.py`, `python3 tests/hell.py` och `python3 tests/transform.py`.
+- Testa: `pip install playwright && playwright install chromium`, sedan `python3 tests/nights.py`, `python3 tests/workday.py`, `python3 tests/customers.py`, `python3 tests/strid.py`, `python3 tests/nemesis.py`, `python3 tests/live.py`, `python3 tests/borje.py`, `python3 tests/hell.py`, `python3 tests/vagn.py`, `python3 tests/hund.py` och `python3 tests/transform.py`.
 - Spela: öppna `dist/index.html` i webbläsaren. Kräver nät (three.js r128 och typsnitt) och WebGL.
 
 ## Källkod
@@ -16,6 +16,7 @@ Filerna slås ihop i en gemensam scope, i den här ordningen:
 - `figur.js`: figurernas yta. `figur()` är shadern (tyg, hud, hår, läder via `mt` per hörn), `malaAnsikte()` ansikten per humör, `malaPlagg()` jackor, kavajer och kappor (fram och bak), `plaggTyp()` vem som har vad
 - `dag.js`: arbetsdagen, kassaboken, kapitlen och dagsavslutet. Inställningar i `EKO`, händelser i `BUSS`. Beskrivs i `GAME_SYSTEMS.md`
 - `kunder.js`: kundernas personlighet, irritation, gräl och minne. Inställningar i `PSY`, typer i `ARK`. Beskrivs i `GAME_SYSTEMS.md`
+- `vagn.js`: de fyra vagnarna (`VAGN`), vagnhandeln, affischerna (`AFF`) och kundflödet (`dragning()`). Beskrivs i `GAME_SYSTEMS.md`
 - `main.js`: spellogik, händelser (EV), ljud, menyer, tangenter
 - `slakt.js`: Helldog tar en kund. `slakt(c)` är hela förloppet (eld, grepp, drag över disken, bett, kvarn), `slakt(c,1)` bara elden. `slaktTick()` flyttar figurerna. `beslag()` tar köttet
 - `polis.js`: följderna. `vittnen()` (kön flyr, någon ringer), `kolna()` och `sopa()` (kolhög, `G.kol`), `polis()`, `forhor()` (frågor och balansnål, `G.fh`), `jakt()` med gömställena `GOM`, `leta()`, `gripen()`. `lagTick()` körs varje bildruta, `nara()` avgör vad E gör
@@ -32,12 +33,13 @@ Filerna slås ihop i en gemensam scope, i den här ordningen:
 
 ## Bra att veta
 - `index.html` i roten skickar bara vidare till `dist/index.html` (för GitHub Pages). Ändra inget där.
+- Vagnen: skriv aldrig fasta x-mått för vagnen. Använd `LA` (kanter `x0`/`x1`, Roffes gräns `r0`/`r1`, grillen `GX`/`GW`), `ST`, `DISK`, `iVagn()`, `paGrill()` och `paMat()`. `VAGN[3]` är originalvagnen: ändra inte dess utseende. Alla vagnar ska ha Helldog-stil. Testerna kan köras på en annan vagn med `window.VAGN0`.
 - Händelser är generatorer. `yield 2` väntar två sekunder, `yield()=>x` väntar tills x är sant.
 - `P.sp` växlar mellan `SP.roffe` och `SP.hund`. `P.beast` är sekunder kvar som hund.
 - Roffes humör styrs av `humor()` i `gfx.js` (tålamod, `P.glad`, `P.sad`). Gester per humör ligger i `GST`, ansiktsuttryck i `EXPR`, poser i `pose3()`.
 - Gasmasken: rätt serveringar höjer `G.heat`. På 100 kör `startHell()` 16 takter i 168 BPM (`hellTick`, `hellMusic`, `hellHit` i `main.js`, `dans()` och `gasmask()` i `gfx.js`). Alla händelser (`tick`) och klockan står stilla medan `G.hell>0`. Den börjar alltid med `hellFilm()` (`maskFilm()` i helskärm, varje gång). De sista `HU` sekunderna är efterspelet: `hellUt()` är sekunder in i det, `hellKvar()` går från 1 till 0 för ljus, eld och dans, och `hellSlut()` har ljud och repliker. Lägg inget som slutar tvärt i `endHell()`.
 - I vagnen går Roffe med A/D (`gavagn()`), `CK[0]` är hans x. `ST` har platserna. Tangenter kräver att han står vid platsen (`har()`), klick och pekskärm går dit själv (`dit()`).
-- Färdig mat: `G.warm` (max 8 bitar, `take()`, 7/8). Raden `#klart` visar bild och antal av det som tagits upp från grillen. Det som ligger på grillen syns bara där. Man kan också klicka på köttet i vagnen (`klickMat()`). `bort()` (B) lägger tillbaka rent kött, annars slängs det.
+- Färdig mat: `G.warm` (max `WMAX` bitar, `take()`, 7/8). Raden `#klart` visar bild och antal av det som tagits upp från grillen. Det som ligger på grillen syns bara där. Man kan också klicka på köttet i vagnen (`klickMat()`). `bort()` (B) lägger tillbaka rent kött, annars slängs det.
 - Filmscener: `film(lista, klar)` eller `yield*scen(lista)` i en händelse visas som bild i bild (`PIP`, `#pip`) medan spelet går vidare, och `klar` körs direkt. Bara `film(lista, klar, 1)` tar hela skärmen (kvällens slut, gasmasken); då är `mode` `"scen"` och spelet står stilla. Introt går inte att röra sig i och väntar vid `G.iz` .75 tills `window.ALLA` är satt (högst 30 s). Bilderna ritas av `R3.scen()` i `gfx.js` (`narbild()`, `filmbild()`) med samma ansikten och efterbehandling (`pm`) som spelet; bakgrunden är en bild av riktiga gatan (`gatbild()`, kameror och färgton i `FBG`). `G.sedd` är sett ikväll, `S.film` sett i det sparade spelet. Med `window.TEST` hoppas de över om inte `window.FILMTEST` är satt.
 - `G.lag` är `"forhor"`, `"jakt"` eller `"gripen"` medan polisen har Roffe: kö, klocka och tålamod står stilla. `G.pvag` är satt från det att någon ringer tills polisen har åkt. `P.gomd` är gömstället han sitter i. Grips han slutar kvällen (`G.gripen`, `gripenFilm()`).
 - `finger(n)` i `main.js` ger fingret med en eller två händer (G, J).
@@ -63,6 +65,8 @@ Filerna slås ihop i en gemensam scope, i den här ordningen:
 - Gripandet slutar i polisbilens kupé: `gripenFilm()` i `film.js`. Frågorna ligger i `BILQ`, och `S.fr` minns vilka som ställts. Kupén är `kup.fram` och `kup.bak` i `gfx.js`, bilden utanför rutorna ritas av `vagRita()`.
 - Krockar: `undvik()` (figurer väjer för varandra och polisbilen) och `tatt()` (får Roffe stå här) i `main.js`. Mått: `KROPP`.
 - Koden körs i filordning vid start: konstanter från senare filer (till exempel `KZ` i `gfx.js`) finns bara inuti funktioner, inte i listor högst upp i `main.js`.
+- Trottoaren är `TRO` hög: `markH(X,Z)` i `draw.js` ger markens höjd. Allt som ställs på gatan ska stå på den, och ha ett skäl att stå där: mot fasad, kantsten eller kaj, aldrig ensamt i körbanan.
+- Hunden håller på i `HUNDT` sekunder om han inte har tagit någon: `vild()` ute, `lurar()` i vagnen. Tar han någon slutar det direkt.
 - Hinder på gatan: `HINDER` och `NEM.fri(X,Z)`. Nya fasta saker på gatan ska in där. `NEM.vag(a,b)` ger nästa punkt runt hindren.
 - `S.night` är arbetsdagens nummer, `S.kap` kapitlet (1–4). Kapitlet går vidare vid dagsavslutet när målen i `KAPITEL` är klara, aldrig av att en dag går.
 - Ändra aldrig `S.cash` direkt: `bokfor(kategori, belopp)`. Resultatet på dagsavslutet är kassan efter minus före.

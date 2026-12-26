@@ -5,7 +5,7 @@
 const NASTA=["Är det min tur nu?","Den före mig fick visst gå in.","Jag tar en korv. Vad är det i dem?","Har ni kortbetalning?"],MATT=["Närproducerat.","Hundra procent kött. Äntligen.","Lagret är påfyllt.","Nästa."];
 const SLUMP=.18;/* hur ofta Helldog äter kunden i stället för att spruta eld. Aldrig två kvällar i rad */
 function blod(n,x,y,z,v,upp){const s=G.blod;for(let i=0;i<n;i++){if(s.length>=150)s.shift();const a=Math.random()*6.28,r=Math.random()*v;s.push({x,y,z,vx:Math.cos(a)*r,vy:upp*(.55+Math.random()*.6),vz:Math.sin(a)*r,r:.7+Math.random()*1.7,t:0})}}
-function slutSlakt(){const s=G.slakt;if(!s)return;if(s.ute)return slutUte(s);G.slakt=null;P.lock=false;P.in=true;CK[0]=cl(s.x,-98,78);P.goal=null;P.beast=Math.min(P.beast,.4);const c=s.c;c.ry3=c.pos3=null;c.lut=c.shake=c.hop=c.brand=0;if(!s.bara){const i=G.queue.indexOf(c);if(i>=0)G.queue.splice(i,1);kill(c)}else{c.arm=s.arm;c.arm2=s.arm2}for(const a of G.queue)a.sd=82;renderCook()}
+function slutSlakt(){const s=G.slakt;if(!s)return;if(s.ute)return slutUte(s);G.slakt=null;P.lock=false;P.in=true;CK[0]=cl(s.x,LA.r0+4,LA.r1-18);P.goal=null;P.beast=Math.min(P.beast,.4);const c=s.c;c.ry3=c.pos3=null;c.lut=c.shake=c.hop=c.brand=0;if(!s.bara){const i=G.queue.indexOf(c);if(i>=0)G.queue.splice(i,1);kill(c)}else{c.arm=s.arm;c.arm2=s.arm2}for(const a of G.queue)a.sd=82;renderCook()}
 /* en bit nytt kött: till varmhållaren om det finns plats, annars till lagret */
 function nyttKott(k){if(G.warm.length<WMAX)G.warm.push({k,a:1,b:1,f:true,hk:1});else{S.stock[k]++;S.mk=(S.mk||0)+1}tone(k==="korv"?420:330,.09,"triangle",.1,k==="korv"?620:480);renderCook()}
 function*slakt(c,bara,direkt){if(G.slakt||c.gone||!P.in)return;bara=bara||!TY[c.id];const s=G.slakt={c,bara,full:direkt?1:0,f:"ladd",t:0,x:CK[0],y:CK[1],z:CK[2],ry:.2,kaft:0,arm:c.arm,arm2:c.arm2,ut:[]};P.lock=true;P.goal=null;P.fuck=0;P.sayT=0;for(const k in K)K[k]=false;P.beast=Math.max(P.beast,3);
@@ -34,10 +34,10 @@ function slaktTick(dt){for(const b of G.blod){if(!b.l){b.vy-=260*dt;b.x+=b.vx*dt
  if(G.pol){const p=G.pol;p.t-=dt;p.r+=(p.m-p.r)*Math.min(1,dt*.7);if(p.t<0)G.pol=null}
  const s=G.slakt;if(!s)return;if(s.ute)return uteTick(s,dt);const c=s.c,cX=c.x-WX,cZ=Z0(c.y),u=cl((s.t+=dt)/(s.d||1),0,1),e=u*u*(3-2*u),q=Math.min(1,dt*7),mot=()=>{s.ry=Math.atan2(cX-s.x,cZ-s.z)},till=x=>{s.x+=(x-s.x)*q;CK[0]=s.x};P.beast=Math.max(P.beast,2);P.mov=false;c.jump=0;P.x=WX+18;
  s.lean=0;s.hdx=0;s.a1=s.a2="down";s.eld=0;s.stomp=0;let kf=0;
- if(s.f==="ladd"){/* i kaststriden står han kvar där han är */if(!s.full)till(cl(cX+38,-98,78));else s.a1=s.a2="fists";mot();s.lean=-.16*e;s.hdx=-.3*e;kf=.12;s.glod=e;c.arm=c.arm2="up"}
+ if(s.f==="ladd"){/* i kaststriden står han kvar där han är */if(!s.full)till(cl(cX+38,LA.r0+4,LA.r1-18));else s.a1=s.a2="fists";mot();s.lean=-.16*e;s.hdx=-.3*e;kf=.12;s.glod=e;c.arm=c.arm2="up"}
  else if(s.f==="eld"){mot();s.lean=.22;s.hdx=.16;kf=.62;s.eld=1;s.a1=s.a2="fists";c.sot=Math.min(.1,(c.sot||0)+dt*.08);/* brinner, men är inte kol än: det sköter kolna() */c.glod=1;c.brand=1;c.arm=c.arm2="up";c.shake=Math.sin(T*38)*.3;c.hop=5;G.shake=Math.max(G.shake,2);if((T*12|0)!==s.n){s.n=T*12|0;noise(.16,420+Math.random()*500,.28)}}
- else if(s.f==="vral"){till(cl(cX+8,-98,78));mot();s.lean=.12+.15*e;s.a1=s.a2="fists";kf=.75;c.arm=c.arm2="up";c.shake=Math.sin(T*34)*.12;c.jump=0}
- else if(s.f==="grepp"){till(cl(cX+8,-98,78));mot();s.lean=.85*e;s.hdx=-.45*e;s.a1=s.a2="hugg";kf=.35;c.ry3=Math.PI;c.arm=c.arm2="shrug";c.shake=Math.sin(T*30)*.08;c.pos3=[cX,0,cZ-14*e]}
+ else if(s.f==="vral"){till(cl(cX+8,LA.r0+4,LA.r1-18));mot();s.lean=.12+.15*e;s.a1=s.a2="fists";kf=.75;c.arm=c.arm2="up";c.shake=Math.sin(T*34)*.12;c.jump=0}
+ else if(s.f==="grepp"){till(cl(cX+8,LA.r0+4,LA.r1-18));mot();s.lean=.85*e;s.hdx=-.45*e;s.a1=s.a2="hugg";kf=.35;c.ry3=Math.PI;c.arm=c.arm2="shrug";c.shake=Math.sin(T*30)*.08;c.pos3=[cX,0,cZ-14*e]}
  else if(s.f==="drag"){mot();s.lean=.85-.5*e;s.hdx=-.45+.35*e;s.a1=s.a2="hugg";kf=.35;c.arm=c.arm2="up";c.lut=1.5*e;c.pos3=[cX+(s.x-cX)*e,116*Math.sin(Math.min(1,u*1.15)*1.57)+16*Math.sin(u*3.14),cZ-14+14*e]}
  else if(s.f==="bett"){mot();s.a1=s.a2="hugg";s.lean=.35-.15*u+(u>.6?(u-.6)*.6:0);s.hdx=-.1+(u>.55?(u-.55)*1.1:-.3*u);kf=u<.6?1:1-(u-.6)*2;c.arm=c.arm2="up";c.shake=Math.sin(T*34)*.1;c.lut=1.5;c.pos3=[s.x,116,cZ]}
  else if(s.f==="tugga"){mot();kf=.08+Math.abs(Math.sin(s.t*9))*.3;s.a1=s.a2="fists";s.lean=.02;c.arm=c.arm2="limp";c.shake=0;c.lut=1.5;c.pos3=[s.x,116,cZ];const p=Math.pow(.5+.5*Math.sin(s.t*9),2);if(Math.random()<dt*60*p)blod(3,s.x,120,-38,16,60+p*50);if(Math.random()<dt*22)blod(1,s.x,150,-58,10,5)}
@@ -49,9 +49,9 @@ function slaktTick(dt){for(const b of G.blod){if(!b.l){b.vy-=260*dt;b.x+=b.vx*dt
 /* ===== HELLDOG UTANFÖR VAGNEN ===== */
 /* vild(): hunden är lös på gatan eller i en gränd. Spelaren styr, men kommer någon inom räckhåll går hunden på direkt (overfall).
    I skuggan (gränd eller bakgata) ser bara de som står i närheten vad som händer */
-const iSkugga=a=>Z0(a.y)<HUSF,NARA=330;
+const iSkugga=a=>Z0(a.y)<HUSF,NARA=330,HUNDT=26;/* HUNDT: så många sekunder letar hunden om han inte har fått tag i någon */
 function byte_(){let b=null,bd=NARA;const p={X:P.x-WX,Z:Z0(P.y)};for(const a of G.actors){if(!TY[a.id]||a.gone||a.dold||Math.hypot(a.x-P.x,Z0(a.y)-p.Z)>bd)continue;let d=0,q=p;for(const w of NEM.hitta(p,{X:a.x-WX,Z:Z0(a.y)})){d+=Math.hypot(w.X-q.X,w.Z-q.Z);q=w}if(d<bd){bd=d;b=a}}return b}
-function*vild(t,sk){G.vild=1;if(sk)toast("Ingen ser dig här. Håll dig undan folk tills det går över.");for(;t>0&&!P.in&&!G.over&&!G.lag;t-=.1){const c=byte_();if(c){G.vild=0;yield*overfall(c,sk);return 1}yield .1}G.vild=0;return 0}
+function*vild(t,sk){G.vild=1;if(sk)toast("Ingen ser dig här. Håll dig undan folk tills det går över.");else toast("Hunden är lös. Han slutar inte förrän han hittar någon.");for(;t>0&&!P.in&&!G.over&&!G.lag;t-=.1){const c=byte_();if(c){G.vild=0;yield*overfall(c,sk);return 1}yield .1}G.vild=0;return 0}
 function*overfall(c,sk){const ater=sk?Math.random()<.5:S.night-(S.slN||-9)>1&&Math.random()<SLUMP,s=G.slakt={c,ute:1,sk,bara:!ater,f:"jaga",t:0,d:1,x:P.x-WX,y:0,z:Z0(P.y),ry:P.ry||0,kaft:0,arm:c.arm,arm2:c.arm2,ut:[],vt:0};
  P.lock=true;P.mov=false;P.fuck=0;for(const k in K)K[k]=false;c.gone=true;c.tx=c.x;c.ty=c.y;if(G.order?.c===c)G.order.done="ut";if(G.ask&&G.queue[0]===c)G.ask.res=-1;renderCook();
  const steg=function*(f,d){s.f=f;s.t=0;s.d=d;yield d;return G.slakt!==s};
@@ -61,6 +61,8 @@ function*overfall(c,sk){const ater=sk?Math.random()<.5:S.night-(S.slN||-9)>1&&Ma
  if(!sk){S.slN=S.night;S.rep-=8;komm(1.2);viral(20,"hund");head("Lös hund på Kornhamnstorg. Ägaren säljer korv.")}
  if(yield*steg("grepp",.35))return;G.shake=14;c.hl=1;c.sayT=0;for(let i=0;i<4;i++)noise(.09,1100-i*180,.5,i*.045);tone(95,.25,"square",.2,35);blod(36,s.x,70,s.z,46,70);G.pol={x:s.x,z:s.z+20,r:3,m:22,t:20};
  for(let i=0;i<3;i++)noise(.13,700,.22,.2+i*.3);if(yield*steg("tugga",1.2))return;S.stock.korv+=2;S.stock.burgare++;S.mk=(S.mk||0)+3;S.huv=(S.huv||0)+1;slutSlakt();toast("Lagret fylldes på: 2 korvar, 1 burgare");roffe(pick(MATT))}
+/* hunden i vagnen utan kund: han vaktar luckan tills någon kommer fram, eller går ut och letar. Ger 1 om han tog någon */
+function*lurar(t){roffe("GRRRAAAH!");G.shake=12;toast("Hunden väntar på nästa kund.");let m=0;for(;t>0&&!G.over&&!G.lag&&!G.closing;t-=.1){P.beast=Math.max(P.beast,1);if(!P.in)return yield*vild(t,iSkugga(P));const c=G.queue[0];if(c&&TY[c.id]&&at(c)&&!c.gone){if(G.ask)G.ask.res=-1;yield*tarKund(c);return 1}if((m-=.1)<0){m=rnd(4,7);G.shake=5;tone(60,.5,"sawtooth",.12,42)}yield .1}return 0}
 /* de som står i närheten i gränden flyr ut på gatan, och en av dem kan ringa */
 function vittnaGrand(c){const V=G.actors.filter(a=>a!==c&&TY[a.id]&&!a.gone&&iSkugga(a)&&Math.hypot(a.x-c.x,Z0(a.y)-Z0(c.y))<420);if(!V.length)return;if(!G.vittne&&!G.pvag&&!G.lag&&!G.closing&&Math.random()<.6)run(ringer(V.pop()));for(const a of V)run(fly(a))}
 function slutUte(s){const c=s.c;G.slakt=null;P.lock=false;P.beast=Math.min(P.beast,.4);c.ry3=c.pos3=null;c.lut=c.shake=c.hop=c.brand=0;if(!s.bara){const i=G.queue.indexOf(c);if(i>=0)G.queue.splice(i,1);kill(c)}else{c.arm=s.arm;c.arm2=s.arm2}renderCook()}

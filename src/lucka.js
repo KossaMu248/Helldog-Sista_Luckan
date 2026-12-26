@@ -35,7 +35,7 @@ const FARG=["#d9a21c","#96220f","#4a2b17","#5c3b1a"],FNR={senap:0,ketchup:1,chok
 const DISK={stor:[-52,89.5,-3],ketchup:[-10,89.5,-52],korv:[-98,102,-34],burgare:[-84,102,-34],brod:[-44,103,-34],servett:[-114,94,-6],grill:[52,102,-38]};
 const smu=()=>S.dag?(S.dag.smuts||(S.dag.smuts={fl:[],skr:[],troja:0,stor:0,grill:0,terminal:0})):{fl:[],skr:[],troja:0};
 /* höjden på det som ligger under en punkt, sett uppifrån */
-function yta(x,z){if(Math.abs(x)<130&&z<=5&&z>=-69){if(x>-11&&x<115&&z<-9)return 102.2;if(x>-123&&x<-19&&z>-57&&z<-11)return 100.2;return 90}if(Math.abs(x)<125&&z<-69&&z>-132)return 20.4;return 1.4}
+function yta(x,z){if(iVagn(x,5)&&z<=5&&z>=-69){if(paGrill(x,z))return 102.2;if(x>LA.klart[0]-LA.klart[1]/2&&x<LA.brod[0]+LA.brod[1]/2&&z>-57&&z<-11)return 100.2;return 90}if(iVagn(x)&&z<-69&&z>-132)return 20.4;return 1.4}
 const tak=z=>z>-94?218-(z+72)*.277:218+(z+116)*.277;
 /* fläckar i vagnen. Marken utanför räknas inte */
 const vagnFl=()=>S.dag&&S.dag.smuts?S.dag.smuts.fl.filter(f=>!(f[3]===0&&f[1]<5)):[];
@@ -81,9 +81,9 @@ function flygSteg(D,b,h){const p=b.p,q=[...p];b.t+=h;if(b.lufts){const u=Math.ex
   if(b.k==="servett"&&b.t>.95)return sprid(D,b);
   /* Roffe: huvud och överkropp */{const ner=D.duck*62,hy=150-ner,dz=p[2]+88;if(Math.hypot(p[0]-X,p[1]-hy,dz)<13+r*.8||Math.abs(p[0]-X)<19+r*.7&&p[1]<142-ner&&p[1]>92-ner&&Math.abs(dz)<11+r*.6&&p[1]>84)return traffad(D,b);
    if(!b.forbi&&q[2]>=-88&&p[2]<-88){b.forbi=1;if(b.mal!=="mat"&&b.mal!=="grill"&&(D.lage==="undan"||D.duck>.4)){D.undvek++;BUSS.ut("OBJECT_DODGED",{id:D.c.id,sak:b.k,satt:D.duck>.4?"duck":"undan"});D.ord={t:"MISS",d:.5};tone(500,.12,"sine",.07,900)}}}
-  /* vagnens framsida och utrustningen */if(p[2]<5&&q[2]>=5&&p[1]<88&&Math.abs(p[0])<128){klick(p[0],p[1],0,2,rnd(12,18),FNR[K_.farg]??3);stank(p,K_.droppar*.5|0,FNR[K_.farg],[0,20,40],50);sakLjud(b.k);b.v=[b.v[0]*.2,20,40];return slapp_(D,b)}
-  const y=yta(p[0],p[2]);if(p[1]-r*.6<y&&y>80)return utrust(D,b,p[0]>-11&&p[0]<115&&p[2]<-9?"grill":p[0]<-69&&p[0]>-123&&p[2]<-9?"mat":p[0]>96&&p[2]>-9?"terminal":"disk")}
- /* bakre skåpet */if(p[2]<-127&&q[2]>=-127&&p[1]<62&&Math.abs(p[0])<118){if(b.akt){const f=FNR[K_.farg];if(f!=null)klick(p[0],p[1],-126.6,1,rnd(14,22),f);stank(p,(K_.droppar||0)*.6|0,f,[0,40,40],60);sakLjud(b.k);slapp_(D,b)}p[2]=-126;b.v[2]=Math.abs(b.v[2])*.3}
+  /* vagnens framsida och utrustningen */if(p[2]<5&&q[2]>=5&&p[1]<88&&iVagn(p[0],3)){klick(p[0],p[1],0,2,rnd(12,18),FNR[K_.farg]??3);stank(p,K_.droppar*.5|0,FNR[K_.farg],[0,20,40],50);sakLjud(b.k);b.v=[b.v[0]*.2,20,40];return slapp_(D,b)}
+  const y=yta(p[0],p[2]);if(p[1]-r*.6<y&&y>80)return utrust(D,b,paGrill(p[0],p[2])?"grill":paMat(p[0],p[2])?"mat":vagnT()>2&&p[0]>96&&p[2]>-9?"terminal":"disk")}
+ /* bakre skåpet */if(p[2]<-127&&q[2]>=-127&&p[1]<62&&iVagn(p[0],-7)){if(b.akt){const f=FNR[K_.farg];if(f!=null)klick(p[0],p[1],-126.6,1,rnd(14,22),f);stank(p,(K_.droppar||0)*.6|0,f,[0,40,40],60);sakLjud(b.k);slapp_(D,b)}p[2]=-126;b.v[2]=Math.abs(b.v[2])*.3}
  const y=yta(p[0],p[2]);if(p[1]<y+1.2&&b.v[1]<0){if(b.akt){sakLjud(b.k);stank(p,(K_.droppar||0)*.6|0,FNR[K_&&K_.farg],[0,50,0],60);p[1]=y+1.2;b.v=[b.v[0]*.3,40,b.v[2]*.25];return slapp_(D,b)}p[1]=y+1.2;if(b.v[1]<-60&&!b.lufts){b.v=[b.v[0]*.5,-b.v[1]*(b.k==="korv"?.45:.25),b.v[2]*.5];b.spin=b.spin.map(v=>v*.5)}else landat(D,b)}
  else if(p[1]<-20||b.t>5||Math.abs(p[2])>700)landat(D,b)}
 /* saken ligger still: ketchupflaskan går att hämta, resten blir skräp */
@@ -91,10 +91,10 @@ function landat(D,b){const i=D.lost.indexOf(b);if(i>=0)D.lost.splice(i,1);b.akt=
 function stallKetchup(x,z){const s=NEM.sk("ketchup");G.ket=Math.max(1,G.ket-3);if(z>5){let X=cl(x,-180,180),Z=Math.max(z,34);for(let i=0;i<12&&!NEM.fri(X,Z);i++)Z+=10;s.st="DROPPED";s.X=X;s.Z=Z;s.t=T;s.gomt=0}else s.st="AVAILABLE";renderCook()}
 function droppTick(D,h){for(let i=D.dropp.length-1;i>=0;i--){const d=D.dropp[i],p=d.p,z0=p[2];d.t+=h;d.v[1]-=460*h;for(let j=0;j<3;j++)p[j]+=d.v[j]*h;let bort=d.t>2.5;const X=roffeX();
   if(z0>=-78&&p[2]<-78&&Math.abs(p[0]-X)<20&&p[1]>95-D.duck*62&&p[1]<160-D.duck*62){bort=true;if(d.f<3&&Math.random()<.2){const s=smu();s.troja=Math.min(6,(s.troja||0)+.34);s.trF=d.f}}
-  else if(z0>=5&&p[2]<5&&p[1]<88&&Math.abs(p[0])<128){klick(p[0],p[1],0,2,d.s*rnd(1.6,3),d.f);bort=true}
-  else if(z0>=-127&&p[2]<-127&&p[1]<62&&Math.abs(p[0])<118){klick(p[0],p[1],-126.6,1,d.s*rnd(1.6,3),d.f);bort=true}
-  else if(p[2]<-49&&p[2]>-140&&Math.abs(p[0])<136&&p[1]>tak(p[2])-3){klick(p[0],tak(p[2])-2.6,p[2],3,d.s*rnd(1.5,3),d.f);bort=true}
-  else{const y=yta(p[0],p[2]);if(p[1]<y){bort=true;const s=d.s*rnd(2.4,5);if(y>80||Math.random()<.4)klick(p[0],y+.25+Math.random()*.3,p[2],0,s,d.f);if(d.f<3&&y===100.2&&p[0]<-69&&++D.pMat%5===0&&G.warm.length)G.warm[Math.random()*G.warm.length|0].kl=1;if(d.f<3&&y===102.2&&++D.pGr%6===0){const L=G.slots.filter(Boolean);if(L.length)pick(L).kl=1}}}
+  else if(z0>=5&&p[2]<5&&p[1]<88&&iVagn(p[0],3)){klick(p[0],p[1],0,2,d.s*rnd(1.6,3),d.f);bort=true}
+  else if(z0>=-127&&p[2]<-127&&p[1]<62&&iVagn(p[0],-7)){klick(p[0],p[1],-126.6,1,d.s*rnd(1.6,3),d.f);bort=true}
+  else if(p[2]<-49&&p[2]>-140&&iVagn(p[0],11)&&p[1]>tak(p[2])-3){klick(p[0],tak(p[2])-2.6,p[2],3,d.s*rnd(1.5,3),d.f);bort=true}
+  else{const y=yta(p[0],p[2]);if(p[1]<y){bort=true;const s=d.s*rnd(2.4,5);if(y>80||Math.random()<.4)klick(p[0],y+.25+Math.random()*.3,p[2],0,s,d.f);if(d.f<3&&y===100.2&&paMat(p[0],-10)&&++D.pMat%5===0&&G.warm.length)G.warm[Math.random()*G.warm.length|0].kl=1;if(d.f<3&&y===102.2&&++D.pGr%6===0){const L=G.slots.filter(Boolean);if(L.length)pick(L).kl=1}}}
   if(bort)D.dropp.splice(i,1)}}
 /* ===== ROFFES FÖRSVAR ===== */
 /* bara tre val: hoppa åt vänster, hoppa åt höger eller ducka. Vänster är vänster i bild */
@@ -198,7 +198,7 @@ function*strid(d){const c=d.vem,[lo,hi]=STRID.kast[d.typ],p=d.psy;if(P.beast>0)y
  else if(vagnFl().length>5)toast("Tryck C i vagnen för att torka rent.");
  head(pick(ut==="perfekt"?["Korvhandlare duckade för senap. Kunden gick hem."]:["Senapsincident vid korvvagn. En kavaj skadad.","Vittne: ”Flaskan roterade.”"]));if(troff)relat(c.id,-10);return ut}
 /* tempen är full. Roffe står kvar där han står, svär, och blir hund först när han svurit klart. Sedan sprutar han allt han har och kunden blir kol. Ingen flyr, ingen äts */
-function*hunden(D){const c=D.c,s=nyRep("svor",SVOR),bryt=()=>G.strid!==D||G.over||!!G.slutar;CK[0]=cl(roffeX(),-98,78);D.dx=0;D.ladd=0;$("lkB").hidden=true;P.sayT=0;P.look=0;
+function*hunden(D){const c=D.c,s=nyRep("svor",SVOR),bryt=()=>G.strid!==D||G.over||!!G.slutar;CK[0]=cl(roffeX(),LA.r0+4,LA.r1-18);D.dx=0;D.ladd=0;$("lkB").hidden=true;P.sayT=0;P.look=0;
  c.twist=0;c.lean=0;c.look3=0;c.arm="hold";c.arm2="down";c.tx=c.x;c.ty=c.y;c.sayT=0;tone(46,2.6,"sawtooth",.1,64);yield .7;if(bryt())return"avbrutet";
  yield say(P,s[0],{lv:2})*.8+.25;if(bryt())return"avbrutet";c.mood=undefined;c.arm=c.arm2="shrug";D.vral=1;G.shake=9;tone(75,1.2,"sawtooth",.15,150);yield say(P,s[1],{lv:5})*.85;if(bryt())return"avbrutet";
  say(c,pick(["Du, vi kan prata om det här.","Vad händer med ögonen?","Jag tar tillbaka det."]),{lv:2,d:1.3});c.ty+=16/KZ;yield .9;if(bryt())return"avbrutet";G.sedd.hund=1;BUSS.ut("ENCOUNTER_COMPLETED",{id:c.id,typ:D.d.typ,ut:"helldog",kast:D.kast,traff:D.traff,undvek:D.undvek,temp:100,smuts:D.smuts,skador:[...D.skador],mat:D.mat,sek:Math.round(D.t)});
@@ -221,7 +221,7 @@ function stadTick(dt){if(!(P.stad>0))return;const s=smu(),n0=P.stad;P.stad-=dt;i
 function stadkostnad(){const s=S.dag&&S.dag.smuts;if(!s)return;const k=STRID.kostnad;bokfor("reparationer",-(Math.min(k.max,vagnFl().length*k.flack)+(s.stor?k.stor:0)+(s.grill?k.grill:0)+(s.terminal?k.terminal:0)))}
 /* ===== VARJE BILDRUTA ===== */
 let stK=false;function luckTick(dt){stadTick(dt);{const k=kanStada();if(k!==stK){stK=k;if(P.in)renderCook()}}const D=G.strid;if(!D){/* kunder ser röran */const c=G.queue[0];if(c&&c.psy&&!c.sett&&at(c)&&!G.ask&&!G.gral&&smutsPct()>=22){c.sett=1;reta(c,"smuts");if(!(c.sayT>0)&&!G.hold)say(c,nyRep("smuts",["Är det där… senap?","Har det hänt något här?","Ska disken se ut så?","Jag rör ingenting."]))}return}
- /* han ställer sig så att hoppen syns: menyskylten skymmer högra änden */if(D.fas==="intro"){const m=cl(CK[0],-46,8),r=m-CK[0];CK[0]+=Math.sign(r)*Math.min(Math.abs(r),dt*70)}
+ /* han ställer sig så att hoppen syns: menyskylten skymmer högra änden */if(D.fas==="intro"){const m=cl(CK[0],...LA.sm),r=m-CK[0];CK[0]+=Math.sign(r)*Math.min(Math.abs(r),dt*70)}
  G.pat=Math.max(G.pat,6);if(D.fas==="kamp"||D.fas==="slut"||D.fas==="hund"){D.t+=dt;rorelse(D,dt)}if(D.ladd&&D.fas==="kamp")sikta(D);const n=Math.max(1,Math.ceil(dt/.016));for(let i=0;i<n;i++){for(const b of[...D.lost])if(D.lost.includes(b))flygSteg(D,b,dt/n);droppTick(D,dt/n)}
  D.puls=Math.max(0,(D.puls||0)-dt*2);if(D.slag>0)D.slag-=dt;if(D.skak>0)D.skak-=dt*2;if(D.ord&&(D.ord.d-=dt)<0)D.ord=null;const c=D.c;if(c.sud>0){c.sud-=dt;c.shake=Math.sin(T*30)*.12}else c.shake=0;
  /* ingen går mellan kastaren och luckan */for(const o of G.actors)if(o!==c&&!o.gone){const X=o.x-WX,Z=Z0(o.y);if(X>-175&&X<160&&Z>0&&Z<190)o.x+=(X<-5?-1:1)*dt*260}

@@ -104,7 +104,7 @@ function*grala(c,o={}){if(c.gralat&&!o.om||c.gone||G.gral)return null;c.gralat=1
 /* en runda: kunden klagar, Roffe svarar, kunden reagerar efter sin personlighet */
 function*fraga(c,A,i){const lv=c.irr>84?4:c.irr>68?3:2;say(c,A.q,{lv});const O=G.order,min=O?.c===c&&!O.done,L=["proffs","ursakt","sark","konf"];if(har_betalt(c)>0)L.push("ater");if(min)L.push("laga");L.push("ignorera");if(!c.nekad&&!c.fick)L.push("neka");
  const R={};for(const k of L)R[k]=k==="sark"?A.s:nyRep("r"+k,REP[k]);const r=yield*ask(c.sp.n,A.q,L.map(k=>k==="ignorera"||k==="laga"&&!R[k]?VAL_[k]:`${VAL_[k]}: ”${R[k]}”`),13,c);if(c.gone)return null;const v=r<0?"ignorera":L[r],f=c.irr;let ton="lugn",d=0;
- if(v==="sark"){if(A.steg){const x=CK[0]>-20?CK[0]-52:CK[0]+52;P.goal={x:cl(x,-98,78),f(){}};yield 1.1}roffe(A.s);d=reta(c,"sark");S.xp+=6;pat(2);chat("sark",2);viral(2,"sark")}
+ if(v==="sark"){if(A.steg){const x=CK[0]>(LA.r0+LA.r1)/2-16?CK[0]-52:CK[0]+52;P.goal={x:cl(x,LA.r0+4,LA.r1-18),f(){}};yield 1.1}roffe(A.s);d=reta(c,"sark");S.xp+=6;pat(2);chat("sark",2);viral(2,"sark")}
  else if(v==="konf"){roffe(R.konf);d=reta(c,"konf");S.xp+=3;S.rep-=2;pat(5);komm(.1);viral(1,"konf")}
  else if(v==="ursakt"){roffe(R.ursakt);d=reta(c,"ursakt");pat(-6);if(c.forl<2)S.rep++}
  else if(v==="proffs"){roffe(R.proffs);d=reta(c,"proffs",i?.75:1);pat(-3);S.rep++;S.xp+=3}
@@ -187,5 +187,5 @@ function kundTick(dt){if(!S.km)return;const fryst=!!(G.gral||G.lag||G.slakt||G.c
  for(const c of[...G.queue]){if(!c.psy||c.gone)continue;const i=G.queue.indexOf(c);if(i<0)continue;if(c.st==="ENTERING"&&at(c))kst(c,"QUEUEING");uttryck(c,i,dt);
   if(c.pos!==undefined&&i<c.pos&&c.st!=="ENTERING")reta(c,"framat");else if(c.pos!==undefined&&i>c.pos&&G.queue[i-1]&&!c.forbi){/* någon trängde sig före */c.forbi=1;if(i===1||c.pos===0)reta(c,"forbi",.6)}c.pos=i;
   if(fryst||!at(c)||!vantar(c)||!c.vanlig)continue;const mat=G.order?.c===c;if(mat){c.matT=(c.matT||0)+dt;if(c.matT<PSY.matT)continue}
-  if((c.vT-=dt)<=0){c.vT=PSY.vantT;reta(c,"vanta",S.up.skylt?.7:1)}}
+  if((c.vT-=dt)<=0){c.vT=PSY.vantT;reta(c,"vanta",(S.up.skylt?.7:1)*LA.ro)}}
 }

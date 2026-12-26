@@ -13,7 +13,7 @@ T='''()=>{const fel=[],ok=(v,t)=>{if(!v)fel.push(t)},H=.033;const EV_={},av=[];f
  {const t=D.traff;skott(D,"korv",huvud,nar(.55,"s"));ok(D.traff===t,"duckning")}
  {D.dx=0;const t=D.traff;skott(D,"korv",[X-44,140,-88],nar(.5,"a"));ok(D.traff===t+1,"hopp in i ett kast som går bredvid")}
  {const u=D.utr;skott(D,"stor",[52,100,-40],nar(.4,"a"));ok(D.utr===u+1&&smu().grill===1&&S.dag.skador===1,"grillen skadas en gång")}
- {/* maten: smutsas, skyddas */G.warm.forEach(s=>s.kl=0);skott(D,"ketchup",[-98,100,-34]);ok(G.warm.some(s=>s.kl),"maten smutsas")}
+ {/* maten: smutsas, skyddas */G.warm.forEach(s=>s.kl=0);skott(D,"ketchup",[LA.klart[0],100,-34]);ok(G.warm.some(s=>s.kl),"maten smutsas")}
  for(const k of[" ","e","r"]){D.lage=null;stridNer(D,k);ok(!D.lage,"bara tre val")}
  /* sikten: alltid mot där han är när saken lämnar handen. Står han still där blir han träffad, även duckad */
  for(const[dx,du]of[[-50,0],[0,0],[50,0],[0,1]])for(const k of["korv","choklad","servett","ketchup"]){D.fas="kamp";D.lost=[];D.dx=dx;D.duck=du;malpunkt(D);D.hand=k;D.antal[k]=9;const t=D.traff,b=kasta(D);ok(Math.abs(b.m[0]-CK[0]-dx)<=3,"siktar där han står "+dx);ok((b.m[2]-b.p[2])/b.v[2]<.7,"kastet är för långsamt");for(let i=0;i<300&&b.akt;i++)flygSteg(D,b,.005);ok(D.traff===t+1,"står still och klarar sig "+[k,dx,du]);D.temp=20}D.fas="prov";D.lost=[];D.mal=null;D.dx=D.duck=0;D.kast=0;D.mat=0;

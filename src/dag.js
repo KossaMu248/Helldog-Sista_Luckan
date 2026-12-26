@@ -2,9 +2,9 @@
 /* Alla belopp är kronor, alla tider minuter från midnatt samma arbetsdag (26*60 = 02.00 natten efter). Ändra balansen här */
 const EKO={startkassa:250,oppnar:21*60,stanger:26*60,
  pris:{korv:12,burgare:26,brod:4},/* vad en ny enhet kostar hos Grossen vid dagsavslutet */
- lager:{korv:14,burgare:8,brod:18},/* dit fylls lagret på varje natt */
+ takt:[14,25],/* sekunder mellan kunderna, delas med dragning() i vagn.js */
  minst:{korv:8,burgare:5,brod:10},/* så mycket finns alltid när dagen börjar, även med tom kassa */
- drift:{fast:90,timme:22},/* platshyra, gas och el */
+ drift:{timme:22},/* gas och el. Platshyran beror på vagnen, se VAGN */
  forskott:.35,/* så många av kunderna betalar när de beställer */
  lagning:35,/* per sak som ligger omkull vid stängning */
  nodkassa:60,/* har man mindre än så efter avslutet skjuter Börje till mellanskillnaden. Det betalas inte tillbaka */
@@ -69,7 +69,7 @@ function sparaDag(){const D=S.dag;if(!D||D.avr||G.closing||G.slutar||G.over||inc
  try{localStorage.setItem("sistaluckan",JSON.stringify(C));return true}catch(e){return false}}
 function aterstall(){const D=S.dag,g=D.g;G.time=D.tid;G.sparT=D.tid;if(g)Object.assign(G,g);delete D.g;D.fas="PREPARATION";G.tl=timeline(S.kap).filter(e=>!D.ev.includes(e[1]))}
 /* äldre sparfiler: kvällsnumret var också kapitlet */
-function flytta(s,ra){if(!(ra.v>=2)){s.kap=cl(s.night|0||1,1,KAPITEL.length);s.v=2}const D0=S0();s.stock=Object.assign(D0.stock,s.stock);for(const k of["night","cash","xp","rep","kap"])if(!Number.isFinite(s[k]))s[k]=D0[k];s.night=Math.max(1,s.night|0);s.cash=Math.max(0,Math.round(s.cash));s.kap=cl(s.kap|0,1,KAPITEL.length);s.live=Object.assign(D0.live,s.live);delete s.follow;/* Börjes scen och slutet: den som redan passerat kapitel 3 har sett den gamla */if(!s.flagg||typeof s.flagg!=="object")s.flagg={};if(!ra.flagg&&(s.kap>3||s.mal&&s.mal.borje))s.flagg[BORJE_KLAR]=1;if(!ra.flagg&&s.epilog){/* slutet fanns inte då */s.epilog=0;s.mal={servera:40,satan:1,kent:1}}if(s.dag&&(s.dag.n!==s.night||s.dag.avr||!s.dag.bok))s.dag=null;return s}
+function flytta(s,ra){if(!(ra.v>=2)){s.kap=cl(s.night|0||1,1,KAPITEL.length);s.v=2}const D0=S0();s.stock=Object.assign(D0.stock,s.stock);for(const k of["night","cash","xp","rep","kap"])if(!Number.isFinite(s[k]))s[k]=D0[k];s.night=Math.max(1,s.night|0);s.cash=Math.max(0,Math.round(s.cash));s.kap=cl(s.kap|0,1,KAPITEL.length);s.live=Object.assign(D0.live,s.live);delete s.follow;/* den vagn som fanns före vagnhandeln */if(!ra.vagn)s.vagn=3;if(!VAGN[s.vagn|0])s.vagn=1;/* Börjes scen och slutet: den som redan passerat kapitel 3 har sett den gamla */if(!s.flagg||typeof s.flagg!=="object")s.flagg={};if(!ra.flagg&&(s.kap>3||s.mal&&s.mal.borje))s.flagg[BORJE_KLAR]=1;if(!ra.flagg&&s.epilog){/* slutet fanns inte då */s.epilog=0;s.mal={servera:40,satan:1,kent:1}}if(s.dag&&(s.dag.n!==s.night||s.dag.avr||!s.dag.bok))s.dag=null;return s}
 /* ===== STÄNGA I FÖRTID: håll F i vagnen ===== */
 const kanStanga=()=>mode==="spel"&&!G.bscen&&P.in&&!P.lock&&!(G.strid&&G.strid.fas!=="kamp")&&!G.over&&!G.slutar&&!G.lag&&!G.slakt&&!G.combo&&!G.kok&&!G.smack&&!(G.hell>0)&&!G.bil&&!G.kl&&!(P.beast>0)&&!last();
 const slutTyp=()=>G.closing||G.time>=EKO.stanger?"ordinarie":G.hold>0||G.strid||G.gral||G.meter||G.vittne||G.pvag||NEM.akt()||G.konfT&&T-G.konfT<20?"konflikt":"tidigt";
@@ -77,7 +77,7 @@ function fNer(){if(!kanStanga())return G.strid?0:rage();if(G.hf)G.hf.ner=1;else 
 function fUpp(){const H=G.hf;if(!H)return;H.ner=0;if(H.t<.3&&!H.visa){G.hf=null;if(G.pat<=35&&!G.strid)rage()}}
 function visaStang(){if(kanStanga())G.hf={t:0,ner:0,visa:10};else toast("Det går inte att stänga just nu.")}
 function stangTick(dt){const H=G.hf;if(H){if(!kanStanga())G.hf=null;else if(H.ner){H.t+=dt;if(H.t>.3)H.visa=4;if(H.t>=EKO.hall){G.hf=null;stangDagen()}}else{H.t=Math.max(0,H.t-dt*3);H.visa-=dt;if(H.visa<=0)G.hf=null}}stangRita()}
-let stR="";function stangRita(){const H=G.hf,v=H&&H.visa>0,e=$("stang"),r=v?slutTyp():"";if(r!==stR){stR=r;e.hidden=!v;if(v){const s=EKO.straff[r];$("stH").textContent=G.strid?"Stäng luckan?":"Avsluta arbetsdagen?";$("stT").innerHTML=G.strid?"Arbetsdagen avslutas.<br>Väntande kunder försvinner.<br>Ekonomiska förluster tillkommer."+(LIVE.pa()?"<br>Livestreamen avbryts. Publiken blir förbannad.":""):r==="ordinarie"?"Kvällen är slut. Inga avdrag.":`Samtliga väntande kunder lämnar platsen.<br>Dagens återstående försäljning går förlorad.${LIVE.pa()?r==="konflikt"?"<br>Livestreamen avbryts. Du tappar följare.":"<br>Livestreamen avslutas.":""}<br><b>${r==="konflikt"?"Mitt i en konflikt: rykte":"Rykte"} ${s.rep}, Savage ${s.sav}</b>`}}if(v)$("stF").style.width=cl(H.t/EKO.hall*100,0,100)+"%"}
+let stR="";function stangRita(){const H=G.hf,v=H&&H.visa>0,e=$("stang"),r=v?slutTyp():"";if(r!==stR){stR=r;e.hidden=!v;if(v){const s=EKO.straff[r];$("stH").textContent=G.strid?"Stäng luckan?":"Avsluta arbetsdagen?";$("stT").innerHTML=G.strid?"Arbetsdagen avslutas.<br>Väntande kunder försvinner.<br>Ekonomiska förluster tillkommer."+(LIVE.pa()?"<br>Livestreamen avbryts. Publiken blir förbannad.":""):r==="ordinarie"?"Kvällen är slut. Inga avdrag.":`Samtliga väntande kunder lämnar platsen.<br>Dagens återstående försäljning går förlorad.${LIVE.pa()?r==="konflikt"?"<br>Livestreamen avbryts. Du tappar följare.":"<br>Livestreamen avslutas.":""}<br><b>${r==="konflikt"?"Mitt i en konflikt: rykte":"Rykte"} ${s.rep}, Kaxighet ${s.sav}</b>`}}if(v)$("stF").style.width=cl(H.t/EKO.hall*100,0,100)+"%"}
 const GAR=["Jaha. Tack för ingenting.","Men jag stod ju här!","Stänger du? Nu?","Jag går till kebaben.","Det här hamnar på nätet."];
 function stangDagen(){if(!kanStanga())return false;const typ=slutTyp(),O=G.order,under=G.strid?"strid":G.gral||G.meter||G.vittne?"gral":"";G.slutar=typ;
  /* allt som pågår avbryts. Bara folk på gatan går vidare som vanligt */
@@ -95,9 +95,9 @@ function avrakna(typ){const D=S.dag;if(D.avr)return S.sista;aterbetala(G.order,"
  /* mat som blev kvar: grillen slängs alltid, varmhållaren beroende på hur kvällen slutade */
  const sv=EKO.straff[typ].svinn;G.slots.forEach(slang);if(G.tray){slang(G.tray.it);if(G.tray.bread)svinn(null,1)}G.slots.fill(null);G.tray=null;G.warm.forEach((s,i)=>{if(i<Math.round(G.warm.length*sv))slang(s);else{S.stock[s.k]++;if(s.hk)S.mk=(S.mk||0)+1}});G.warm=[];
  const lag=G.los.filter(l=>l.ne).length;if(lag)bokfor("reparationer",-lag*EKO.lagning);stadkostnad();
- const tim=D.oppnad?Math.max(0,G.time-D.oppnad)/60:0;bokfor("drift",-(EKO.drift.fast+EKO.drift.timme*tim));
+ const tim=D.oppnad?Math.max(0,G.time-D.oppnad)/60:0;bokfor("drift",-(LA.hyra+EKO.drift.timme*tim));
  /* Grossen fyller på det som gått åt. Slängd mat hamnar på egen rad. Har man redan köpt nytt för den flyttas kostnaden dit */
- for(const k in EKO.lager){const p=EKO.pris[k];let n=Math.max(0,EKO.lager[k]-S.stock[k]);n=Math.min(n,S.cash/p|0);const w=Math.min(n,D.svinn[k]);S.stock[k]+=n;bokfor("forstord",-w*p);bokfor("ravaror",-(n-w)*p);const m=Math.min((D.svinn[k]-w)*p,-(D.bok.ravaror||0),D.kopt);if(m>0){D.kopt-=m;for(const b of[D.bok,S.tot]){b.ravaror+=m;b.forstord=(b.forstord||0)-m}}}
+ for(const k in LA.lager){const p=EKO.pris[k];let n=Math.max(0,LA.lager[k]-S.stock[k]);n=Math.min(n,S.cash/p|0);const w=Math.min(n,D.svinn[k]);S.stock[k]+=n;bokfor("forstord",-w*p);bokfor("ravaror",-(n-w)*p);const m=Math.min((D.svinn[k]-w)*p,-(D.bok.ravaror||0),D.kopt);if(m>0){D.kopt-=m;for(const b of[D.bok,S.tot]){b.ravaror+=m;b.forstord=(b.forstord||0)-m}}}
  if(S.cash<EKO.nodkassa)bokfor("bidrag",EKO.nodkassa-S.cash);
  S.rep=cl(S.rep,-99,99);const res=S.cash-D.kassa0,R={n:D.n,kap:D.kap,dag:veckodag(D.n),tid:G.time,typ,ord:pick(SLUTORD[typ]),bok:D.bok,res,intakt:summa(D.bok,v=>v>0),kostnad:-summa(D.bok,v=>v<0),kunder:D.kunder,nojda:D.nojda,forlorade:D.forlorade,konflikter:D.konflikter,skador:D.skador,rep:S.rep-D.rep0,kassa:S.cash,fel:G.wN,heads:G.heads,revs:G.revs,gripen:G.gripen,live:LIVE.rapport(),visad:0};
  fas("DAY_SUMMARY");D.avr=1;
@@ -113,8 +113,10 @@ function visaDag(){const R=S.sista,rad=(t,v,c="")=>`<div class="${c||(v<0?"ut":v
  ${LIVE.dagHtml(R.live)}<section><h3>${R.klart?`Kapitlet ”${R.klart}” är klart`:`Kapitel ${S.kap}: ${kapNu().n}`}</h3>${R.klart&&!S.epilog?`<p>Nästa: kapitel ${S.kap}, ${kapNu().n}.</p>`:""}${S.epilog?"<p>Folkhemmet har fallit. Vagnen står kvar.</p>":kapHtml()}</section>
  <p class="kn2"><button class="stor" id="nk">Nästa arbetsdag</button><button class="stor b" id="hm">Huvudmeny</button></p></div>
  <div class="tva"><div><h3>Rubriker</h3><ul>${R.heads.map(h=>`<li>${h}</li>`).join("")}</ul></div><div><h3>Recensioner</h3><ul>${R.revs.map(r=>`<li>${r[0]}/5. ${r[1]}</li>`).join("")}</ul></div></div>
- ${LIVE.butik()}<h3>Rusta vagnen</h3>${Object.entries(UPS).filter(([k])=>k!=="mick"||S.live.ag||S.up.mick).map(([k,u])=>`<div class="kop"><span><b>${u[0]}</b><br>${u[1]}</span><button data-u="${k}" ${S.up[k]||S.cash<u[2]?"disabled":""}>${S.up[k]?"Köpt":u[2]+" kr"}</button></div>`).join("")}`);
+ ${vagnHtml()}${synasHtml()}${LIVE.butik()}<h3>Rusta vagnen</h3>${Object.entries(UPS).filter(([k])=>(k!=="mick"||S.live.ag||S.up.mick)&&(k!=="grill"||S.up.grill||VAGN[vagnT()].max>VAGN[vagnT()].slots+1)).map(([k,u])=>`<div class="kop"><span><b>${u[0]}</b><br>${u[1]}</span><button data-u="${k}" ${S.up[k]||S.cash<u[2]?"disabled":""}>${S.up[k]?"Köpt":u[2]+" kr"}</button></div>`).join("")}`);
  const ut=()=>{document.body.classList.remove("bokslut");$("sheet").hidden=true};
  $("ark").querySelectorAll("[data-u]").forEach(b=>b.onclick=()=>{const k=b.dataset.u,u=UPS[k];if(S.up[k]||S.cash<u[2])return;bokfor("utrustning",-u[2]);S.up[k]=1;BUSS.ut("EQUIPMENT_PURCHASED",{id:k,kr:u[2]});kassa();save();const y=$("sheet").scrollTop;visaDag();$("sheet").scrollTop=y});
+ $("ark").querySelectorAll("[data-vk]").forEach(b=>b.onclick=()=>{const k=+b.dataset.vk;if(k<vagnT()&&!b.dataset.ok){b.dataset.ok=1;b.textContent="Säker? Tryck igen";return}if(!kopVagn(k))return;kassa();noise(.4,500,.3);save();const y=$("sheet").scrollTop;visaDag();$("sheet").scrollTop=y});
+ if(R3&&R3.vagnbild)for(const c of $("ark").querySelectorAll("[data-vb]"))try{R3.vagnbild(+c.dataset.vb,c)}catch(e){console.error(e)}
  $("kLive").onclick=()=>{if(!LIVE.kop())return;const y=$("sheet").scrollTop;visaDag();$("sheet").scrollTop=y};
  $("nk").onclick=()=>{if(R.visad)return;R.visad=1;ut();start()};$("hm").onclick=()=>{ut();menu()}}

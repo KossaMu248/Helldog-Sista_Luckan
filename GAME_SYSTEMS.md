@@ -17,14 +17,14 @@ En arbetsdag är inte ett kapitel. `S.night` är dagens nummer (1 är en fredag)
 - **Försäljning:** kunden betalar vid servering, eller i förskott (`EKO.forskott`, 35 %, ”Betald” på lappen). `slutbetala()` drar av det som redan är betalt.
 - **Återbetalning:** `aterbetala(O)` nollar `O.bet`, så samma order kan inte betalas tillbaka två gånger.
 - **Avräkning:** `avrakna(typ)` körs en gång per dag (`D.avr`, `G.klar`). Ordning: återbetalning, svinn, reparationer, drift, påfyllning av lagret, bidrag.
-- **Råvaror:** lagret fylls till `EKO.lager` så långt pengarna räcker. Slängd mat får egen rad.
+- **Råvaror:** lagret fylls till vagnens `LA.lager` så långt pengarna räcker. Slängd mat får egen rad.
 - **Skydd mot att fastna:** under `EKO.nodkassa` (60 kr) skjuter Börje till resten, och dagen börjar alltid med minst `EKO.minst` i lager.
 
 ## Stänga i förtid
 
 Håll F i vagnen i `EKO.hall` sekunder, eller välj ”Avsluta arbetsdagen” i pausmenyn. Ett kort tryck på F lugnar Roffe som förut. `slutTyp()` avgör avdraget (`EKO.straff`):
 
-| Typ | När | Rykte | Savage | Färdig mat som slängs |
+| Typ | När | Rykte | Kaxighet | Färdig mat som slängs |
 |---|---|---|---|---|
 | ordinarie | efter 02.00 | 0 | 0 | ingen |
 | tidigt | lugnt | −5 | −10 | hälften |
@@ -79,6 +79,27 @@ EARLY_CLOSURE har även `under` (`strid`, `gral` eller tomt). Livestreamen skick
 - `nemesis.js`: stöld ur kassan, delmålen `stold` och `ater`, omkullvälta saker.
 - `polis.js`: böter, skadestånd, mutor, `endNight("gripen")`.
 - `ui.js`: klockan, lappen, F-tipset. `head.html`: `#stang` och `.bokslut`.
+
+## Vagnarna (`src/vagn.js`)
+
+`VAGN[1]` till `VAGN[4]` har mått, egenskaper och pris. `S.vagn` är spelarens, `LA` den som används och `WMAX` dess varmhållare. `satVagn()` körs i `reset()` och flyttar `ST`, `DISK`, `NEM.SAK` och hindren.
+
+| Nr | Vagn | Pris | Inbyte | Grill | Varmhållare | Klart vid öppning | Hyra |
+|---|---|---|---|---|---|---|---|
+| 1 | Rishögen | 200 | 100 | 3 | 2 | 0 | 15 |
+| 2 | Släpkärran | 450 | 225 | 4 | 4 | 2 | 35 |
+| 3 | Helldog-vagnen | 1400 | 700 | 6 | 8 | 5 | 60 |
+| 4 | Helldog XL | 3600 | 1800 | 8 | 12 | 8 | 110 |
+
+- Dessutom per vagn: `fart` (grillen), `ko` och `takt` (kön), `syn` (drar kunder), `ro` (hur mycket väntan retar), `dricks`, `lager`.
+- Byte sker på dagsavslutet med `kopVagn(k)`: inbytet bokförs in och priset ut under "utrustning". Det går aldrig att tjäna på att byta fram och tillbaka.
+- "Större grill" ger två platser till, högst `max` för vagnen (`platserN()`).
+- Nytt spel börjar på vagn 1. Sparningar från före vagnhandeln får vagn 3 (`flytta()`).
+- Grafiken: `vG[nr]` i `gfx.js` är det fasta, `vagnVisa(nr)` byter och flyttar det lösa, `vagnbild()` ritar bilderna i handeln. Alla vagnar har Helldogs dekor (`eld()`, `marke()`, `namn()`).
+
+## Affischer och kundflöde
+
+`AFF` har åtta platser: affischpelaren, fem lyktstolpar och två containrar. `affischera(a)` tar betalt, och affischen sitter tre kvällar (`S.aff[id]` är sista kvällen). `dragning()` väger ihop vagnen, affischerna, ryktet och följarna. Tiden mellan kunder är `EKO.takt` gånger vagnens `takt`, delat med `dragning()`.
 
 ## Kundernas psyke (`src/kunder.js`)
 

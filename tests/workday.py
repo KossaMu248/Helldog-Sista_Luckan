@@ -9,7 +9,7 @@ T='''()=>{const fel=[],ok=(v,t)=>{if(!v)fel.push(t)},sum=o=>Object.values(o).red
  /* ladda den halva kvällen två gånger */
  localStorage.sistaluckan=JSON.stringify(q);S=load();$("sheet").hidden=true;start();const k1=S.cash;ok(k1===q.cash-b,"skulden betalas");S=load();start();ok(S.cash===k1,"bara en gång");
  /* äldre sparfil */
- localStorage.sistaluckan=JSON.stringify({v:1,night:3,cash:812,up:{grill:1},stock:{korv:3}});const g=load();ok(g.kap===3&&g.night===3&&g.cash===812&&g.stock.brod===18,"gammal sparfil");
+ localStorage.sistaluckan=JSON.stringify({v:1,night:3,cash:812,up:{grill:1},stock:{korv:3}});const g=load();ok(g.kap===3&&g.night===3&&g.cash===812&&g.stock.brod===S0().stock.brod&&g.vagn===3,"gammal sparfil");
  return JSON.stringify(fel.length?fel:"ok")}'''
 with sync_playwright() as p:
     b,pg=page(p,{'width':1280,'height':720});pg.evaluate("window.TEST=1;requestAnimationFrame=()=>0;document.getElementById('nytt').click()");print(pg.evaluate(T));b.close()
