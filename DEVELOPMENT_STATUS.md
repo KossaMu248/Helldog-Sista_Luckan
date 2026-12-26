@@ -190,3 +190,19 @@ Hunden håller på i 26 sekunder om han inte har tagit någon (förut 3 i vagnen
 Containrar, bajamajor, tunnan, affischpelaren, papperskorgar, pollare, stolar och kartonger har flyttats från körbanan till kantsten, fasad, gränd eller kaj. Trottoaren har en höjd (`markH()`), så inget står nedsjunket i stenen, inte heller figurerna.
 
 Provat i Brave: `tests/hund.py` och de åtta andra testerna på vagn 1 och 3 utan fel, polisjakt till varje gömställe och tre hela kvällar.
+
+## Sista Utvägen (session 7, 2026-12-26)
+
+Byggt: puben med målad fasad, skyltar, uteservering, bakgård, passage, taxiplats och insida i samma värld. Fungerande dörrar, öppettider efter spelklockan, gäster som behåller sin identitet hela vägen till vagnen, bartendern Maggan, dörrvakten Micke, sittplatser för gäster och Roffe, saker att titta på, taxi som hämtar gäster, eget ljud och platser och händelser för kommande system.
+
+Provat i Playwright med programvarugrafik: `tests/pub.py` (går till puben och tillbaka båda vägarna med styrspaken, in, ut, bakvägen, sitta, stängt, öppettider över midnatt, tre hela nätter utan att någon fastnar eller går genom fasaden, äldre sparfil) och alla tolv äldre tester. Bilder granskade från alla tio platser, i 1280×720, 1920×1080, 844×390 och 390×844.
+
+Inte provat: ljudet har ingen lyssnat på, bildfrekvens på riktigt grafikkort, riktig telefon, 1600×900.
+
+Kända begränsningar och avsteg:
+- Gränden har platser att luta sig mot väggen men inga riktiga nischer: husen där är hela block som fälls ner när man går in.
+- Toaletten är en dörr, inget rum.
+- Fredag och lördag stänger puben 03, efter arbetsdagens slut. Den stängningen syns alltså aldrig i spelet.
+- Rosa Pantern går inte in på puben.
+- Gästerna går längs fasta vägar och väjer för varandra, men knuffas ibland lite.
+- Starten tar ungefär en halv sekund längre i testmiljön, och sex figurer till ska byggas (fyra på telefon).

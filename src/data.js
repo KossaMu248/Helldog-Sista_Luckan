@@ -13,6 +13,13 @@ kalle:{n:"Kokt-Kalle",w:.95,skin:"#e6b697",coat:"#c08a2e",kind:"zip",leg:"#38445
 polis:{n:"Polisen",w:1.08,h:4,skin:"#dfae8e",coat:"#1f2d4a",kind:"zip",leg:"#171e2d",hat:"cap",hc:"#151d30",hair:"#4a3626",must:"#4a3626",txt:"POLIS",v:150,b:2,sc:1.03,ac:[["balte","#17171a"]],bx:"cargo",sk:"kanga",skf:"#1f1d1e",vila:[0,"hips"]},
 /* kunden som väntar hela kvällen i kapitel 4 */
 sista:{n:"Kunden",w:.97,skin:"#dca98a",coat:"#5f6b58",kind:"zip",leg:"#353a44",hair:"#6a5a48",hs:"short",v:205,b:2,hk:.06,bx:"jeans",vila:["ficka","ficka"],ac:[["halsduk","#6b6f76","#8f8a7a"]]},
+/* Sista Utvägen: personalen och stammisarna. Micke blir ordningsvakt i en senare session */
+maggan:{n:"Maggan",w:.98,skin:"#e0ab8d",coat:"#3a4a42",kind:"shirt",leg:"#26282e",hair:"#8a3f2a",hs:"bun",gam:1,v:225,b:2,sc:.97,ax:.9,bx:"jeans",sk:"kanga"},
+micke:{n:"Micke",w:1.14,h:6,skin:"#c98f6e",coat:"#1c1f24",kind:"zip",leg:"#1b1d22",hair:"#1f1a17",hs:"crop",must:"#1f1a17",v:120,b:3,sc:1.07,ax:1.02,bx:"cargo",sk:"kanga",skf:"#17181a",ac:[["bricka","#c9b98a"]]},
+uffe:{n:"Uffe",w:1.08,skin:"#d98f78",coat:"#5a4a3a",kind:"zip",leg:"#3a3c42",hair:"#a39a8c",hs:"bald",must:"#a39a8c",v:135,b:5,hk:.1,bx:"jeans",sk:"kanga",hat:"flat",hc:"#3b4238"},
+lena:{n:"Lena",w:.95,skin:"#e3b094",coat:"#6d3a4a",kind:"long",leg:"#2b2d35",hair:"#c9a05a",hs:"bob",gam:1,v:245,b:2,sc:.95,ax:.88,ac:[["halsduk","#3f5a5a","#8fa39a"]]},
+ronny:{n:"Ronny",w:1,skin:"#cf957a",coat:"#2c3f5a",kind:"zip",leg:"#39414f",hair:"#5a4030",hs:"side",must:"#5a4030",v:155,b:3,hk:.08,bx:"jeans",vila:["ficka"]},
+bettan:{n:"Bettan",w:1.05,skin:"#e6b79c",coat:"#4a5a3a",kind:"zip",leg:"#2f3138",hair:"#6b3a2a",hs:"curl",gl:"#5a2a2a",v:260,b:4,sc:.95,ax:.9,ac:[["vaska","#4a3a2a","#2f261c"]]},
 satan:{n:"Satan",w:1.1,h:8,skin:"#b8382c",coat:"#241a20",kind:"suit",leg:"#1c151a",hair:"#1b1216",hs:"slick",horn:1,must:"#1b1216",v:70,sc:1.04,ac:[["kedja","#c9a14a","30"]]},
 };
 /* tonlägen: sark, snall, konf, neka. [replik, ton, svar, 1=kunden vinner] */

@@ -10,7 +10,18 @@ const GA0=-240,GA1=2740;
 /* gränderna (x från, till) leder upp från gatan till bakgatan. BAK är bakgatans djup i Z, HUSF husens framkant */
 const GRAND=[[330,470],[1290,1450],[2310,2450]],BAK=[-800,-556],HUSF=-225;
 /* trottoaren: kantstenen går vid Z -148, stenen är TRO hög och bryts av gränderna. markH är markens höjd, med ett mjukt steg vid kanten */
-const TRO=6.5,markH=(X,Z)=>Z>-142||Z<-236||GRAND.some(g=>X+WX>g[0]&&X+WX<g[1])?0:TRO*Math.min(1,(-142-Z)/9);
+/* ===== SISTA UTVÄGEN: mått för puben, uteserveringen, bakgården och passagen. Allt i världsmått (X, Z) =====
+   NORR är hur långt upp man kan gå. PB är huset: x0-x1, bakvägg z0, fasad z1, dörrens mitt dX, bakdörrens Z bZ, golvets höjd. PUBR är ytorna norr om bakgatan där man får gå */
+const NORR=-1290,PB={x0:370,x1:804,z0:-1290,z1:-965,dX:700,dB:28,bZ:-1236,bX:804,golv:4,rum:158},
+ PUBR=[[370,804,-962,-740],[376,796,-1284,-977],[812,1018,-1284,-840],[868,952,-890,-740],[985,1360,-1135,-1042],[1284,1360,-1135,-740]],
+ DORRAR={fram:[672,728,-1015,-915],bak:[776,836,-1264,-1208]},
+ iRuta=(q,X,Z,r=0)=>X>q[0]+r&&X<q[1]-r&&Z>q[2]+r&&Z<q[3]-r,norrFri=(X,Z,r)=>PUBR.some(q=>iRuta(q,X,Z,r)),
+ iPub=(X,Z)=>X>PB.x0&&X<PB.x1&&Z<PB.z1-3&&Z>PB.z0-9,
+ /* hinder: [X, Z, halva bredden, halva djupet] */
+ PUBH=[[580,-1245,112,47],[410,-1045,34,46],[410,-1145,34,46],[545,-1018,44,17],[560,-1109,44,31],[762,-1085,12,12],[655,-1003,3,27],[781,-996,9,10],[391,-1274,12,10],
+  [506,-808,136,3],[640,-938,3,23],[640,-831,3,24],[425,-932,42,14],[520,-935,42,14],[605,-944,24,13],[430,-842,42,14],[530,-845,44,14],[788,-828,10,10],[662,-818,11,8],
+  [985,-912,32,50],[834,-1090,15,44],[985,-1232,27,32],[832,-945,14,30],[842,-837,29,5],[985,-837,34,5],[1290,-582,7,7]];
+const TRO=6.5,markH=(X,Z)=>iPub(X,Z)?PB.golv:Z<=PB.z1+27&&Z>=PB.z1-3&&Math.abs(X-PB.dX)<34?PB.golv*.5:Z>-142||Z<-236||GRAND.some(g=>X+WX>g[0]&&X+WX<g[1])?0:TRO*Math.min(1,(-142-Z)/9);
 /* bilarna: halva längden och halva bredden. BILZ är polisbilens körfält, TAXI den parkerade bilen */
 const BILM=[150,54],BILZ=92,TAXI={X:-582,Z:-93};
 const PLATSER={pant:{X:-1245,Z:-196},kikare:{X:-1190,Z:396},brunn:{X:1370,Z:235},affisch:{X:1345,Z:-176}};/* de nya platserna, X och Z i världsmått */

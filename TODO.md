@@ -27,6 +27,12 @@
 - Provspela andrum (`EKO.andrum`) och hur svår första striden är (`STRID.lar`).
 - Senare versioner: slå ihop gatans fasta delar för bättre flyt, fler vanliga kunder (nu tolv).
 
+## Efter session 7 (Sista Utvägen, klar)
+- Lyssna på pubens ljud på riktiga högtalare: `styrka()` i `pub.js`.
+- Provspela hur ofta kunder kommer från puben (`PUBT.tillVagn`) och hur fullt det är (`PUBT.gaster`, `PUBT.kom`).
+- Session 8: berusning och socialt liv. Börja med `fyll` och `grupp` i `folk`, se `GAME_SYSTEMS.md`.
+- Välj stil för kunderna: proven ligger i grenarna `stilprov` och `formprov`, inte i spelet.
+
 ## Äldre idéer (inte byggda om inget annat står)
 1. **Kropparna:** ombyggda. Se "Status" i `DEVELOPMENT_STATUS.md`.
 2. **Roffe:** klar. Porträtt av ägaren: kort, rund, skallig, grått getskägg, svart Helldog-tröja, kroppsspråk efter humör.

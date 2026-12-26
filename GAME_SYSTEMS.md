@@ -229,3 +229,34 @@ Han löser en konflikt en enda gång: `vasten()`, händelsen `borje1` i kapitel 
 ## Kasten (ändrat i session 5)
 
 Inget sikte visas. Varje kast går mot där Roffe är när saken lämnar handen. `STRID.omgang` är antal kast i rad, `fart` och `minst` hur snabbt de flyger. Från en hoppad ställning kan man kasta sig åt andra hållet eller ner direkt.
+
+## Sista Utvägen (`src/pub.js`, `src/pubgfx.js`, mått i `src/draw.js`)
+
+**Kartan.** Allt ligger i samma värld, utan laddning. X och Z är världsmått, vagnen står vid X 0.
+
+| Område | Var | Kommentar |
+|---|---|---|
+| A Vagnen | X 0, Z −60 | oförändrad |
+| B Gränden | X 110 till 270, Z −225 till −556 | skylt mot puben syns från vagnen |
+| C Puben | X 370 till 804, Z −965 till −1290 | dörr vid X 700, bakdörr vid Z −1236 |
+| D Uteserveringen | X 376 till 640, Z −808 till −956 | öppning mot dörren |
+| E Bakgården | X 812 till 1018, Z −840 till −1284 | passage österut till taxiplatsen |
+| F Taxiplatsen | X 1290 till 1560, Z −565 till −700 | taxi kör in från höger |
+
+Vägar mellan puben och vagnen: gränden vid vagnen, gränden vid X 1200, gränden vid X −780, och från bakdörren genom gården och passagen till taxiplatsen.
+
+**Gå och krocka.** `friS()` i `nemesis.js` frågar `norrFri()` norr om bakgatan. `PUBR` är ytorna man får gå på, `PUBH` hindren. Dörrarna räknas bara som öppna i `fri()` medan de är öppna (`PUB.genom()`), aldrig i vägvalets rutnät. Därför går varken polis, hund eller Rosa Pantern in i huset.
+
+**In och ut.** E vid dörren startar `P.dorr`: dörren öppnas och Roffe går några steg själv. När han är inne fälls fasaden och insidan ritas (`PUB.inU()`). Han kan alltid gå ut, även efter stängning. Han släpps inte in medan det kokar, som hund, med polis efter sig eller med stöldgods i famnen (`hejda()`). Polisen väntar med att komma tills han är ute. Kök, kö, klocka och sändning går vidare som när han är ute på gatan.
+
+**Öppettider.** `PUBT.vardag` 18–01, `PUBT.helg` (fredag och lördag) 18–03, i minuter från midnatt på samma klocka som `G.time`. `lageVid(n, t)` ger läget: CLOSED, OPENING, OPEN, LAST_CALL, CLOSING, CLEARING_OUT, CLOSED_FOR_NIGHT. Arbetsdagen slutar 02, så stängningen syns bara söndag till torsdag.
+
+**Gästerna.** `folk` är en fast lista per kväll: fyra stammisar (Uffe, Lena, Ronny, Bettan) och fyra av de vanliga kunderna. På telefon två och tre. Samma figur kommer, sitter, går ut och går hem. När nästa kund ska komma till vagnen väljer `PUB.kund()` ibland någon som sitter på puben, och `cust()` låter just den figuren gå dit. Hur ofta styrs av `PUBT.tillVagn`.
+
+**Platser** (`PUB.PLATS`, `PUB.ORT`): PUB_ENTRANCE, PUB_QUEUE, PUB_BAR, PUB_TABLE, PUB_EXIT, OUTDOOR_SEATING, SMOKING_AREA, ALLEY, WALL_LEAN_POINT, BENCH, WASTE_BIN, DRAIN, TAXI_STOP, COURTYARD, CART_ENTRANCE, PEDESTRIAN_EXIT.
+
+**Händelser** (`BUSS`): PUB_OPENED, PUB_LAST_CALL, PUB_CLOSING, PUB_CLOSED, NPC_ENTERED_PUB, NPC_EXITED_PUB, NPC_ENTERED_ALLEY, NPC_REACHED_CART, NPC_REACHED_TAXI_AREA (`id, a`), PLAYER_ENTERED_PUB, PLAYER_EXITED_PUB (`tid`), PUB_TALK (`id`).
+
+**Ljudet.** En egen slinga med två låtar, sorl, glas och skratt går genom ett filter. Styrka och klang följer avståndet till dörren, om den är öppen och om man är inne (`styrka()`). Spelets egen basgång tystnar medan pubens musik hörs tydligt.
+
+**Till session 8 (berusning).** Varje person i `folk` har `fyll` (0–1, alltid 0 nu) och `grupp`. Höj `fyll` när personen dricker i `steg()` och läs den i gång, prat och val i `vidare()`. Lutning finns redan som `a.lean`, `a.rock` och `NEM.ramla()`. Micke är `SP.micke` med fast plats vid dörren. Illamående kan använda WASTE_BIN, DRAIN och WALL_LEAN_POINT.

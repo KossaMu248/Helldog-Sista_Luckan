@@ -4,7 +4,7 @@ Svenskt mörkt komiskt webbläsarspel om korvgubben Roffe, som blir en helvetesh
 
 ## Kommandon
 - Bygg: `python3 build.py` (skriver `dist/index.html`). Ändra i `src/`, aldrig i `dist/`.
-- Testa: `pip install playwright && playwright install chromium`, sedan `python3 tests/nights.py`, `python3 tests/workday.py`, `python3 tests/customers.py`, `python3 tests/strid.py`, `python3 tests/nemesis.py`, `python3 tests/live.py`, `python3 tests/borje.py`, `python3 tests/hell.py`, `python3 tests/vagn.py`, `python3 tests/hund.py`, `python3 tests/sas.py` och `python3 tests/transform.py`.
+- Testa: `pip install playwright && playwright install chromium`, sedan `python3 tests/nights.py`, `python3 tests/workday.py`, `python3 tests/customers.py`, `python3 tests/strid.py`, `python3 tests/nemesis.py`, `python3 tests/live.py`, `python3 tests/borje.py`, `python3 tests/hell.py`, `python3 tests/vagn.py`, `python3 tests/hund.py`, `python3 tests/sas.py`, `python3 tests/pub.py` och `python3 tests/transform.py`.
 - Spela: öppna `dist/index.html` i webbläsaren. Kräver nät (three.js r128 och typsnitt) och WebGL.
 
 ## Källkod
@@ -22,6 +22,8 @@ Filerna slås ihop i en gemensam scope, i den här ordningen:
 - `polis.js`: följderna. `vittnen()` (kön flyr, någon ringer), `kolna()` och `sopa()` (kolhög, `G.kol`), `polis()`, `forhor()` (frågor och balansnål, `G.fh`), `jakt()` med gömställena `GOM`, `leta()`, `gripen()`. `lagTick()` körs varje bildruta, `nara()` avgör vad E gör
 - `pantern.js`: `smäll(c)` är Roffes slag över disken, `G.smack` läget och `smackTick()` rörelsen
 - `nemesis.js`: Rosa Pantern som återkommande fiende. Allt ligger i `NEM`. Han är aldrig kund och aldrig i `G.queue`. Beteenden (`forbi`, `titta`, `kom`, `prata`, `sabotage`, `stold`, `borjes`, `vagnsab`, `anfall`, `falsk`) är generatorer som väljs av `regi()` och drivs av `NEM.tick()`. `fly_()` är flykten, `ta()`/`kamp()`/`slutKl()` dragkampen
+- `pub.js`: Sista Utvägen, allt i `PUB`: öppettider (`PUBT`, `lageVid()`), gäster med fast identitet (`folk`), personal, dörrar, sittplatser (`PLATS`), platser för kommande system (`ORT`), taxin och ljudet. Beskrivs i `GAME_SYSTEMS.md`
+- `pubgfx.js`: hur puben, uteserveringen, bakgården, gränden och taxiplatsen ser ut (`PUBSC()`, anropas från `init3()`). Fasta delar slås ihop med `smalt()`
 - `lucka.js`: kaststriden, "Försvara luckan". `G.strid`, inställningar i `STRID` och `KAST`, det som blir kvar i `S.dag.smuts`. Beskrivs i `GAME_SYSTEMS.md`
 - `live.js`: livestreamen, allt i `LIVE`, inställningar i `SAND`. Köpt streamingmobil (`SAK.strom`), publik, chatt, donationer, nivåer (`NIVA`), kunder som känner igen Roffe. `viral()` och `chat()` bor här. Beskrivs i `GAME_SYSTEMS.md`
 - `borje.js`: Börjes scen i kapitel 3 (`vasten()`), hans vanliga besök, sista kunden (`sistaKund()`) och slutet (`spelaSlut()`, `finalFilm()`). Flaggor i `S.flagg`. Beskrivs i `GAME_SYSTEMS.md`
@@ -69,6 +71,9 @@ Filerna slås ihop i en gemensam scope, i den här ordningen:
 - Gripandet slutar i polisbilens kupé: `gripenFilm()` i `film.js`. Frågorna ligger i `BILQ`, och `S.fr` minns vilka som ställts. Kupén är `kup.fram` och `kup.bak` i `gfx.js`, bilden utanför rutorna ritas av `vagRita()`.
 - Krockar: `undvik()` (figurer väjer för varandra och polisbilen) och `tatt()` (får Roffe stå här) i `main.js`. Mått: `KROPP`.
 - Koden körs i filordning vid start: konstanter från senare filer (till exempel `KZ` i `gfx.js`) finns bara inuti funktioner, inte i listor högst upp i `main.js`.
+- Puben: måtten ligger i `draw.js` (`PB` huset, `PUBR` gångbara ytor norr om bakgatan, `PUBH` hinder, `DORRAR`). Flyttas en möbel ska den ändras både i `pubgfx.js` och `PUBH`, och platsen i `PLATS`. Insidan är samma värld, ingen egen scen: `PUB.inne(a)` säger om någon är där, `PUB.inU()` går 0-1 när fasaden fälls.
+- Pubens gäster styrs av `PUB.tick()` längs fasta vägar, inte av `run()`. De har `a.pub` och `a.amb`. Vill något annat ta över en figur räcker det att sätta `a.gone` eller `G.slakt.c`, då släpper puben den.
+- Nya lampor behövs inte vid puben: `ljus()` lånar vagnens fyra när Roffe är där, och `lampor` är listan för gatlyktorna i gränden och bakgatan. Lägg aldrig till fler ljuskällor, alla material räknar på dem.
 - Trottoaren är `TRO` hög: `markH(X,Z)` i `draw.js` ger markens höjd. Allt som ställs på gatan ska stå på den, och ha ett skäl att stå där: mot fasad, kantsten eller kaj, aldrig ensamt i körbanan.
 - Hunden håller på i `HUNDT` sekunder om han inte har tagit någon: `vild()` ute, `lurar()` i vagnen. Tar han någon slutar det direkt.
 - Hinder på gatan: `HINDER` och `NEM.fri(X,Z)`. Nya fasta saker på gatan ska in där. `NEM.vag(a,b)` ger nästa punkt runt hindren.

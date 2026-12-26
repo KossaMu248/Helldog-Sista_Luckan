@@ -2,7 +2,7 @@
 """Slår ihop src/ till en enda fil: dist/index.html"""
 from pathlib import Path
 R=Path(__file__).resolve().parent
-ORDER=["head.html","data.js","draw.js","sculpt.js","figur.js","dag.js","kunder.js","vagn.js","main.js","slakt.js","polis.js","pantern.js","nemesis.js","lucka.js","live.js","borje.js","gfx.js","ui.js","film.js","testmeny.js","boot.js"]
+ORDER=["head.html","data.js","draw.js","sculpt.js","figur.js","dag.js","kunder.js","vagn.js","main.js","slakt.js","polis.js","pantern.js","nemesis.js","pub.js","lucka.js","live.js","borje.js","pubgfx.js","gfx.js","ui.js","film.js","testmeny.js","boot.js"]
 (R/"dist").mkdir(exist_ok=True)
 out="".join((R/"src"/f).read_text(encoding="utf-8") for f in ORDER)+"\n</script></body></html>\n"
 (R/"dist/index.html").write_text(out,encoding="utf-8")
