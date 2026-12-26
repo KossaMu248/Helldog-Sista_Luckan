@@ -57,6 +57,8 @@ Filerna slås ihop i en gemensam scope, i den här ordningen:
 - Ljud på iPhone: `ljudVag()` i `main.js` gör att spelet hörs även med ljudlös-reglaget på, och varje tryck väcker ljudet om det stannat. I bakgrunden pausas det.
 - Bygg aldrig en figur mitt i spelet: en tar runt en sekund på telefon. `portrait()` ger null och `draw()` hoppar över den som inte är byggd (`R3.har(sp)`), och `valjKund()` väljer bara färdiga. På pekskärm (avgörs i `boot()`) är nätet glesare (`window.GROV`), kunderna byggs först, trådarna är högst tre och fotgängarna fyra (`ambient()`). En tråd som tystnar i 20 s startas om.
 - Tom ketchupflaska: `G.sw` är tangenten 4 som hålls inne, `G.swA` ett tryck på knappen (byter klart själv). Händelser som väntar på spelaren måste ha en tidsgräns och ett tips i `toast()`: målrutan är gömd på telefon.
+- `sculpt()` räknar bara på de former som ligger nära varje block (`nara_()`, listan `L` till `D()` och `col()`). Använd `hyp()`, aldrig `Math.hypot`, i kod som körs per punkt.
+- Förloppsmätaren vid starten är `#ladd`, styrs av `ladd(n)` i `boot.js`. Dialogporträtten är `PS` pixlar breda och kameran följer huvudet (`portrait()` i `gfx.js`).
 - Handleden styrs per pose av `HV` och `handled()` i `gfx.js`: handflatans och fingrarnas riktning. Knytnäve `kn`, pekande hand `pe`, långfinger `fi`.
 - Släck aldrig en lampa med `visible` under spelet, använd `intensity=0`. Annars kompileras alla shaders om och bilden fryser. Nya effekter och material ska med i `varma()`.
 - Skuggor och spegling ritas varannan bild, turvis (`tur`, `allt` i `draw()` i `gfx.js`). `nyR=true` tvingar fram båda nästa bild, till exempel efter kameraklipp.

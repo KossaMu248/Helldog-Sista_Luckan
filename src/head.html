@@ -73,6 +73,8 @@ h1{font:400 clamp(50px,9.4vw,150px)/.86 "Bowlby One",Impact,sans-serif;margin:0 
 #lkB{position:absolute;left:0;right:0;top:11%;text-align:center;text-transform:uppercase;font:400 clamp(22px,3.7vw,54px)/1 "Bowlby One",Impact,sans-serif;color:#e9c25a;text-shadow:0 .06em 0 #672a25,0 .12em .15em #000;pointer-events:none;animation:lkB .18s ease-out}@keyframes lkB{from{transform:scale(1.5);opacity:0}}
 .strid #talk,.strid #keys,.strid #act,.strid #tbt{display:none!important}.strid #stang{top:auto;bottom:6.2em;transform:translateX(-50%);width:min(19em,60vw);padding:.5em .7em .6em;font-size:.88em}.strid #stT{margin:.2em 0 .45em;line-height:1.2}
 @media(prefers-reduced-motion:reduce){#lkB{animation:none}}
+/* hur många figurer som är byggda, syns bara vid starten */
+#ladd{position:fixed;z-index:13;right:16px;top:calc(12px + env(safe-area-inset-top,0px));width:15em;font:600 13px/1.3 "Barlow Condensed","Arial Narrow",sans-serif;color:#cfc6ad;text-shadow:0 1px 3px #000;pointer-events:none;transition:opacity .6s}#ladd.klar{opacity:0}#ladd span{display:block;height:3px;margin-top:4px;background:#ffffff26}#laddb{display:block;height:100%;width:0;background:#d5a33f;transition:width .3s}
 </style></head><body class="im">
 <div id="stage"><canvas id="c"></canvas>
 <div id="inT" aria-live="polite"></div>
@@ -93,6 +95,7 @@ h1{font:400 clamp(50px,9.4vw,150px)/.86 "Bowlby One",Impact,sans-serif;margin:0 
 <div class="pan" id="stang" role="alertdialog" aria-labelledby="stH" hidden><b class="hd" id="stH">Avsluta arbetsdagen?</b><p id="stT"></p><div class="hd" id="stK"><i id="stF"></i><span><kbd>F</kbd> Håll inne för att stänga</span></div></div><div class="pan" id="lk" hidden><div id="lkO" aria-live="polite"></div><div id="lkM" class="hd"><span>Temp</span><span id="lkR"><i id="lkT"></i></span><b id="lkG"></b></div><div id="lkK" class="hd"></div></div><div id="lkB" role="status" hidden>Kunden har tappat det</div><button id="act" hidden></button><div class="pan hd" id="keys"></div>
 <div id="spak" aria-hidden="true"><i id="spB"><b id="spK"></b></i></div>
 <div id="tbt"><button id="bTel">Telefon</button><button id="bPaus">Paus</button><button id="bF1">Fingret</button><button id="bF2">Båda</button></div></div></div>
+<div id="ladd" hidden><b id="laddt"></b><span><i id="laddb"></i></span></div>
 <div id="menu" class="full"><h1>Sista<br>luckan</h1><p>Sveriges sista serviceinriktade man. Ingen kund har någonsin haft rätt.</p><div id="mb"><button class="stor" disabled>Tänder grillen…</button></div></div>
 <div id="sheet" class="full bak" hidden><div class="ark" id="ark"></div></div>
 <div id="toast" class="pan" role="status" hidden></div>
