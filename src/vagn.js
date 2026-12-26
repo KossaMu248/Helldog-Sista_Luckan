@@ -18,9 +18,17 @@ const varmPos=(L,i)=>{const l=i/L.kol|0;return[L.klart[0]-(L.kol-1)*5.5+(i%L.kol
 /* flyttar allt som beror på vagnens mått: platserna, disken, stöldsakerna och hindren på gatan */
 function satVagn(){LA=VAGN[vagnT()];WMAX=LA.varm;["klart","brod","sas","grill"].forEach((k,i)=>{for(let j=0;j<3;j++)ST[k][j]=LA.st[i][j]});
  const X=(k,x)=>DISK[k][0]=x,Q=LA.sak;X("stor",LA.brod[0]-8);X("ketchup",LA.sas);X("korv",LA.klart[0]);X("burgare",LA.klart[0]+(LA.kol>2?14:5));X("brod",LA.brod[0]);X("servett",Q.servett);X("grill",LA.GX);
- const N=NEM.SAK,s={ketchup:LA.sas,senap:LA.sas+4,tang:Q.tang-4,spade:Q.spade,kaffe:Q.kaffe+4,burgare:LA.klart[0]-2,korv:Q.korv,mobil:Q.mobil,strom:Q.strom[0],kassa:Q.kassa,meny:LA.skylt+10,skylt:LA.x0+59};for(const k in s)N[k].X=s[k];NEM.vagnMatt((LA.x0+LA.x1)/2,(LA.x1-LA.x0)/2+8,LA.skylt)}
+ const N=NEM.SAK,s={ketchup:LA.sas,senap:LA.sas+4,tang:Q.tang-4,spade:Q.spade,kaffe:Q.kaffe+4,burgare:LA.klart[0]-2,korv:Q.korv,mobil:Q.mobil,strom:Q.strom[0],kassa:Q.kassa,meny:LA.skylt+10,skylt:LA.x0+59};for(const k in s)N[k].X=s[k];NEM.vagnMatt((LA.x0+LA.x1)/2,(LA.x1-LA.x0)/2+8,LA.skylt,S.up.skylt?koX(LA):null,S.up.grill?LA.x1+15:null)}
 /* inom vagnens bredd, med marginal */
 const iVagn=(x,m=0)=>x>LA.x0-m&&x<LA.x1+m,paGrill=(x,z)=>Math.abs(x-LA.GX)<LA.GW/2&&z<-9,paMat=(x,z)=>x>LA.klart[0]-LA.klart[1]/2&&x<LA.klart[0]+LA.klart[1]/2+4&&z<-9;
+/* --- såserna: S.sas[k] är [portioner kvar i flaskan, flaskor i reserv]. De fylls aldrig på av sig själva, nya köps hos Grossen --- */
+const SAS={ketchup:{n:"Ketchup",b:"Ketchupen",p:15,r:1},senap:{n:"Senap",b:"Senapen",p:15,r:1},stark:{n:"Stark sås",b:"Den starka såsen",p:20,r:0}},FLASKA=8,
+ sasNy=()=>{const o={};for(const k in SAS)o[k]=[FLASKA,SAS[k].r];return o},sasMax=k=>k==="ketchup"&&S.up.flaska?FLASKA*2:FLASKA,sasKvar=k=>S.sas[k][0]+S.sas[k][1]*sasMax(k),sasSlut=k=>sasKvar(k)<1,
+ sasTxt=k=>k!=="stark"&&!NEM.finns(k)?"Stulen":S.sas[k][0]||(S.sas[k][1]?"Byt":"Slut"),sasSkal=k=>`${SAS[k].b} är slut. Köp ny hos Grossen.`,
+ sasByt=k=>{const s=S.sas[k];if(s[1]<1)return false;s[1]--;s[0]=sasMax(k);return true},
+ sasLag=()=>Object.keys(SAS).filter(k=>sasKvar(k)<5);
+/* köskyltens plats: längre ut på vagnar med gavel, annars skyms den */const koX=L=>L.x0-(L===VAGN[4]?62:26);
+const sasHtml=()=>`<h3>Såserna</h3><p>${Object.keys(SAS).map(k=>`${SAS[k].n}: ${sasKvar(k)||"slut"}${sasKvar(k)?" portioner":""}`).join(". ")}. ${sasLag().length?"<b>Köp mer hos Grossen innan du öppnar.</b>":"Nya flaskor finns hos Grossen."}</p>`;
 /* --- köpa och sälja --- */
 const vagnPris=k=>VAGN[k].pris-VAGN[vagnT()].varde;
 function kopVagn(k){const g=vagnT(),V=VAGN[k];if(k===g||!V||S.cash+VAGN[g].varde<V.pris)return false;bokfor("utrustning",VAGN[g].varde);bokfor("utrustning",-V.pris);S.vagn=k;S.nyvagn=1;BUSS.ut("WAGON_CHANGED",{fran:g,till:k,kr:V.pris-VAGN[g].varde});return true}

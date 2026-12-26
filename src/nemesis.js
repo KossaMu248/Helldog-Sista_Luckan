@@ -14,7 +14,7 @@ const minne=()=>S.nem||(S.nem={mot:0,stal:{},undan:0,miss:0,brak:0,slag:0,ater:0
 /* självförtroende 0-1: växer när han kommer undan eller ignoreras, krymper när han tas */
 const mod=()=>{const m=minne();return cl(.45+.09*m.undan+.05*m.strunt+.03*m.miss-.08*m.ater-.05*m.slag,.12,.92)};
 /* --- hinder och vägval --- */
-const HINDER=[[0,-60,133,72],[158,-56,8,8],[-330,-114,60,33],[792,-114,60,33],[-790,362,28,28],[TAXI.X,TAXI.Z,BILM[0],BILM[1]],[-158,-172,12,12],[985,-172,12,12],[663,-205,52,18],[885,-170,42,6],[-420,-768,60,33],[640,-775,50,26],[-60,-782,40,16],[980,-592,34,18],[-1402,-66,28,28],[1498,-114,60,33],[PLATSER.pant.X,-214,22,14],[PLATSER.brunn.X,PLATSER.brunn.Z,40,40],[PLATSER.affisch.X,PLATSER.affisch.Z,17,17],[TUNNA.X,TUNNA.Z,16,16],...LAMPS.map(x=>[x-WX,-160,7,7])],GR=GRAND,GRX=GR.map(g=>(g[0]+g[1])/2-WX),X0=GA0-WX,X1=GA1-WX,ZB=-216,ZG=BAK[0],ZN=405;
+const HINDER=[[0,-60,133,72],[158,-56,8,8],[0,-60,1,1],[0,-60,1,1],[-330,-114,60,33],[792,-114,60,33],[-790,362,28,28],[TAXI.X,TAXI.Z,BILM[0],BILM[1]],[-158,-172,12,12],[985,-172,12,12],[663,-205,52,18],[885,-170,42,6],[-420,-768,60,33],[640,-775,50,26],[-60,-782,40,16],[980,-592,34,18],[-1402,-66,28,28],[1498,-114,60,33],[PLATSER.pant.X,-214,22,14],[PLATSER.brunn.X,PLATSER.brunn.Z,40,40],[PLATSER.affisch.X,PLATSER.affisch.Z,17,17],[TUNNA.X,TUNNA.Z,16,16],...LAMPS.map(x=>[x-WX,-160,7,7])],GR=GRAND,GRX=GR.map(g=>(g[0]+g[1])/2-WX),X0=GA0-WX,X1=GA1-WX,ZB=-216,ZG=BAK[0],ZN=405;
 /* polisbilen flyttar sig, så den räknas för sig och inte i rutnätet */
 const bilI=(X,Z,r)=>{const B=G.bil;return!!B&&Math.abs(X-B.X)<BILM[0]+r&&Math.abs(Z-B.Z)<BILM[1]+r},fri=(X,Z,r=15)=>friS(X,Z,r)&&!bilI(X,Z,r);
 function friS(X,Z,r=15){if(X<X0||X>X1||Z>ZN||Z<ZG)return false;if(Z<ZB&&Z>BAK[1]-r&&!GR.some(g=>X>g[0]-WX+r&&X<g[1]-WX-r))return false;for(const h of HINDER)if(Math.abs(X-h[0])<h[2]+r&&Math.abs(Z-h[1])<h[3]+r)return false;return true}
@@ -56,7 +56,7 @@ const mal=s=>{if(G.nmis===undefined||G.nmis===null)G.nmis=G.mis;G.mis=s},malbort
 /* det han är ute efter i en strid: något som står nära X */
 const valjN=X=>{const L=Object.keys(SAK).filter(k=>k!=="borje"&&k!=="korv"&&SAK[k].niv<=S.kap&&finns(k)&&!upptagen(k)&&Math.abs(SAK[k].X-X)<150&&(k!=="burgare"||G.warm.some(b=>b.k==="burgare"))&&(k!=="kassa"||S.cash>120));return L.length?pick(L):null};
 function stjal(n,k){const s=sk(k),m=minne();if(!finns(k)&&k!=="borje"||n.sak)return false;s.st="STOLEN";s.ut=0;s.gomt=0;
- if(k==="ketchup"){s.ket=G.ket;G.ket=0;G.sw=false;G.swap=0}
+ if(k==="ketchup"){G.sw=false;G.swap=0}
  if(k==="kassa"){s.kr=Math.min(S.cash,600,Math.max(40,Math.round((S.cash-G.start)*.5)));s.kr=-bokfor("stold",-s.kr)}
  if(k==="korv"){s.n=Math.min(5,S.stock.korv);S.stock.korv-=s.n}
  if(k==="burgare"){const i=G.warm.findIndex(b=>b.k==="burgare");s.b=i<0?null:G.warm.splice(i,1)[0]}
@@ -72,13 +72,13 @@ function plocka(k){const s=sk(k);if(s.st!=="DROPPED")return;s.st="RECOVERED";P.b
  const L=HEM[k]||HEM[0];run((function*(){yield .5;roffe(HEM[k]?L[0]:ny("hem",L));if(HEM[k]){yield 3.4;roffe(L[1])}})());
  const n=G.nem;if(n&&!n.sak&&!n.klar)satt(n,retratt(n,1))}
 /* allt han bär läggs på plats när han kliver in i vagnen */
-function lamna(){if(!P.bar.length)return;for(const k of P.bar){const s=sk(k);BUSS.ut("OBJECT_RETURNED",{sak:k,live:k==="strom"&&LIVE.pa()});s.st="RETURNED";if(k==="ketchup"){G.ket=Math.max(1,s.ket||0)}if(k==="korv")S.stock.korv+=s.n||0;if(k==="burgare"&&s.b){if(G.warm.length<WMAX)G.warm.push(s.b);else S.stock.burgare++;s.b=null}s.n=0}
+function lamna(){if(!P.bar.length)return;for(const k of P.bar){const s=sk(k);BUSS.ut("OBJECT_RETURNED",{sak:k,live:k==="strom"&&LIVE.pa()});s.st="RETURNED";if(k==="korv")S.stock.korv+=s.n||0;if(k==="burgare"&&s.b){if(G.warm.length<WMAX)G.warm.push(s.b);else S.stock.burgare++;s.b=null}s.n=0}
  const n=P.bar.map(k=>SAK[k].n).join(" och ");P.bar=[];P.item=null;if(n!==SAK.borje.n)toast(n[0].toUpperCase()+n.slice(1)+" är tillbaka på sin plats.");malbort();
  const c=G.queue[0];if(c&&at(c)&&!G.ask)run((function*(){yield .8;if(!c.gone){say(c,"Ursäkta, är det fortfarande öppet?");P.look=-1;yield 1.8;P.look=0;roffe(ny("opp",["…Ja.","Ser det stängt ut?","Vi har aldrig varit mer öppna."]))}})());renderCook()}
 function ersatt(k){delmal("ater");const s=sk(k);s.id++;s.st="REPLACED";s.kr=s.n=0;s.b=null;s.gomt=0;if(!uteSaker().length&&!(G.nem&&G.nem.sak))malbort()}
 const kanByta=()=>finns("ketchup")||sk("ketchup").st==="DROPPED",uteSaker=()=>Object.keys(SAK).filter(k=>sk(k).st==="DROPPED");
 /* sås som är borta stryks från lappen, mot avdrag */
-function justera(O){for(const k of["ketchup","senap"])if(!finns(k)&&O.s.includes(k)&&!G.tray?.s.includes(k)){O.s=O.s.filter(q=>q!==k);O.rab=(O.rab||0)+10;if(O.c&&!O.c.gone)say(O.c,k==="ketchup"?"Ingen ketchup? Då betalar jag mindre.":"Senapen är borta? Då vill jag ha avdrag.");pat(-3)}}
+function justera(O){for(const k in SN)if((k!=="stark"&&!finns(k)||sasSlut(k))&&O.s.includes(k)&&!G.tray?.s.includes(k)){O.s=O.s.filter(q=>q!==k);O.rab=(O.rab||0)+10;if(O.c&&!O.c.gone)say(O.c,k==="ketchup"?"Ingen ketchup? Då betalar jag mindre.":k==="stark"?"Ingen stark sås? Då är det ju bara mat. Jag vill ha avdrag.":"Senapen är borta? Då vill jag ha avdrag.");pat(-3)}}
 function*tanten(){yield rnd(9,15);if(finns("ketchup")||G.actors.some(a=>a.id==="ketch")||G.hold||G.closing||G.lag)return;const k=act("ketch",WX+640,452,{sd:80});yield*go(k,WX+225,452);k.dir=-1;yield say(k,ny("tant",["Jag hör att ketchupen har sprungit iväg.","En vagn utan ketchup. Då är det bara en bil.","Min syster har alltid en i handväskan."]));yield say(k,"Jag väntar inte. Men jag berättar för alla.");S.rep--;yield*bye(k,1)}
 /* ===== HANS BETEENDE ===== */
 function satt(n,g){if(G.ask&&G.ask.who===PN){G.ask=null;drawAsk()}n.g=g;n.w=0;n.las=0;n.a.mood="lugn";if(!n.sak&&!(n.ner>0)){n.a.arm="down";n.a.arm2="down"}}
@@ -242,6 +242,6 @@ const verktyg=k=>finns(k==="korv"?"tang":"spade");
 const ga2=(X,Z,nx,nz)=>{if(!fri(X,Z))return[nx,Math.max(nz,Z)>26?nz:Z+2];const st_=(a,b)=>!fri(a,b)||b<-200&&b<Z&&b>-250&&!GR.some(g=>a>g[0]-WX+15&&a<g[1]-WX-15)||P.vf<170&&G.los.some(l=>{const d=Math.hypot(l.X-a,l.Z-b);return d<17&&d<Math.hypot(l.X-X,l.Z-Z)});if(st_(nx,Z))nx=X;if(st_(nx,nz))nz=Z;return[nx,nz]};
 /* nästa punkt på vägen för andra som jagar, till exempel polisen */
 const vag=(a,b)=>{const p={X:a.x-WX,Z:(a.y-412)*2.2},m={X:b.x-WX,Z:(b.y-412)*2.2},w=hitta(p,m),v=w.find(q=>pick2(q,p)>14)||m;return{x:v.X+WX,y:y0(v.Z)}};
-return{vagnMatt(x,b,s){HINDER[0][0]=x;HINDER[0][2]=b;HINDER[1][0]=s;RUT=null},SAK,LOS,ga2,vag,sk,finns,status,minne,mod,fri,hitta,tick:tick_,reset:reset_,natt,nara:nara_,tangent,mus,fart,kropp,pil,kop,ersatt,kanByta,justera,verktyg,kalla,ta,ryck,knuffa,plocka,slapp,stjal,slutKl,pulsNu,uteSaker,valt,ramla,PN,ZB,akt:()=>!!(G.nem&&(G.nem.sak||G.kl||/ESCAP|CONFR|GRAPP|STEAL|THROW/.test(G.nem.st))),valj:valjN,skydd,kanAnf,regi,
+return{/* sk är köskylten och gas gasolflaskan, om de är köpta */vagnMatt(x,b,s,sk,gas){HINDER[0][0]=x;HINDER[0][2]=b;HINDER[1][0]=s;HINDER[2]=sk==null?[x,-60,1,1]:[sk,-26,7,7];HINDER[3]=gas==null?[x,-60,1,1]:[gas,-22,10,10];RUT=null},SAK,LOS,ga2,vag,sk,finns,status,minne,mod,fri,hitta,tick:tick_,reset:reset_,natt,nara:nara_,tangent,mus,fart,kropp,pil,kop,ersatt,kanByta,justera,verktyg,kalla,ta,ryck,knuffa,plocka,slapp,stjal,slutKl,pulsNu,uteSaker,valt,ramla,PN,ZB,akt:()=>!!(G.nem&&(G.nem.sak||G.kl||/ESCAP|CONFR|GRAPP|STEAL|THROW/.test(G.nem.st))),valj:valjN,skydd,kanAnf,regi,
  /* läget som andra system ser: COOLDOWN när han inte är här, DROPPING_OBJECT just när han tappat något */
  lage:()=>!G.nem?"COOLDOWN":uteSaker().some(k=>T-sk(k).t<1&&!sk(k).gomt)?"DROPPING_OBJECT":G.nem.st}})();

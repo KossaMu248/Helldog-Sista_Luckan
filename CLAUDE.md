@@ -4,7 +4,7 @@ Svenskt mörkt komiskt webbläsarspel om korvgubben Roffe, som blir en helvetesh
 
 ## Kommandon
 - Bygg: `python3 build.py` (skriver `dist/index.html`). Ändra i `src/`, aldrig i `dist/`.
-- Testa: `pip install playwright && playwright install chromium`, sedan `python3 tests/nights.py`, `python3 tests/workday.py`, `python3 tests/customers.py`, `python3 tests/strid.py`, `python3 tests/nemesis.py`, `python3 tests/live.py`, `python3 tests/borje.py`, `python3 tests/hell.py`, `python3 tests/vagn.py`, `python3 tests/hund.py` och `python3 tests/transform.py`.
+- Testa: `pip install playwright && playwright install chromium`, sedan `python3 tests/nights.py`, `python3 tests/workday.py`, `python3 tests/customers.py`, `python3 tests/strid.py`, `python3 tests/nemesis.py`, `python3 tests/live.py`, `python3 tests/borje.py`, `python3 tests/hell.py`, `python3 tests/vagn.py`, `python3 tests/hund.py`, `python3 tests/sas.py` och `python3 tests/transform.py`.
 - Spela: öppna `dist/index.html` i webbläsaren. Kräver nät (three.js r128 och typsnitt) och WebGL.
 
 ## Källkod
@@ -34,6 +34,8 @@ Filerna slås ihop i en gemensam scope, i den här ordningen:
 ## Bra att veta
 - `index.html` i roten skickar bara vidare till `dist/index.html` (för GitHub Pages). Ändra inget där.
 - Vagnen: skriv aldrig fasta x-mått för vagnen. Använd `LA` (kanter `x0`/`x1`, Roffes gräns `r0`/`r1`, grillen `GX`/`GW`), `ST`, `DISK`, `iVagn()`, `paGrill()` och `paMat()`. `VAGN[3]` är originalvagnen: ändra inte dess utseende. Alla vagnar ska ha Helldog-stil. Testerna kan köras på en annan vagn med `window.VAGN0`.
+- Såserna tar slut: `S.sas[k]` är `[portioner i flaskan, flaskor i reserv]`, `SAS` och `FLASKA` i `vagn.js`. De fylls aldrig på vid dagsavslutet, bara hos Grossen. `G.ket` är ett annat namn på `S.sas.ketchup[0]`. Är såsen slut tar `NEM.justera()` bort den från beställningen mot avdrag, så att ingen fastnar.
+- Köpta tillbehör (`UPS`, `S.up`) ska alltid synas på vagnen: `upG` i `gfx.js`, plats per vagn i `upFlytta()`, synlighet i `upRita()`. Det som står på gatan ska också in i `NEM.vagnMatt()`.
 - Händelser är generatorer. `yield 2` väntar två sekunder, `yield()=>x` väntar tills x är sant.
 - `P.sp` växlar mellan `SP.roffe` och `SP.hund`. `P.beast` är sekunder kvar som hund.
 - Roffes humör styrs av `humor()` i `gfx.js` (tålamod, `P.glad`, `P.sad`). Gester per humör ligger i `GST`, ansiktsuttryck i `EXPR`, poser i `pose3()`.

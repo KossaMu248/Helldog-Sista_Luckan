@@ -97,6 +97,12 @@ EARLY_CLOSURE har även `under` (`strid`, `gral` eller tomt). Livestreamen skick
 - Nytt spel börjar på vagn 1. Sparningar från före vagnhandeln får vagn 3 (`flytta()`).
 - Grafiken: `vG[nr]` i `gfx.js` är det fasta, `vagnVisa(nr)` byter och flyttar det lösa, `vagnbild()` ritar bilderna i handeln. Alla vagnar har Helldogs dekor (`eld()`, `marke()`, `namn()`).
 
+### Såserna
+Ketchup, senap och stark sås ligger i `S.sas` som `[portioner i flaskan, flaskor i reserv]` och sparas mellan kvällarna. En flaska är 8 portioner (16 för ketchup med Industriketchup). Nytt spel: en flaska av varje och en i reserv av ketchup och senap. Nya köps hos Grossen (15, 15 och 20 kr, bokförs som råvaror). Senap och stark sås byts av sig själva när flaskan är tom, ketchupen byts för hand. När allt är slut betalar kunden 10 kr mindre och beställningen går vidare utan. Ketchuptanten tömmer flaskan men en ny följer med, så hon kan alltid serveras. Dagsavslutet visar vad som är kvar, och är något under 5 portioner påminner spelet när dagen börjar.
+
+### Tillbehören
+Varje köp under "Rusta vagnen" syns: köskylt vid vagnens vänstra gavel, kaffebryggare på bakre skåpet, kromad ram och gasolflaska för grillen, större ketchupflaska, mikrofon vid streamingmobilen och telefonsvarare med blinkande lampa på disken.
+
 ## Affischer och kundflöde
 
 `AFF` har åtta platser: affischpelaren, fem lyktstolpar och två containrar. `affischera(a)` tar betalt, och affischen sitter tre kvällar (`S.aff[id]` är sista kvällen). `dragning()` väger ihop vagnen, affischerna, ryktet och följarna. Tiden mellan kunder är `EKO.takt` gånger vagnens `takt`, delat med `dragning()`.
