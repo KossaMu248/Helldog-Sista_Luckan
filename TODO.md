@@ -1,6 +1,23 @@
-# Nästa steg (inget av detta är byggt än)
+# Nästa steg
 
-1. **Kropparna:** människorna ser konstiga ut. Mjukare och lägre axlar, färre tygveck, avsmalnande armar och ben, större huvud och händer, naturligare hållning. Se `humanParts()`/`humanHead()` i `sculpt.js` och `build()`/`pose3()` i `gfx.js`.
+## Efter session 1 (arbetsdag och ekonomi, klar)
+- Provspela balansen: priser i `EKO.pris`, drift i `EKO.drift`, avdrag i `EKO.straff`, mål i `KAPITEL`.
+- Låt rykte och Savage påverka kunderna. Lyssna på händelserna i `BUSS`, se `GAME_SYSTEMS.md`.
+- Kommande sessioner, inte påbörjat: arga kunder, kaststrid, mer Rosa Pantern, köp av livestream (`EQUIPMENT_PURCHASED`, `EARLY_CLOSURE` och kategorin `utrustning` finns redan).
+- Kör `tests/nights.py` och `tests/workday.py` på en dator med Playwright.
+
+## Efter session 2 (kundernas psyke, klar)
+- `HARDCORE_NEMESIS` och `SCRIPTED_BORJE_INTERVENTION` är bara reserverade.
+- Provspela: hur ofta blir det gräl (`PSY.mod.vanta`, `PSY.tr`, `PSY.paus`), och hinner man läsa åtta svar på 13 sekunder.
+
+## Efter session 3 (kaststriden, klar)
+- Session 4: `HARDCORE_NEMESIS` och jakten efter `OBJECT_STOLEN`.
+- Provspela svårigheten: `STRID.temp`, `STRID.takt`, `flyg` i `KAST`.
+- Livestream: lyssna på stridens händelser, se `GAME_SYSTEMS.md`.
+- Slå ihop gatans fasta delar till färre ritanrop.
+
+## Äldre idéer (inte byggda om inget annat står)
+1. **Kropparna:** ombyggda. Se "Status" i `DEVELOPMENT_STATUS.md`.
 2. **Roffe:** klar. Porträtt av ägaren: kort, rund, skallig, grått getskägg, svart Helldog-tröja, kroppsspråk efter humör.
 3. **Ge fingret:** klar. G en hand, J (eller Skift+G) båda. Se `finger()` i `main.js`.
 4. **HELL-termometer:** visar hur nära Roffe är att brista.

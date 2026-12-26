@@ -6,7 +6,7 @@ Version 0.1.1, grafisk ombyggnad och förvandling. 26 december 2026.
 - Roffe är ett stiliserat porträtt av spelets ägare, på ägarens egen begäran: kort, rund, skallig, grått getskägg, svart Helldog-tröja (`swp` i `gfx.js`).
 - Hell mode (gasmasken): hettan stiger 17 per rätt servering. Dans, korvkast, lågor och musik i 168 BPM. Efter förlaga i ägarens spel Helldog Flush.
 - Börje är en karikatyr efter en bild från spelets ägare. Han har en enda uppgift: ibland kommer han tomhänt, köper en hamburgare av Roffe och ger den till en otrevlig kund som Roffe vägrar servera och som vägrar gå. Se `vagrar()` i `main.js`. Han finns inte på gatan, i menyn eller i utbrotten.
-- Övriga har kvar sina designer (kläder, färger, hattar) men är ommodellerade i den nya tekniken.
+- Människorna är ombyggda för att matcha hunden och gatan: egen kroppsform, hållning och tillbehör per figur, djupa veck, sömmar, slitna knän, smutsiga fållar, nya skor och frisyrer, blöta tyger och skuggning i vecken. Göran och Bengt har fått mössa respektive keps.
 
 ## Ersatt grafik
 - Alla figurer: skulpterade 3D-modeller (SDF till nät) med målade hörnfärger. Tidigare klot och cylindrar är borta.
@@ -72,3 +72,59 @@ Inte testat: ljud och riktig telefon. Roffe kan bara nå såser och vagn från r
 ## Lugna sig (2026-12-26)
 
 Tålamod noll startar tre andetag på tid. Missar han har han 4,8 sekunder att nå vattentunnan till höger om vagnen. Annars blir han Helldog, även ute på gatan, och springer tillbaka till vagnen. Svårigheten är inte provad av en människa: `KOK`, fältets bredd `w` och ilskans fart i `komboTick()`.
+
+## Större karta, gränder och krockar (2026-12-26)
+
+Gatan är cirka 30 procent längre och har tre gränder upp till en bakgata. Nya platser: pantautomat, kikare, brunn och affischpelare, plus två gömställen till. Kokar det över i en gränd blir han Helldog utan att någon ser det, men anfaller den som kommer för nära. Figurer går inte längre genom varandra, Roffe eller polisbilen.
+
+Provat i Brave på dator: tre kvällar med automatisk spelare utan fel, anfall med bett och eld, polisjakt in på bakgatan, 60 bilder i sekunden. Inte provat: mobil, och svårigheten för en människa. Gränden närmast vagnen nås på ungefär 1,4 sekunder av 4,8, så den kan vara för lätt att hinna till.
+
+Bilarna är ombyggda i rätt skala (samma kaross för taxi och polisbil) och går inte att gå igenom. Gripandet slutar med ett förhör i polisbilen: tre slumpade frågor av 22 med tre svar var, och ingen fråga kommer igen förrän de andra har ställts.
+
+## Arbetsdag, ekonomi och kapitel (session 1 av 6, 2026-12-26)
+
+Byggt i `src/dag.js`, beskrivet i `GAME_SYSTEMS.md`: arbetsdagar skilda från fyra kapitel med mål, kassabok, förskott och återbetalning, stängning i förtid (håll F), dagsavslut med ”Nästa arbetsdag”, sparning mitt i kvällen, omgjorda äldre sparfiler och händelser för kommande system.
+
+Provat i Brave: tre hela dagar i rad med automatisk spelare (+463, +330 och +127 kr, kapitel 1 klart dag 1), midnatt, stängning i förtid med och utan konflikt, återbetalning, minusdag med tom kassa, gripen, omladdning mitt i kvällen två gånger, omladdning på dagsavslutet, köp av utrustning, ”Börja om” och äldre eller trasiga sparfiler. Inga fel, och summorna stämde.
+
+Rättat på vägen: nästa dag ärvde klockslaget från den förra, omladdning gav gratis mat, kommunens skylt täckte kassan i hörnet.
+
+Inte provat: `tests/*.py` (Playwright saknas på datorn), mobil, ljud, kapitel 3 och 4 från början till slut, och om priserna känns rätt för en människa.
+
+Kända brister:
+- Rykte och Savage dras av men påverkar inte hur många kunder som kommer.
+- Bidraget från Börje betalas aldrig tillbaka.
+
+## Kundernas psyke och konflikter (session 2 av 6, 2026-12-26)
+
+Byggt i `src/kunder.js`, beskrivet i `GAME_SYSTEMS.md`: personligheter, tio typer, irritation, tretton lägen, gräl med åtta svar, utfall efter personlighet, minne mellan dagar och anslutningen `PROJECTILE_ENCOUNTER_REQUESTED` med en ofarlig reserv.
+
+Ändrat i det gamla: Börje löser inte längre slumpmässiga kundkonflikter, bara `borje1` i kapitel 3. I övriga kapitel kommer Krister utan honom (`EV.krister`). En kund går inte längre på ren slump efter ett hårt svar, utan efter hur irriterad kunden är.
+
+Provat i Brave med automatisk spelare: fem kvällar totalt, varav en i kapitel 3, utan fel i kö, kassa eller arbetsdag. En långsam och otrevlig spelare fick fem gräl och förlorade alla kunderna, en ursäktande fick fyra och löste alla. Kontrollerna i `tests/customers.py` och `tests/workday.py` finns; den första är körd i Brave och gick igenom.
+
+Uppmätt risk att ett kritiskt gräl med den konfrontativa typen blir fysiskt: cirka 17 procent. För de flesta andra typer noll.
+
+Inte provat: `tests/*.py` med Playwright (saknas på datorn), mobil, ljud, och känslan för en människa.
+
+Kända brister:
+- Bildfrekvensen: 46–54 bilder per sekund med tre kunder i kön, men mätt medan en annan flik i Brave tog cirka 76 procent av grafikkortet. Måste mätas om utan den. Spelet gör cirka 1 800 ritanrop per bild redan med tom gata (färg och skuggor cirka 940, kontur cirka 460, spegling cirka 520 varannan bild), eftersom gatans cirka 1 100 delar ritas var för sig. `kundTick()` tar under 0,001 ms.
+- Spelet har bara tolv vanliga kunder, så samma person kan komma två gånger samma kväll.
+
+## Försvara luckan (session 3 av 6, 2026-12-26)
+
+Byggt i `src/lucka.js` och blocket KASTSTRIDEN i `src/gfx.js`, beskrivet i `GAME_SYSTEMS.md`: sju kastbara saker med riktiga banor, sikte, tre undanmanövrar, temp, fläckar som ligger kvar, städning och kostnader.
+
+Omgjort samma dag efter provspelning: axelkameran, brickan, perfekt block, skydda saker och svara emot är borttagna. Striden går nu i vanliga vinkeln, och full temp ger Helldog som eldar upp kunden.
+
+Provat i Brave: `tests/strid.py` (72 strider, 6 till 28 sekunder, 2 till 5 kast, inga låsningar), `tests/customers.py` och `tests/workday.py` utan fel. Tre kvällar i rad med automatisk spelare och strider ur riktiga gräl, med rätt summor.
+
+Rättat: servetter som spreds låste striden, och Rosa Pantern kunde krascha spelet när han inte hittade någon väg (äldre fel i `ror()`).
+
+Inte provat: Playwright (saknas), mobil, ljud och `HARDCORE_NEMESIS`.
+
+Kända brister: spelet räknar chatten som livestream, så den raden visas alltid när luckan stängs i striden.
+
+## Styrspak för pekskärm (2026-12-26)
+
+Ersätter de fyra pilknapparna. Provad i Brave i ramar på 390x760 och 844x390 med simulerade pekare: gå, springa, gå i vagnen, hoppa och ducka, dold vid dialoger, av och på i menyerna. Inget ligger ovanpå något annat i de lägena. Inte provad på en riktig telefon.

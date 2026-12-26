@@ -4,7 +4,7 @@
 const figur=u=>s=>{Object.assign(s.uniforms,u);
  s.vertexShader=s.vertexShader.replace("#include <common>","#include <common>\nattribute float mt;varying vec3 vP,vO;varying float vT;").replace("#include <begin_vertex>","#include <begin_vertex>\nvP=position;vO=normal;vT=mt;");
  s.fragmentShader=s.fragmentShader.replace("#include <common>",`#include <common>
-varying vec3 vP,vO;varying float vT;uniform sampler2D fm;uniform vec4 fr;uniform float fk,hem,fold,sot,glod;float fG;uniform vec3 hc;float fH,fV;`+NOISE)
+varying vec3 vP,vO;varying float vT;uniform sampler2D fm;uniform vec4 fr;uniform float fk,hem,fold,sot,glod,vat;float fW;float fG;uniform vec3 hc;float fH,fV;`+NOISE)
  .replace("#include <color_fragment>",`#include <color_fragment>
  float fine=clamp(1.5-fwidth(vP.y)*2.6,0.,1.);bool hud=vT>.5&&vT<1.5,har=vT>=1.5&&vT<2.5,lad=vT>=2.5&&vT<3.5,byx=vT>=3.5;
  if(hem>-90.&&vP.y<hem){diffuseColor.rgb=hc*(vP.y>hem-.5?.35:1.);byx=true;}
@@ -17,12 +17,18 @@ varying vec3 vP,vO;varying float vT;uniform sampler2D fm;uniform vec4 fr;uniform
  vec2 fq=(vP.xy-fr.xy)/fr.zw;float bak=fk>1.5&&vO.z<0.?1.:0.;vec4 ft=texture2D(fm,fk>1.5?vec2((bak>.5?1.-fq.x:fq.x)*.5+bak*.5,fq.y):fq);
  float fi=step(0.,fq.x)*step(fq.x,1.)*step(0.,fq.y)*step(fq.y,1.)*(fk>1.5?smoothstep(.08,.26,abs(vO.z)):fk>.5?smoothstep(.02,.2,vO.z)*step(0.,vP.z):0.);
  diffuseColor.rgb=diffuseColor.rgb*(1.-ft.a*fi)+ft.rgb*fi*mix(1.,fV,fk>1.5?.7:0.);
- fG=0.;if(sot>0.){float n=vn(vP*.12)*.7+vn(vP*.4)*.3,A=sot*1.5*(fk>1.5?smoothstep(2.,44.,vP.y):fk>.5?1.:.72),k=smoothstep(n-.02,n+.16,A);if(fk>.5&&fk<1.5)k*=1.-smoothstep(.7,.84,min(ft.r,min(ft.g,ft.b)))*ft.a*fi;
+ /* huden får samma smuts, dova färg och ljus som gatan och vagnen */
+ if(hud){float n=.56+.36*vn(vP*.22+5.)+.3*vn(vP*vec3(.95,.4,.95))+.2*vn(vP*1.9);diffuseColor.rgb*=mix(.93,n,.68*vat);diffuseColor.rgb=mix(vec3(dot(diffuseColor.rgb,vec3(.3,.59,.11))),diffuseColor.rgb,1.02)*vec3(.98,.9,.84);fH+=(vn(vP*1.5)*.16+vn(vP*.55)*.3)*fine*vat;}
+ else if(har&&vat>0.)diffuseColor.rgb=mix(vec3(dot(diffuseColor.rgb,vec3(.3,.59,.11))),diffuseColor.rgb,.8)*.8;
+ fG=0.;if(sot>0.){float n=vn(vP*.12)*.7+vn(vP*.4)*.3,A=sot*1.5*(fk>1.5?mix(smoothstep(2.,44.,vP.y),1.,smoothstep(.45,.95,sot)):fk>.5?1.:.72),k=smoothstep(n-.02,n+.16,A);if(fk>.5&&fk<1.5)k*=1.-smoothstep(.7,.84,min(ft.r,min(ft.g,ft.b)))*ft.a*fi;
   diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.03,.026,.025)+.05*vn(vP*3.),k);float sp_=1.-smoothstep(.0,.07,abs(vn(vP*.35+3.)-.5));fG=(k*sp_*sp_*.9+smoothstep(n-.1,n,A)*(1.-smoothstep(n,n+.13,A)))*glod;fH+=vn(vP*1.4)*.5*k;}`)
+ .replace("#include <specularmap_fragment>",`#include <specularmap_fragment>
+ fW=0.;if(vat>0.){float up=smoothstep(.1,.85,vO.y),q=smoothstep(.42,.72,vn(vP*.3+11.)*.7+vn(vP*.9+4.)*.3);if(!hud&&!har&&!lad)fW=(.18+.82*up)*q*vat*(1.-min(sot*2.,1.));diffuseColor.rgb*=1.-.3*fW;
+  float dr=smoothstep(.8,.88,vn(vP*2.3+2.))*fine*(.25+.75*up)*(hud?.35:har?0.:1.)*vat;specularStrength=(hud?1.1:har?1.8:lad?3.2:.55)+fW*1.6+dr*1.5;fH+=dr*.035;}`)
  .replace("#include <normal_fragment_maps>",`#include <normal_fragment_maps>
  {vec3 sx=dFdx(-vViewPosition),sy=dFdy(-vViewPosition),R1=cross(sy,normal),R2=cross(normal,sx);float dt_=dot(sx,R1);vec3 gr=sign(dt_)*(dFdx(fH)*R1+dFdy(fH)*R2);normal=normalize(abs(dt_)*normal-clamp(length(gr)>abs(dt_)*1.1?abs(dt_)*1.1/length(gr):1.,0.,1.)*gr);}`)
  .replace("#include <envmap_fragment>",`#include <envmap_fragment>
- {float rm=pow(1.-abs(dot(normalize(normal),normalize(vViewPosition))),3.);outgoingLight+=rm*vec3(.09,.13,.2)*(.55+.45*normal.y)+fG*vec3(1.7,.42,.05)+diffuseColor.rgb*(hud?vec3(.13,.075,.055):vec3(.035));}`)};
+ {float rm=pow(1.-abs(dot(normalize(normal),normalize(vViewPosition))),3.);outgoingLight+=rm*vec3(.09,.13,.2)*(.55+.45*normal.y)+fG*vec3(1.7,.42,.05)+diffuseColor.rgb*(hud?vec3(.07,.045,.035):vec3(.035));}`)};
 const RG=(c,a=1)=>`rgba(${c.map(v=>Math.round(cl(v,0,1)*255)).join(",")},${a})`;
 /* mjuk fläck */
 const flack=(x,cx,cy,rx,ry,c,a,rot=0)=>{x.save();x.translate(cx,cy);x.rotate(rot);x.scale(rx,ry);const g=x.createRadialGradient(0,0,0,0,0,1);g.addColorStop(0,RG(c,a));g.addColorStop(.45,RG(c,a*.62));g.addColorStop(1,RG(c,0));x.fillStyle=g;x.fillRect(-1,-1,2,2);x.restore()};
