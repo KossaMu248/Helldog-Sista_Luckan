@@ -26,6 +26,7 @@ Filerna slås ihop i en gemensam scope, i den här ordningen:
 - `boot.js`: start
 
 ## Bra att veta
+- `index.html` i roten skickar bara vidare till `dist/index.html` (för GitHub Pages). Ändra inget där.
 - Händelser är generatorer. `yield 2` väntar två sekunder, `yield()=>x` väntar tills x är sant.
 - `P.sp` växlar mellan `SP.roffe` och `SP.hund`. `P.beast` är sekunder kvar som hund.
 - Roffes humör styrs av `humor()` i `gfx.js` (tålamod, `P.glad`, `P.sad`). Gester per humör ligger i `GST`, ansiktsuttryck i `EXPR`, poser i `pose3()`.
