@@ -284,3 +284,16 @@ Burkar hamnar i påsen (högst 20, sparas mellan kvällar) och ger 2 kr styck i 
 
 ## Förklaringar första gången (`src/forsta.js`)
 `forstaTick()` körs först i `update()`. När villkoret `nar()` i `FORSTA` är sant och rutan inte är sedd pausas spelet. Den går att stänga efter en halv sekund. Pausmenyn: "Visa igen".
+
+## Gården nedanför vägen (`gardmark.js`)
+
+Två öppna grindar i gärsgården (X −290 och 660) leder ner till sjön. Rosa Pantern och polisen använder samma gränser (`NEM.fri()`, `iSyd()`).
+
+| Plats | Vad man gör | Vad det ger |
+|---|---|---|
+| Bryggan | Fiska en stund | lite tålamod, och ibland en abborre värd 15 till 45 kr |
+| Elden vid vindskyddet | Värm dig | tålamod |
+| Bastun | Basta i fem minuter | mycket tålamod, men hettan stiger och fem minuter går |
+| Potatislandet | Gräv upp potatis | högst sex om dagen, Arne betalar 9 kr styck vid sitt stånd |
+
+Varje sak har en väntetid (`vila()`), så att den inte går att upprepa i ett.

@@ -250,3 +250,10 @@ Provat: alla 14 tester, bilder i 1280×720, 1600×900, 844×390 och 390×844. In
 - Fårhuset, hagen, foderhäcken, fåren och traktorn är ombyggda efter ägarens foton. Huset går att gå in i, fåren strövar och kommer när man lägger hö.
 - Förklarande rutor pausar spelet första gången något nytt händer (`src/forsta.js`).
 - Inte testat: bildfrekvens på riktig telefon med dagsljus och snö, ljudet av åska och regn, och om dagspassets priser och kundtakt känns rätt.
+
+## Gårdens mark och sjön (27 december)
+- Marken, vägen och växterna på gården är omritade i samma skärpa som stan. Vädret är orört.
+- Nytt nedanför vägen: brygga, sjöbod, vindskydd med eld, bastu och potatisland.
+- Rättat: man kunde bara gå fram till fårhuset genom en smal remsa. Konturer syntes genom träd och tak.
+- Ekan låg på land. Den ligger nu vid bryggan, och gömstället är en höstack.
+- Inte mätt: bildfrekvens på riktig telefon.
