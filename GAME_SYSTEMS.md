@@ -289,11 +289,11 @@ Burkar hamnar i påsen (högst 20, sparas mellan kvällar) och ger 2 kr styck i 
 
 Två öppna grindar i gärsgården (X −290 och 660) leder ner till sjön. Rosa Pantern och polisen använder samma gränser (`NEM.fri()`, `iSyd()`).
 
-| Plats | Vad man gör | Vad det ger |
-|---|---|---|
-| Bryggan | Fiska en stund | lite tålamod, och ibland en abborre värd 15 till 45 kr |
-| Elden vid vindskyddet | Värm dig | tålamod |
-| Bastun | Basta i fem minuter | mycket tålamod, men hettan stiger och fem minuter går |
-| Potatislandet | Gräv upp potatis | högst sex om dagen, Arne betalar 9 kr styck vid sitt stånd |
+Det man gör där ligger i `gardliv.js`. Klockan och kön går som vanligt under tiden.
 
-Varje sak har en väntetid (`vila()`), så att den inte går att upprepa i ett.
+| Plats | Hur det går till | Vad det ger |
+|---|---|---|
+| Bryggan | Kasta, vänta tills flötet dyker, dra upp i tid (1,05 s, 1,35 s på pekskärm). För tidigt eller för sent ger inget | abborre 15 till 45 kr (högst fem om dagen), stövel, såsflaska (högst två) eller mört |
+| Elden | Sätt dig på stocken och sitt så länge du vill | 4 tålamod i sekunden |
+| Bastun | Byter till badrock, går in, sitter tills du går ut | 4,5 tålamod och 0,9 hetta i sekunden, klockan går tre gånger så fort. Efter 16 s rinner tålamodet ut, efter 26 s springer han ut nära att koka över |
+| Potatislandet | Sex plantor om dagen, en spade och en hink | Arne betalar 9 kr styck vid sitt stånd |

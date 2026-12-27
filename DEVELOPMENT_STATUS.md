@@ -257,3 +257,8 @@ Provat: alla 14 tester, bilder i 1280×720, 1600×900, 844×390 och 390×844. In
 - Rättat: man kunde bara gå fram till fårhuset genom en smal remsa. Konturer syntes genom träd och tak.
 - Ekan låg på land. Den ligger nu vid bryggan, och gömstället är en höstack.
 - Inte mätt: bildfrekvens på riktig telefon.
+
+## Riktiga handlingar på gården (27 december)
+- Fiska, elden, bastun och potatisen är animerade och styrs av spelaren, i stället för en knapp som gav resultat direkt. Roffe har badrock och filthatt i bastun.
+- Osåld potatis försvinner när dagen är slut.
+- Inte mätt: känslan i fisket på riktig telefon (`LIVT.napp`).
