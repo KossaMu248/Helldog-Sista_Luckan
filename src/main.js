@@ -42,14 +42,17 @@ function head(s){if(!G.heads.includes(s))G.heads.push(s)}
 function rev(n,s){if(G.revs.length<9)G.revs.push([n,s])}
 function komm(n){S.komm=cl(S.komm+n,0,6)}
 const KT=["","Någon har mejlat kommunen","Kommunen vill ha komplettering","Oanmäld inspektion väntas","Kommunen har krisgrupp","Extraordinär insats","Nationell korvkris"];
-function say(a,s,o={}){a.say=s;a.lv=o.lv||1;a.sayT=o.d||cl(1.3+s.length*.055,1.8,5.5);a.say0=a.sayT;voice(a.sp,s,a.lv);return a.sayT}
+function say(a,s,o={}){a.say=s;a.tyst=0;a.lv=o.lv||1;a.sayT=o.d||cl(1.3+s.length*.055,1.8,5.5);a.say0=a.sayT;voice(a.sp,s,a.lv);return a.sayT}
 function act(id,x,y=436,o={}){const a=Object.assign({id,sp:SP[id]||TY[id]?.sp,x,y,tx:x,ty:y,sd:82,dir:1,ph:0,arm:"down"},o);if(a.sp.phone){a.arm="phone";a.item="phone"}G.actors.push(a);return a}
 const at=a=>dist(a.x,a.tx)<2&&dist(a.y,a.ty)<2;
 function*go(a,x,y=a.y,sd){a.tx=x;a.ty=y;if(sd)a.sd=sd;yield()=>at(a)}
 function*bye(a,d){tappadKund(a,"gick");if(G.slakt&&G.slakt.c===a)yield()=>!G.slakt;if(a.dold)return;if(a.psy){kst(a,"LEAVING");a.tap=a.look=a.lean=a.shake=a.hdx=a.sigh=0;if(!a.item||a.item==="phone"){a.arm="down";a.arm2="down"}}const q=G.queue.indexOf(a);if(q>=0)G.queue.splice(q,1);a.gone=true;a.ty=rnd(455,500);a.tx=(d||(Math.random()<.5?-1:1))>0?a.x+1300:a.x-1300;a.sd=95;yield 14;kill(a)}
 const kill=a=>{kst(a,"REMOVED");const i=G.actors.indexOf(a);if(i>=0)G.actors.splice(i,1)};
 const roffe=s=>say(P,s);
-function*ask(who,q,opts,d=9,c){yield()=>!G.ask&&!G.combo&&!G.kok&&!G.slakt&&(!G.lag||who==="Polisen");if(c&&c.gone)return-1;/* kunden hann fly eller brinna upp */const A=G.ask={who,q,opts,d:d,t:d,res:null};drawAsk();yield()=>A.res!==null;G.ask=null;drawAsk();return A.res}
+/* Frågor vid luckan kräver att Roffe är där: i vagnen, eller intill den som frågar. Är han borta väntar kunden med frågan (högst BORTA sekunder, sedan räknas det som tystnad), och går han mitt i stängs rutan */
+const BORTA=30,VAR_=/^(Polisen|Telefonen|Benny|Rosa Pantern|Roffe)/,vidLuckan=(who,c)=>{if(P.in||VAR_.test(who)||G.bscen||G.slutar||P.lock)return true;const a=c||G.actors.find(a=>!a.gone&&(a.sp.n===who||a.sp.n.endsWith("-"+who)));return!!a&&Math.hypot(a.x-P.x,(a.y-P.y)*KZ)<130};
+function*ask(who,q,opts,d=9,c){let kvar=d;const t0=T;for(;;){const fri=()=>!G.ask&&!G.combo&&!G.kok&&!G.slakt&&(!G.lag||who==="Polisen");yield()=>fri()&&(vidLuckan(who,c)||T-t0>BORTA);if(c&&c.gone)return-1;/* kunden hann fly eller brinna upp */if(!vidLuckan(who,c))return-1;
+ const A=G.ask={who,q,opts,d,t:kvar,res:null};drawAsk();yield()=>A.res!==null||!vidLuckan(who,c);if(G.ask===A)G.ask=null;drawAsk();if(A.res!==null)return A.res;kvar=Math.max(4,A.t)}}
 /* ===== KUNDER ===== */
 const enter=(id,o)=>nyPsy(act(id,WX-75+(Math.random()<.75?-1:1)*760,rnd(450,490),o));
 const put=(...cs)=>(cs.forEach(nyKund),G.queue.splice(G.queue[0]&&G.queue[0].wait===-1?1:0,0,...cs));
@@ -110,9 +113,9 @@ function gavagn(dt){if(G.strid){P.mov=false;return}let d=(K.right?1:0)-(K.left?1
 /* varmhållaren: färdigt kött */
 function take(k){if(!P.in)return;const i=G.warm.findIndex(s=>s.k===k);if(i<0)return toast(k==="korv"?"Ingen färdig korv. Grilla fler.":"Ingen färdig burgare. Grilla fler.");if(G.tray?.it)return toast("Det ligger redan mat på brickan. Servera den eller ta bort den med B.");G.tray=Object.assign(G.tray||{bread:false,s:[]},{it:G.warm.splice(i,1)[0]});pact("grab",.35);tone(300,.06,"triangle",.08);renderCook()}
 /* klick direkt på maten i vagnen: färdigt kött */
-function klickMat(e){if(!P.in||G.strid||G.slakt||mode!=="spel"||G.ask||G.combo||G.hell>0||!R3||e.target.closest("button,#order,#klart"))return;const r=$("stage").getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top;let bd=Math.max(26,r.height*.045),f=null;const pr=(x,y,z,g)=>{const p=R3.proj(WX+x,y,z),d=Math.hypot(p[0]*r.width-mx,p[1]*r.height-my);if(d<bd){bd=d;f=g}};
- G.slots.forEach((s,i)=>{if(!s)return;const p=R3.slotPos(i,G.slots.length),d=Math.hypot(p[0]*r.width-mx,p[1]*r.height-my);if(d<bd){bd=d;f=()=>dit("grill",()=>slot(i))}});
- G.warm.forEach((s,i)=>{const p=varmPos(LA,i);pr(p[0],p[1],-34,()=>dit("klart",()=>take(s.k)))});if(f)f()}
+function klickMat(e){if(!P.in||G.strid||G.slakt||mode!=="spel"||G.combo||G.hell>0||!R3||e.target.closest("button,#order,#klart,#talk"))return;const r=$("stage").getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top;let bd=Math.max(30,r.height*.045),f=null;const pr=(x,y,z,g)=>{const p=R3.proj(WX+x,y,z),d=Math.hypot(p[0]*r.width-mx,p[1]*r.height-my);if(d<bd){bd=d;f=g}};
+ /* grillen: närmaste bit, men hellre en som går att göra något med */G.slots.forEach((s,i)=>{if(!s)return;const p=R3.slotPos(i,G.slots.length),d=Math.hypot(p[0]*r.width-mx,p[1]*r.height-5-my)+(q1(s.f?s.b:s.a)?0:9);if(d<bd){bd=d;f=()=>dit("grill",()=>slot(i))}});
+ if(!G.ask)G.warm.forEach((s,i)=>{const p=varmPos(LA,i);pr(p[0],p[1],-34,()=>dit("klart",()=>take(s.k)))});if(f)f()}
 /* lägg tillbaka rent kött bland det färdiga, annars i soporna */
 function bort(){const t=G.tray;if(!t||!P.in)return;if(t.it&&!t.bread&&!t.s.length&&G.warm.length<WMAX){G.warm.push(t.it);tone(220,.07,"triangle",.08)}else{slang(t.it);if(t.bread)svinn(null,1)}G.tray=null;renderCook()}
 const passar=(t,O)=>!!t.it&&t.it.k===O.k&&t.bread===O.bread&&t.s.length===O.s.length&&O.s.every(k=>t.s.includes(k));

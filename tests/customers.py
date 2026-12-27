@@ -1,7 +1,7 @@
 """Kundernas psyke: olika reaktioner, väntan, lugnande, återbetalning, nekande, sällsynt våld, minne, kö, Börje och Rosa."""
 from common import *
 T='''()=>{const fel=[],ok=(v,t)=>{if(!v)fel.push(t)},ny=(id,p,irr=40)=>({id,sp:TY[id].sp,psy:Object.assign({a:"vanlig",tal:50,tem:50,ber:0,sjalv:60,agg:20,hum:50},p),irr,st:"ORDERING",hist:[]});
- const till=(f,svar)=>{for(let i=0;i<6000&&!f();i++){update(.05);G.spawnT=1e9;if(G.ask&&G.ask.res===null&&G.ask.t<G.ask.d-.5)G.ask.res=svar?svar(G.ask):0}return f()},hit=s=>A=>Math.max(0,A.opts.findIndex(o=>o.startsWith(s)));
+ const till=(f,svar)=>{for(let i=0;i<6000&&!f();i++){update(.05);G.spawnT=1e9;/* annars kan tålamodet ta slut av sig självt, och då kommer polisen mitt i testet */if(!G.gral||!G.gral.gralat)G.pat=Math.max(G.pat,90);if(G.ask&&G.ask.res===null&&G.ask.t<G.ask.d-.5)G.ask.res=svar?svar(G.ask):0}return f()},hit=s=>A=>Math.max(0,A.opts.findIndex(o=>o.startsWith(s)));
  const kund=id=>{G.actors=G.actors.filter(a=>a.amb);G.queue=[];G.tasks=G.tasks.filter(t=>t.amb);G.order=G.gral=G.ask=null;G.hold=0;G.tl=[];run(cust(id));till(()=>G.order&&G.queue[0]&&at(G.queue[0]));return G.queue[0]};
  /* samma svar, olika personer */
  ok(reta(ny("trev",{hum:90,tem:10}),"sark")<0,"ironi roar");ok(reta(ny("viktor",{hum:15,tem:80}),"sark")>9,"ironi retar");
@@ -21,7 +21,11 @@ T='''()=>{const fel=[],ok=(v,t)=>{if(!v)fel.push(t)},ny=(id,p,irr=40)=>({id,sp:T
  ok(begarMote(MOTE.BORJE,{id:"trev",sp:TY.trev.sp}).next().done,"Börje nekas");ok(!PSYK.pant&&!TY.pant&&!nyPsy({id:"pant"}).psy,"Rosa är ingen kund");
  /* minnet sparas */
  S.km.trev=Object.assign(kmin("trev"),{lov:1,sist:1,borta:2});save();ok(load().km.trev.lov===1,"minnet sparas");{c=ny("trev",{});c.gone=0;run(aterblick(c));till(()=>!S.km.trev.lov);ok(!S.km.trev.lov,"återblicken en gång")}
+ /* frågor vid luckan syns bara när Roffe är där */
+ {G.actors=G.actors.filter(a=>a.amb);G.queue=[];G.tasks=[];G.order=G.gral=G.ask=null;G.hold=0;G.tl=[];const a=act("viktor",WX-60,440);let sv=null;const steg=n=>{for(let i=0;i<n*20;i++){update(.05);G.spawnT=1e9;G.pat=90}},bort=()=>{P.in=false;P.x=WX+900;P.y=440};
+  bort();run((function*(){sv=yield*ask(a.sp.n,"Hallå?",["Ja","Nej"],9,a)})());steg(5);ok(!G.ask&&sv===null,"fråga trots att han är borta");P.in=true;steg(.2);ok(G.ask&&G.ask.q==="Hallå?","frågan väntade");bort();steg(.2);ok(!G.ask&&sv===null,"rutan stängs när han går");P.in=true;steg(.2);G.ask.res=1;steg(.2);ok(sv===1,"svaret gick fram");
+  sv=null;bort();run((function*(){sv=yield*ask(a.sp.n,"Hallå?",["Ja","Nej"],9,a)})());steg(BORTA+3);ok(sv===-1,"väntan tar slut");P.in=true}
  return JSON.stringify(fel.length?fel:"ok")}'''
 if __name__=="__main__":
   with sync_playwright() as p:
-    b,pg=page(p,{'width':1280,'height':720});pg.evaluate("window.TEST=1;requestAnimationFrame=()=>0;document.getElementById('nytt').click()");print(pg.evaluate(T));b.close()
+    b,pg=page(p,{'width':1280,'height':720});pg.evaluate("window.TEST=1;requestAnimationFrame=()=>0;document.getElementById('nytt').click()");s=pg.evaluate(T);print(s);b.close();raise SystemExit(s!='"ok"')

@@ -20,13 +20,21 @@ with sync_playwright() as p:
             if u:fel.append(f'{vp} {namn}: {u}')
         koll('order',"G.pat=30;G.warm=[{k:'korv',a:1,b:1,f:true},{k:'burgare',a:1,b:1,f:true}]")
         koll('bricka',"G.tray={bread:true,s:['ketchup'],it:{k:'burgare',a:1,b:1,f:true}}")
-        koll('ute',"G.tray=null;P.in=false;P.x=WX+LA.x1+34;P.y=412+30/KZ")
+        koll('helvetesläget',"G.tray=null;G.hell=20;G.hT=1");n=pg.evaluate("()=>{const a=$('cook').firstChild.getBoundingClientRect(),s=$('stage').getBoundingClientRect();return a.top>s.top+s.height*.6}");n or fel.append(f'{vp} helvetesknappen sitter inte längst ner')
+        koll('andas',"G.hell=0;G.combo={x:0,d:1,hit:0,z:.5,w:.2,sp:1,r:.1,t:0,c:P,L:0}")
+        koll('ute',"G.combo=null;"+"G.tray=null;P.in=false;P.x=WX+LA.x1+34;P.y=412+30/KZ")
         r=pg.evaluate("""()=>{const u=[];P.in=true;G.time=20*60+38;G.slots.fill(null);G.slots.forEach((_,i)=>G.slots[i]={k:'korv',a:1,b:0,f:false});renderCook();render();hud();tele();if($('tKl').textContent!=='20:38')u.push('klockan: '+$('tKl').textContent);unsheet();render();
           const B=[...$('slots').children].map(b=>b.getBoundingClientRect()),s=$('stage').getBoundingClientRect();B.forEach((a,i)=>{const q=R3.slotPos(i,B.length),d=Math.hypot(a.x+a.width/2-s.x-q[0]*s.width,a.y+a.height/2-s.y-q[1]*s.height);if(d>75)u.push('knapp '+i+' långt från köttet: '+d.toFixed());if(a.left<s.left||a.right>s.right)u.push('knapp '+i+' utanför')});
           window.VALD=1;const a=B[1];return[u,a.x+a.width/2,a.y+a.height/2]}""")
         if r[0]:fel.append(f'{vp} {r[0]}')
-        pg.touchscreen.tap(r[1],r[2]);v=pg.evaluate("()=>{for(let i=0;i<20;i++)update(.01);return G.slots.map((s,i)=>s&&s.f?i:-1).filter(i=>i>=0)}")
-        if v!=[1]:fel.append(f'{vp} tryck på bit 1 vände {v}')
+        # varje bit ska gå att ta för sig, även när en granne redan är klar
+        for i in range(pg.evaluate("G.slots.length")):
+            q=pg.evaluate("i=>{G.slots.forEach((_,j)=>G.slots[j]={k:'korv',a:1,b:0,f:false});renderCook();render();hud();const p=R3.slotPos(i,G.slots.length),s=$('stage').getBoundingClientRect();return[s.x+p[0]*s.width,s.y+p[1]*s.height]}",i)
+            pg.touchscreen.tap(*q);v=pg.evaluate("()=>{for(let i=0;i<30;i++)update(.02);return G.slots.map((s,i)=>s&&s.f?i:-1).filter(i=>i>=0)}")
+            if v!=[i]:fel.append(f'{vp} bit {i} gav {v}')
+        # en öppen fråga: inga andra bubblor, och de kommer inte tillbaka efteråt
+        v=pg.evaluate("()=>{say(P,'Hej.',{d:9});render();const a=P.bu>0;G.ask={who:'Roffe',q:'Hej?',opts:['Ja','Nej'],t:0,d:9,res:null};drawAsk();for(let i=0;i<99&&P.bu>0;i++)render();const b=P.bu;G.ask=null;drawAsk();for(let i=0;i<5;i++)render();return[a,b,P.bu,!!document.body.classList.contains('fraga')]}")
+        if v!=[True,0,0,False]:fel.append(f'{vp} bubblor vid fråga {v}')
         pg.context.close()
     b.close()
 print('FEL' if fel else 'OK',*fel,sep='\n');sys.exit(1 if fel else 0)
