@@ -53,7 +53,7 @@ const GOR=(()=>{
   salj(q){if(q.fas==="ga")fas("ge");if(q.t>1.2)slut()}};
  const ut_=q=>{fas("oppUt",q);noise(.35,320,.22);noise(.9,2400,.16)};
  return{start,slut,planta,FLOT,mj,
-  tick(dt){if(P.anga>0)P.anga-=dt;const q=P.gor;/* badrocken är på tills han slutat ryka, eller ska jobba */if(P.rock&&!(q&&q.k==="bastu")&&(!(P.anga>0)||P.in||P.beast>0||G.lag||!iSkog()))P.rock=0;if(!q)return;if(P.in||P.lock||P.beast>0||P.fall>0||P.gomd||P.boja||G.slakt||G.kl||G.kok||G.lag||G.over||G.supt||!iSkog())return slut(1);q.t+=dt;T_[q.k](q,dt)},
+  tick(dt){if(P.anga>0)P.anga-=dt;const q=P.gor;/* handduken är på tills han slutat ryka, eller ska göra något annat */if(P.rock&&!(q&&q.k==="bastu")&&(q||!(P.anga>0)||P.in||P.beast>0||G.lag||!iSkog()))P.rock=0;if(!q)return;if(P.in||P.lock||P.beast>0||P.fall>0||P.gomd||P.boja||G.slakt||G.kl||G.kok||G.lag||G.over||G.supt||!iSkog())return slut(1);q.t+=dt;T_[q.k](q,dt)},
   nara(){const q=P.gor;if(!q)return;const f=q.fas;
    if(q.k==="fiska")return f==="vanta"?{n:"Vänta tills flötet dyker",f(){if(q.t<.3)return;fas("tidig");plask(.12);roffe(pick(["För tidigt. Den tittade på mig.","Tålamod. Det är just det jag inte har."]))}}:f==="napp"?{n:"DRA UPP!",f(){fas("dra");plask(.4);tone(300,.25,"sawtooth",.05,700)}}:f==="klar"?{n:"Kasta igen",f(){fas("kast");noise(.3,1500,.12)}}:null;
    if(q.k==="eld")return f==="sitt"?{n:"Res dig",f(){fas("res")}}:null;

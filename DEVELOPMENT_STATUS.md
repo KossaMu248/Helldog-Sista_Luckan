@@ -259,6 +259,6 @@ Provat: alla 14 tester, bilder i 1280×720, 1600×900, 844×390 och 390×844. In
 - Inte mätt: bildfrekvens på riktig telefon.
 
 ## Riktiga handlingar på gården (27 december)
-- Fiska, elden, bastun och potatisen är animerade och styrs av spelaren, i stället för en knapp som gav resultat direkt. Roffe har badrock och filthatt i bastun.
+- Fiska, elden, bastun och potatisen är animerade och styrs av spelaren, i stället för en knapp som gav resultat direkt. Roffe har handduk om midjan och linne i bastun.
 - Osåld potatis försvinner när dagen är slut.
 - Inte mätt: känslan i fisket på riktig telefon (`LIVT.napp`).
