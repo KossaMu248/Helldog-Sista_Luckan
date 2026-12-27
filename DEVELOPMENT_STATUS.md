@@ -232,3 +232,7 @@ Provat: alla 14 tester, bilder i 1280×720, 1600×900, 844×390 och 390×844. In
 - Mat, öl, flaskor, saker i händerna, puben, butiken och gatans enfärgade saker har samma tecknade ljus som figurerna.
 - Fyra sorters fall som följer knuffen, och ingen hamnar inne i vagnar, väggar eller tunnor. `tests/fall.py`.
 - Inte mätt: bildfrekvens på riktig telefon.
+
+## Roffes bil (27 december)
+- Den svarta DeSoton står parkerad där taxin Kornhamn stod. Den kommer med vagnen på släp när dagen börjar och kör iväg med den när kvällen är slut.
+- Inte byggt: andra områden att åka till. Bilen, kopplingen och filmbilderna är klara att använda för resan.

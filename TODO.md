@@ -1,5 +1,8 @@
 # Nästa steg
 
+## Bilen (klar) och nya områden (inte påbörjat)
+- Bestäm vilka områden man kan åka till och vad som skiljer dem åt. Resan börjar med `DESO.utFilm()` och slutar med `DESO.inFilm()`.
+
 ## Efter session 1 (arbetsdag och ekonomi, klar)
 - Provspela balansen: priser i `EKO.pris`, drift i `EKO.drift`, avdrag i `EKO.straff`, mål i `KAPITEL`.
 - Låt kaxigheten påverka kunderna. Lyssna på händelserna i `BUSS`, se `GAME_SYSTEMS.md`.

@@ -24,8 +24,8 @@ const NORR=-1290,PB={x0:370,x1:804,z0:-1290,z1:-965,dX:700,dB:28,bZ:-1236,bX:804
   [506,-808,136,3],[640,-938,3,23],[640,-831,3,24],[425,-932,42,14],[520,-935,42,14],[605,-944,24,13],[430,-842,42,14],[530,-845,44,14],[788,-828,10,10],[662,-818,11,8],
   [985,-912,32,50],[834,-1090,15,44],[985,-1232,27,32],[832,-945,14,30],[842,-837,29,5],[985,-837,34,5],[1290,-582,7,7],...GROH,[116,-272,7,24],[1134,-330,7,24],[-846,-330,7,24]];
 const TRO=6.5,markH=(X,Z)=>iPub(X,Z)?PB.golv:Z<=PB.z1+27&&Z>=PB.z1-3&&Math.abs(X-PB.dX)<34?PB.golv*.5:Z>-142||Z<-236||GRAND.some(g=>X+WX>g[0]&&X+WX<g[1])?0:TRO*Math.min(1,(-142-Z)/9);
-/* bilarna: halva längden och halva bredden. BILZ är polisbilens körfält, TAXI den parkerade bilen */
-const BILM=[150,54],BILZ=92,TAXI={X:-582,Z:-93};
+/* bilarna: halva längden och halva bredden. BILZ är polisbilens körfält. Roffes egen bil ligger i desoto.js */
+const BILM=[150,54],BILZ=92;
 const PLATSER={pant:{X:-1245,Z:-196},kikare:{X:-1190,Z:396},brunn:{X:1370,Z:235},affisch:{X:1345,Z:-176}};/* de nya platserna, X och Z i världsmått */
 const LAMPS=[190,560,940,1480,1780,2120,-150,2480,2750];
 const SIGNS=[[60,190,"#6b2f2a","Sista rundan","#f3b657"],[690,170,"#24405c","Nätkafé","#a3c9b6"],[1500,190,"#7a5a1c","Kebabkompaniet","#efe9d6"],[1770,170,"#2e4a3c","Grossen","#efe9d6"],[2080,230,"#3c4652","Kommunens hus","#efe9d6"]];

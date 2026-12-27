@@ -4,7 +4,7 @@ Svenskt mörkt komiskt webbläsarspel om korvgubben Roffe, som blir en helvetesh
 
 ## Kommandon
 - Bygg: `python3 build.py` (skriver `dist/index.html`). Ändra i `src/`, aldrig i `dist/`.
-- Testa: `pip install playwright && playwright install chromium`, sedan `python3 tests/nights.py`, `python3 tests/workday.py`, `python3 tests/customers.py`, `python3 tests/strid.py`, `python3 tests/nemesis.py`, `python3 tests/live.py`, `python3 tests/borje.py`, `python3 tests/hell.py`, `python3 tests/vagn.py`, `python3 tests/hund.py`, `python3 tests/sas.py`, `python3 tests/pub.py`, `python3 tests/gatan.py`, `python3 tests/mobil.py`, `python3 tests/fall.py` och `python3 tests/transform.py`.
+- Testa: `pip install playwright && playwright install chromium`, sedan `python3 tests/nights.py`, `python3 tests/workday.py`, `python3 tests/customers.py`, `python3 tests/strid.py`, `python3 tests/nemesis.py`, `python3 tests/live.py`, `python3 tests/borje.py`, `python3 tests/hell.py`, `python3 tests/vagn.py`, `python3 tests/hund.py`, `python3 tests/sas.py`, `python3 tests/pub.py`, `python3 tests/gatan.py`, `python3 tests/mobil.py`, `python3 tests/fall.py`, `python3 tests/bil.py` och `python3 tests/transform.py`.
 - Spela: öppna `dist/index.html` i webbläsaren. Kräver nät (three.js r128 och typsnitt) och WebGL.
 
 ## Källkod
@@ -15,6 +15,7 @@ Filerna slås ihop i en gemensam scope, i den här ordningen:
 - `sculpt.js`: skulpterar figurer (SDF till nät). `dogParts()` är hunden, `humanParts()` människorna
 - `figur.js`: figurernas yta. `figur()` är shadern (tyg, hud, hår, läder via `mt` per hörn), `malaAnsikte()` ansikten per humör, `malaPlagg()` jackor, kavajer och kappor (fram och bak), `plaggTyp()` vem som har vad
 - `logga.js`: Helldogs märke. `HUNDI` är hunden med korven, utklippt ur ägarens egen bild (webp i filen). `emblem()` ritar hunden (färg eller enfärgad), `loggan()` hela märket med namn och klingor. Bilden avkodas innan `boot()` ritar något. `sliten()` och `stampel()` målar märket i en enda färg som flagnat. På röda vagnar är hunden samma benvita färg som bokstäverna, aldrig i eldfärger
+- `desoto.js`: Roffes bil, en svart åttasitsig DeSoto från 1952 efter ägarens bilder. `DESO` har läge, mått, repliker och filmbilderna, `DESOG()` bygger den (anropas i `init3()`)
 - `dag.js`: arbetsdagen, kassaboken, kapitlen och dagsavslutet. Inställningar i `EKO`, händelser i `BUSS`. Beskrivs i `GAME_SYSTEMS.md`
 - `kunder.js`: kundernas personlighet, irritation, gräl och minne. Inställningar i `PSY`, typer i `ARK`. Beskrivs i `GAME_SYSTEMS.md`
 - `vagn.js`: de fyra vagnarna (`VAGN`), vagnhandeln, affischerna (`AFF`) och kundflödet (`dragning()`). Beskrivs i `GAME_SYSTEMS.md`
@@ -81,7 +82,8 @@ Filerna slås ihop i en gemensam scope, i den här ordningen:
 - Rosa Pantern: `G.nem` är han medan han är på gatan (`st` läget, `sak` det han bär), `S.nem` minnet och `S.sak` föremålens tillstånd (båda sparas). Fråga alltid `NEM.finns("ketchup")` innan något på vagnen används. `P.bar` är det spelaren bär tillbaka. Nya stöldsaker: `SAK` i `nemesis.js` och `sakG()` i `gfx.js`.
 - Gatans mått ligger i `draw.js`: `GA0`/`GA1` ändarna, `GRAND` gränderna, `BAK` bakgatans djup, `PLATSER` pantautomat, kikare, brunn och affischpelare. `iSkugga(a)` är sant i gränd och på bakgata. Husen ligger i `husG` (`gfx.js`) och fälls ner (`husU`) när Roffe är där. Figurer går rakt mot sitt mål, så den som ska ut från bakgatan måste först köra `yield*urGrand(a)`.
 - Kokar det över utanför vagnen: `vild()` i `slakt.js`. Spelaren styr hunden, och kommer en kund inom `NARA` tar `overfall()` över (`G.slakt.ute`, rörelsen i `uteTick()`). I skuggan ser ingen det utom de som står nära (`vittnaGrand()`).
-- Bilarna: `bilB()` i `gfx.js` är karossen för både taxin (`TAXI`) och polisbilen (`G.bil`, körfält `BILZ`). `BILM` är halva längden och bredden. En människa är ungefär 135 enheter hög. Polisbilen är ett hinder i `NEM.fri()` och vägvalet. Polisen går alltid med `gaRunt()` och kliver ur vid `dorr()`. `undan()` flyttar folk när bilen kör.
+- Roffes bil står vid trottoaren (`DESO.X`, `DESO.Z`) och drar vagnen: en filmbild med `rigg:"in"` eller `rigg:"ut"` flyttar hela vagnen (`wg`) efter bilen (`DESO.lage()`, `riggRita()` i `gfx.js`). Dagen börjar med `DESO.inFilm()` och slutar med `DESO.utFilm()`. Lösa saker runt vagnen göms medan den rullar: nya sådana ska in i listan i `riggRita()`. Bilen ska användas för resor till andra områden, som inte finns än.
+- Bilarna: `bilB()` i `gfx.js` är karossen för både pubens taxi och polisbilen (`G.bil`, körfält `BILZ`). `BILM` är halva längden och bredden. En människa är ungefär 135 enheter hög. Polisbilen är ett hinder i `NEM.fri()` och vägvalet. Polisen går alltid med `gaRunt()` och kliver ur vid `dorr()`. `undan()` flyttar folk när bilen kör.
 - Gripandet slutar i polisbilens kupé: `gripenFilm()` i `film.js`. Frågorna ligger i `BILQ`, och `S.fr` minns vilka som ställts. Kupén är `kup.fram` och `kup.bak` i `gfx.js`, bilden utanför rutorna ritas av `vagRita()`.
 - Krockar: `undvik()` (figurer väjer för varandra och polisbilen) och `tatt()` (får Roffe stå här) i `main.js`. Mått: `KROPP`.
 - Koden körs i filordning vid start: konstanter från senare filer (till exempel `KZ` i `gfx.js`) finns bara inuti funktioner, inte i listor högst upp i `main.js`.
