@@ -48,7 +48,7 @@ function pact(n,t,i){P.act=n;P.actT=P.act0=t;P.actI=i}
 let uT=0,misOld="",misT=0,keyOld="";
 const MS=[["Gå till","Öppna korvvagnen"],["Ta hand","Servera kön"],["Lägg på","Laga beställningen"],["Byt ketchup","Byt ketchupflaska"],["Klockan är","Stäng för kvällen"],["Stäng luckan","Stäng luckan nu"]];
 function upd(){const pk=document.body.classList.contains("touch");[...$("slots").children].forEach((b,i)=>{const s=G.slots[i];if(!s||!b.firstChild)return;const v=s.f?s.b:s.a,z=q1(v),kl_=pk?"slot"+(z===1?s.f?" upp":" vand":z===2?" brand":""):"slot"+(z===1?" klar":z===2?" brand":"");
- if(b.className!==kl_)b.className=kl_;const ord=z===1?s.f?"ta upp":"vänd":z===2?"bränns":"";if(b.o!==ord+s.k){b.o=ord+s.k;b.setAttribute("aria-label",`${s.k==="korv"?"Korv":"Burgare"}, plats ${i+1}: ${ord||"steks"}`);if(!pk)b.firstChild.textContent="QWRTYUIO"[i]+(ord&&" "+ord)}
+ if(b.className!==kl_)b.className=kl_;const ord=z===1?s.f?pk?"ta upp":"klar":"vänd":z===2?"bränns":"";if(b.o!==ord+s.k){b.o=ord+s.k;b.setAttribute("aria-label",`${s.k==="korv"?"Korv":"Burgare"}, plats ${i+1}: ${ord||"steks"}`);if(!pk)b.firstChild.textContent=ord&&`${ord} (${"QWRTYUIO"[i]})`}
  if(pk)b.style.setProperty("--p",cl(z?z>1?100:(1.4-v)/.65*100:v/.75*100,0,100).toFixed(0)+"%");else b.lastChild.firstChild.style.left=cl(v/1.85*100,0,93)+"%"});if($("ot")&&G.order)$("ot").style.width=cl(G.order.t/G.order.max*100,0,100)+"%";if($("fy"))$("fy").style.width=G.swap*100+"%"}
 /* pekskärm: vad som visas överst utan att man trycker. Tålamodet under 65 eller när det just föll, kassan när den ändras, hettan när den stiger och från 80 */
 const HT={p:100,c:null,h:0,pT:0,cT:0,hT:0};

@@ -4,7 +4,7 @@ import os,sys
 from playwright.sync_api import sync_playwright
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KOLL="""()=>{const s=$('stage').getBoundingClientRect(),q=[...document.querySelectorAll('#cook button,#rad #order,#fbt button,#tbt button,#spB,#bStat,#act')].filter(e=>e.offsetWidth).map(e=>[e.id||e.title||e.textContent,e.getBoundingClientRect(),e.tagName]),u=[];
- q.forEach(([n,a,t],i)=>{if(a.left<s.left-1||a.right>s.right+1||a.top<s.top-1||a.bottom>s.bottom+1)u.push(n+' utanför');if(t==='BUTTON'&&(a.width<36||a.height<36))u.push(n+' för liten '+a.width.toFixed()+'x'+a.height.toFixed());for(const[m,b]of q.slice(i+1))if(a.left<b.right-1&&b.left<a.right-1&&a.top<b.bottom-1&&b.top<a.bottom-1)u.push(n+' över '+m)});return u}"""
+ q.forEach(([n,a,t],i)=>{if(a.left<s.left-1||a.right>s.right+1||a.top<s.top-1||a.bottom>s.bottom+1)u.push(n+' utanför');if(t==='BUTTON'&&!/^bF/.test(n)&&(a.width<36||a.height<36))u.push(n+' för liten '+a.width.toFixed()+'x'+a.height.toFixed());for(const[m,b]of q.slice(i+1))if(a.left<b.right-1&&b.left<a.right-1&&a.top<b.bottom-1&&b.top<a.bottom-1)u.push(n+' över '+m)});return u}"""
 fel=[]
 with sync_playwright() as p:
     b=p.chromium.launch(args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader'])

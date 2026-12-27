@@ -80,11 +80,6 @@ function dogParts(){
  R.sh=sculpt([[EL_(0,-1,1,9,8,9.2),.01,PAN],[CP(0,-3,0,0,-16,0,9.2,8.4),2,PAN],[CP(-2,-15.5,0,2,-15.5,0,9.4),1.2,PAN]],{cell:1.05,m:4,disp:(x,y,z)=>-Math.pow(Math.sin(y*.75+n3(x*.12,y*.1,z*.12)*6),3)*.8,paint:(x,y,z,c)=>slash(x,y,z,[[4,-9,7,-19,1.7,1],[-5,-14,-2,-19,1.2,1]])?mulc(REDC,.85):mulc(c,.82+.36*n3(x*.35,y*.35,z*.35))});
  R.bo=sculpt([[CP(0,2,-1,0,-8,-.5,8.4,7.8),.01,"#33302e"],[EL_(0,-11,7,8.2,6.6,12.5),3,"#33302e"],[EL_(0,-12.4,14.6,7.8,5.4,7),.8,"#7d6b58"],[BX(0,-17.2,5.4,7.9,3,14.6,2.6),.5,"#6b5a49"],[CP(-5,3.2,-1,5,3.2,-1,5.6),1.5,"#5d544a"]],{cell:.9,m:3,paint(x,y,z,c){if(y<-14.8)return mulc(hx3("#6b5a49"),((z+40)%4.6<1.1&&y<-16.6)?.35:.8+.3*n3(x,y,z));if(z>13.2)return mulc(TAN,.75+.4*n3(x*.4,y*.4,z*.4));if(Math.abs(x)<4.6&&z>4.2){const u=((y-z*.55+60)%3.4);if(Math.abs(u-1.7-(Math.abs(x)-2.2)*.5)<.42)return TAN;if(Math.abs(Math.abs(x)-4.2)<.4)return mulc(c,.5)}return mulc(c,.78+.45*n3(x*.4,y*.4,z*.4))}});
  return R}
-function emblem(c,x,y,s,a,b){c.save();c.translate(x,y);c.scale(s,s);c.fillStyle=a;const m=f=>{for(const k of[-1,1]){c.save();c.scale(k,1);c.beginPath();f();c.fill();c.restore()}};
- m(()=>{c.moveTo(0,-11);c.lineTo(9,-13);c.quadraticCurveTo(16,-5,11,3);c.lineTo(7,8);c.lineTo(5.5,17);c.lineTo(3.4,13);c.lineTo(2.2,18);c.lineTo(0,14)});
- m(()=>{c.moveTo(8,-12);c.quadraticCurveTo(20,-13,21,-31);c.quadraticCurveTo(32,-14,18,-4);c.quadraticCurveTo(13,-3,11,-6)});m(()=>{c.moveTo(15,-1);c.lineTo(24,-5);c.quadraticCurveTo(22,4,13,3)});
- c.fillStyle=b;m(()=>{c.moveTo(2.4,1);c.lineTo(10,-4);c.quadraticCurveTo(9,3,4,3)});m(()=>{c.moveTo(0,7);c.lineTo(2,9.5);c.lineTo(0,11.5)});c.restore()}
-
 /* ===== MÄNNISKOR ===== */
 /* punkter runt en form: strålar från c i planet (u,v) söker sig in till ytan. ut = hur långt utanför */
 const linda=(D,c,u,v,t0,t1,n,ut=.3,mi=0)=>{const P_=[];for(let i=0;i<=n;i++){const t=t0+(t1-t0)*i/n,d=[0,1,2].map(j=>u[j]*Math.cos(t)+v[j]*Math.sin(t));let s=42;for(let q=0;q<70&&s>mi;q++){const e=D(c[0]+d[0]*s,c[1]+d[1]*s,c[2]+d[2]*s);if(e<ut)break;s-=Math.max((e-ut)*.7,.12)}s=Math.max(s,mi);P_.push([c[0]+d[0]*s,c[1]+d[1]*s,c[2]+d[2]*s])}return P_};

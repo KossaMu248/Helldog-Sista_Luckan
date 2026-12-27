@@ -8,7 +8,7 @@ function flackRita(){const cv_=$("flackC");if(!cv_)return;const c=cv_.getContext
  for(let k=0;k<3;k++){c.beginPath();for(let i=0;i<=90;i++){const a=i/90*6.283,r=[126,121,112][k]+Math.sin(a*3+k)*2.6+Math.sin(a*7+k*2)*1.5;c.lineTo(Math.cos(a)*r,Math.sin(a)*r)}c.closePath();c.strokeStyle=["#5a3316b0","#6b3f1c70","#7a4a2238"][k];c.lineWidth=[7,13,20][k];c.stroke()}
  /* ett glapp i ringen där muggen stod snett */c.save();c.globalCompositeOperation="destination-out";c.fillStyle="#000c";c.beginPath();c.moveTo(0,0);c.arc(0,0,150,.42,.66);c.fill();c.restore();
  const g=c.createRadialGradient(0,0,20,0,0,112);g.addColorStop(0,"#7a4a2238");g.addColorStop(.8,"#7a4a2218");g.addColorStop(1,"#7a4a2230");c.fillStyle=g;c.beginPath();c.arc(0,0,112,0,7);c.fill();
- c.save();c.globalAlpha=.78;emblem(c,0,14,1.75,"#5a3316","#cdb98f");c.restore();
+ c.save();c.globalAlpha=.78;emblem(c,0,2,2.7,"#cdb98f","#5a3316");c.restore();
  c.fillStyle="#5a331690";for(let i=0;i<16;i++){const a=u()*6.283,r=128+u()*26,s=1+u()*4.6;c.beginPath();c.ellipse(Math.cos(a)*r,Math.sin(a)*r,s*1.4,s,a,0,7);c.fill()}c.setTransform(1,0,0,1,0,0)}
 function paus(){const sp=sparaDag(),rad=(id,n,t,p,k="")=>`<button class="ratt ${k}" id="${id}"><b>${n}</b><i></i><em>${p}</em><small>${t}</small></button>`,mer=(t,h)=>`<details><summary>${t}</summary>${h}</details>`,m=Math.max(0,EKO.stanger-G.time)|0;
  sheet(`<div class="mtopp"><h2>Meny</h2><p>Paus. Korven vänder sig inte själv, men den bränns inte heller.</p></div><button id="flack" aria-label="Kaffefläck"><canvas id="flackC" width="320" height="320"></canvas></button>

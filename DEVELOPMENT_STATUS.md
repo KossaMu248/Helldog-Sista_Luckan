@@ -221,3 +221,8 @@ Provat: alla 14 tester, bilder i 1280×720, 1600×900, 844×390 och 390×844. In
 - Alla figurer har tuschlinjer, platta färger och hårda skuggor. Porträtten är 320 bildpunkter i stället för 96 och har egna konturer.
 - Rutor, knappar, mätare och pratbubblor har rundade hörn. Raden KLART är tillbaka på telefon.
 - Bildtakten är inte mätt på en riktig telefon.
+
+## Skarpare telefon och nytt märke (27 december)
+- Telefonen ritar ungefär fyra gånger så många bildpunkter i stående läge som förut.
+- Helldogs märke bygger på ägarens egen bild och sitter på tröjan, alla vagnar, köskylten och kaffefläcken.
+- Fingerknapparna är mindre och svagare. Telefonen och testmenyn har stängknapp överst, och i testmenyn kan man välja flera saker.
