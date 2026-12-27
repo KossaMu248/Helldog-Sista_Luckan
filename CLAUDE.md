@@ -4,7 +4,7 @@ Svenskt mörkt komiskt webbläsarspel om korvgubben Roffe, som blir en helvetesh
 
 ## Kommandon
 - Bygg: `python3 build.py` (skriver `dist/index.html`). Ändra i `src/`, aldrig i `dist/`.
-- Testa: `pip install playwright && playwright install chromium`, sedan `python3 tests/nights.py`, `python3 tests/workday.py`, `python3 tests/customers.py`, `python3 tests/strid.py`, `python3 tests/nemesis.py`, `python3 tests/live.py`, `python3 tests/borje.py`, `python3 tests/hell.py`, `python3 tests/vagn.py`, `python3 tests/hund.py`, `python3 tests/sas.py`, `python3 tests/pub.py`, `python3 tests/gatan.py`, `python3 tests/mobil.py`, `python3 tests/fall.py`, `python3 tests/bil.py`, `python3 tests/skog.py`, `python3 tests/vader.py`, `python3 tests/forsta.py` och `python3 tests/transform.py`.
+- Testa: `pip install playwright && playwright install chromium`, sedan `python3 tests/nights.py`, `python3 tests/workday.py`, `python3 tests/customers.py`, `python3 tests/strid.py`, `python3 tests/nemesis.py`, `python3 tests/live.py`, `python3 tests/borje.py`, `python3 tests/hell.py`, `python3 tests/vagn.py`, `python3 tests/hund.py`, `python3 tests/sas.py`, `python3 tests/pub.py`, `python3 tests/gatan.py`, `python3 tests/mobil.py`, `python3 tests/fall.py`, `python3 tests/bil.py`, `python3 tests/skog.py`, `python3 tests/vader.py`, `python3 tests/forsta.py`, `python3 tests/armar.py` och `python3 tests/transform.py`.
 - Spela: öppna `dist/index.html` i webbläsaren. Kräver nät (three.js r128 och typsnitt) och WebGL.
 
 ## Källkod
@@ -80,6 +80,7 @@ Filerna slås ihop i en gemensam scope, i den här ordningen:
 - Tom ketchupflaska: `G.sw` är tangenten 4 som hålls inne, `G.swA` ett tryck på knappen (byter klart själv). Händelser som väntar på spelaren måste ha en tidsgräns och ett tips i `toast()`: målrutan är gömd på telefon.
 - `sculpt()` räknar bara på de former som ligger nära varje block (`nara_()`, listan `L` till `D()` och `col()`). Använd `hyp()`, aldrig `Math.hypot`, i kod som körs per punkt.
 - Förloppsmätaren vid starten är `#ladd`, styrs av `ladd(n)` i `boot.js`. Dialogporträtten är `PS` pixlar breda och kameran följer huvudet (`portrait()` i `gfx.js`).
+- Armarna får aldrig gå genom kroppen: `armKoll()` i `gfx.js` mäter armen mot kroppens form en gång per figur och pose och flyttar handen eller vrider armbågen. En ny stillastående pose ska in i `STILLA` (hur djupt handen får ligga an), arbete i vagnen i `ARBETE`. Roffe har egna `belly` och `cross`, för att magen är stor och armarna korta: händerna vilar ovanpå. `tests/armar.py` kontrollerar alla figurer.
 - Handleden styrs per pose av `HV` och `handled()` i `gfx.js`: handflatans och fingrarnas riktning. Knytnäve `kn`, pekande hand `pe`, långfinger `fi`.
 - Släck aldrig en lampa med `visible` under spelet, använd `intensity=0`. Annars kompileras alla shaders om och bilden fryser. Nya effekter och material ska med i `varma()`.
 - Skuggor och spegling ritas varannan bild, turvis (`tur`, `allt` i `draw()` i `gfx.js`). `nyR=true` tvingar fram båda nästa bild, till exempel efter kameraklipp.
