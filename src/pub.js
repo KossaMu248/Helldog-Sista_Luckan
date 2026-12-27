@@ -27,7 +27,7 @@ const PUB=(()=>{
  /* platser som senare system kan använda. Alla är nåbara till fots */
  const ORT={PUB_ENTRANCE:[[700,-925]],PUB_QUEUE:[[745,-885],[775,-862],[748,-835]],PUB_EXIT:[[700,-905],[830,-1236]],PUB_BAR:[],PUB_TABLE:[],OUTDOOR_SEATING:[],SMOKING_AREA:[],TOILET:[],WALL_LEAN_POINT:[[118,-420],[262,-470],[1140,-430]],ALLEY:[[190,-300],[190,-480],[1200,-400]],BENCH:[],WASTE_BIN:[[764,-820],[935,-912],[866,-1090]],DRAIN:[[190,-372],[900,-1040]],TAXI_STOP:[[1330,-705],[1262,-640]],COURTYARD:[[910,-1000],[900,-1190],[1150,-1088],[1322,-950]],CART_ENTRANCE:[[90,112]],PEDESTRIAN_EXIT:[[-1395,-680],[1540,-735],[1200,-150]]};
  for(const p of PLATS)ORT[p.kat].push([p.X,p.Z]);
- const D={fram:{o:0,oppen:0},bak:{o:0,oppen:0},wc:{o:0,oppen:0}};let wcU=0;
+ const D={fram:{o:0,oppen:0},bak:{o:0,oppen:0},wc:{o:0,oppen:0},gro:{o:0,oppen:0}};let wcU=0;
  let folk=[],F={},lage="CLOSED",jit=0,sn=0,nySt=0,komT=0,tx=null,txT=0,torkT=0,rosT=0,ljT=0,inU=0,forst=1,prat=0;
  const mob=()=>document.body.classList.contains("touch"),px=a=>a.x-WX,pz=a=>Z0(a.y),inne=a=>!!a&&!(a===P&&P.in)&&iPub(px(a),pz(a)),langt=a=>Math.hypot(a.x-P.x,pz(a)-pz(P)),oppet=()=>lage==="OPEN"||lage==="LAST_CALL";
  /* --- öppettider: samma klocka som arbetsdagen. n är arbetsdagens nummer, t kan vara över 24*60 --- */
@@ -95,7 +95,7 @@ const PUB=(()=>{
  const nara_=(X,Z)=>cl(1.1-Math.hypot(px(P)-X,(P.in?-60:pz(P))-Z)/900,0,1);
  const genom=(X,Z,r)=>{for(const k in D)if(D[k].o>.6&&iD(k,X,Z,r))return true;return false};
  /* spelaren genom dörren: den öppnas, han går några steg själv */
- function gaIn(k,ut){const L=k==="fram"?ut?[[700,-1000],[700,-925]]:[[700,-930],[700,-1016]]:k==="wc"?ut?[[336,-1240],[402,-1240]]:[[398,-1240],[326,-1240]]:[[782,-1236],[846,-1236]];P.sitt=null;P.dorr={k,L,t:0,ut:ut||k==="bak"};for(const q in K)K[q]=false}
+ function gaIn(k,ut){const L=k==="fram"?ut?[[700,-1000],[700,-925]]:[[700,-930],[700,-1016]]:k==="gro"?ut?[[723,-276],[723,-194]]:[[723,-202],[723,-284]]:k==="wc"?ut?[[336,-1240],[402,-1240]]:[[398,-1240],[326,-1240]]:[[782,-1236],[846,-1236]];P.sitt=null;P.dorr={k,L,t:0,ut:ut||k==="bak"};for(const q in K)K[q]=false}
  function dorrGang(dt){const q=P.dorr;if(!q)return;D[q.k].oppen=.9;q.t+=dt;if(P.in||P.lock||G.slakt||q.t>5){const e=q.L[q.L.length-1];if(!P.in&&!P.lock&&!G.slakt){P.x=WX+e[0];P.y=412+e[1]/KZ}P.dorr=null;return}if(D[q.k].o<.75&&q.L.length<2)return;const w=q.L[0],dx=w[0]-px(P),dz=w[1]-pz(P),l=Math.hypot(dx,dz)||1,v=Math.min(l,150*dt);if(q.L.length===1&&D[q.k].o<.75)return;P.x+=dx/l*v;P.y+=dz/l*v/KZ;P.mov=true;P.ph+=dt*12;if(Math.abs(dx)>3)P.dir=dx>0?1:-1;if(l<5){q.L.shift();if(!q.L.length){P.dorr=null;P.mov=false}}}
  const hejda=()=>G.kok||P.beast>0||G.lag||G.vild||P.boja?"Micke: Inte i det där skicket.":P.bar.length?"Micke: Det där får du inte ta med in.":null;
  /* --- saker man kan titta på --- */
@@ -103,12 +103,13 @@ const PUB=(()=>{
  function nara(){const X=px(P),Z=pz(P);if(P.dorr)return null;if(P.sitt)return{n:"Res dig",f:res};if(Z>-335||Z>-780&&!(X>1240&&X<1360)&&!(X<330&&X>60&&Z>-520))return;const L=[],lg=(n,f,x,z,r,v=0)=>{const d=Math.hypot(X-x,Z-z);if(d<r)L.push([d-v,{n,f}])};
   if(iWc(X,Z)){lg("Gå tillbaka till baren",()=>gaIn("wc",1),352,-1240,38,4);lg("Använd toaletten",()=>{if(vila("wc",90,"Det finns gränser för hur ofta man går in där."))return;spol();pat(12);toast("Lättare. Spolningen lät som en färja.")},298,-1208,42);lg("Knacka på",()=>{const f=PLATS.find(p=>p.id==="wc1").av;noise(.06,900,.3);noise(.06,900,.3,.18);if(f&&f.a&&f.sit>=1)say(f.a,pick(["Upptaget!","Snart! Kanske.","Gå och köp en korv."]),{d:2.4});else toast("Tyst. Dörren är låst inifrån. Ingen vill veta varför.")},298,-1266,40);lg("Tvätta händerna",()=>{if(vila("tvatt",60,"De är rena. Renare än handfatet."))return;noise(1.1,2400,.13);pat(4);toast("Kallt vatten. Det finns bara kallt.")},337,-1274,30,3);
    lg("Läs klottret",()=>toast(KLOTT[klN=(klN+1)%KLOTT.length]),330,-1190,30)}
-  else if(inne(P)){lg("Gå ut",()=>gaIn("fram",1),700,-1000,38,30);lg("Gå ut på bakgården",()=>gaIn("bak",1),782,-1236,36,30);lg("Gå in på toaletten",()=>gaIn("wc"),390,-1240,38,30);if(oppet()&&!((G.vila.alkfri||0)>T))lg("Beställ alkoholfri, 25 kr",()=>{if(!betala(25))return;vila("alkfri",80);pat(16);pt_(1500);const M=F.maggan&&F.maggan.a;M&&say(M,pick(["Alkoholfri. Du kör ju vagn.","Varsågod. Skummet är gratis.","Den smakar som vanligt. Tyvärr."]),{d:2.8})},cl(X,500,685),-1186,34)}
+  else if(inne(P)){lg("Gå ut",()=>gaIn("fram",1),700,-1000,38,30);lg("Gå ut på bakgården",()=>gaIn("bak",1),782,-1236,36,30);lg("Gå in på toaletten",()=>gaIn("wc"),390,-1240,38,30);if(oppet()&&!((G.vila.alkfri||0)>T))lg("Beställ alkoholfri, 25 kr",()=>{if(!betala(25))return;vila("alkfri",80);pat(16);pt_(1500);const M=F.maggan&&F.maggan.a;M&&say(M,pick(["Alkoholfri. Du kör ju vagn.","Varsågod. Skummet är gratis.","Den smakar som vanligt. Tyvärr."]),{d:2.8})},cl(X,628,690),-1186,30)}
   else{lg(oppet()?"Gå in":"Stängt",()=>{if(!oppet())return toast(`Stängt. ${/CLOSED_FOR|CLEAR|CLOSING/.test(lage)?"Kom tillbaka imorgon.":"Öppnar "+kl(tider(S.night)[0])+"."}`);const h=hejda();if(h)return toast(h);gaIn("fram")},700,-938,36,30);lg("Känn på dörren",()=>toast("Låst. ”Personal.” Den går bara att öppna inifrån."),832,-1236,34,10)}
+  if(inne(P))FYL.pub(X,Z,lg);
   const p=P.sitt?null:PLATS.filter(p=>p.sitt&&!p.av&&!!p.inne===inne(P)).map(p=>[Math.hypot(X-p.X,Z-p.Z),p]).sort((a,b)=>a[0]-b[0])[0];if(p&&p[0]<48&&!(P.beast>0))L.push([p[0],{n:"Sitt ner",f:()=>satt_(p[1])}]);
   for(const f of[...folk,F.maggan,F.micke]){const a=f&&f.a;if(!a||!a.pub||a.sayT>0||inne(a)!==inne(P))continue;lg("Prata",()=>{if(f===F.maggan)sag(a,lage==="LAST_CALL"?["Sista beställningen. Den här gången menar jag det."]:lage==="OPEN"?MAGGAN:["Vi har stängt. Dörren är där du kom in."]);else if(f===F.micke)sag(a,lage==="LAST_CALL"?["Snart dags. Då blir det rörigt här ute."]:lage==="OPEN"?MICKE:["Stängt. Alla ut. Även du, Uffe."]);else sag(a,f.plats&&f.plats.id==="nis1"?f.gor==="luft"?LUFT:RING:GAST);BUSS.ut("PUB_TALK",{id:a.id})},px(a),pz(a),f===F.maggan?84:46,f.stam?0:14)}
   for(const[x,z,r,n,t]of TITTA)lg(n,()=>toast(t),x,z,r,4);
-  L.sort((a,b)=>a[0]-b[0]);return L.length?L[0][1]:Z<-780?null:undefined}
+  L.sort((a,b)=>a[0]-b[0]);return L.length?L[0][1]:Z<-780&&X>330?null:undefined}
  function satt_(p){P.sitt={p,u:0,fr:[px(P),pz(P)]};P.mov=false;for(const q in K)K[q]=false}
  function res(){const s_=P.sitt;if(!s_)return;const q=s_.p.fr[s_.p.fr.length-1];P.x=WX+q[0];P.y=412+q[1]/KZ;P.sitt=null}
  function sittTick(dt){const q=P.sitt;if(!q)return;if(P.in||P.lock||G.slakt||P.beast>0||G.lag||q.p.av)return res();q.u=Math.min(1,q.u+dt/.7);P.mov=false;const e=q.u*q.u*(3-2*q.u);P.x=WX+q.fr[0]+(q.p.X-q.fr[0])*e;P.y=412+(q.fr[1]+(q.p.Z-q.fr[1])*e)/KZ;if(q.u>=1&&(K.left||K.right||K.up||K.down||K.ax||K.ay))res()}
@@ -139,5 +140,5 @@ const PUB=(()=>{
   for(const f of folk)steg(f,dt);taxiTick(dt);dorrTick(dt);dorrGang(dt);sittTick(dt);
   const i=inne(P);if(i!==varI){varI=i;BUSS.ut(i?"PLAYER_ENTERED_PUB":"PLAYER_EXITED_PUB",{tid:G.time})}inU=cl(inU+cl((i?1:0)-inU,-dt*2.6,dt*3),0,1);wcU=cl(wcU+cl((i&&iWc(px(P),pz(P))?1:0)-wcU,-dt*3,dt*3),0,1);titel();
   /* prat i närheten */prat-=dt;if(prat<0){prat=rnd(5,11);const l=folk.filter(f=>f.a&&f.plats&&!f.vag.length&&!(f.a.sayT>0)&&langt(f.a)<300&&inne(f.a)===i);if(l.length&&!P.in){const f=pick(l);if(f.plats.kat!=="TOILET")say(f.a,pick(f.plats.id==="nis1"?f.gor==="luft"?LUFT:RING:GAST),{d:2.8})}}}
- return{PLATS,ORT,TITTA,tick,reset,gaster,nara,ljud,inne,genom,taxi,har,kund,tillVagn,pavag,lageVid,tider,hemat,res,
-  get lage(){return lage},get folk(){return folk},get F(){return F},D,inU:()=>inU,wcU:()=>wcU,dov:()=>inU,oppet,musik:()=>!!(gG&&gG.gain.value>.09&&mode==="spel"),satt:(id,pid)=>{const f=F[id],p=PLATS.find(p=>p.id===pid);if(f.a)bort(f);if(p.av)bort(p.av);satt(f,p)}}})();
+ return{gaIn,PLATS,ORT,TITTA,tick,reset,gaster,nara,ljud,inne,genom,taxi,har,kund,tillVagn,pavag,lageVid,tider,hemat,res,
+  get lage(){return lage},get folk(){return folk},get F(){return F},D,inU:()=>inU,wcU:()=>wcU,dov:()=>Math.max(inU,GRO.inU()),oppet,musik:()=>!!(gG&&gG.gain.value>.09&&mode==="spel"),satt:(id,pid)=>{const f=F[id],p=PLATS.find(p=>p.id===pid);if(f.a)bort(f);if(p.av)bort(p.av);satt(f,p)}}})();

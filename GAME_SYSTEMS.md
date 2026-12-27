@@ -249,7 +249,7 @@ Vägar mellan puben och vagnen: gränden vid vagnen, gränden vid X 1200, gränd
 
 **In och ut.** E vid dörren startar `P.dorr`: dörren öppnas och Roffe går några steg själv. När han är inne fälls fasaden och insidan ritas (`PUB.inU()`). Han kan alltid gå ut, även efter stängning. Han släpps inte in medan det kokar, som hund, med polis efter sig eller med stöldgods i famnen (`hejda()`). Polisen väntar med att komma tills han är ute. Kök, kö, klocka och sändning går vidare som när han är ute på gatan.
 
-**Öppettider.** `PUBT.vardag` 18–01, `PUBT.helg` (fredag och lördag) 18–03, i minuter från midnatt på samma klocka som `G.time`. `lageVid(n, t)` ger läget: CLOSED, OPENING, OPEN, LAST_CALL, CLOSING, CLEARING_OUT, CLOSED_FOR_NIGHT. Arbetsdagen slutar 02, så stängningen syns bara söndag till torsdag.
+**Öppettider.** `PUBT.vardag` 18–01, `PUBT.helg` (fredag och lördag) 18–01.30, i minuter från midnatt på samma klocka som `G.time`. `lageVid(n, t)` ger läget: CLOSED, OPENING, OPEN, LAST_CALL, CLOSING, CLEARING_OUT, CLOSED_FOR_NIGHT. Arbetsdagen slutar 02, så stängningen hinner synas alla kvällar.
 
 **Gästerna.** `folk` är en fast lista per kväll: fyra stammisar (Uffe, Lena, Ronny, Bettan) och fyra av de vanliga kunderna. På telefon två och tre. Samma figur kommer, sitter, går ut och går hem. När nästa kund ska komma till vagnen väljer `PUB.kund()` ibland någon som sitter på puben, och `cust()` låter just den figuren gå dit. Hur ofta styrs av `PUBT.tillVagn`.
 
@@ -260,3 +260,21 @@ Vägar mellan puben och vagnen: gränden vid vagnen, gränden vid X 1200, gränd
 **Ljudet.** En egen slinga med två låtar, sorl, glas och skratt går genom ett filter. Styrka och klang följer avståndet till dörren, om den är öppen och om man är inne (`styrka()`). Spelets egen basgång tystnar medan pubens musik hörs tydligt.
 
 **Till session 8 (berusning).** Varje person i `folk` har `fyll` (0–1, alltid 0 nu) och `grupp`. Höj `fyll` när personen dricker i `steg()` och läs den i gång, prat och val i `vidare()`. Lutning finns redan som `a.lean`, `a.rock` och `NEM.ramla()`. Micke är `SP.micke` med fast plats vid dörren. Illamående kan använda WASTE_BIN, DRAIN och WALL_LEAN_POINT.
+
+Tillagt efteråt: två nischer i gränden (`NISCH`) där gäster ringer, pratar eller tar luft (platserna `nis1` till `nis3`), en toalett man kan gå in på (`iWc()`, dörren `wc`), och öl i baren.
+
+## Grossen (`GRO` i `src/butik.js`)
+
+Roffe går in genom dörren vid X 723, plockar varor från hyllorna (`HYLLA`) till famnen (`GRO.korg`, högst 8) och betalar i kassan. Inget dras eller levereras före kassan. Han släpps inte ut med obetalda varor. Priser: `VARA`, `SAS` och `NEM.SAK`. Stulna saker säljs på pallen mitt på golvet. Händelse: GROSSEN_KOP (`kr, n`).
+
+## Kebabkompaniet (`GRO.benny`, `S.keb`)
+
+Benny står utanför sin dörr och minns (`rel`). Kebab: 75 kr, +30 tålamod, kan ses av folk. Smygtitta: drar lite fler kunder ikväll. Skylten utanför hans dörr: drar klart fler ikväll, men färre kvällen efter (`svar`). Vapenvila: 2 korvar, och han skickar en kund. Påverkan på kundflödet: `GRO.drag()` i `dragning()`.
+
+## Fyllan (`FYL` i `src/fylla.js`)
+
+`G.full` går från 0 till 1 och sjunker av sig själv. En stor stark (49 kr) ger 0,2 och en dans 0,06. Från 0,2 svajar gången och bilden (`FYL.f()`), från 0,3 vågar han dansa, vid 0,62 kommer en varning. Vid 1, eller efter sex danser, kör `sup()`: rundan till baren (45 % av kassan, minst 200 kr), golvet, dagsavslutet `fyllan`, och nästa arbetsdag börjar liggande på en plats ur `VAKNA`.
+
+## Panten (`PANT`, `S.pase`)
+
+Burkar hamnar i påsen (högst 20, sparas mellan kvällar) och ger 2 kr styck i automaten. Nya burkar dyker upp under kvällen (`burkTick()`).

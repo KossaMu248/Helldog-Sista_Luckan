@@ -4,7 +4,7 @@ Svenskt mörkt komiskt webbläsarspel om korvgubben Roffe, som blir en helvetesh
 
 ## Kommandon
 - Bygg: `python3 build.py` (skriver `dist/index.html`). Ändra i `src/`, aldrig i `dist/`.
-- Testa: `pip install playwright && playwright install chromium`, sedan `python3 tests/nights.py`, `python3 tests/workday.py`, `python3 tests/customers.py`, `python3 tests/strid.py`, `python3 tests/nemesis.py`, `python3 tests/live.py`, `python3 tests/borje.py`, `python3 tests/hell.py`, `python3 tests/vagn.py`, `python3 tests/hund.py`, `python3 tests/sas.py`, `python3 tests/pub.py` och `python3 tests/transform.py`.
+- Testa: `pip install playwright && playwright install chromium`, sedan `python3 tests/nights.py`, `python3 tests/workday.py`, `python3 tests/customers.py`, `python3 tests/strid.py`, `python3 tests/nemesis.py`, `python3 tests/live.py`, `python3 tests/borje.py`, `python3 tests/hell.py`, `python3 tests/vagn.py`, `python3 tests/hund.py`, `python3 tests/sas.py`, `python3 tests/pub.py`, `python3 tests/gatan.py` och `python3 tests/transform.py`.
 - Spela: öppna `dist/index.html` i webbläsaren. Kräver nät (three.js r128 och typsnitt) och WebGL.
 
 ## Källkod
@@ -24,6 +24,9 @@ Filerna slås ihop i en gemensam scope, i den här ordningen:
 - `nemesis.js`: Rosa Pantern som återkommande fiende. Allt ligger i `NEM`. Han är aldrig kund och aldrig i `G.queue`. Beteenden (`forbi`, `titta`, `kom`, `prata`, `sabotage`, `stold`, `borjes`, `vagnsab`, `anfall`, `falsk`) är generatorer som väljs av `regi()` och drivs av `NEM.tick()`. `fly_()` är flykten, `ta()`/`kamp()`/`slutKl()` dragkampen
 - `pub.js`: Sista Utvägen, allt i `PUB`: öppettider (`PUBT`, `lageVid()`), gäster med fast identitet (`folk`), personal, dörrar, sittplatser (`PLATS`), platser för kommande system (`ORT`), taxin och ljudet. Beskrivs i `GAME_SYSTEMS.md`
 - `pubgfx.js`: hur puben, uteserveringen, bakgården, gränden och taxiplatsen ser ut (`PUBSC()`, anropas från `init3()`). Fasta delar slås ihop med `smalt()`
+- `butik.js`: Grossens butik (`GRO`: hyllor, famnen `korg`, kassan) och Benny på Kebabkompaniet (`S.keb`, `benny()`). Bilden är `GROSC()` sist i `pubgfx.js`
+- `fylla.js`: ölen, fylledansen, kvällen som tar slut (`FYL`, inställningar i `FYLT`, `sup()`), var man vaknar (`VAKNA`, `S.vak`) och panten (`PANT`, `S.pase`)
+- `pausmeny.js`: pausmenyn (`paus()`), all hjälptext, och kaffefläcken som öppnar testmenyn (`flackTryck()`)
 - `lucka.js`: kaststriden, "Försvara luckan". `G.strid`, inställningar i `STRID` och `KAST`, det som blir kvar i `S.dag.smuts`. Beskrivs i `GAME_SYSTEMS.md`
 - `live.js`: livestreamen, allt i `LIVE`, inställningar i `SAND`. Köpt streamingmobil (`SAK.strom`), publik, chatt, donationer, nivåer (`NIVA`), kunder som känner igen Roffe. `viral()` och `chat()` bor här. Beskrivs i `GAME_SYSTEMS.md`
 - `borje.js`: Börjes scen i kapitel 3 (`vasten()`), hans vanliga besök, sista kunden (`sistaKund()`) och slutet (`spelaSlut()`, `finalFilm()`). Flaggor i `S.flagg`. Beskrivs i `GAME_SYSTEMS.md`
@@ -89,7 +92,11 @@ Filerna slås ihop i en gemensam scope, i den här ordningen:
 - En sak som kastas ska lämna lagret i `taKast()` och hamna rätt i `landat()`. Varje väntan i `kastare()` måste ha en tidsgräns.
 - Kvällen slutar alltid med `endNight(typ)`, som avräknar en gång. Stänga i förtid: `stangDagen()` (håll F i vagnen).
 - Rosa Panterns beteende följer kapitel (`S.kap`): 1 bara i bakgrunden, 2 sabotage och första stölden, 3 Börje i fokus (`skydd()` håller Rosa borta runt `borje1`), 4 och framåt allt, även kaststriden. Medan `n.strid` är satt styrs han av `pantKastare()` i `lucka.js`: rör inte `n.g` då. Han får aldrig dö eller bli kol.
-- Bara tangenten ' öppnar och stänger testmenyn. Den är dold: nämn den aldrig i spelets text, menyer eller tangenttips.
+- Testmenyn öppnas med tangenten ', eller på telefon med kaffefläcken i pausmenyn: tio tryck första gången, sedan ett (`sistaluckan.fl` i localStorage). Den är dold: nämn den aldrig i spelets text, menyer eller tangenttips.
+- Räckvidd: man ska stå intill det man använder. Saker i `PL` har en låda `b` i världsmått och ett avstånd `r` på ungefär 40 till 50 (`avL()`). Roffe är 15 i radie. `tests/pub.py` kontrollerar att inget går att använda på håll.
+- Dagsklockan är `#dkl`, ritas av `dagKlocka()` i `ui.js`.
+- Grossens lokal ligger i två av husen i `husG`: de är skal, och taken (`skal`) göms när `GRO.inU()` är över noll. `ljus()` i `pubgfx.js` har tre lägen: 0 vagnen, 1 puben, 2 Grossen.
+- Burkar ger inga pengar på gatan, bara i automaten (`panta()`). Affischer får aldrig sitta intill vagnen.
 - Spelet sparas i localStorage under `sistaluckan` vid dagens början, var trettionde spelminut när det är lugnt (`sparaDag()`), i pausmenyn och vid dagsavslutet. `sistaluckan.start` är dagens början, för "Börja om".
 
 Systemen och deras kopplingar: `GAME_SYSTEMS.md`. Status och kända brister: `DEVELOPMENT_STATUS.md`. Nästa steg: `TODO.md`.

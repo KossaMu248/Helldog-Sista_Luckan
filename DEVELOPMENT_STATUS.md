@@ -200,9 +200,12 @@ Provat i Playwright med programvarugrafik: `tests/pub.py` (går till puben och t
 Inte provat: ljudet har ingen lyssnat på, bildfrekvens på riktigt grafikkort, riktig telefon, 1600×900.
 
 Kända begränsningar och avsteg:
-- Gränden har platser att luta sig mot väggen men inga riktiga nischer: husen där är hela block som fälls ner när man går in.
-- Toaletten är en dörr, inget rum.
-- Fredag och lördag stänger puben 03, efter arbetsdagens slut. Den stängningen syns alltså aldrig i spelet.
 - Rosa Pantern går inte in på puben.
 - Gästerna går längs fasta vägar och väjer för varandra, men knuffas ibland lite.
 - Starten tar ungefär en halv sekund längre i testmiljön, och sex figurer till ska byggas (fyra på telefon).
+
+## Efter provspelning (2026-12-27)
+
+Klart: räckvidd på nära håll för allt man använder, dagsklocka, nischer och toalett, helgstängning som syns, Grossen som butik, Benny på kebaben, pant i automaten, affischer i gränderna i stället för vid vagnen, öl och fylla med uppvaknande, pausmeny som korvmeny och testmeny på telefon. Nätkaféet är bara en fasad tills vidare.
+
+Provat: alla 14 tester, bilder i 1280×720, 1600×900, 844×390 och 390×844. Inte provat: riktig telefon, ljud, grafikkort.

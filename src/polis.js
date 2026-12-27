@@ -37,7 +37,7 @@ const dorr=(X,bak)=>({x:WX+X+(bak?50:-20),y:412+(BILZ+BILM[1]+29)/KZ});
 function*gaRunt(k,x,y,nara=5,max=22){for(let t=0;t<max&&Math.hypot(x-k.x,(y-k.y)*KZ)>nara;t+=.05){const w=NEM.vag(k,{x,y});k.tx=w.x;k.ty=w.y;yield .05}k.tx=k.x;k.ty=k.y}
 function*bilIn(X){G.bil={X:2050,mal:X,Z:BILZ};chat("polis",3);for(let i=0;i<6;i++)tone(i%2?620:830,.36,"triangle",.07,undefined,i*.38);yield()=>!G.bil||Math.abs(G.bil.X-G.bil.mal)<4;noise(.2,300,.3)}
 function*bilUt(){if(!G.bil)return;G.bil.mal=2250;for(let i=0;i<5;i++)tone(980,.22,"square",.03,undefined,.3+i*.5);yield()=>!G.bil||G.bil.X>2000;G.bil=null}
-function*polis(nu){G.pvag=1;if(!nu)yield rnd(7,14);const ok=()=>mode==="spel"&&!G.hold&&!G.ask&&!G.combo&&!G.kok&&!G.vild&&!G.slakt&&!(G.hell>0)&&!G.lag&&!G.meter&&(G.open||!P.in)&&!PUB.inne(P);yield()=>G.over||G.closing||ok();if(G.over||G.closing){G.pvag=0;return}
+function*polis(nu){G.pvag=1;if(!nu)yield rnd(7,14);const ok=()=>mode==="spel"&&!G.hold&&!G.ask&&!G.combo&&!G.kok&&!G.vild&&!G.slakt&&!(G.hell>0)&&!G.lag&&!G.meter&&(G.open||!P.in)&&!PUB.inne(P)&&!GRO.inne(P)&&!G.supt;yield()=>G.over||G.closing||ok();if(G.over||G.closing){G.pvag=0;return}
  G.hold++;yield*bilIn(370);const d0=dorr(370),k=act("polis",d0.x,d0.y,{sd:120});noise(.12,500,.4);
  const vid=()=>P.in?[WX+128,438]:[P.x+(k.x>P.x?64:-64),P.y];for(let i=0;i<600;i++){const m=vid(),w=NEM.vag(k,{x:m[0],y:m[1]});k.tx=w.x;k.ty=w.y;if((Math.hypot(k.x-m[0],(k.y-m[1])*KZ)<6||!P.in&&Math.hypot(k.x-P.x,(k.y-P.y)*KZ)<75)&&!P.sop)break;yield .1}k.tx=k.x;k.ty=k.y;k.dir=k.x>P.x?-1:1;k.arm=k.arm2="hips";
  yield()=>!G.ask&&!G.combo&&!G.kok&&!G.slakt&&!(G.hell>0);const klar=yield*forhor(k);

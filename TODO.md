@@ -31,6 +31,8 @@
 - Lyssna på pubens ljud på riktiga högtalare: `styrka()` i `pub.js`.
 - Provspela hur ofta kunder kommer från puben (`PUBT.tillVagn`) och hur fullt det är (`PUBT.gaster`, `PUBT.kom`).
 - Session 8: berusning och socialt liv. Börja med `fyll` och `grupp` i `folk`, se `GAME_SYSTEMS.md`.
+- Nätkaféet: bestäm om det ska bort eller få en uppgift.
+- Provspela ölens styrka (`FYLT`), Bennys påverkan (`GRO.drag()`) och hur ofta burkar dyker upp (`burkTick()`).
 - Välj stil för kunderna: proven ligger i grenarna `stilprov` och `formprov`, inte i spelet.
 
 ## Äldre idéer (inte byggda om inget annat står)
