@@ -209,3 +209,10 @@ Kända begränsningar och avsteg:
 Klart: räckvidd på nära håll för allt man använder, dagsklocka, nischer och toalett, helgstängning som syns, Grossen som butik, Benny på kebaben, pant i automaten, affischer i gränderna i stället för vid vagnen, öl och fylla med uppvaknande, pausmeny som korvmeny och testmeny på telefon. Nätkaféet är bara en fasad tills vidare.
 
 Provat: alla 14 tester, bilder i 1280×720, 1600×900, 844×390 och 390×844. Inte provat: riktig telefon, ljud, grafikkort.
+
+## Telefonens knappar, klockan och saker i händerna (27 december)
+- Knapparna är små bilder i stället för stora textknappar, i stående och liggande läge. Fingerknapparna sitter vid spaken.
+- Klockan finns bara i Roffes telefon och visar klockslaget.
+- Vänd, ta upp och bränns står på själva köttbiten.
+- Alla saker hålls i handen: ny gripande hand (`gripG()`, böjs fram ur den öppna handen utan ny skulptering), läge per sak i `HALL`.
+- Kontrollerat i 393x632, 360x560, 734x284 och 844x390 med simulerad pekskärm. Inte provat på en riktig telefon.

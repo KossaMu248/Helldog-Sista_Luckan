@@ -1,0 +1,32 @@
+"""Telefonens gränssnitt: inga knappar över varandra eller utanför bild i stående och liggande läge, klockan i telefonen visar tiden i spelet,
+och knapparna på grillen sitter på rätt köttbit. Kör: python3 tests/mobil.py"""
+import os,sys
+from playwright.sync_api import sync_playwright
+R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+KOLL="""()=>{const s=$('stage').getBoundingClientRect(),q=[...document.querySelectorAll('#cook button,#rad #order,#fbt button,#tbt button,#spB,#bStat,#act')].filter(e=>e.offsetWidth).map(e=>[e.id||e.title||e.textContent,e.getBoundingClientRect(),e.tagName]),u=[];
+ q.forEach(([n,a,t],i)=>{if(a.left<s.left-1||a.right>s.right+1||a.top<s.top-1||a.bottom>s.bottom+1)u.push(n+' utanför');if(t==='BUTTON'&&(a.width<36||a.height<36))u.push(n+' för liten '+a.width.toFixed()+'x'+a.height.toFixed());for(const[m,b]of q.slice(i+1))if(a.left<b.right-1&&b.left<a.right-1&&a.top<b.bottom-1&&b.top<a.bottom-1)u.push(n+' över '+m)});return u}"""
+fel=[]
+with sync_playwright() as p:
+    b=p.chromium.launch(args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader'])
+    for vp in((393,632),(360,560),(734,284),(844,390)):
+        pg=b.new_context(viewport={'width':vp[0],'height':vp[1]},has_touch=True,is_mobile=True).new_page();pg.set_default_timeout(150000);pg.on('pageerror',lambda e:fel.append(str(e)[:300]))
+        lok=R+'/vendor/three.min.js'
+        if os.path.exists(lok):pg.route('**/three.min.js',lambda r:r.fulfill(path=lok,content_type='text/javascript'))
+        pg.route('**fonts.g**',lambda r:r.abort());pg.add_init_script("window.VAGN0=3;window.TEST=1")
+        pg.goto('file://'+R+'/dist/index.html',wait_until='domcontentloaded');pg.wait_for_function('window.ALLA');pg.evaluate("requestAnimationFrame=()=>0")
+        pg.evaluate("()=>{$('nytt').click();for(let i=0;i<60;i++)update(.05);G.iz=1;G.tl=[];G.spawnT=9999;P.in=true;if(!G.open)hatch();G.order={k:'burgare',bread:true,s:['ketchup','senap','stark'],c:P,t:50,max:60,left:2};CK[0]=52}")
+        def koll(namn,js):
+            pg.evaluate("s=>{eval(s);renderCook();render();hud()}",js);u=pg.evaluate(KOLL)
+            if u:fel.append(f'{vp} {namn}: {u}')
+        koll('order',"G.pat=30;G.warm=[{k:'korv',a:1,b:1,f:true},{k:'burgare',a:1,b:1,f:true}]")
+        koll('bricka',"G.tray={bread:true,s:['ketchup'],it:{k:'burgare',a:1,b:1,f:true}}")
+        koll('ute',"G.tray=null;P.in=false;P.x=WX+LA.x1+34;P.y=412+30/KZ")
+        r=pg.evaluate("""()=>{const u=[];P.in=true;G.time=20*60+38;G.slots.fill(null);G.slots.forEach((_,i)=>G.slots[i]={k:'korv',a:1,b:0,f:false});renderCook();render();hud();tele();if($('tKl').textContent!=='20:38')u.push('klockan: '+$('tKl').textContent);unsheet();render();
+          const B=[...$('slots').children].map(b=>b.getBoundingClientRect()),s=$('stage').getBoundingClientRect();B.forEach((a,i)=>{const q=R3.slotPos(i,B.length),d=Math.hypot(a.x+a.width/2-s.x-q[0]*s.width,a.y+a.height/2-s.y-q[1]*s.height);if(d>75)u.push('knapp '+i+' långt från köttet: '+d.toFixed());if(a.left<s.left||a.right>s.right)u.push('knapp '+i+' utanför')});
+          window.VALD=1;const a=B[1];return[u,a.x+a.width/2,a.y+a.height/2]}""")
+        if r[0]:fel.append(f'{vp} {r[0]}')
+        pg.touchscreen.tap(r[1],r[2]);v=pg.evaluate("()=>{for(let i=0;i<20;i++)update(.01);return G.slots.map((s,i)=>s&&s.f?i:-1).filter(i=>i>=0)}")
+        if v!=[1]:fel.append(f'{vp} tryck på bit 1 vände {v}')
+        pg.context.close()
+    b.close()
+print('FEL' if fel else 'OK',*fel,sep='\n');sys.exit(1 if fel else 0)
