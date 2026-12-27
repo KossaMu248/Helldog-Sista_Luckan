@@ -74,4 +74,4 @@ function uteTick(s,dt){const c=s.c,cX=c.x-WX,cZ=Z0(c.y),u=cl((s.t+=dt)/(s.d||1),
   else{kf=.08+Math.abs(Math.sin(s.t*9))*.35;s.lean=.35;s.a1=s.a2="hugg";c.arm=c.arm2="limp";c.shake=0;c.lut=1.5;c.pos3=[s.x+dx/d*30,62*Math.min(1,u*6),s.z+dz/d*30];if(Math.random()<dt*40)blod(2,s.x+dx/d*24,75,s.z+dz/d*24,16,60)}}
  P.x=s.x+WX;P.y=412+s.z/KZ;s.kaft+=(kf-s.kaft)*Math.min(1,dt*12);s.glod=s.eld}
 /* ut ur gränden den vägen som finns, innan någon går vidare på gatan */
-function*urGrand(a){if(!iSkugga(a))return;if(Z0(a.y)<BAK[0])/* från pubens uteservering eller bakgården: runt hindren till bakgatan först */yield*gaRunt(a,cl(a.x,WX+690,WX+1320),412-700/KZ,12,9);const m=GRAND.map(g=>(g[0]+g[1])/2),x=m.sort((p,q)=>dist(p,a.x)-dist(q,a.x))[0];if(Z0(a.y)<BAK[1])yield*go(a,x,412-640/KZ);yield*go(a,x,412-150/KZ)}
+function*urGrand(a){if(!iSkugga(a)||iSkog())return;if(Z0(a.y)<BAK[0])/* från pubens uteservering eller bakgården: runt hindren till bakgatan först */yield*gaRunt(a,cl(a.x,WX+690,WX+1320),412-700/KZ,12,9);const m=GRAND.map(g=>(g[0]+g[1])/2),x=m.sort((p,q)=>dist(p,a.x)-dist(q,a.x))[0];if(Z0(a.y)<BAK[1])yield*go(a,x,412-640/KZ);yield*go(a,x,412-150/KZ)}

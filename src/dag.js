@@ -33,7 +33,7 @@ function mattKund(c,kr){if(c.fick)return;c.fick=1;if(c.psy){kmin(c.id).nojd++;re
 function tappadKund(c,skal){if(!c.kund||c.fick||c.tapp)return;c.tapp=1;S.dag.forlorade++;BUSS.ut("CUSTOMER_LOST",{id:c.id,skal})}
 function konflikt(c){if(!S.dag||c&&c.brk)return;if(c)c.brk=1;S.dag.konflikter++;G.konfT=T}
 /* --- förskott och återbetalning --- */
-const ordPris=O=>Math.max(5,Math.round((PRIS[O.k]+(O.bread?5:0))*omrPris())-(O.rab||0));
+const ordPris=O=>Math.max(5,Math.round((PRIS[O.k]+(O.bread?5:0))*omrPris())+(S.recept?3:0)-(O.rab||0));
 function forskott(O){O.bet=bokfor("forsaljning",ordPris(O));kassa()}
 /* kunden får p kr sammanlagt på notan. Det som redan är betalt dras av, blir det för mycket betalas det tillbaka */
 function slutbetala(O,p){const d=p-(O.bet||0);O.bet=0;if(d)bokfor(d>0?"forsaljning":"aterbet",d)}

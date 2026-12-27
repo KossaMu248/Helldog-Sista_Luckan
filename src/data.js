@@ -21,7 +21,9 @@ lena:{n:"Lena",w:.95,skin:"#e3b094",coat:"#6d3a4a",kind:"long",leg:"#2b2d35",hai
 ronny:{n:"Ronny",w:1,skin:"#cf957a",coat:"#2c3f5a",kind:"zip",leg:"#39414f",hair:"#5a4030",hs:"side",must:"#5a4030",v:155,b:3,hk:.08,bx:"jeans",vila:["ficka"]},
 bettan:{n:"Bettan",w:1.05,skin:"#e6b79c",coat:"#4a5a3a",kind:"zip",leg:"#2f3138",hair:"#6b3a2a",hs:"curl",gl:"#5a2a2a",v:260,b:4,sc:.95,ax:.9,ac:[["vaska","#4a3a2a","#2f261c"]]},
 grossen:{n:"Grossen",w:1.2,skin:"#d79a7a",coat:"#4a5648",kind:"shirt",leg:"#2c2e33",hair:"#8a8378",hs:"crop",must:"#8a8378",v:105,b:7,sc:1.02,ax:1,bx:"cargo",sk:"kanga",hat:"flat",hc:"#2f3a34",ac:[["handduk","#b8ad93"]]},
-benny:{n:"Benny",w:1.02,skin:"#dba284",coat:"#e0d8c4",kind:"shirt",leg:"#23262c",hair:"#6b4a2c",hs:"side",v:165,b:3,sc:1.02,ax:.96,sk:"gympa",ac:[["handduk","#8c2f26"]]},
+arne:{n:"Arne",w:1.12,skin:"#d29a78",coat:"#4c5a3a",kind:"shirt",leg:"#3b4a63",hair:"#a9a294",hs:"crop",must:"#a9a294",v:125,b:6,sc:.99,ax:1,hk:.08,bx:"lapp",sk:"kanga",hat:"flat",hc:"#5a4a34",vila:["ficka","ficka"]},
+ siv:{n:"Siv",w:1,skin:"#e2b294",coat:"#7a3a3a",kind:"shirt",leg:"#3a3a44",hair:"#c9c3b4",hs:"bun",gam:1,v:245,b:4,sc:.92,ax:.9,bx:"jeans",sk:"kanga",ac:[["halsduk","#4a6a5a"]]},
+ benny:{n:"Benny",w:1.02,skin:"#dba284",coat:"#e0d8c4",kind:"shirt",leg:"#23262c",hair:"#6b4a2c",hs:"side",v:165,b:3,sc:1.02,ax:.96,sk:"gympa",ac:[["handduk","#8c2f26"]]},
 satan:{n:"Satan",w:1.1,h:8,skin:"#b8382c",coat:"#241a20",kind:"suit",leg:"#1c151a",hair:"#1b1216",hs:"slick",horn:1,must:"#1b1216",v:70,sc:1.04,ac:[["kedja","#c9a14a","30"]]},
 };
 /* tonlägen: sark, snall, konf, neka. [replik, ton, svar, 1=kunden vinner] */

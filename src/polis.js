@@ -26,7 +26,7 @@ function*kolna(c){tappadKund(c,"brann");const i=G.queue.indexOf(c);if(i>=0)G.que
 function sopa(k){if(P.sop>0)return;P.sop=.62;P.sopK=k;noise(.32,1800,.3);noise(.25,900,.2,.2);k.m-=.25;if(k.m<.05)run((function*(){yield .6;G.kol.splice(G.kol.indexOf(k),1);P.sop=0;S.rep++;S.xp+=15;tone(520,.1,"triangle",.1);toast("Bortsopat. Ingen har stått här.");roffe(pick(["Rent och snyggt.","Vila i pås.","Det var en torr typ."]))})())}
 /* vad E gör just nu när något av det här pågår. undefined = vanlig gata */
 function nara(){if(G.lag==="gripen"||G.lag==="forhor")return null;if(P.gomd)return{n:"Kliv ut",f(){P.gomd=null;noise(.2,400,.3)}};
- if(G.lag==="jakt"){const s=GOM.find(s=>Math.hypot(s.x-P.x,(s.y-P.y)*KZ)<76);return s?{n:(ser()?"Han ser dig! Göm dig i ":"Göm dig i ")+s.n,f(){gomdig(s)}}:null}
+ if(G.lag==="jakt"){const s=GOM.find(s=>Math.hypot(s.x-P.x,(s.y-P.y)*KZ)<76);return s?{n:(ser()?"Han ser dig! Göm dig i ":"Göm dig i ")+gomNamn(s),f(){gomdig(s)}}:null}
  const V=G.vittne;if(V&&!V.mutad&&V.a.item==="phone"&&Math.hypot(V.a.x-P.x,(V.a.y-P.y)*KZ)<66)return{n:"Muta vittnet, 100 kr",f(){if(S.cash<100)return toast("Du har inte 100 kronor.");bokfor("ovrigt",-100);V.mutad=1;kassa();roffe("Du såg ingenting.");V.a.sayT=.2}};
  const k=G.kol.find(k=>Math.hypot(k.x-P.x,(k.y-P.y)*KZ)<56&&k.m>.05);if(k)return{n:"Sopa upp kolhögen",f(){sopa(k)}}}
 const ser=()=>G.jakt&&Math.hypot(G.jakt.k.x-P.x,G.jakt.k.y-P.y)<210;
@@ -53,7 +53,7 @@ function*forhor(k){G.lag="forhor";P.lock=true;P.mov=false;P.goal=null;P.act=null
   if(r<0){F.m+=18;say(k,"Tystnad. Det brukar betyda köttkvarn.")}else{roffe(q[o[r]]);if(o[r]===1){F.m=Math.max(0,F.m-10);tone(520,.1,"triangle",.08)}else{F.m+=24;F.v+=pick([-1,1])*.6;tone(130,.25,"square",.08,80)}yield 1.1;say(k,o[r]===1?pick(["Mm.","Det låter rimligt.","Jag noterar det."]):pick(["Kan du upprepa det? Långsamt.","Intressant.","Det där skriver jag ner ordagrant."]))}if(F.m>=100)break;yield 1.1}
  const klar=F.m<100;F.on=0;G.fh=null;fhVisa(0);return klar}
 /* ===== JAKTEN ===== */
-function*jakt(k){G.lag="jakt";G.jakt={k,sett:0};say(k,"Du följer med till stationen.",{lv:3});P.beast=0;if(P.in){P.in=false;P.x=WX-190;P.y=450;P.dir=-1}P.gomd=null;P.lock=false;G.tray=null;renderCook();const mal=G.mis;G.mis="Göm dig för polisen";toast("Spring med Shift. Göm dig i en container, bajamajan eller ekan.");roffe("Nä.");noise(.4,600,.4);yield 1.2;k.arm=k.arm2="down";
+function*jakt(k){G.lag="jakt";G.jakt={k,sett:0};say(k,"Du följer med till stationen.",{lv:3});P.beast=0;if(P.in){P.in=false;P.x=WX-190;P.y=450;P.dir=-1}P.gomd=null;P.lock=false;G.tray=null;renderCook();const mal=G.mis;G.mis="Göm dig för polisen";toast(`Spring med Shift. Göm dig i ${iSkog()?"en höskrinda":"en container"}, bajamajan eller ekan.`);roffe("Nä.");noise(.4,600,.4);yield 1.2;k.arm=k.arm2="down";
  let t=0,ut=null,sag=0;while(!ut){yield .1;t+=.1;if(P.gomd){if(G.jakt.sett){k.sd=190;yield*gaRunt(k,P.gomd.x+46,P.gomd.y+8,34,9);if(P.gomd){yield say(k,"Jag såg dig kliva in.")*.7;if(P.gomd)ut="tagen"}else G.jakt.sett=0;continue}
    ut=yield*leta(k);continue}
   const d=Math.hypot(k.x-P.x,k.y-P.y);k.sd=t<3?165:192;const w_=NEM.vag(k,P);k.tx=w_.x;k.ty=w_.y;if(d<36)ut="tagen";sag-=.1;if(sag<0){sag=rnd(3,5);say(k,pick(["Stanna!","I lagens namn!","Du springer som en korv!","Stå still, vi har fikapaus!"]),{lv:3})}if((t*2.5|0)!==((t-.1)*2.5|0))tone((t*2.5|0)%2?620:830,.2,"triangle",.025);if(t>55)ut="trott"}
@@ -61,7 +61,7 @@ function*jakt(k){G.lag="jakt";G.jakt={k,sett:0};say(k,"Du följer med till stati
  G.jakt=null;k.tx=k.x;k.ty=k.y;yield say(k,ut==="trott"?"Jag… orkar inte. Vi tar det… i ett mejl.":"Här är ingen. Bara sopor.");const n=beslag();G.lag=null;G.mis=mal;S.xp+=60;komm(.5);ach("gomd");head("Korvgubbe spårlöst borta i fyra minuter");if(P.gomd)toast("Kusten är klar. Kliv ut med E.");else toast("Du kom undan.");yield*hem(k);if(n)toast(`Polisen tog ${n} bitar kött som bevis.`)}
 /* han letar: först där du försvann, sedan en stund vid gömstället. Håll andan genom att hålla nålen i mitten */
 function*leta(k){const s=P.gomd;k.sd=150;say(k,"Vart tog han vägen?");yield*gaRunt(k,cl(s.x+(k.x>s.x?230:-230),GA0+30,GA1-30),448,20,9);if(P.gomd!==s)return null;yield 1;if(P.gomd!==s)return null;k.sd=90;yield*gaRunt(k,s.x+(k.x>s.x?48:-48),s.y>560?560:442,20,9);if(P.gomd!==s)return null;k.dir=k.x>s.x?-1:1;
- const F=G.fh={m:20,x:0,v:pick([-.5,.5]),on:1,t:0,n:"Håll andan"};fhVisa(1);toast("Håll andan. Håll nålen i mitten med A och D.");say(k,pick(["Hallå? Är det någon där?","Det luktar korv här.","Den där containern andas."]));k.arm="brow";
+ const F=G.fh={m:20,x:0,v:pick([-.5,.5]),on:1,t:0,n:"Håll andan"};fhVisa(1);toast("Håll andan. Håll nålen i mitten med A och D.");say(k,pick(["Hallå? Är det någon där?","Det luktar korv här.",iSkog()?"Det där höet andas.":"Den där containern andas."]));k.arm="brow";
  for(let t=0;t<6.5;t+=.1){yield .1;if(F.m>=100||P.gomd!==s)break;if(Math.abs(t-3)<.05){F.v+=pick([-1,1])*.9;noise(.12,240,.6);noise(.12,240,.6,.2)}}
  G.fh=null;fhVisa(0);k.arm="down";if(P.gomd!==s)return null;if(F.m>=100){say(k,"Där är du ju.",{lv:3});yield 1;return"tagen"}return"fri"}
 /* ===== GRIPEN: handklovar, till bilen, kvällen är slut ===== */

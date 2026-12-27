@@ -238,3 +238,8 @@ Provat: alla 14 tester, bilder i 1280×720, 1600×900, 844×390 och 390×844. In
 - Med bilen når man gården: skog, röd bod, får, foderhäck, traktor och stuga efter ägarens foton. 40 procent högre priser, färre kunder, 40 kr i platshyra och ingen Grossen.
 - Scenerna följer bilen längs vägen, med tunna linjer.
 - Inte mätt: bildfrekvens på riktig telefon i skogen (träden är många men ritas i ett anrop per sort).
+
+## Skogsmarknaden och trälocken (27 december)
+- Vagnen står bland marknadsstånd med hagen bakom. Boden och traktorn står längre österut. Fem stånd, två säljare, ljusslinga och höskrindor i stället för sopcontainrar.
+- En gömd glänta med en gammal korvlucka ger ett recept som höjer priset med 3 kr.
+- De två billiga vagnarna stängs med ett lågt lock av trä.
