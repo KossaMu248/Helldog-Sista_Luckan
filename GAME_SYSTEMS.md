@@ -295,5 +295,5 @@ Det man gör där ligger i `gardliv.js`. Klockan och kön går som vanligt under
 |---|---|---|
 | Bryggan | Kasta, vänta tills flötet dyker, dra upp i tid (1,05 s, 1,35 s på pekskärm). För tidigt eller för sent ger inget | abborre 15 till 45 kr (högst fem om dagen), stövel, såsflaska (högst två) eller mört |
 | Elden | Sätt dig på stocken och sitt så länge du vill | 4 tålamod i sekunden |
-| Bastun | Byter till handduk om midjan, går in, sitter tills du går ut | 4,5 tålamod och 0,9 hetta i sekunden, klockan går tre gånger så fort. Efter 16 s rinner tålamodet ut, efter 26 s springer han ut nära att koka över |
+| Bastun | Byter till badlakan, går in, sitter tills du går ut | 4,5 tålamod och 0,9 hetta i sekunden, klockan går tre gånger så fort. Efter 16 s rinner tålamodet ut, efter 26 s springer han ut nära att koka över |
 | Potatislandet | Sex plantor om dagen, en spade och en hink | Arne betalar 9 kr styck vid sitt stånd |

@@ -44,7 +44,7 @@ const GOR=(()=>{
     if(q.t>LIVT.varna&&!q.v){q.v=1;toast("Det svider i öronen. Snart har du suttit för länge.")}if(q.t>LIVT.nog&&!q.v2){q.v2=1;tone(180,.4,"sawtooth",.06,90);toast("För varmt. Tålamodet rinner ur honom. Gå ut!")}
     if(q.t>LIVT.ut){q.kokt=1;ut_(q)}}
    else if(q.fas==="oppUt"){if(q.t>.35){P.dold=0;fas("ut")}}
-   else if(q.fas==="ut"&&ga(d,dt,q.kokt?170:95)){const k=q.kokt,v=q.v2;G.vila.bastu=T+80;P.anga=18;slut();if(k){G.pat=Math.min(G.pat,LIVT.botten);G.shake=5;P.sad=0;roffe("LUFT! JAG ÄR GENOMSTEKT!");toast("Han satt för länge. Ett enda ord till och det kokar över.")}else{P.glad=v?0:3;roffe(pick(v?["Det där var på gränsen.","Jag hörde färger."]:["Aaah. Som att vara korven.","Ingen tröja, inga frågor. Nej, jag behöll tröjan.","Äntligen någonstans där det är varmare än i vagnen."]))}}},
+   else if(q.fas==="ut"&&ga(d,dt,q.kokt?170:95)){const k=q.kokt,v=q.v2;G.vila.bastu=T+80;P.anga=18;slut();if(k){G.pat=Math.min(G.pat,LIVT.botten);G.shake=5;P.sad=0;roffe("LUFT! JAG ÄR GENOMSTEKT!");toast("Han satt för länge. Ett enda ord till och det kokar över.")}else{P.glad=v?0:3;roffe(pick(v?["Det där var på gränsen.","Jag hörde färger."]:["Aaah. Som att vara korven.","Ingen tröja, inga frågor. Bara ett badlakan.","Äntligen någonstans där det är varmare än i vagnen."]))}}},
   grav(q,dt){const p=LIVT.PLANTOR[q.i];
    if(q.fas==="ga"){if(ga([p[0]-13,p[1]-27],dt)){fas("grav");q.lj=0}return}
    if(q.fas==="grav"){const n=q.t>.45?q.t>1.25?2:1:0;if(n>q.lj){q.lj=n;noise(.2,340,.4);noise(.14,1100,.12,.08);q.jord=T}if(q.t>1.9){fas("upp");q.jord=T;noise(.3,420,.4);S.dag.grav=[...(S.dag.grav||[]),q.i];S.dag.pot=(S.dag.pot||0)+1}}
