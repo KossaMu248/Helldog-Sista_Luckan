@@ -66,7 +66,10 @@ function init3(){
  for(let i=0;i<B_.length;i++){const b=B_[i];if(b==="g"){const p=B_[i-1][1],n=B_[i+1][0];side(runx,p);runx=n;const z=tex(128,64,4,c=>{for(let k=0;k<6;k++){c.fillStyle="#a8a294";c.fillRect(4+k*21,2,12,60)}c.globalCompositeOperation="destination-out";speck(c,128,64,900,"#000a",2.6)}),o=mk(G3.PL,mat({map:z,transparent:true,opacity:.6,shininess:30}),sc,(p+n)/2-WX,.7,-122,n-p,56,1);o.rotation.x=-Math.PI/2;o.castShadow=false;o.layers.set(1);
    continue}
   const w=b[1]-b[0],col=cols[(li*3+1)%8];li++;const m=front(w,col,b[2],li),fm=mat({map:m[0],emissive:0xffffff,emissiveMap:m[1],emissiveIntensity:1}),sd=mat({map:front(300,col,undefined,li+20)[0]});
-  const pro=(li%3)*5,o=mk(G3.BOX,[sd,sd,tak,sd,fm,sd],husG,(b[0]+b[1])/2-WX,H3/2,ff-150+pro,w,H3,300);
+  const pro=(li%3)*5,zf=ff+pro,ni=NISCH.find(q=>q[0]+48===b[1]-WX||q[1]-48===b[0]-WX);
+  if(!ni)mk(G3.BOX,[sd,sd,tak,sd,fm,sd],husG,(b[0]+b[1])/2-WX,H3/2,ff-150+pro,w,H3,300);
+  else{/* huset har en nisch mot gränden: tre block i stället för ett, med samma väggbilder */const a0=b[0]-WX,a1=b[1]-WX,v=a1===ni[0]+48,xi=v?ni[0]:ni[1],bit=(x0,x1,z0,z1)=>{const g=new THREE.BoxGeometry(1,1,1),u=g.attributes.uv,sk=(s,p,q)=>{for(let i=s*4;i<s*4+4;i++)u.setX(i,p+(q-p)*u.getX(i))},d=300;sk(4,(x0-a0)/w,(x1-a0)/w);sk(0,(zf-z1)/d,(zf-z0)/d);sk(1,1-(zf-z0)/d,1-(zf-z1)/d);mk(g,[sd,sd,tak,sd,fm,sd],husG,(x0+x1)/2,H3/2,(z0+z1)/2,x1-x0,H3,z1-z0)};
+   bit(v?a0:xi,v?xi:a1,zf-300,zf);bit(v?xi:a0,v?a1:xi,ni[3],zf);bit(v?xi:a0,v?a1:xi,zf-300,ni[2])}
   mk(G3.BOX,"#4b463f",husG,(b[0]+b[1])/2-WX,178,ff+pro+3,w-1,7,8);mk(G3.CYL,"#1f2224",husG,b[1]-WX-5,H3/2,ff+pro+5,3,H3,3);for(let y=40;y<240;y+=62)mk(G3.CYL,"#2e3133",husG,b[1]-WX-5,y,ff+pro+5,4,4,4);
   if(li%2){mk(G3.BOX,"#3d4644",husG,b[0]-WX+26,33.5,ff+pro+8,24,55,14);mk(G3.BOX,"#262c2b",husG,b[0]-WX+26,63,ff+pro+8,27,4,17)}
   if(b[2]!==undefined){const S_=SIGNS[b[2]],t=g=>tex(w-24,34,4,(c,W_)=>{c.fillStyle=g?"#000":"#15110e";c.fillRect(0,0,W_,34);c.fillStyle=g?"#b98a4a":S_[4];let f=22;do c.font=`400 ${f}px ${BW}`;while(c.measureText(S_[3].toUpperCase()).width>W_-18&&f-->8);c.textAlign="center";c.fillText(S_[3].toUpperCase(),W_/2,17+f*.36);if(!g)speck(c,W_,34,90,"#0006",2.4)}),K_=toon("#15110e");mk(G3.BOX,[K_,K_,K_,K_,mat({map:t(0),emissive:0xffffff,emissiveMap:t(1),emissiveIntensity:.55}),K_],husG,(b[0]+b[1])/2-WX,138,ff+pro+10,w-24,34,16)}

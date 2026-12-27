@@ -26,9 +26,9 @@ function*kolna(c){tappadKund(c,"brann");const i=G.queue.indexOf(c);if(i>=0)G.que
 function sopa(k){if(P.sop>0)return;P.sop=.62;P.sopK=k;noise(.32,1800,.3);noise(.25,900,.2,.2);k.m-=.25;if(k.m<.05)run((function*(){yield .6;G.kol.splice(G.kol.indexOf(k),1);P.sop=0;S.rep++;S.xp+=15;tone(520,.1,"triangle",.1);toast("Bortsopat. Ingen har stått här.");roffe(pick(["Rent och snyggt.","Vila i pås.","Det var en torr typ."]))})())}
 /* vad E gör just nu när något av det här pågår. undefined = vanlig gata */
 function nara(){if(G.lag==="gripen"||G.lag==="forhor")return null;if(P.gomd)return{n:"Kliv ut",f(){P.gomd=null;noise(.2,400,.3)}};
- if(G.lag==="jakt"){const s=GOM.find(s=>Math.hypot(s.x-P.x,(s.y-P.y)*1.5)<85);return s?{n:(ser()?"Han ser dig! Göm dig i ":"Göm dig i ")+s.n,f(){gomdig(s)}}:null}
- const V=G.vittne;if(V&&!V.mutad&&V.a.item==="phone"&&Math.hypot(V.a.x-P.x,V.a.y-P.y)<85)return{n:"Muta vittnet, 100 kr",f(){if(S.cash<100)return toast("Du har inte 100 kronor.");bokfor("ovrigt",-100);V.mutad=1;kassa();roffe("Du såg ingenting.");V.a.sayT=.2}};
- const k=G.kol.find(k=>Math.hypot(k.x-P.x,k.y-P.y)<62&&k.m>.05);if(k)return{n:"Sopa upp kolhögen",f(){sopa(k)}}}
+ if(G.lag==="jakt"){const s=GOM.find(s=>Math.hypot(s.x-P.x,(s.y-P.y)*KZ)<76);return s?{n:(ser()?"Han ser dig! Göm dig i ":"Göm dig i ")+s.n,f(){gomdig(s)}}:null}
+ const V=G.vittne;if(V&&!V.mutad&&V.a.item==="phone"&&Math.hypot(V.a.x-P.x,(V.a.y-P.y)*KZ)<66)return{n:"Muta vittnet, 100 kr",f(){if(S.cash<100)return toast("Du har inte 100 kronor.");bokfor("ovrigt",-100);V.mutad=1;kassa();roffe("Du såg ingenting.");V.a.sayT=.2}};
+ const k=G.kol.find(k=>Math.hypot(k.x-P.x,(k.y-P.y)*KZ)<56&&k.m>.05);if(k)return{n:"Sopa upp kolhögen",f(){sopa(k)}}}
 const ser=()=>G.jakt&&Math.hypot(G.jakt.k.x-P.x,G.jakt.k.y-P.y)<210;
 function gomdig(s){G.jakt.sett=ser();P.gomd=s;P.x=s.x;P.y=s.y;P.mov=false;for(const k in K)K[k]=false;s.lock=1;noise(.3,260,.5);tone(90,.2,"square",.08,60)}
 /* ===== POLISBILEN: kör in från höger, backar ut samma väg ===== */
