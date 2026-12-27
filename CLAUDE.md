@@ -14,7 +14,7 @@ Filerna slås ihop i en gemensam scope, i den här ordningen:
 - `draw.js`: små hjälpfunktioner och kartdata
 - `sculpt.js`: skulpterar figurer (SDF till nät). `dogParts()` är hunden, `humanParts()` människorna
 - `figur.js`: figurernas yta. `figur()` är shadern (tyg, hud, hår, läder via `mt` per hörn), `malaAnsikte()` ansikten per humör, `malaPlagg()` jackor, kavajer och kappor (fram och bak), `plaggTyp()` vem som har vad
-- `logga.js`: Helldogs märke. `HUNDI` är hunden med korven, utklippt ur ägarens egen bild (webp i filen). `emblem()` ritar hunden (färg eller enfärgad), `loggan()` hela märket med namn och klingor. Bilden avkodas innan `boot()` ritar något
+- `logga.js`: Helldogs märke. `HUNDI` är hunden med korven, utklippt ur ägarens egen bild (webp i filen). `emblem()` ritar hunden (färg eller enfärgad), `loggan()` hela märket med namn och klingor. Bilden avkodas innan `boot()` ritar något. `sliten()` och `stampel()` målar märket i en enda färg som flagnat. På röda vagnar är hunden samma benvita färg som bokstäverna, aldrig i eldfärger
 - `dag.js`: arbetsdagen, kassaboken, kapitlen och dagsavslutet. Inställningar i `EKO`, händelser i `BUSS`. Beskrivs i `GAME_SYSTEMS.md`
 - `kunder.js`: kundernas personlighet, irritation, gräl och minne. Inställningar i `PSY`, typer i `ARK`. Beskrivs i `GAME_SYSTEMS.md`
 - `vagn.js`: de fyra vagnarna (`VAGN`), vagnhandeln, affischerna (`AFF`) och kundflödet (`dragning()`). Beskrivs i `GAME_SYSTEMS.md`
@@ -39,7 +39,7 @@ Filerna slås ihop i en gemensam scope, i den här ordningen:
 
 ## Bra att veta
 - `index.html` i roten skickar bara vidare till `dist/index.html` (för GitHub Pages). Ändra inget där.
-- Vagnen: skriv aldrig fasta x-mått för vagnen. Använd `LA` (kanter `x0`/`x1`, Roffes gräns `r0`/`r1`, grillen `GX`/`GW`), `ST`, `DISK`, `iVagn()`, `paGrill()` och `paMat()`. `VAGN[3]` är originalvagnen: ändra inte dess utseende. Alla vagnar ska ha Helldog-stil. Testerna kan köras på en annan vagn med `window.VAGN0`.
+- Vagnen: skriv aldrig fasta x-mått för vagnen. Använd `LA` (kanter `x0`/`x1`, Roffes gräns `r0`/`r1`, grillen `GX`/`GW`), `ST`, `DISK`, `iVagn()`, `paGrill()` och `paMat()`. `VAGN[3]` är originalvagnen: ändra inte dess utseende. Alla vagnar ska ha Helldog-stil men gå att skilja åt direkt: 1 röd plywood, 2 mintgrön glassvagn med svart sprej, 3 klassisk röd och benvit, 4 svart med märket i färg. Testerna kan köras på en annan vagn med `window.VAGN0`.
 - Såserna tar slut: `S.sas[k]` är `[portioner i flaskan, flaskor i reserv]`, `SAS` och `FLASKA` i `vagn.js`. De fylls aldrig på vid dagsavslutet, bara hos Grossen. `G.ket` är ett annat namn på `S.sas.ketchup[0]`. Är såsen slut tar `NEM.justera()` bort den från beställningen mot avdrag, så att ingen fastnar.
 - Köpta tillbehör (`UPS`, `S.up`) ska alltid synas på vagnen: `upG` i `gfx.js`, plats per vagn i `upFlytta()`, synlighet i `upRita()`. Det som står på gatan ska också in i `NEM.vagnMatt()`.
 - Händelser är generatorer. `yield 2` väntar två sekunder, `yield()=>x` väntar tills x är sant.
