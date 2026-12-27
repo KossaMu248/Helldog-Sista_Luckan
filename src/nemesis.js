@@ -59,7 +59,7 @@ function ramla(o,d=1.9,tyst){if(o===P){const v=P.vf||0,g=P.mov?v:0,k=Math.hypot(
 function tystnad(d){if(G.hush&&!(G.tystT>0))return;G.hush=true;G.tystT=d}
 /* --- lösa saker på gatan: står, eller ligger omkull tills någon reser dem --- */
 const LOS=[{k:"tavla",n:"trottoarpratare",X:236,Z:22},{k:"stol",n:"stol",X:318,Z:4},{k:"stol",n:"stol",X:392,Z:16},{k:"korg",n:"papperskorg",X:-196,Z:10},{k:"back",n:"brödback",X:274,Z:-34},{k:"muggar",n:"muggtorn",X:352,Z:-26},{k:"kartong",n:"kartongtrave",X:-430,Z:388},{k:"kartong",n:"kartongtrave",X:696,Z:-116},{k:"stol",n:"stol",X:396,Z:-204},{k:"kartong",n:"kartongtrave",X:1398,Z:-116},{k:"korg",n:"papperskorg",X:-1178,Z:-172},{k:"stol",n:"stol",X:-1056,Z:-204},{k:"vimpel",n:"korvskylt",X:-246,Z:-40}];
-const nyLos=()=>LOS.map((l,i)=>({...l,i,x0:l.X,z0:l.Z,ne:0,u:0,r:(i*2.4)%.7-.35}));
+const nyLos=()=>LOS.map((l,i)=>{if(skogS()&&l.k==="kartong"&&l.Z<0)l={...l,X:l.X<900?500:1070,Z:376};return l}).map((l,i)=>({...l,i,x0:l.X,z0:l.Z,ne:0,u:0,r:(i*2.4)%.7-.35}));
 function valt(l){if(l.ne)return;l.ne=1;if(S.dag){S.dag.skador++;BUSS.ut("PROPERTY_DAMAGED",{sak:l.k,kr:EKO.lagning})}l.r2=rnd(-1,1);l.X+=rnd(-14,14);l.Z=Math.max(-40,l.Z+rnd(-6,16));noise(.18,l.k==="muggar"||l.k==="kartong"?2600:700,.4);tone(l.k==="korg"?420:180,.18,"square",.06,70);if(l.k==="korg")S.rep--}
 /* --- hala fläckar efter sås. Hoppa över med mellanslag --- */
 const hal=(X,Z,c)=>{G.hal.push({X,Z,c,t:28});if(G.hal.length>6)G.hal.shift()};

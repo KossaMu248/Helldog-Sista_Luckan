@@ -243,3 +243,10 @@ Provat: alla 14 tester, bilder i 1280×720, 1600×900, 844×390 och 390×844. In
 - Vagnen står bland marknadsstånd med hagen bakom. Boden och traktorn står längre österut. Fem stånd, två säljare, ljusslinga och höskrindor i stället för sopcontainrar.
 - En gömd glänta med en gammal korvlucka ger ett recept som höjer priset med 3 kr.
 - De två billiga vagnarna stängs med ett lågt lock av trä.
+
+## Väder, dagsljus, fårhuset och förklaringar (27 december 2026)
+- Vädret växlar under arbetsdagen: klart, mulet, duggregn, regn, åska, dimma, snö och snöstorm. Det ändrar hur många som kommer, hur länge de orkar vänta och dricksen. Snö lägger sig, smälter och är hal att springa på. Prognosen står i telefonen och vid dagsavslutet.
+- Dagspass: väljs vid dagsavslutet. Klockan 11 till 16 med dagsljus och solnedgång. Fler och lugnare kunder, lägre priser, puben stängd.
+- Fårhuset, hagen, foderhäcken, fåren och traktorn är ombyggda efter ägarens foton. Huset går att gå in i, fåren strövar och kommer när man lägger hö.
+- Förklarande rutor pausar spelet första gången något nytt händer (`src/forsta.js`).
+- Inte testat: bildfrekvens på riktig telefon med dagsljus och snö, ljudet av åska och regn, och om dagspassets priser och kundtakt känns rätt.

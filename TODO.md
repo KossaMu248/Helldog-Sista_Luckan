@@ -1,5 +1,9 @@
 # Nästa steg
 
+## Efter väder och dagsljus (klar)
+- Provspela: hur mycket vädret påverkar (`VADER`), dagspassets takt och pris (`passTakt()`, `passPris()`) och om rutorna i `FORSTA` kommer i rätt ögonblick.
+- Idéer: kunder med paraply, egna repliker om vädret, dagspass på gården med fler familjer.
+
 ## Efter gården i skogen (klar)
 - Provspela priset på bilen (`BILPRIS`) och villkoren i `OMR.skog`.
 - Idéer: egna kunder på gården, ett får som rymmer till kön, fler områden i `OMR`.

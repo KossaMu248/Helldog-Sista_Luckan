@@ -18,7 +18,7 @@ const BUSS={L:{},on(n,f){(this.L[n]=this.L[n]||[]).push(f);return()=>{this.L[n]=
 const VD=["Fredag","Lördag","Söndag","Måndag","Tisdag","Onsdag","Torsdag"],veckodag=(n=S.night)=>VD[(n-1)%7],
  kl=(m,p=".")=>String((m/60|0)%24).padStart(2,"0")+p+String((m|0)%60).padStart(2,"0"),
  /* arbetsdagen heter samma sak hela natten, men klockan visar riktig veckodag efter midnatt */
- kalenderdag=()=>veckodag(S.night+(G.time>=24*60?1:0)),tidKvar=()=>Math.max(0,EKO.stanger-G.time);
+ kalenderdag=()=>veckodag(S.night+(G.time>=24*60&&!iDag()?1:0)),tidKvar=()=>Math.max(0,EKO.stanger-G.time);
 /* --- kassaboken: S.cash ändras bara här --- */
 const KAT={forsaljning:"Försäljning",donationer:"Donationer",dricks:"Dricks",bidrag:"Bidrag från Börje",ravaror:"Råvaror",drift:"Driftkostnader",aterbet:"Återbetalningar",forstord:"Förstörd mat",reparationer:"Reparationer",utrustning:"Utrustning",skadestand:"Skadestånd",boter:"Böter och avgifter",stold:"Stulet ur kassan",fylla:"Runda till hela baren",ovrigt:"Övrigt"},ALLTID=["forsaljning","ravaror","drift","aterbet","forstord","reparationer"];
 const nyDag=()=>({n:S.night,kap:S.kap,fas:"PREPARATION",tid:EKO.oppnar,oppnad:0,kassa0:S.cash,rep0:S.rep,bok:{},kunder:0,nojda:0,forlorade:0,konflikter:0,skador:0,svinn:{korv:0,burgare:0,brod:0},kopt:0,ev:[],skuld:0,avr:0});
@@ -33,7 +33,7 @@ function mattKund(c,kr){if(c.fick)return;c.fick=1;if(c.psy){kmin(c.id).nojd++;re
 function tappadKund(c,skal){if(!c.kund||c.fick||c.tapp)return;c.tapp=1;S.dag.forlorade++;BUSS.ut("CUSTOMER_LOST",{id:c.id,skal})}
 function konflikt(c){if(!S.dag||c&&c.brk)return;if(c)c.brk=1;S.dag.konflikter++;G.konfT=T}
 /* --- förskott och återbetalning --- */
-const ordPris=O=>Math.max(5,Math.round((PRIS[O.k]+(O.bread?5:0))*omrPris())+(S.recept?3:0)-(O.rab||0));
+const ordPris=O=>Math.max(5,Math.round((PRIS[O.k]+(O.bread?5:0))*omrPris()*passPris())+(S.recept?3:0)-(O.rab||0));
 function forskott(O){O.bet=bokfor("forsaljning",ordPris(O));kassa()}
 /* kunden får p kr sammanlagt på notan. Det som redan är betalt dras av, blir det för mycket betalas det tillbaka */
 function slutbetala(O,p){const d=p-(O.bet||0);O.bet=0;if(d)bokfor(d>0?"forsaljning":"aterbet",d)}
@@ -99,7 +99,7 @@ function avrakna(typ){const D=S.dag;if(D.avr)return S.sista;aterbetala(G.order,"
  /* Grossen fyller på det som gått åt. Slängd mat hamnar på egen rad. Har man redan köpt nytt för den flyttas kostnaden dit */
  for(const k in LA.lager){const p=EKO.pris[k];let n=Math.max(0,LA.lager[k]-S.stock[k]);n=Math.min(n,S.cash/p|0);const w=Math.min(n,D.svinn[k]);S.stock[k]+=n;bokfor("forstord",-w*p);bokfor("ravaror",-(n-w)*p);const m=Math.min((D.svinn[k]-w)*p,-(D.bok.ravaror||0),D.kopt);if(m>0){D.kopt-=m;for(const b of[D.bok,S.tot]){b.ravaror+=m;b.forstord=(b.forstord||0)-m}}}
  if(S.cash<EKO.nodkassa)bokfor("bidrag",EKO.nodkassa-S.cash);
- S.rep=cl(S.rep,-99,99);const res=S.cash-D.kassa0,R={n:D.n,kap:D.kap,dag:veckodag(D.n),tid:G.time,typ,ord:pick(SLUTORD[typ]),bok:D.bok,res,intakt:summa(D.bok,v=>v>0),kostnad:-summa(D.bok,v=>v<0),kunder:D.kunder,nojda:D.nojda,forlorade:D.forlorade,konflikter:D.konflikter,skador:D.skador,rep:S.rep-D.rep0,kassa:S.cash,fel:G.wN,heads:G.heads,revs:G.revs,gripen:G.gripen,fylla:typ==="fyllan"?{kr:G.supKr||0,ol:G.olN||0,dans:G.dansN||0}:null,live:LIVE.rapport(),visad:0};
+ S.rep=cl(S.rep,-99,99);const res=S.cash-D.kassa0,R={n:D.n,kap:D.kap,dag:veckodag(D.n),pass:S.pass,vader:VAD.nam,tid:G.time,typ,ord:pick(SLUTORD[typ]),bok:D.bok,res,intakt:summa(D.bok,v=>v>0),kostnad:-summa(D.bok,v=>v<0),kunder:D.kunder,nojda:D.nojda,forlorade:D.forlorade,konflikter:D.konflikter,skador:D.skador,rep:S.rep-D.rep0,kassa:S.cash,fel:G.wN,heads:G.heads,revs:G.revs,gripen:G.gripen,fylla:typ==="fyllan"?{kr:G.supKr||0,ol:G.olN||0,dans:G.dansN||0}:null,live:LIVE.rapport(),visad:0};
  fas("DAY_SUMMARY");D.avr=1;
  /* kapitlet går vidare när målen är klara, högst ett per dag */
  if(!malKvar().length&&!S.epilog){R.klart=kapNu().n;if(S.kap<KAPITEL.length){S.kap++;S.mal={}}else S.epilog=1}
@@ -107,17 +107,18 @@ function avrakna(typ){const D=S.dag;if(D.avr)return S.sista;aterbetala(G.order,"
  S.sista=R;S.night++;S.dag=nyDag();BUSS.ut("WORKDAY_ENDED",{n:R.n,typ,tid:R.tid});BUSS.ut("DAILY_SUMMARY_CREATED",R);return R}
 const kr=v=>(v<0?"−":v>0?"+":"")+String(Math.abs(v)).replace(/\B(?=(\d{3})+$)/g,"\u00a0")+" kr";
 function visaDag(){const R=S.sista,rad=(t,v,c="")=>`<div class="${c||(v<0?"ut":v>0?"in":"")}"><span>${t}</span><b>${kr(v)}</b></div>`;mode="slut";document.body.classList.add("bokslut");
- sheet(`<div class="bok"><header><h2>${R.dag} – ${kl(R.tid,":")}</h2><p>${R.ord}</p></header><div class="tvb"><div class="rader">${Object.keys(KAT).filter(k=>ALLTID.includes(k)||R.bok[k]).map(k=>rad(KAT[k],R.bok[k]||0)).join("")}${rad("Dagens resultat",R.res,"res "+(R.res<0?"ut":"in"))}</div>
+ sheet(`<div class="bok"><header><h2>${R.dag} – ${kl(visTid(R.tid,R.pass==="dag"),":")}</h2><p>${R.ord}</p></header><div class="tvb"><div class="rader">${Object.keys(KAT).filter(k=>ALLTID.includes(k)||R.bok[k]).map(k=>rad(KAT[k],R.bok[k]||0)).join("")}${rad("Dagens resultat",R.res,"res "+(R.res<0?"ut":"in"))}</div>
  <dl><dt>Kunder serverade</dt><dd>${R.nojda} av ${R.kunder}</dd><dt>Förlorade kunder</dt><dd>${R.forlorade}</dd><dt>Konflikter</dt><dd>${R.konflikter}</dd><dt>Rykte</dt><dd>${R.rep>0?"+":R.rep<0?"−":""}${Math.abs(R.rep)}</dd><dt>Stängning</dt><dd>${SKAL[R.typ]}</dd><dt class="sm">Kassa</dt><dd class="sm">${kr(S.cash).replace("+","")}</dd></dl></div>
  ${R.gripen?`<p>Böter: ${R.gripen.b} kr.${R.gripen.n?` ${R.gripen.n} bitar kött togs som bevis.`:""} Du släpptes i gryningen. Ingen ville sitta i samma cell.</p>`:""}
  ${R.fylla?`<p>${R.fylla.ol} stor stark${R.fylla.dans?`, ${R.fylla.dans} danser`:""} och en runda till hela baren för ${R.fylla.kr} kr. Vagnen stod ensam. Du vaknar någon annanstans.</p>`:""}${LIVE.dagHtml(R.live)}<section><h3>${R.klart?`Kapitlet ”${R.klart}” är klart`:`Kapitel ${S.kap}: ${kapNu().n}`}</h3>${R.klart&&!S.epilog?`<p>Nästa: kapitel ${S.kap}, ${kapNu().n}.</p>`:""}${S.epilog?"<p>Folkhemmet har fallit. Vagnen står kvar.</p>":kapHtml()}</section>
  <p class="kn2"><button class="stor" id="nk">Nästa arbetsdag</button><button class="stor b" id="hm">Huvudmeny</button></p></div>
  <div class="tva"><div><h3>Rubriker</h3><ul>${R.heads.map(h=>`<li>${h}</li>`).join("")}</ul></div><div><h3>Recensioner</h3><ul>${R.revs.map(r=>`<li>${r[0]}/5. ${r[1]}</li>`).join("")}</ul></div></div>
- ${bilHtml()}${sasHtml()}${vagnHtml()}${synasHtml()}${LIVE.butik()}<h3>Rusta vagnen</h3>${Object.entries(UPS).filter(([k])=>(k!=="mick"||S.live.ag||S.up.mick)&&(k!=="grill"||S.up.grill||VAGN[vagnT()].max>VAGN[vagnT()].slots+1)).map(([k,u])=>`<div class="kop"><span><b>${u[0]}</b><br>${u[1]}</span><button data-u="${k}" ${S.up[k]||S.cash<u[2]?"disabled":""}>${S.up[k]?"Köpt":u[2]+" kr"}</button></div>`).join("")}`);
+ ${passHtml()}${bilHtml()}${sasHtml()}${vagnHtml()}${synasHtml()}${LIVE.butik()}<h3>Rusta vagnen</h3>${Object.entries(UPS).filter(([k])=>(k!=="mick"||S.live.ag||S.up.mick)&&(k!=="grill"||S.up.grill||VAGN[vagnT()].max>VAGN[vagnT()].slots+1)).map(([k,u])=>`<div class="kop"><span><b>${u[0]}</b><br>${u[1]}</span><button data-u="${k}" ${S.up[k]||S.cash<u[2]?"disabled":""}>${S.up[k]?"Köpt":u[2]+" kr"}</button></div>`).join("")}`);
  const ut=()=>{document.body.classList.remove("bokslut");$("sheet").hidden=true};
  $("ark").querySelectorAll("[data-u]").forEach(b=>b.onclick=()=>{const k=b.dataset.u,u=UPS[k];if(S.up[k]||S.cash<u[2])return;bokfor("utrustning",-u[2]);S.up[k]=1;BUSS.ut("EQUIPMENT_PURCHASED",{id:k,kr:u[2]});kassa();save();const y=$("sheet").scrollTop;visaDag();$("sheet").scrollTop=y});
  $("ark").querySelectorAll("[data-vk]").forEach(b=>b.onclick=()=>{const k=+b.dataset.vk;if(k<vagnT()&&!b.dataset.ok){b.dataset.ok=1;b.textContent="Säker? Tryck igen";return}if(!kopVagn(k))return;kassa();noise(.4,500,.3);save();const y=$("sheet").scrollTop;visaDag();$("sheet").scrollTop=y});
  if(R3&&R3.vagnbild)for(const c of $("ark").querySelectorAll("[data-vb]"))try{R3.vagnbild(+c.dataset.vb,c)}catch(e){console.error(e)}
+ $("ark").querySelectorAll("[data-pass]").forEach(b=>b.onclick=()=>{S.pass=b.dataset.pass;save();$("ark").querySelectorAll("[data-pass]").forEach(x=>x.classList.toggle("vald",x===b));$("prog").innerHTML=progHtml(S.night,S.pass==="dag")});
  $("ark").querySelectorAll("[data-omr]").forEach(b=>b.onclick=()=>{S.omr=b.dataset.omr;save();$("ark").querySelectorAll("[data-omr]").forEach(x=>x.classList.toggle("vald",x===b))});if($("kBil"))$("kBil").onclick=()=>{if(!kopBil())return;noise(.4,300,.3);const y=$("sheet").scrollTop;visaDag();$("sheet").scrollTop=y};
  $("kLive").onclick=()=>{if(!LIVE.kop())return;const y=$("sheet").scrollTop;visaDag();$("sheet").scrollTop=y};
  $("nk").onclick=()=>{if(R.visad)return;R.visad=1;ut();start()};$("hm").onclick=()=>{ut();menu()}}

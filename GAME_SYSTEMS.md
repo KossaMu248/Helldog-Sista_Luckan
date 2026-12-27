@@ -278,3 +278,9 @@ Benny står utanför sin dörr och minns (`rel`). Kebab: 75 kr, +30 tålamod, ka
 ## Panten (`PANT`, `S.pase`)
 
 Burkar hamnar i påsen (högst 20, sparas mellan kvällar) och ger 2 kr styck i automaten. Nya burkar dyker upp under kvällen (`burkTick()`).
+
+## Väder och ljus (`src/vader.js`)
+`VADER` är sorterna: `kunder` (flödet), `ro` (hur fort irritationen stiger i kön), `tip` (extra dricks) och hur de ser ut. `VAD.plan(n)` ger dagens växlingar för arbetsdag n och är alltid densamma för samma dag. Kalla dagar har snö, milda har regn. Första dagen börjar med regn. `VAD.nu` glider mot det aktuella läget, `tacke` är snötäcket och `vat` vätan. `S.pass` är `"natt"` eller `"dag"` för nästa arbetsdag. `sol()` ger dagsljus `d` och solnedgång `v`. Händelse: `WEATHER_CHANGED`.
+
+## Förklaringar första gången (`src/forsta.js`)
+`forstaTick()` körs först i `update()`. När villkoret `nar()` i `FORSTA` är sant och rutan inte är sedd pausas spelet. Den går att stänga efter en halv sekund. Pausmenyn: "Visa igen".

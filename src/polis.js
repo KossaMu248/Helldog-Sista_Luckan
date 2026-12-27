@@ -3,6 +3,8 @@
    Misslyckat: jakt() -> göm dig (GOM) -> håll andan. Tagen: gripen() -> handklovar, polisbil, kvällen är slut.
    G.lag är läget ("forhor", "jakt", "gripen"). Medan det är satt står kön, tålamodet och klockan stilla. lagTick() körs varje bildruta */
 const GOM=[{X:-330,Z:-114,n:"containern"},{X:-790,Z:362,n:"bajamajan"},{X:792,Z:-114,n:"containern"},{X:130,Z:398,n:"ekan"},{X:-1402,Z:-66,n:"bajamajan"},{X:1498,Z:-114,n:"containern"}].map(s=>{/* x och y är där Roffe står när han kliver ut. Bajamajan på kajen har dörren åt höger */const kaj=s.n==="bajamajan"&&s.Z>200;return Object.assign(s,{x:WX+s.X+(kaj?54:0),y:Math.min(412+(s.Z+(kaj||s.n==="ekan"?0:54))/2.2,592)})});
+/* platsen i stan, och var höskrindan står på gården (gomFlytt() i skogen.js) */
+for(const o of GOM){o.stX=o.X;o.stZ=o.Z;o.stx=o.x;o.sty=o.y;if(o.X===792)o.sk={X:640,Z:352};if(o.X===1498)o.sk={X:1190,Z:352}}
 const FLY=["AAAAAH!","SPRING!","Han brinner!","Jag tar bussen!","Det här står inte på Tripadvisor!","Mamma!"];
 /* en figur springer sin väg */
 function*fly(a,brinner){tappadKund(a,"flydde");const ute=!iSkugga(a);const i=G.queue.indexOf(a);if(i>=0)G.queue.splice(i,1);a.gone=true;if(G.order?.c===a)G.order.done="ut";const d=a.x<WX+40?-1:1;if(ute){a.tx=a.x+d*1300;a.ty=rnd(455,520)}a.sd=brinner?285:rnd(225,265);a.arm=a.arm2="up";a.item=a.item2=null;say(a,brinner?"SLÄCK MIG!":pick(FLY),{lv:4,d:2});if(brinner){a.brand=1;a.glod=1;a.hop=4}if(!ute){yield*urGrand(a);a.tx=a.x+d*1300;a.ty=rnd(455,520)}yield 6;kill(a)}
