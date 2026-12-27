@@ -226,3 +226,9 @@ Provat: alla 14 tester, bilder i 1280×720, 1600×900, 844×390 och 390×844. In
 - Telefonen ritar ungefär fyra gånger så många bildpunkter i stående läge som förut.
 - Helldogs märke bygger på ägarens egen bild och sitter på tröjan, alla vagnar, köskylten och kaffefläcken.
 - Fingerknapparna är mindre och svagare. Telefonen och testmenyn har stängknapp överst, och i testmenyn kan man välja flera saker.
+
+## Sämre vagn, tecknade saker och riktiga fall (27 december)
+- Vagn 1 är hopspikad av olika brädor med plåt, tejp och sneda bokstäver. Vagn 2 har inga lågor, bara svart sprej över det mintgröna.
+- Mat, öl, flaskor, saker i händerna, puben, butiken och gatans enfärgade saker har samma tecknade ljus som figurerna.
+- Fyra sorters fall som följer knuffen, och ingen hamnar inne i vagnar, väggar eller tunnor. `tests/fall.py`.
+- Inte mätt: bildfrekvens på riktig telefon.
