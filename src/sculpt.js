@@ -9,12 +9,14 @@ const EL_=(cx,cy,cz,a,b,c,rz=0)=>{const C=Math.cos(rz),S_=Math.sin(rz);return{b:
 const CP=(ax,ay,az,bx,by,bz,r,s=r)=>{const dx=bx-ax,dy=by-ay,dz=bz-az,L=dx*dx+dy*dy+dz*dz,m=Math.max(r,s);return{b:[Math.min(ax,bx)-m,Math.min(ay,by)-m,Math.min(az,bz)-m,Math.max(ax,bx)+m,Math.max(ay,by)+m,Math.max(az,bz)+m],f(x,y,z){x-=ax;y-=ay;z-=az;let t=(x*dx+y*dy+z*dz)/L;t=t<0?0:t>1?1:t;return hyp(x-dx*t,y-dy*t,z-dz*t)-(r+(s-r)*t)}}};
 const BX=(cx,cy,cz,a,b,c,r)=>({b:[cx-a,cy-b,cz-c,cx+a,cy+b,cz+c],f(x,y,z){x=Math.abs(x-cx)-a+r;y=Math.abs(y-cy)-b+r;z=Math.abs(z-cz)-c+r;return hyp(Math.max(x,0),Math.max(y,0),Math.max(z,0))+Math.min(Math.max(x,y,z),0)-r}});
 /* prim: [form, smältning, färg, 'sub'|kapning(fn)] */
-function sculpt(pr,o={}){
+/* RITAD: människorna är tecknade, så veck och skuggor i formen hålls låga (sätts i humanParts). Hunden behåller sitt */
+let RITAD=0;
+function sculpt(pr,o={}){const VK=RITAD?.22:1,AO=(o.ao||0)*(RITAD?.3:1);
  /* GROV: glesare nät på pekskärm (sätts i boot), bara för figurernas fina delar */const cs=(o.cell||1)*(o.cell<=1.05&&window.GROV||1),R_=o.ao?2:3,ps=pr.map(p=>({f:p[0].f,b:p[0].b,k:p[1]||.01,c:typeof p[2]==="string"?hx3(p[2]):p[2],sub:p[3]==="sub",cut:typeof p[3]==="function"?p[3]:null}));
  const lo=[1e9,1e9,1e9],hi=[-1e9,-1e9,-1e9];for(const p of ps)if(!p.sub)for(let i=0;i<3;i++){lo[i]=Math.min(lo[i],p.b[i]);hi[i]=Math.max(hi[i],p.b[i+3])}for(let i=0;i<3;i++){lo[i]-=cs*2.2;hi[i]+=cs*2.2}
  /* avståndet: vanlig loop och flata listor i stället för Math.max/hypot, det här körs miljontals gånger */
  const nP=ps.length,PB=new Float64Array(nP*6),Pk=new Float64Array(nP),Ps=new Uint8Array(nP),Pf=ps.map(p=>p.f),Pc=ps.map(p=>p.cut);ps.forEach((p,i)=>{PB.set(p.b,i*6);Pk[i]=p.k;Ps[i]=p.sub?1:0});
- const alla=ps.map((_,i)=>i),D=(x,y,z,L=alla)=>{let d=1e9;for(let n=0;n<L.length;n++){const i=L[n],b=i*6,k=Pk[i],s=Ps[i];let q=0,t=PB[b]-x;if(t>0)q=t*t;else if((t=x-PB[b+3])>0)q=t*t;if((t=PB[b+1]-y)>0)q+=t*t;else if((t=y-PB[b+4])>0)q+=t*t;if((t=PB[b+2]-z)>0)q+=t*t;else if((t=z-PB[b+5])>0)q+=t*t;if(q>0&&d<1e8){const m=s?k+1:(d>0?d:0)+k;if(q>m*m)continue}let e=Pf[i](x,y,z);const c=Pc[i];if(c!==null){const u=c(x,y,z);if(u>e)e=u}if(s){let h=.5-.5*(d+e)/k;if(h<=0)continue;if(h>1)h=1;d=d+(-e-d)*h+k*h*(1-h)}else{let h=.5+.5*(d-e)/k;if(h<=0)continue;if(h>1)h=1;d=d+(e-d)*h-k*h*(1-h)}}return o.disp&&d<R_&&d>-R_?d+o.disp(x,y,z):d};
+ const alla=ps.map((_,i)=>i),D=(x,y,z,L=alla)=>{let d=1e9;for(let n=0;n<L.length;n++){const i=L[n],b=i*6,k=Pk[i],s=Ps[i];let q=0,t=PB[b]-x;if(t>0)q=t*t;else if((t=x-PB[b+3])>0)q=t*t;if((t=PB[b+1]-y)>0)q+=t*t;else if((t=y-PB[b+4])>0)q+=t*t;if((t=PB[b+2]-z)>0)q+=t*t;else if((t=z-PB[b+5])>0)q+=t*t;if(q>0&&d<1e8){const m=s?k+1:(d>0?d:0)+k;if(q>m*m)continue}let e=Pf[i](x,y,z);const c=Pc[i];if(c!==null){const u=c(x,y,z);if(u>e)e=u}if(s){let h=.5-.5*(d+e)/k;if(h<=0)continue;if(h>1)h=1;d=d+(-e-d)*h+k*h*(1-h)}else{let h=.5+.5*(d-e)/k;if(h<=0)continue;if(h>1)h=1;d=d+(e-d)*h-k*h*(1-h)}}return o.disp&&d<R_&&d>-R_?d+o.disp(x,y,z)*VK:d};
  /* delarna som kan påverka punkter i en låda, M är hur långt från ytan punkterna får ligga */
  const nara_=(x,y,z,s,M)=>{const L=[];for(let i=0,b=0;i<nP;i++,b+=6){const m=M+Pk[i]+1;if(PB[b]<=x+s+m&&PB[b+3]>=x-m&&PB[b+1]<=y+s+m&&PB[b+4]>=y-m&&PB[b+2]<=z+s+m&&PB[b+5]>=z-m)L.push(i)}return L};
  if(window.BARAD)return o.par?[{D},{D}]:{D};/* bara avståndsfunktionen, för dekaler */
@@ -26,7 +28,7 @@ function sculpt(pr,o={}){
  const gd=(x,y,z)=>{x=(x-lo[0])/cs;y=(y-lo[1])/cs;z=(z-lo[2])/cs;const a=Math.floor(x),b=Math.floor(y),c=Math.floor(z);if(a<0||b<0||c<0||a>nx-2||b>ny-2||c>nz-2)return 9;x-=a;y-=b;z-=c;const i=I(a,b,c),j=i+nx,k=i+nx*ny,l=k+nx,m=(p,q,t)=>p+(q-p)*t;return m(m(m(g[i],g[i+1],x),m(g[j],g[j+1],x),y),m(m(g[k],g[k+1],x),m(g[l],g[l+1],x),y),z)};
  const BL=new Map(),id=new Int32Array(nx*ny*nz).fill(-1),pos=[],nor=[],cc=[],mt=[],ix=[],E_=[[0,1],[2,3],[4,5],[6,7],[0,2],[1,3],[4,6],[5,7],[0,4],[1,5],[2,6],[3,7]],v=[0,0,0,0,0,0,0,0];
  for(let k=0;k<nz-1;k++)for(let j=0;j<ny-1;j++)for(let i=0;i<nx-1;i++){let n=0;for(let c=0;c<8;c++){v[c]=g[I(i+(c&1),j+(c>>1&1),k+(c>>2))];if(v[c]<0)n++}if(n===0||n===8)continue;let x=0,y=0,z=0,m=0;for(const[a,b]of E_)if(v[a]<0!==v[b]<0){const t=v[a]/(v[a]-v[b]);x+=(a&1)+((b&1)-(a&1))*t;y+=(a>>1&1)+((b>>1&1)-(a>>1&1))*t;z+=(a>>2)+((b>>2)-(a>>2))*t;m++}
-  x=lo[0]+(i+x/m)*cs;y=lo[1]+(j+y/m)*cs;z=lo[2]+(k+z/m)*cs;id[I(i,j,k)]=pos.length/3;pos.push(x,y,z);const e=.4,bn=(i>>2)+(j>>2)*4096+(k>>2)*16777216;let L=BL.get(bn);if(!L)BL.set(bn,L=nara_(lo[0]+(i>>2)*4*cs-1,lo[1]+(j>>2)*4*cs-1,lo[2]+(k>>2)*4*cs-1,4*cs+2,4));const X=D(x+e,y,z,L)-D(x-e,y,z,L),Y=D(x,y+e,z,L)-D(x,y-e,z,L),Z=D(x,y,z+e,L)-D(x,y,z-e,L),l=hyp(X,Y,Z)||1;nor.push(X/l,Y/l,Z/l);let q=col(x,y,z,L);if(o.paint)q=o.paint(x,y,z,q,X/l,Y/l,Z/l)||q;if(o.ao){const s_=t=>cl(gd(x+X/l*t,y+Y/l*t,z+Z/l*t)/t,0,1),u=1-o.ao*(1-(s_(2)*.55+s_(6)*.45));q=[q[0]*u,q[1]*u,q[2]*u,q[3]]}cc.push(q[0],q[1],q[2]);mt.push(q[3]??(typeof o.m==="function"?o.m(x,y,z,q):o.m??0))}
+  x=lo[0]+(i+x/m)*cs;y=lo[1]+(j+y/m)*cs;z=lo[2]+(k+z/m)*cs;id[I(i,j,k)]=pos.length/3;pos.push(x,y,z);const e=.4,bn=(i>>2)+(j>>2)*4096+(k>>2)*16777216;let L=BL.get(bn);if(!L)BL.set(bn,L=nara_(lo[0]+(i>>2)*4*cs-1,lo[1]+(j>>2)*4*cs-1,lo[2]+(k>>2)*4*cs-1,4*cs+2,4));const X=D(x+e,y,z,L)-D(x-e,y,z,L),Y=D(x,y+e,z,L)-D(x,y-e,z,L),Z=D(x,y,z+e,L)-D(x,y,z-e,L),l=hyp(X,Y,Z)||1;nor.push(X/l,Y/l,Z/l);let q=col(x,y,z,L);if(o.paint)q=o.paint(x,y,z,q,X/l,Y/l,Z/l)||q;if(o.ao){const s_=t=>cl(gd(x+X/l*t,y+Y/l*t,z+Z/l*t)/t,0,1),u=1-AO*(1-(s_(2)*.55+s_(6)*.45));q=[q[0]*u,q[1]*u,q[2]*u,q[3]]}cc.push(q[0],q[1],q[2]);mt.push(q[3]??(typeof o.m==="function"?o.m(x,y,z,q):o.m??0))}
  const qd=(a,b,c,d,f)=>{if(a<0||b<0||c<0||d<0)return;f?ix.push(a,b,c,a,c,d):ix.push(a,c,b,a,d,c)};
  for(let k=1;k<nz-1;k++)for(let j=1;j<ny-1;j++)for(let i=1;i<nx-1;i++){const a=g[I(i,j,k)]<0;if(a!==g[I(i+1,j,k)]<0)qd(id[I(i,j-1,k-1)],id[I(i,j,k-1)],id[I(i,j,k)],id[I(i,j-1,k)],a);if(a!==g[I(i,j+1,k)]<0)qd(id[I(i-1,j,k-1)],id[I(i-1,j,k)],id[I(i,j,k)],id[I(i,j,k-1)],a);if(a!==g[I(i,j,k+1)]<0)qd(id[I(i-1,j-1,k)],id[I(i,j-1,k)],id[I(i,j,k)],id[I(i-1,j,k)],a)}
  const G_=new THREE.BufferGeometry();G_.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));G_.setAttribute("normal",new THREE.Float32BufferAttribute(nor,3));G_.setAttribute("color",new THREE.Float32BufferAttribute(cc,3));G_.setAttribute("mt",new THREE.Float32BufferAttribute(mt,1));G_.setIndex(ix);G_.D=D;if(!o.par)return G_;
@@ -91,7 +93,7 @@ const LERA=[.13,.108,.085];
 /* det figuren bär på kroppen: sp.ac=[[sort, färg, färg2], ...] */
 function tillbehor(sp,D){const t=[],Z=(x,y,k=1)=>linda(D,[x,y,0],[0,0,k],[0,1,0],0,0,1)[0][2],hals=(y0,y1,r,c)=>{for(const k of[-1,1]){const p=[];for(let i=0;i<=7;i++){const q=i/7,x=k*(7.4-7*q*q),y=y0+(y1-y0)*q;p.push([x,y,Z(x,y)+.2])}t.push(...band(p,r,c))}const b=linda(D,[0,y0+1,-1],[1,0,0],[0,0,-1],0,Math.PI,8,.2,6);t.push(...band(b,r,c))};
  for(const[s,a,b]of sp.ac){const c=b||a;
-  if(s==="halsduk"){const f=i=>i%4<2?a:c;t.push(...band(linda(D,[0,46.6,-.6],[1,0,0],[0,-.16,.99],0,6.283,16,.8,7.8),2.8,f,.8));t.push(...band(linda(D,[0,50,-.6],[.99,.06,0],[0,-.22,.97],.4,6.683,16,1,7.4),2.4,f,.8));
+  if(s==="halsduk"){const f=()=>a;t.push(...band(linda(D,[0,46.6,-.6],[1,0,0],[0,-.16,.99],0,6.283,16,.8,7.8),2.8,f,.8));t.push(...band(linda(D,[0,50,-.6],[.99,.06,0],[0,-.22,.97],.4,6.683,16,1,7.4),2.4,f,.8));
    for(const[x0,y1]of[[3.4,20],[-2.6,29]])for(const o of[-1.5,1.5]){const p=[];for(let i=0;i<=7;i++){const y=45-(45-y1)*i/7,x=x0+o+Math.sign(x0)*i*.35;p.push([x,y,Z(x,y)+1.2])}t.push(...band(p,1.75,i=>i%3===2?c:a,.9));const e=p[7];for(let i=-1;i<2;i++)t.push([CP(e[0]+i*1,e[1]-1,e[2],e[0]+i*1.2,e[1]-4.2,e[2]+.2,.55,.3),.2,a])}}
   else if(s==="handduk")for(let j=0;j<4;j++){const x=7.4+j*2.4,p=linda(D,[x,34,0],[0,1,0],[0,0,1],-1.35+j*.06,1.75-j*.05,16,.7);t.push(...band(p,1.45,i=>i===13||i===14||i===2?c:a,1.3))}
   else if(s==="vaska"){t.push(...band(linda(D,[-1,26,-1],[.545,.838,0],[0,0,1],0,6.283,28,.4),1.05,c));const q=linda(D,[0,3,-6],[-1,0,0],[0,0,1],0,0,1,.2)[0],x=q[0]-3;t.push([BX(x,-1,-8,3.4,7.4,8.4,1.8),.4,a]);t.push([BX(x-.5,2.4,-8,3.7,4.4,8.9,1.6),.2,c]);for(const z of[-12,-4])t.push([BX(x-4,-1.4,z,.6,2,.9,.4),.2,"#b59a5c"])}
@@ -101,7 +103,7 @@ function tillbehor(sp,D){const t=[],Z=(x,y,k=1)=>linda(D,[x,y,0],[0,0,k],[0,1,0]
   else if(s==="kedja")hals(46,b?+b:36,.72,a);
   else if(s==="lur"){t.push(...band(linda(D,[0,48.6,-1],[1,0,0],[0,.1,-1],-.7,3.84,14,.9,8.8),1.25,a));for(const k of[-1,1]){t.push([EL_(k*7.4,46.8,7.2,3.3,3.9,2.7,k*.3),.4,a]);t.push([EL_(k*7.6,46.6,9.3,2.2,2.8,1.1,k*.3),.2,c])}}
   else if(s==="balte"){const L=linda(D,[0,.6,0],[1,0,0],[0,0,1],0,6.283,24,.5);for(const y of[-1,1])t.push(...band(L.map(p=>[p[0],p[1]+y,p[2]]),1.15,a));const z=Z(0,.6);t.push([BX(0,.6,z+1.4,2.6,2.2,.8,.5),.1,"#a9a294"]);for(const g of[.35,1.05,2.1,2.75]){const p=linda(D,[0,-.6,0],[1,0,0],[0,0,1],g,g,1,1.6)[0];t.push([BX(p[0],p[1],p[2],2.4,3.4,2.4,.9),.3,a])}const p=linda(D,[0,-1,0],[1,0,0],[0,0,1],3.5,3.5,1,1.4)[0];t.push([CP(p[0],3,p[2],p[0]-.6,-13,p[2]-1,1.2),.2,"#141416"]);const q=Z(8.4,37);t.push([BX(8.4,37,q+1.3,1.9,3.4,1.5,.6),.2,"#17181b"]);t.push([CP(9.4,40,q+1.2,9.6,45,q+1,.45),.1,"#17181b"]);t.push([BX(8.4,38.4,q+2.7,1.1,.8,.4,.2),.1,"#b8462e"])}}
- const lad=/vaska|balte|kamera|bricka|kedja|lur/;return sculpt(t,{cell:.8,ao:.55,m:sp.ac.every(e=>lad.test(e[0]))?3:0,disp:sp.ac.some(e=>/duk/.test(e[0]))?(x,y,z)=>-(n3(x*.5,y*.35,z*.5)-.5)*1.1:0,paint:(x,y,z,c)=>mulc(c,.78+.42*n3(x*.5,y*.5,z*.5))})}
+ const lad=/vaska|balte|kamera|bricka|kedja|lur/;return sculpt(t,{cell:.8,ao:.55,m:sp.ac.every(e=>lad.test(e[0]))?3:0,disp:sp.ac.some(e=>/duk/.test(e[0]))?(x,y,z)=>-(n3(x*.5,y*.35,z*.5)-.5)*1.1:0,paint:(x,y,z,c)=>c})}
 const partCache={};const cached=(k,f)=>window.BARAD?f():partCache[k]||(partCache[k]=f());
 function humanHead(sp){
  const w=(sp.w||1)>1.08?1.08:(sp.w||1)<.9?.94:1,fat=(sp.b||0)*.35,sk=hx3(sp.skin),old=sp.hs==="bun"||sp.hs==="bald"||sp.dead&&sp.hat,h=[],add=(...a)=>h.push(a),sd=(sp.v||100)*1.7,sf=sp.hs==="crop",fem=sp.hs==="long"||sp.hs==="bun"||sp.hs==="bob",kort=/short|side|messy/.test(sp.hs);
@@ -133,13 +135,14 @@ function humanHead(sp){
  return sculpt(h,{cell:sp.short||sp.hs==="crop"?.52:.62,ao:fem&&!old?.45:.68,disp:(x,y,z)=>-(z>2&&y<8?(n3(x*.42+sd,y*.42,z*.42)-.5)*(fem&&!old?.15:.6):0)+rynk(x,y,z)+(inH(x,y,z)?-(n3(x*1.15,y*.4,z*(kort||sp.hs==="slick"?.24:.9))-.5)*(kort?1.15:1.6)-Math.pow(Math.sin((sp.hs==="side"?z*.9+x*.35:x*1.35)+n3(x*.2,y*.2,z*.15)*5),3)*.42:sp.hat==="beanie"&&y>3&&y<8.4&&z>-13?-Math.sin(Math.atan2(x,z)*26)*.32:sp.hat&&y>8?-(n3(x*.3,y*.3,z*.3)-.5)*1.1:0),paint(x,y,z,c,nx,ny,nz){const m=mt_(c),r=måla(x,y,z,c,nx,ny,nz)||c;return[r[0],r[1],r[2],m]}});
  function måla(x,y,z,c,nx,ny,nz){const k=Math.abs(x)/w;
   const isS=Math.abs(c[0]-sk[0])<.02&&Math.abs(c[2]-sk[2])<.02;
-  if(c===undefined)return;if(!isS){if(gt&&gt.some(g=>g[0]===c[0]&&g[2]===c[2]))return mulc(c,.68+.6*n3(x*1.7,y*.5,z*1.1));if(sf&&c[0]===hc[0])return mixc(mulc(c,.8+.4*n3(x*2,y*2,z*2)),sk,.1+.3*sm(8,1,y));if(c[0]===hc[0]&&c[1]===hc[1]){const q=mulc(c,.6+.75*n3(x*1.5,y*.35,z*(kort?.25:.9)));return kort?mixc(q,sk,.42*sm(4.5,-2,y)*sm(-9,-3,z)):q}if(hat&&c[0]===hat[0])return mulc(c,.72+.42*n3(x*1.2,y*1.2,z*1.2));return c}
-  let q=mulc(sk,.86+.26*n3(x*.35,y*.35,z*.35));
-  if(sf&&z>2)q=mixc(q,[.8,.36,.28],.2*sm(3.6,0,hyp(k-5,y+2.4)));else if(z>4&&y<0&&y>-4&&k>2.4)q=mixc(q,[.66,.27,.2],.2);
-  if(sp.hs==="shaved"&&y>-3&&k<8.6)q=mixc(q,hc,.42*sm(3.5,-1,z)*sm(10.5,6,y));
-  if(!fem&&y<-3.6&&z>-1)q=mixc(q,hc,sp.sway||sp.id2?.35:sp.hs==="crop"?.07:.2);if(ny<-.4)q=mulc(q,sf?.92:.82);return q}}
+  if(c===undefined)return;if(!isS){if(gt&&gt.some(g=>g[0]===c[0]&&g[2]===c[2]))return c;if(sf&&c[0]===hc[0])return mixc(mulc(c,.8+.4*n3(x*2,y*2,z*2)),sk,.1+.3*sm(8,1,y));if(c[0]===hc[0]&&c[1]===hc[1]){return c}return c}
+  let q=sk;
+  if(sf&&z>2)q=mixc(q,[.8,.36,.28],.1);
+  if(sp.hs==="shaved"&&y>-3&&k<8.6)q=mixc(q,hc,.34*sm(1.6,1,z)*sm(9.4,9,y));
+  return q}}
 const AXEL=.94;/* axelbredd */
-function humanParts(sp){
+function humanParts(sp){RITAD=1;try{return humanParts_(sp)}finally{RITAD=0}}
+function humanParts_(sp){
  const w=sp.w||1,b=sp.b||0,ax=sp.ax||AXEL,ck=sp.coat+sp.kind+w+b+ax+(sp.horn||0),R={},C=hx3(sp.coat),L=hx3(sp.leg),lng=sp.kind==="long",ty=plaggTyp(sp),tee=sp.kind==="tee",swt=sp.kind==="sweat"||tee,vst=sp.kind==="vest",V1=vst&&hx3(sp.vest[0]),V2=vst&&hx3(sp.vest[1]),su=sp.kind==="suit";
  R.head=humanHead(sp);
  R.torso=cached("t"+ck+sp.leg+ty,()=>{const t=[[EL_(0,33,0,14.6*w+b*.3,14,9.6+b*.35),.01,sp.coat],[EL_(0,14,1+b*.55,13.3*w+b*1.15,14.4,9.2+b*1.35),5,sp.coat],[EL_(0,47,-1,8,5,7),2,sp.coat]];
@@ -159,7 +162,7 @@ function humanParts(sp){
    if(ty==="huva")return .7*Math.min(kant(y-5),kant(19-y),kant(k-1.8),kant(12*w-k),kant(19-(k-7)*2.1-y,.6))+.4*kant(1.6-k)-.55*kant(.6-Math.abs(y-3.6),.4);
    if(ty==="dun")return .5*kant(1.8-k);return 0};
   const veckT=(x,y,z)=>{const k=Math.abs(x),n=n3(x*.09,y*.1,z*.1)*7;return Math.pow(Math.sin(y*.55+k*.16+n),3)*(su?.45:.8)*sm(31,12,y)+Math.pow(Math.sin(k*.42-y*.4+n),3)*.42*sm(24,34,y)*sm(4,9,k)+(n3(x*.16,y*.16,z*.16)-.5)*(su?.9:1.4)};
-  return sculpt(t,{cell:.86,ao:.6,disp:(x,y,z)=>-relief(x,y,z)-(y<44&&!vst?veckT(x,y,z)*(ty==="dun"?.35:1):0)+(lng&&y<4?Math.max(0,Math.abs(z)-10)*.5-Math.sin(Math.atan2(x,z)*7)*sm(8,-20,y)*.7:0)-(ty==="dun"&&y>3&&y<45?Math.sqrt(Math.abs(Math.sin((y-4)/6.4*Math.PI)))*1.5-.9:0)-(vst?.3:0)*(Math.pow(Math.sin(y*.5+n3(x*.1,y*.1,z*.1)*7),3)*.5+(n3(x*.18,y*.18,z*.18)-.5)*1.1),paint(x,y,z,c,nx,ny){const k=Math.abs(x),f=.78+.4*n3(x*.3,y*.5,z*.3);if(c[0]===L[0]&&c[2]===L[2]&&y<-2)return mulc(c,f);let q=mulc(C,f);if(!swt&&!vst&&!sp.ap&&/zip|suit|long/.test(sp.kind))return c[0]!==C[0]||c[2]!==C[2]?mulc(c,.95):mulc(C,ny<-.35?.8:1);
+  return sculpt(t,{cell:.86,ao:.6,disp:(x,y,z)=>-relief(x,y,z)-(y<44&&!vst?veckT(x,y,z)*(ty==="dun"?.35:1):0)+(lng&&y<4?Math.max(0,Math.abs(z)-10)*.5-Math.sin(Math.atan2(x,z)*7)*sm(8,-20,y)*.7:0)-(ty==="dun"&&y>3&&y<45?Math.sqrt(Math.abs(Math.sin((y-4)/6.4*Math.PI)))*1.5-.9:0)-(vst?.3:0)*(Math.pow(Math.sin(y*.5+n3(x*.1,y*.1,z*.1)*7),3)*.5+(n3(x*.18,y*.18,z*.18)-.5)*1.1),paint(x,y,z,c,nx,ny){const k=Math.abs(x),f=1;if(c[0]===L[0]&&c[2]===L[2]&&y<-2)return mulc(c,f);let q=mulc(C,f);if(!swt&&!vst&&!sp.ap&&/zip|suit|long/.test(sp.kind))return c[0]!==C[0]||c[2]!==C[2]?mulc(c,.95):mulc(C,ny<-.35?.8:1);
    if(vst){const v=(y-25)*.36;if(z>1&&y>25&&k<v){if(y>35&&k<(y-35)*.36)return mulc(hx3(sp.skin),f*1.02);if(k<.5&&y>25)return mulc(q,.5);return q}if(y>49)return q;if(z>1&&y>25&&k<v+1)return mulc(V2,f);
     if(k>13.6*w+(y<30?9:0)&&y>27)return q;if(z>3)for(const by of[21,13,5])if(hyp(x,y-by)<1.15)return[.09,.06,.04];if(z>3&&k<.35&&y<25)return mulc(V2,.8);
     const u=Math.abs(z)>Math.abs(x)*.55?x:z,a=((u+90)%2.9)<1.05,e=((y+90)%2.9)<1.05;return mulc(a&&e?mulc(V2,.75):a||e?mixc(V1,V2,.6):V1,f*(ny<-.4?.78:1))}
@@ -171,7 +174,7 @@ function humanParts(sp){
    else if(!swt&&z>2&&k<.7&&y<46)return mulc(q,.35);if(sp.kind==="shirt"&&(Math.abs((x+60)%7)<1.1||Math.abs((y+60)%7)<1.1))q=mulc(q,.72);if(su&&z>4&&k<.9&&(Math.abs(y-15)<.9||Math.abs(y-8)<.9))return mulc(q,.3);
    if(sp.kind==="quilt"){const u=Math.atan2(x,z)*13;if(Math.abs(((u+y)%11+11)%11-5.5)<.85||Math.abs(((u-y)%11+11)%11-5.5)<.85)q=mulc(q,.6)}
    if(sp.kind==="zip"&&y>24&&y<31)q=mixc(q,[.8,.77,.7],.22);if(!swt&&z>3&&Math.abs(y-(8+(k-9)*.7))<.6&&k>5&&k<11*w)q=mulc(q,.5);if(!lng&&y<4&&y>1.2)q=mulc(q,.62);if(ny<-.35)q=mulc(q,.75);return q}})});
- const cl_=(x,y,z,c)=>mulc(c,.8+.36*n3(x*.4,y*.4,z*.4)),gm=swt||vst,dun=ty==="dun",aw=(gm?5.8:dun?6.2:lng?5.7:su?5.3:5.6)*Math.min(w,1.12)+b*.12,veck=(y,a,b_)=>.16+.84*sm(a,b_,y),puff=y=>dun?-(Math.sqrt(Math.abs(Math.sin(y/5.2*Math.PI)))*1.3-.8):0,vA=su?.6:1,lapp=sp.lapp&&hx3(sp.lapp),
+ const cl_=(x,y,z,c)=>mulc(c,1),gm=swt||vst,dun=ty==="dun",aw=(gm?5.8:dun?6.2:lng?5.7:su?5.3:5.6)*Math.min(w,1.12)+b*.12,veck=(y,a,b_)=>.16+.84*sm(a,b_,y),puff=y=>dun?-(Math.sqrt(Math.abs(Math.sin(y/5.2*Math.PI)))*1.3-.8):0,vA=su?.6:1,lapp=sp.lapp&&hx3(sp.lapp),
   arm_=(x,y,z,c)=>{const q=cl_(x,y,z,c);return mulc(q,(Math.abs(z+.4)<.35&&x*x>9?.55:1))};
  const a1=sp.short?0:2.6,a2=sp.short?0:3,hud=(x,y,z,c)=>mulc(hx3(sp.skin),.9+.16*n3(x*.4,y*.4,z*.4));
  /* t-shirt: vid ärm till armbågen, bara armar */

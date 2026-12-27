@@ -216,3 +216,8 @@ Provat: alla 14 tester, bilder i 1280×720, 1600×900, 844×390 och 390×844. In
 - Vänd, ta upp och bränns står på själva köttbiten.
 - Alla saker hålls i handen: ny gripande hand (`gripG()`, böjs fram ur den öppna handen utan ny skulptering), läge per sak i `HALL`.
 - Kontrollerat i 393x632, 360x560, 734x284 och 844x390 med simulerad pekskärm. Inte provat på en riktig telefon.
+
+## Tecknade figurer och mjuka hörn (27 december)
+- Alla figurer har tuschlinjer, platta färger och hårda skuggor. Porträtten är 320 bildpunkter i stället för 96 och har egna konturer.
+- Rutor, knappar, mätare och pratbubblor har rundade hörn. Raden KLART är tillbaka på telefon.
+- Bildtakten är inte mätt på en riktig telefon.
