@@ -1,7 +1,8 @@
 # Nästa steg
 
-## Bilen (klar) och nya områden (inte påbörjat)
-- Bestäm vilka områden man kan åka till och vad som skiljer dem åt. Resan börjar med `DESO.utFilm()` och slutar med `DESO.inFilm()`.
+## Efter gården i skogen (klar)
+- Provspela priset på bilen (`BILPRIS`) och villkoren i `OMR.skog`.
+- Idéer: egna kunder på gården, ett får som rymmer till kön, fler områden i `OMR`.
 
 ## Efter session 1 (arbetsdag och ekonomi, klar)
 - Provspela balansen: priser i `EKO.pris`, drift i `EKO.drift`, avdrag i `EKO.straff`, mål i `KAPITEL`.

@@ -33,7 +33,7 @@ function mattKund(c,kr){if(c.fick)return;c.fick=1;if(c.psy){kmin(c.id).nojd++;re
 function tappadKund(c,skal){if(!c.kund||c.fick||c.tapp)return;c.tapp=1;S.dag.forlorade++;BUSS.ut("CUSTOMER_LOST",{id:c.id,skal})}
 function konflikt(c){if(!S.dag||c&&c.brk)return;if(c)c.brk=1;S.dag.konflikter++;G.konfT=T}
 /* --- förskott och återbetalning --- */
-const ordPris=O=>Math.max(5,PRIS[O.k]+(O.bread?5:0)-(O.rab||0));
+const ordPris=O=>Math.max(5,Math.round((PRIS[O.k]+(O.bread?5:0))*omrPris())-(O.rab||0));
 function forskott(O){O.bet=bokfor("forsaljning",ordPris(O));kassa()}
 /* kunden får p kr sammanlagt på notan. Det som redan är betalt dras av, blir det för mycket betalas det tillbaka */
 function slutbetala(O,p){const d=p-(O.bet||0);O.bet=0;if(d)bokfor(d>0?"forsaljning":"aterbet",d)}
@@ -95,7 +95,7 @@ function avrakna(typ){const D=S.dag;if(D.avr)return S.sista;aterbetala(G.order,"
  /* mat som blev kvar: grillen slängs alltid, varmhållaren beroende på hur kvällen slutade */
  const sv=EKO.straff[typ].svinn;G.slots.forEach(slang);if(G.tray){slang(G.tray.it);if(G.tray.bread)svinn(null,1)}G.slots.fill(null);G.tray=null;G.warm.forEach((s,i)=>{if(i<Math.round(G.warm.length*sv))slang(s);else{S.stock[s.k]++;if(s.hk)S.mk=(S.mk||0)+1}});G.warm=[];
  const lag=G.los.filter(l=>l.ne).length;if(lag)bokfor("reparationer",-lag*EKO.lagning);stadkostnad();
- const tim=D.oppnad?Math.max(0,G.time-D.oppnad)/60:0;bokfor("drift",-(LA.hyra+EKO.drift.timme*tim));
+ const tim=D.oppnad?Math.max(0,G.time-D.oppnad)/60:0;bokfor("drift",-(LA.hyra+omrHyra()+EKO.drift.timme*tim));
  /* Grossen fyller på det som gått åt. Slängd mat hamnar på egen rad. Har man redan köpt nytt för den flyttas kostnaden dit */
  for(const k in LA.lager){const p=EKO.pris[k];let n=Math.max(0,LA.lager[k]-S.stock[k]);n=Math.min(n,S.cash/p|0);const w=Math.min(n,D.svinn[k]);S.stock[k]+=n;bokfor("forstord",-w*p);bokfor("ravaror",-(n-w)*p);const m=Math.min((D.svinn[k]-w)*p,-(D.bok.ravaror||0),D.kopt);if(m>0){D.kopt-=m;for(const b of[D.bok,S.tot]){b.ravaror+=m;b.forstord=(b.forstord||0)-m}}}
  if(S.cash<EKO.nodkassa)bokfor("bidrag",EKO.nodkassa-S.cash);
@@ -113,10 +113,11 @@ function visaDag(){const R=S.sista,rad=(t,v,c="")=>`<div class="${c||(v<0?"ut":v
  ${R.fylla?`<p>${R.fylla.ol} stor stark${R.fylla.dans?`, ${R.fylla.dans} danser`:""} och en runda till hela baren för ${R.fylla.kr} kr. Vagnen stod ensam. Du vaknar någon annanstans.</p>`:""}${LIVE.dagHtml(R.live)}<section><h3>${R.klart?`Kapitlet ”${R.klart}” är klart`:`Kapitel ${S.kap}: ${kapNu().n}`}</h3>${R.klart&&!S.epilog?`<p>Nästa: kapitel ${S.kap}, ${kapNu().n}.</p>`:""}${S.epilog?"<p>Folkhemmet har fallit. Vagnen står kvar.</p>":kapHtml()}</section>
  <p class="kn2"><button class="stor" id="nk">Nästa arbetsdag</button><button class="stor b" id="hm">Huvudmeny</button></p></div>
  <div class="tva"><div><h3>Rubriker</h3><ul>${R.heads.map(h=>`<li>${h}</li>`).join("")}</ul></div><div><h3>Recensioner</h3><ul>${R.revs.map(r=>`<li>${r[0]}/5. ${r[1]}</li>`).join("")}</ul></div></div>
- ${sasHtml()}${vagnHtml()}${synasHtml()}${LIVE.butik()}<h3>Rusta vagnen</h3>${Object.entries(UPS).filter(([k])=>(k!=="mick"||S.live.ag||S.up.mick)&&(k!=="grill"||S.up.grill||VAGN[vagnT()].max>VAGN[vagnT()].slots+1)).map(([k,u])=>`<div class="kop"><span><b>${u[0]}</b><br>${u[1]}</span><button data-u="${k}" ${S.up[k]||S.cash<u[2]?"disabled":""}>${S.up[k]?"Köpt":u[2]+" kr"}</button></div>`).join("")}`);
+ ${bilHtml()}${sasHtml()}${vagnHtml()}${synasHtml()}${LIVE.butik()}<h3>Rusta vagnen</h3>${Object.entries(UPS).filter(([k])=>(k!=="mick"||S.live.ag||S.up.mick)&&(k!=="grill"||S.up.grill||VAGN[vagnT()].max>VAGN[vagnT()].slots+1)).map(([k,u])=>`<div class="kop"><span><b>${u[0]}</b><br>${u[1]}</span><button data-u="${k}" ${S.up[k]||S.cash<u[2]?"disabled":""}>${S.up[k]?"Köpt":u[2]+" kr"}</button></div>`).join("")}`);
  const ut=()=>{document.body.classList.remove("bokslut");$("sheet").hidden=true};
  $("ark").querySelectorAll("[data-u]").forEach(b=>b.onclick=()=>{const k=b.dataset.u,u=UPS[k];if(S.up[k]||S.cash<u[2])return;bokfor("utrustning",-u[2]);S.up[k]=1;BUSS.ut("EQUIPMENT_PURCHASED",{id:k,kr:u[2]});kassa();save();const y=$("sheet").scrollTop;visaDag();$("sheet").scrollTop=y});
  $("ark").querySelectorAll("[data-vk]").forEach(b=>b.onclick=()=>{const k=+b.dataset.vk;if(k<vagnT()&&!b.dataset.ok){b.dataset.ok=1;b.textContent="Säker? Tryck igen";return}if(!kopVagn(k))return;kassa();noise(.4,500,.3);save();const y=$("sheet").scrollTop;visaDag();$("sheet").scrollTop=y});
  if(R3&&R3.vagnbild)for(const c of $("ark").querySelectorAll("[data-vb]"))try{R3.vagnbild(+c.dataset.vb,c)}catch(e){console.error(e)}
+ $("ark").querySelectorAll("[data-omr]").forEach(b=>b.onclick=()=>{S.omr=b.dataset.omr;save();$("ark").querySelectorAll("[data-omr]").forEach(x=>x.classList.toggle("vald",x===b))});if($("kBil"))$("kBil").onclick=()=>{if(!kopBil())return;noise(.4,300,.3);const y=$("sheet").scrollTop;visaDag();$("sheet").scrollTop=y};
  $("kLive").onclick=()=>{if(!LIVE.kop())return;const y=$("sheet").scrollTop;visaDag();$("sheet").scrollTop=y};
  $("nk").onclick=()=>{if(R.visad)return;R.visad=1;ut();start()};$("hm").onclick=()=>{ut();menu()}}

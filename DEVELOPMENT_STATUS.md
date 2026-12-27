@@ -233,6 +233,8 @@ Provat: alla 14 tester, bilder i 1280×720, 1600×900, 844×390 och 390×844. In
 - Fyra sorters fall som följer knuffen, och ingen hamnar inne i vagnar, väggar eller tunnor. `tests/fall.py`.
 - Inte mätt: bildfrekvens på riktig telefon.
 
-## Roffes bil (27 december)
-- Den svarta DeSoton står parkerad där taxin Kornhamn stod. Den kommer med vagnen på släp när dagen börjar och kör iväg med den när kvällen är slut.
-- Inte byggt: andra områden att åka till. Bilen, kopplingen och filmbilderna är klara att använda för resan.
+## Roffes bil och gården i skogen (27 december)
+- Bilen köps för 3 500 kr från kapitel 2, på gatan eller vid dagsavslutet. Före det står taxin där. Den är 14 procent kortare än förlagan.
+- Med bilen når man gården: skog, röd bod, får, foderhäck, traktor och stuga efter ägarens foton. 40 procent högre priser, färre kunder, 40 kr i platshyra och ingen Grossen.
+- Scenerna följer bilen längs vägen, med tunna linjer.
+- Inte mätt: bildfrekvens på riktig telefon i skogen (träden är många men ritas i ett anrop per sort).
