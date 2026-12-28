@@ -1,15 +1,15 @@
 /* ===== ÄGARENS TRE BEAGLAR I SPELET: vad de gör, ansiktena och hur de rör sig. Formen och pälsen finns i beagle.js =====
    De bor på gården i skogen och följer aldrig med till stan: där är L tom. De är aldrig i G.actors, står aldrig i vägen och kan aldrig skadas. HUNDT är hur de beter sig */
-const HUNDK={gang:62,spring:175,nara:46,folj:620,glad:7,klapp:8,korv:14,vila:20,hem:[[112,74],[172,128],[88,158]]};
+const HUNDK={gang:62,spring:175,nara:46,folj:620,glad:7,klapp:8,korv:14,vila:20,/* vid elden nere vid sjön [X, Z] */hem:[[330,728],[536,722],[572,640]]};
 const HUNDAR=(()=>{let L=[],zT=0;
- const plats=i=>{const h=HUNDK.hem[i],X=LA.x1+h[0],Z=h[1];for(let r=0;r<200;r+=20)for(let a=0;a<6.2;a+=.8){const x=X+Math.cos(a)*r,z=Z+Math.sin(a)*r;if(NEM.fri(x,z,18)&&z>30)return[x,z]}return[X,Z]};
+ const plats=i=>{const[X,Z]=HUNDK.hem[i];for(let r=0;r<200;r+=20)for(let a=0;a<6.2;a+=.8){const x=X+Math.cos(a)*r,z=Z+Math.sin(a)*r;if(NEM.fri(x,z,18)&&z>30)return[x,z]}return[X,Z]};
  const ny=i=>{const[X,Z]=plats(i);return{i,X,Z,ry:[-.5,-.9,.3][i],st:["ligg","sitt","sitt"][i],t:4+i*5,ph:0,fart:0,sitt:i?1:0,ligg:i?0:1,mal:null,glad:0,mat:0,vt:-99,skall:0,skak:0,nos:0,blink:2+i,fast:0}};
  const antal=()=>iSkog()?BGL.length:0,reset=()=>{L=antal()?BGL.map((_,i)=>ny(i)):[];zT=0},lage=(h,st,t)=>{h.st=st;h.t=t},till=(h,X,Z,v,sen)=>{h.mal={X,Z,v,sen};h.st="ga";h.t=14;h.fast=0};
  const skall=(h,n=1)=>{h.skall=n*.32;for(let j=0;j<n;j++){const f=[330,410,280][h.i];tone(f,.13,"sawtooth",.045,f*.55,j*.3);noise(.09,900,.05,j*.3)}},fara=()=>P.sp.dog||!!G.strid||!!G.slakt||G.hell>0||G.lag==="jakt";
  function steg(h,X,Z,v,dt){const dx=X-h.X,dz=Z-h.Z,d=Math.hypot(dx,dz);if(d<4)return d;const w=NEM.vag({x:h.X+WX,y:412+h.Z/KZ},{x:X+WX,y:412+Z/KZ}),wx=w.x-WX-h.X,wz=(w.y-412)*KZ-h.Z,l=Math.hypot(wx,wz)||1,s=Math.min(d,v*dt),x0=h.X,z0=h.Z;let nx=h.X+wx/l*s,nz=h.Z+wz/l*s;if(!NEM.fri(nx,nz,9)&&NEM.fri(h.X,h.Z,9)){if(NEM.fri(nx,h.Z,9))nz=h.Z;else if(NEM.fri(h.X,nz,9))nx=h.X;else{nx=h.X;nz=h.Z}}h.X=nx;h.Z=nz;const g=Math.hypot(nx-x0,nz-z0);if(g<s*.3)h.fast+=dt;else{h.fast=0;h.vill=Math.atan2(nx-x0,nz-z0)}h.fart=g/Math.max(dt,.001);return d}
  function tick(dt){if(L.length!==antal())reset();if(!L.length)return;if(zT>0)zT-=dt;const px=P.x-WX,pz=P.in?0:Z0(P.y),ute=!P.in&&!P.gomd&&!P.dold,far=fara();
   for(const h of L){h.fart=0;h.t-=dt;for(const k of["glad","mat","skall","skak","nos"])if(h[k]>0)h[k]-=dt;const d=Math.hypot(px-h.X,pz-h.Z);
-   if(far){/* de går undan och lägger sig platt tills det är över */if(h.st!=="radd"){lage(h,"radd",3);h.glad=h.mat=0;const s=ute&&px>LA.x1?1:1;h.mal={X:Math.min(LA.x1+430+h.i*52,900),Z:80+h.i*56,v:HUNDK.spring*s}}if(h.mal&&(steg(h,h.mal.X,h.mal.Z,h.mal.v,dt)<14||h.fast>1.5))h.mal=null}
+   if(far){/* de går undan och lägger sig platt tills det är över */if(h.st!=="radd"){lage(h,"radd",3);h.glad=h.mat=0;/* åt andra hållet än hunden, längs stranden */const s=px>h.X?-1:1,q=plats(h.i);let X=q[0]+s*190,Z=q[1];if(!NEM.fri(X,Z,14))[X,Z]=q;h.mal={X,Z,v:HUNDK.spring}}if(h.mal&&(steg(h,h.mal.X,h.mal.Z,h.mal.v,dt)<14||h.fast>1.5))h.mal=null}
    else if(h.st==="radd"){if(h.t<0){const q=plats(h.i);till(h,...q,HUNDK.gang,"sitt")}}
    else if(h.st==="ga"){const m=h.mal;if(!m||steg(h,m.X,m.Z,m.v,dt)<8||h.t<0||h.fast>1.2){h.mal=null;lage(h,m&&m.sen||"sta",3+Math.random()*6);if(h.st==="nosa")h.nos=h.t}}
    else if(h.st==="folj"){const a=h.i*2.1+.6,tx=px+Math.cos(a)*62,tz=pz+Math.sin(a)*46;if(!ute||h.t<0||d>HUNDK.folj)till(h,...plats(h.i),HUNDK.gang,"sitt");else if(d>105||h.gar&&d>72){h.gar=1;steg(h,tx,tz,d>190?HUNDK.spring:d>120?125:HUNDK.gang+20,dt)}else{h.gar=0;h.vill=Math.atan2(px-h.X,pz-h.Z)}/* på promenad i skogen går de med hela vägen */if(iSkogen(px,pz))h.t=Math.max(h.t,8)}

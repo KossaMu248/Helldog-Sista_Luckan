@@ -39,6 +39,7 @@ const AFF=[{id:"pelare",X:PLATSER.affisch.X,Z:PLATSER.affisch.Z,r:75,p:40,v:.14,
  ...[[560,-1],[1780,2],[2480,3]].map(([x,i])=>({id:"stolpe"+x,X:x-WX,Z:-160,r:44,p:15,v:.07,n:"affisch",st:1})),
  /* i gränderna sitter de på plank som lutar mot väggen (gr), på bakgatan på husväggen (vg). Aldrig intill vagnen: där har alla redan hittat fram */...[["grand1",-846,-330],["grand2",116,-272],["grand3",1134,-330]].map(([id,X,Z])=>({id,X,Z,r:44,p:15,v:.09,n:"affisch",gr:1})),{id:"bakgata",X:170,Z:-818,r:44,p:15,v:.07,n:"affisch",vg:1},
  {id:"container2",X:792,Z:-114,r:84,p:15,v:.07,n:"affisch",yt:[792,34,-83]}];
+/* lyktorna står på andra platser på gården: affischen ska sitta på en riktig stolpe även där */const AFFG={600:[470,-178],1300:[1570,-160]},affP=a=>a.st&&iSkog()&&AFFG[a.X]||[a.X,a.Z];
 const affUppe=a=>((S.aff||{})[a.id]||0)>=S.night,affN=()=>AFF.filter(affUppe).length;
 function affischera(a){if(affUppe(a)){const n=S.aff[a.id]-S.night;return toast(n?`Den sitter ${n===1?"en kväll":n+" kvällar"} till.`:"Den sitter kvällen ut.")}if(!betala(a.p))return;(S.aff=S.aff||{})[a.id]=S.night+2;noise(.5,2600,.2);viral(a.id==="pelare"?4:2,"reklam");S.rep++;S.xp+=a.id==="pelare"?15:5;G.spawnT=Math.min(G.spawnT,4);chat("snall",1);
  const n=affN();toast(`${n} av ${AFF.length} affischer uppe. De sitter i tre kvällar.`);roffe(a.id==="pelare"?"KORV. Resten får de räkna ut själva.":pick(["KORV. Med pil.","Rakt nog.","Tejpen är dyrare än korven.","Så. Nu är jag i reklambranschen.","Nu kommer det fler. Tyvärr."]))}
