@@ -1,5 +1,9 @@
 # Nästa steg
 
+## Efter sluten A till E (klara)
+- Slut F efter session 14: scenen i `SLUTS`, raden i `DEL`, och ändra testet i `tests/moral.py`.
+- Provspela svårigheten i A (`SLK.A`) och längden på B (`SLK.B`), också på telefon.
+
 ## Efter session 13B (Satans filmscener, klar)
 - **SESSION 14: GUBBEN, THE MYSTERIOUS STRANGER, COMPASSION AND THE OPPOSING SUPERNATURAL FORCE.** Börja med sista avsnittet i `SATAN_CINEMATICS.md`.
 - Provspela hur ofta scenerna kommer (vikterna i `BIOK`).

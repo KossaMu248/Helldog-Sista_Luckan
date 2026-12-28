@@ -4,7 +4,7 @@ Svenskt mörkt komiskt webbläsarspel om korvgubben Roffe, som blir en helvetesh
 
 ## Kommandon
 - Bygg: `python3 build.py` (skriver `dist/index.html`). Ändra i `src/`, aldrig i `dist/`.
-- Testa: `pip install playwright && playwright install chromium`, sedan `python3 tests/nights.py`, `python3 tests/workday.py`, `python3 tests/customers.py`, `python3 tests/strid.py`, `python3 tests/nemesis.py`, `python3 tests/live.py`, `python3 tests/borje.py`, `python3 tests/hell.py`, `python3 tests/vagn.py`, `python3 tests/hund.py`, `python3 tests/sas.py`, `python3 tests/moral.py`, `python3 tests/satan.py`, `python3 tests/kommun.py`, `python3 tests/bio.py`, `python3 tests/pub.py`, `python3 tests/gatan.py`, `python3 tests/mobil.py`, `python3 tests/fall.py`, `python3 tests/bil.py`, `python3 tests/skog.py`, `python3 tests/vader.py`, `python3 tests/forsta.py`, `python3 tests/armar.py`, `python3 tests/gardliv.py`, `python3 tests/klofilm.py` och `python3 tests/transform.py`.
+- Testa: `pip install playwright && playwright install chromium`, sedan `python3 tests/nights.py`, `python3 tests/workday.py`, `python3 tests/customers.py`, `python3 tests/strid.py`, `python3 tests/nemesis.py`, `python3 tests/live.py`, `python3 tests/borje.py`, `python3 tests/hell.py`, `python3 tests/vagn.py`, `python3 tests/hund.py`, `python3 tests/sas.py`, `python3 tests/moral.py`, `python3 tests/satan.py`, `python3 tests/kommun.py`, `python3 tests/telefon.py`, `python3 tests/slut.py`, `python3 tests/bio.py`, `python3 tests/pub.py`, `python3 tests/gatan.py`, `python3 tests/mobil.py`, `python3 tests/fall.py`, `python3 tests/bil.py`, `python3 tests/skog.py`, `python3 tests/vader.py`, `python3 tests/forsta.py`, `python3 tests/armar.py`, `python3 tests/gardliv.py`, `python3 tests/klofilm.py` och `python3 tests/transform.py`.
 - Spela: öppna `dist/index.html` i webbläsaren. Kräver nät (three.js r128 och typsnitt) och WebGL.
 
 ## Källkod
@@ -42,12 +42,15 @@ Filerna slås ihop i en gemensam scope, i den här ordningen:
 - `borje.js`: Börjes scen i kapitel 3 (`vasten()`), hans vanliga besök, sista kunden (`sistaKund()`) och slutet (`spelaSlut()`, `finalFilm()`). Flaggor i `S.flagg`. Beskrivs i `GAME_SYSTEMS.md`
 - `satan.js`: Satan från kapitel 1: `SATK` inställningar, `RAD` repliker, `KON` kontrakten, `SIT` situationerna, `SAT` figuren och regissören, `avtalVisa()` papperet. Läget i `S.satan`. Beskrivs i `SATAN_SYSTEM.md`
 - `kommun.js`: kommunen: `KOMK` inställningar, `BREV` brevmallar, `BRIST` det Kent kan anmärka på, `KRAD`/`KSCEN` repliker, `KOM` allt annat (skulder, tillsyn, överklagan, konkurs, telefonens flikar). Läget i `S.kommun`. Beskrivs i `MUNICIPAL_SYSTEM.md` och `ECONOMY_SYSTEM.md`
+- `telefon.js`: Roffes telefon. `tele()` hemskärmen, `APPAR` apparna som inte hör till kommunen, `telefon(app,h)` ritar en sida i luren, `HAND` är handen runt den (ritad i kod)
 - `gfx.js`: three.js-scen, vagn, ljus, animation, efterbehandling
 - `ui.js`: gränssnitt, dialog, chatt, karta, pratbubblor
 - `film.js`: filmscener (mellanspel) och deras manus
 - `bio.js`: de stora filmscenerna med Satan: `BIOK` inställningar, `BIOS` scenerna, `BIO` regissören och filmvisaren. Läget i `S.bio`. Beskrivs i `CINEMATIC_SYSTEM.md` och `SATAN_CINEMATICS.md`
 - `biogfx.js`: rummen och sakerna i de scenerna (`KINOG()`, anropas från `gfx.js`)
-- `testmeny.js`: testmenyn (bara tangenten '). Lägg nya händelser i `TEST()`
+- `sluten.js`: de fem sluten A till E: `SLK` inställningar, `SLUTS` filmscenerna, `SLUT` det spelbara (Helldog i A, Heavendog i B) och ordningen (`DEL`). F byggs efter session 14. Beskrivs i `MORALITY_SYSTEM.md`
+- `slutgfx.js`: Gamla Bettan, hål, sprickor, blommor, stora ögon, gloria (`SLUTG()`) och slutens rum (`SLUTRUM()`)
+- `testmeny.js`: testmenyn (bara tangenten '). Lägg nya händelser i `TEST()`, i den flik där de hör hemma (`[namn, knappar]`, en ensam sträng är en rubrik). Flikarna är stängda från början
 - `boot.js`: start
 
 ## Bra att veta
@@ -58,6 +61,7 @@ Filerna slås ihop i en gemensam scope, i den här ordningen:
 - Moralen (`moral.js`, `S.moral`) är dold: nämn aldrig värdena, stegen eller sluten i spelets text, menyer eller svar. Allt går genom `MORAL.handla(typ,{c,kr,ctx})`, handlingarna står i `MOR` och balansen i `MORK`. Ändra aldrig `S.moral` direkt. Kaxighet (`S.xp`) är aldrig moral. Nya vägar till hunden måste anropa `MORAL.forvandlad()` innan `P.beast` sätts.
 - Satan: högst en i taget (`SAT.fig()`), aldrig ikon eller markör, inga horn på själva figuren (bara i skuggan). Nya repliker in i `RAD`, nya kontrakt i `KON`: läget ändras bara med `kLage()`, `kJa()` och `kNej()`. Pengar från honom bokförs som `avtal`. Han får aldrig höja ondskan själv: bara det spelaren väljer räknas. Absolut ondska (300) låser slut A för alltid (`MORAL.last()`), inget annat låser.
 - Kommunen: skulder skapas bara med `KOM.nyObl()` (unik `key`) och betalas bara med `KOM.betala()`. Ändra aldrig beloppen direkt. Hyra, gas och el ligger i `avrakna()`: fakturera dem aldrig. Kent får bara anmärka på sådant som syns och som spelaren kan åtgärda, säger alltid Rolf, och får aldrig gå in i vagnen. Skulder och fel hos kommunen påverkar aldrig moralen. Inget där får ge pengar i kassan eller låsa spelaren ute. Med `window.TEST` är breven tysta om inte `window.KOMTEST` är satt.
+- Sluten: `spelaSlut()` väljer med `MORAL.borjaSista()` och kör `SLUT.spela(id)`. I läget `mode==="final"` går bara `SLUT.tick()`: klocka, händelser och sparning står still, och allt ligger i `G.final`. Man kan inte förlora där, och varje fas måste ha en tidsgräns. Husen böjs och färgerna ändras med `VU.fin` (`BOJ_` i `gfx.js`). Heavendog är det enda stället där bilden får vara glad och färgstark. Sjukhuset finns bara i A och B: ställ aldrig någon diagnos och låt det gå att tolka på flera sätt. Med `window.TEST` hoppas sluten över om inte `window.SLUTTEST` är satt.
 - Stora filmscener (`bio.js`): högst en per kväll, aldrig ondska av att titta, och hoppa över stannar vid nästa val utan att skriva under. Följder ligger i `gor` eller i ett riktigt kontrakt. Visa aldrig Satan i samma bild som någon annan än Roffe och Kent som ser honom. Mannen i kyrkan (`SP.okand`) får inte namnges före session 14. Kvällsläge i `G` som sätts under en kväll måste nollas i `reset()`.
 - Händelser är generatorer. `yield 2` väntar två sekunder, `yield()=>x` väntar tills x är sant.
 - `P.sp` växlar mellan `SP.roffe` och `SP.hund`. `P.beast` är sekunder kvar som hund.
@@ -138,6 +142,7 @@ Filerna slås ihop i en gemensam scope, i den här ordningen:
 - Rosa Panterns beteende följer kapitel (`S.kap`): 1 bara i bakgrunden, 2 sabotage och första stölden, 3 Börje i fokus (`skydd()` håller Rosa borta runt `borje1`), 4 och framåt allt, även kaststriden. Medan `n.strid` är satt styrs han av `pantKastare()` i `lucka.js`: rör inte `n.g` då. Han får aldrig dö eller bli kol.
 - Testmenyn öppnas med tangenten ', eller på telefon med kaffefläcken i pausmenyn: tio tryck första gången, sedan ett (`sistaluckan.fl` i localStorage). Den är dold: nämn den aldrig i spelets text, menyer eller tangenttips.
 - Räckvidd: man ska stå intill det man använder. Saker i `PL` har en låda `b` i världsmått och ett avstånd `r` på ungefär 40 till 50 (`avL()`). Roffe är 15 i radie. `tests/pub.py` kontrollerar att inget går att använda på håll.
+- Telefonen: allt som visas i den ligger i en app, aldrig på en egen sida. Kommunens sidor kommer från `KOM.visa()`, annat läggs i `APPAR` med ett tecken i `TIK`. `nar` gömmer appen tills den är upplåst. Innehållet rullar i `#lurS`, inte i `#sheet`. Handen får aldrig täcka text.
 - Klockan syns bara i Roffes telefon (`klockHtml()` i `ui.js`), aldrig på spelskärmen. Den visar klockslaget, inte en nedräkning. `dagKlocka()` varnar en timme och en kvart före stängning.
 - Grossens lokal ligger i två av husen i `husG`: de är skal, och taken (`skal`) göms när `GRO.inU()` är över noll. `ljus()` i `pubgfx.js` har tre lägen: 0 vagnen, 1 puben, 2 Grossen.
 - Burkar ger inga pengar på gatan, bara i automaten (`panta()`). Affischer får aldrig sitta intill vagnen.

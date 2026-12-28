@@ -48,7 +48,7 @@ Det går inte att stänga under förhör, jakt, gasmask, när han är hund eller
 
 **Sista kunden (`src/borje.js`):** `vantare()` ställer honom på gatan varje kväll i kapitel 4. Är allt annat klart vid stängning (`sistaDax()`) kommer `sistaKund()` i stället för Stefan. Målet `sista` klaras när han fått sin kokta med bröd. Stänger man i förtid står han kvar nästa dag.
 
-**Slutet:** `spelaSlut()` spelar `finalFilm()` en gång (`HELLDOG_FINAL_COMPLETED`), sedan kommer dagsavslutet med knapp till huvudmenyn. Avbryts filmen visas den nästa gång. Regn, regnljud och musik är borta under den.
+**Slutet:** `spelaSlut()` spelar ett av fem slut en gång (`HELLDOG_FINAL_COMPLETED`), efter hur man spelat, se `MORALITY_SYSTEM.md`. `finalFilm()` med Börje hör till slut E. Sedan kommer dagsavslutet med knapp till huvudmenyn. Avbryts filmen visas den nästa gång. Regn, regnljud och musik är borta under den.
 
 ## Händelser för andra system
 

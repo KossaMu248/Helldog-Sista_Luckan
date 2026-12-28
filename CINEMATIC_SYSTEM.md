@@ -56,3 +56,6 @@ Ligger i testmenyn under Filmscener. Den räknar på en kopia av spelet: ingen s
 
 ## Test
 `tests/bio.py` spelar alla scener och varianter och kontrollerar villkor, val, papper, pengar, moral, omladdning och visaren. Med `window.TEST` visas inga scener av sig själva om inte `window.BIOTEST` är satt. `window.BIOVAL` bestämmer vilken som väljs.
+
+## Slutens scener
+`SLUTS` i `src/sluten.js` har samma format som `BIOS`, men visas aldrig av sig själva: bara `SLUT.spela()` och testmenyn startar dem.

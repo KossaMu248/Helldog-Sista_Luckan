@@ -1,6 +1,6 @@
 # Moral, följder och historik
 
-Session 12, 28 december 2026. Koden ligger i `src/moral.js`. Uppdaterad i session 13A med Satan, kontrakten och låset. Den hemlöse, drömmarna och sluten finns **inte** i spelet än.
+Session 12, 28 december 2026. Koden ligger i `src/moral.js`. Uppdaterad i session 13A med Satan, kontrakten och låset. Sluten A till E finns. Den hemlöse, drömmarna och slut F finns **inte** än.
 
 ## Grundregler
 - Två värden, `corruption` och `compassion`, 0 till 300. De påverkar aldrig varandra och går aldrig ner.
@@ -80,7 +80,17 @@ Annars läses `SLUTEN` uppifrån, första som stämmer gäller: F, D, A, C, B, E
 - **D** blandat: båda minst 100 och det lägre minst hälften av det högre. Därför vinner aldrig ett högt värde under 300 bara för att det kontrolleras först.
 - **A** ondska minst 250. **C** såld själ eller tre kontrakt. **B** omtanke minst 250. **E** allt annat.
 
-`MORAL.preliminart()` är bara för utveckling. `MORAL.borjaSista()` avgör slutet en enda gång, bara i kapitel 4. **Inget i spelet anropar den än.** Rätt plats är efter sista kunden, där `spelaSlut()` körs i dag.
+`MORAL.preliminart()` är bara för utveckling. `MORAL.borjaSista()` avgör slutet en enda gång, bara i kapitel 4. `spelaSlut()` i `borje.js` anropar den efter sista kunden och kör `SLUT.spela(id)`. Uppfylls villkoren för F väljs nästa slut i listan, tills F är byggt (`SLUT.finns`).
+
+| Slut | Innehåll (`src/sluten.js`) |
+|---|---|
+| A | film, strid (tre vågor med Gamla Bettan, en våg som hund, jätten som är Roffe själv), sjukhuset |
+| B | film, Heavendog delar ut 24 korvar och sist en till sig själv, sjukhuset |
+| C | film: arkivet, paragraf fjorton |
+| D | film: väntrummet med dem han skadat och hjälpt |
+| E | Börjes morgon, sedan köket |
+
+Gamla Bettan är här Roffes gasdrivna korvkanon. Specen säger inte vad hon är.
 
 ## Sparning
 Ligger i `S` och följer med i alla sparningar. `moralFlytta()` tar hand om gamla och trasiga filer. En äldre fil får noll, tom historik och `from.migrated`. Människor som Helldog åt före uppdateringen räknas inte in.
@@ -106,7 +116,7 @@ Mätt med robotspelare, tre kvällar: den som lugnar sig fick 0 i ondska och 16 
 - Kampanjens längd och kommande innehåll är uppskattningar. Provspela med människor.
 
 ## Efter session 13A
-Satan och kontrakten finns, se `SATAN_SYSTEM.md`. Den hemlöse, drömmarna och sluten återstår. Regeln gäller fortfarande: ge aldrig ett svar en text som avslöjar vad det är värt. Kör `python3 tests/moral.py` och `python3 tests/satan.py` efter ändringar.
+Satan och kontrakten finns, se `SATAN_SYSTEM.md`. Den hemlöse, drömmarna och slut F återstår. Regeln gäller fortfarande: ge aldrig ett svar en text som avslöjar vad det är värt. Kör `python3 tests/moral.py` och `python3 tests/satan.py` efter ändringar.
 
 ## Filmscenerna (session 13B)
 Att se en scen ändrar aldrig moralen. Bara två saker räknas: ett undertecknat `skjuts` (+10) eller `skuld` (+30). Sovrumsscenen kräver medkänsla 275 och att ondskan inte är låst. Den låser ingenting.

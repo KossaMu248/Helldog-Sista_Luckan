@@ -298,3 +298,14 @@ Provat: alla 14 tester, bilder i 1280×720, 1600×900, 844×390 och 390×844. In
 - Testat: `tests/bio.py` på alla fyra vagnarna och övriga tester på vagn 1 och 3. Varje scen är granskad bild för bild i liggande format.
 - Inte testat: telefon och stående bild. Balansen är inte provspelad.
 - Kända brister: hårytan på figurerna är grov i närbild, bojorna är stora, munnen rör sig utan att följa orden.
+
+## Telefonen och testmenyn (28 december)
+- Telefonen är en mobil i Roffes hand med hemskärm, appar och olästa markerade. Kommunens post, fakturor och ekonomi är appar. Fungerar också från dagsavslutet.
+- Testmenyn har flikar under sex rubriker, alla stängda från början. Den minns vilka som är öppna tills sidan laddas om.
+- I liggande telefonläge visas luren utan hand, eftersom höjden inte räcker. Inte provat på en riktig telefon.
+
+## Sluten A till E (28 december 2026)
+- Klart: fem slut efter hur man spelat. A och B har varsin spelbar del. Alla går att starta i testmenyn under Sluten, på en kopia.
+- Provat i Brave på dator: `tests/slut.py` och övriga testfiler på vagn 1 och 3 utom de som bara går på en vagn, 60 bilder i sekunden i båda spelbara delarna. Inte körda: `nights.py`, `transform.py`, `mobil.py`.
+- Inte provat: telefon, ljudet, och om svårigheten känns rätt för en människa.
+- Slut B går nästan inte att nå i vanligt spel innan det finns mer omtanke. F väntar på session 14.

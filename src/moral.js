@@ -59,7 +59,7 @@ function moralFlytta(m,s){const N=moralNy();if(!m||typeof m!=="object"||Array.is
  /* 300 är slutgiltigt, även i sparningar från före låset */if(N.corruption>=MORK.max)N.flags.absoluteCorruptionReached=true;if(N.flags.absoluteCorruptionReached)N.flags.absoluteCorruptionLocked=true;
  const sedd=new Set();for(const e of Array.isArray(m.history)?m.history:[])if(e&&typeof e.id==="string"&&typeof e.actionType==="string"&&!sedd.has(e.id)){sedd.add(e.id);N.history.push(Object.assign(e,{corruptionChange:tal(e.corruptionChange),compassionChange:tal(e.compassionChange),financialImpact:tal(e.financialImpact),context:e.context&&typeof e.context==="object"?e.context:{}}))}
  N.nr=Math.max(tal(m.nr)|0,N.history.length);if(m.from&&Number.isFinite(m.from.day))N.from={day:m.from.day,chapter:tal(m.from.chapter,1),migrated:!!m.from.migrated};if(typeof m.ending==="string"&&SLUTEN.some(e=>e.id===m.ending))N.ending=m.ending;return N}
-/* --- sluten: bara villkor, inget av dem finns i spelet än. Listan läses uppifrån, första som stämmer gäller.
+/* --- sluten: bara villkoren. Det som händer står i sluten.js. F finns inte än (SLUT.finns) och hoppas över. Listan läses uppifrån, första som stämmer gäller.
    Absolut ondska (300) är det enda som låser: då är bara A kvar, vad som än händer sedan (MORAL.last()). 250 är sista varningen, medkänsla låser aldrig något --- */
 const SLUTEN=[
  {id:"F",n:"Det hemliga slutet",om(m,f,q){const K=MORK.slut.sann;return m.corruption<K.ond&&m.compassion>=K.god&&q.kontroll>=K.kontroll&&!f.hasSoldSoul&&!f.devilContractsAccepted&&f.devilContractsRejected>0&&f.helpedHomelessMan&&!f.humiliatedHomelessMan&&f.returnedLostWallet&&!f.usedSupernaturalPowersAgainstInnocent&&!f.peopleConsumed}},
@@ -99,9 +99,9 @@ const MORAL=(()=>{
  const flaggor=()=>({...M().flags,borjeEncounterCompleted:borjeKlar()});
  /* svaren som sista avsnittet behöver. Tomma svar betyder att det inte har hänt, eller att det hände före from */
  const svar=()=>{const f=flaggor(),p=lista(e=>e.npcId);return{forvandlingar:antal("forvandling"),kontraktJa:f.devilContractsAccepted,kontraktNej:f.devilContractsRejected,hjalpta:antal(e=>e.category==="hjalp"||e.category==="offer"),utnyttjade:antal(e=>/^(utnyttjat|lurat)/.test(e.actionType)),egenVinning:grupp("vinning").length,hemlos:lista(e=>/[Hh]emlos/.test(e.actionType)),planboken:f.returnedLostWallet,offratPengar:lista(e=>e.compassionChange>0&&e.financialImpact<0),missbrukatKraft:f.usedSupernaturalPowersAgainstInnocent,tappatKontrollen:antal("forvandling"),behallitKontrollen:grupp("kontroll").length,drabbade:[...new Set(p.filter(e=>e.corruptionChange>0||e.irreversible).map(e=>e.npcName||e.npcId))],heltMinne:!M().from.migrated}};
- /* --- sluten. preliminart() är bara för utveckling. borjaSista() är det enda som bestämmer, en gång, i kapitel 4. Inget i spelet anropar den än --- */
+ /* --- sluten. preliminart() är bara för utveckling. borjaSista() är det enda som bestämmer, en gång, i kapitel 4. Anropas av spelaSlut() i borje.js --- */
  const last=()=>!!M().flags.absoluteCorruptionLocked||M().corruption>=MORK.max;
- const mojliga=()=>{if(last())return["A"];const m=M(),f=flaggor(),q={kontroll:grupp("kontroll").length};return SLUTEN.filter(e=>e.om(m,f,q)).map(e=>e.id)},preliminart=()=>mojliga()[0];
+ const mojliga=()=>{if(last())return["A"];const m=M(),f=flaggor(),q={kontroll:grupp("kontroll").length};return SLUTEN.filter(e=>e.om(m,f,q)).map(e=>e.id)},preliminart=()=>mojliga().find(SLUT.finns)||"E";
  function borjaSista(){const m=M();if(S.kap<4)return null;if(!m.ending){m.ending=preliminart();m.flags.finalEpisodeStarted=true;BUSS.ut("FINAL_EPISODE_STARTED",{ending:m.ending})}return m.ending}
  /* --- provläget: testmenyn räknar på en kopia. Det riktiga ligger kvar orört, och det är det som sparas (toJSON) --- */
  const iProv=()=>!!M().prov;
