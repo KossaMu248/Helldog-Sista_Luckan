@@ -262,3 +262,8 @@ Provat: alla 14 tester, bilder i 1280×720, 1600×900, 844×390 och 390×844. In
 - Fiska, elden, bastun och potatisen är animerade och styrs av spelaren, i stället för en knapp som gav resultat direkt. Roffe har ett stort badlakan i bastun.
 - Osåld potatis försvinner när dagen är slut.
 - Inte mätt: känslan i fisket på riktig telefon (`LIVT.napp`).
+
+## Gården som egen plats (28 december)
+- Vägen är längre västerut, stånden står glest på båda sidor, utedass i trä, egna saker att välta.
+- Vädret och dagspasset låses upp på gården.
+- Inforutorna har bilder.

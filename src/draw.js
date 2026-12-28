@@ -6,7 +6,7 @@ const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 function cv(w,h,k){const c=document.createElement("canvas");c.width=w*k;c.height=h*k;const x=c.getContext("2d");x.scale(k,k);return[c,x]}
 const TUNNA={X:514,Z:-206};/* vattentunnan, där Roffe kan kyla ner sig */
 /* gatans ändar i spelmått (x). Husen fortsätter en bit utanför */
-const GA0=-240,GA1=2740;
+const GA0=-240,GA1=2740,/* gården är längre västerut än gatan */GS0=GA0-900,gA0=()=>iSkog()?GS0:GA0;
 /* gränderna (x från, till) leder upp från gatan till bakgatan. BAK är bakgatans djup i Z, HUSF husens framkant */
 const GRAND=[[330,470],[1290,1450],[2310,2450]],BAK=[-800,-556],HUSF=-225;
 /* trottoaren: kantstenen går vid Z -148, stenen är TRO hög och bryts av gränderna. markH är markens höjd, med ett mjukt steg vid kanten */

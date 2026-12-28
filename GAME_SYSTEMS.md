@@ -297,3 +297,6 @@ Det man gör där ligger i `gardliv.js`. Klockan och kön går som vanligt under
 | Elden | Sätt dig på stocken och sitt så länge du vill | 4 tålamod i sekunden |
 | Bastun | Byter till badlakan, går in, sitter tills du går ut | 4,5 tålamod och 0,9 hetta i sekunden, klockan går tre gånger så fort. Efter 16 s rinner tålamodet ut, efter 26 s springer han ut nära att koka över |
 | Potatislandet | Sex plantor om dagen, en spade och en hink | Arne betalar 9 kr styck vid sitt stånd |
+
+## När saker låses upp
+Bilen går att köpa från kapitel 2. Första gången vagnen kommer till gården låses vädret och dagspasset upp (`S.vad`), och en ruta förklarar det. Sparade spel som redan varit på gården eller jobbat dagpass har allt upplåst.

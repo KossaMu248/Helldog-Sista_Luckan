@@ -17,6 +17,7 @@ JS=r"""async()=>{const F=[],ok=(v,t)=>{if(!v&&!F.includes(t))F.push(t)},vila=ms=
  await prov("full",()=>{G.full=.8});await prov("live",()=>testSand());await prov("stang",()=>{P.in=true;G.time=EKO.stanger-50});
  await prov("stold",()=>testRosa("stold","ketchup"));
  await prov("fiske",()=>{S.bil=1;testRes("skog");G.iz=1;P.in=false;P.x=WX-290;P.y=412+950/KZ;GOR.start("fiska")});await prov("bastu",()=>{S.bil=1;testRes("skog");G.iz=1;P.in=false;P.x=WX+974;P.y=412+676/KZ;GOR.start("bastu")});
+ ok(Object.keys(FORSTA).every(k=>FOBILD[k]&&FOBILD[k].r.every(r=>FOP[r[0]])),"bild saknas");await prov("vadupp",()=>{S.vad=0;S.bil=1;testRes("skog");G.iz=1});
  await prov("gard",()=>{S.bil=1;S.omr="skog";P.in=false});
  /* knapparna släpps, så att han inte springer vidare */ny();foS={};K.right=true;G.full=.8;for(const k in FORSTA)if(k!=="full")foS[k]=1;update(.05);ok(upp()&&!K.right,"tangenten sitter kvar");await vila(600);unsheet();
  /* inga rutor när allt är sett, och pausmenyn kan visa dem igen */paus();$("foI").click();ok(!foL().full,"visa igen");unsheet();window.FORSTATEST=0;return F}"""
