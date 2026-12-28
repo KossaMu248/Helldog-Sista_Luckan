@@ -29,7 +29,7 @@ const VAD=(()=>{const K_=["regn","sno","moln","dimma","vind","aska"],nu={regn:.7
  const v_=()=>VADER[(P_[i]||[0,"regn"])[1]],neutral=()=>window.TEST&&!window.VADERTEST;
  /* så här kommer det att bli: [klockslag, namn] för dag n */
  const prognos=(n,dag)=>plan(n).map(([t,k])=>[kl(visTid(EKO.oppnar+t,dag),":"),VADER[k].n,k]);
- return{nu,plan,prognos,reset,tick,satt,ljud:()=>nu.regn*1.1+nu.vind*.7+.05,kunder:()=>neutral()?1:v_().kunder,ro:()=>neutral()?1:v_().ro,tip:()=>neutral()?0:v_().tip||0,get nam(){return v_().n},get k(){return(P_[i]||[0,"regn"])[1]},get kall(){return!!P_.kall},
+ return{nu,plan,prognos,reset,tick,satt,kunder:()=>neutral()?1:v_().kunder,ro:()=>neutral()?1:v_().ro,tip:()=>neutral()?0:v_().tip||0,get nam(){return v_().n},get k(){return(P_[i]||[0,"regn"])[1]},get kall(){return!!P_.kall},
   /* testmenyn: ett läge resten av dagen */tvinga(k){P_=[[0,k]];P_.kall=k==="sno"||k==="storm";i=0;satt(k);nu.tacke=P_.kall?Math.max(nu.tacke,.7):0;if(k==="regn"||k==="aska")nu.vat=1;if(k==="klart")nu.vat=.2;bT=2}}})();
 /* dagsljuset 0 till 1 och hur varmt det är. Dagpasset: högt ljus mitt på dagen, solnedgång mot slutet. Nattpasset: en strimma skymning i början */
 function sol(){const m=G.time-EKO.oppnar,mj=u=>{u=cl(u,0,1);return u*u*(3-2*u)},N=VAD.nu;if(!iDag())return{d:.1*(1-mj(m/50)),v:0};const ned=mj((m-205)/85),d=(.86+.14*mj(m/60))*(1-.6*ned);return{d:d*(1-.2*N.moln-.12*N.regn-.15*N.aska),v:ned*(1-.75*N.moln)}}

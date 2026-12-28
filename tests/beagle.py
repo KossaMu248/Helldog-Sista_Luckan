@@ -1,7 +1,7 @@
-"""Ägarens tre beaglar (beagle.js, hundar.js): rörelse, klapp, korv, att de går undan och att de aldrig är i vägen."""
+"""Ägarens tre beaglar (beagle.js, hundar.js): rörelse, klapp, korv, att de går undan, bara finns på gården och att de aldrig är i vägen."""
 from common import *
 T='''()=>{const fel=[],ok=(v,t)=>{if(!v)fel.push(t)};window.HUNDTEST=1;
- const dag=()=>{$("sheet").hidden=true;$("menu").hidden=true;S=Object.assign(S0(),{night:2,cash:300});S.film={pant:1,kast1:1,mask:1,hund:1};start();G.iz=1;G.tl=[];G.spawnT=1e9;G.nemCd=1e9;for(let i=0;i<4;i++)update(.05)},vant=(s,f)=>{for(let i=0;i<s/.05;i++){update(.05);f&&f()}};
+ const dag=()=>{$("sheet").hidden=true;$("menu").hidden=true;S=Object.assign(S0(),{night:2,cash:300,bil:1,omr:"skog",vad:1});S.film={pant:1,kast1:1,mask:1,hund:1};start();G.iz=1;G.tl=[];G.spawnT=1e9;G.nemCd=1e9;for(let i=0;i<4;i++)update(.05)},vant=(s,f)=>{for(let i=0;i<s/.05;i++){update(.05);f&&f()}};
  try{dag();const H=()=>HUNDAR.L;ok(H().length===3&&BGL.every(b=>R3.har(b)),"tre hundar");ok(BGL.every(b=>!G.actors.some(a=>a.sp===b)),"i kön");
  /* de går omkring utan att gå in i något eller försvinna */
  let ur=0,st=new Set(),rort=0;const p0=H().map(h=>[h.X,h.Z]);P.in=true;vant(150,()=>{for(const h of H()){st.add(h.st);if(!NEM.fri(h.X,h.Z,5))ur++;if(!isFinite(h.X+h.Z+h.ry))fel.push("NaN")}});H().forEach((h,i)=>rort+=Math.hypot(h.X-p0[i][0],h.Z-p0[i][1]));ok(!ur,"i ett hinder "+ur);ok(st.has("ligg")&&st.has("sitt")&&st.has("ga"),"gör för lite "+[...st]);ok(rort>10,"rör sig inte");ok(H().every(h=>Math.abs(h.X)<700),"för långt bort");
@@ -13,7 +13,7 @@ T='''()=>{const fel=[],ok=(v,t)=>{if(!v)fel.push(t)};window.HUNDTEST=1;
  P.sp=SP.hund;P.beast=9;vant(4);ok(H().every(o=>o.st==="radd")&&H().every(o=>Math.hypot(P.x-WX-o.X,Z0(P.y)-o.Z)>40),"går inte undan");P.sp=SP.hund;ok(HUNDAR.nara()===null,"klappa som hund");P.beast=0;P.sp=SP.roffe;G.kok=G.combo=null;vant(12);ok(H().every(o=>o.st!=="radd"),"rädda för alltid");
  /* inte i vägen för vagnen */
  dag();P.in=false;H().forEach(o=>{o.X=LA.x1+27;o.Z=18});P.x=WX+LA.x1+27;P.y=412+18/KZ;G.cans=[];q=near();ok(q&&q.n==="Gå in i vagnen","tar vagnens plats");save();ok(!/bgl/.test(localStorage.getItem("sistaluckan")),"sparas");
- /* på gården */S.bil=1;S.omr="skog";start();G.iz=1;vant(20);ok(H().every(o=>NEM.fri(o.X,o.Z,5)),"i ett hinder på gården");S.omr="stad";start();
+ /* aldrig i stan */S.omr="stad";start();G.iz=1;vant(20);ok(!H().length,"hundar i stan");P.in=false;for(const[a,b]of HUNDK.hem){P.x=LA.x1+a+WX;P.y=412+b/KZ;const q=near();ok(!q||!/hunden/.test(q.n),"klappa i stan")}S.omr="skog";start();G.iz=1;vant(1);ok(H().length===3,"inga hundar på gården");S.omr="stad";start();
  }catch(e){fel.push(String(e.stack).slice(0,600))}window.HUNDTEST=0;return JSON.stringify({fel:fel.length?fel:"inga"})}'''
 if __name__=="__main__":
   with sync_playwright() as p:

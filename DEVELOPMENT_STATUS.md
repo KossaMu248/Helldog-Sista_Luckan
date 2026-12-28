@@ -311,10 +311,17 @@ Provat: alla 14 tester, bilder i 1280×720, 1600×900, 844×390 och 390×844. In
 - Slut B går nästan inte att nå i vanligt spel innan det finns mer omtanke. F väntar på session 14.
 
 ## Ägarens tre beaglar (28 december 2026)
-- Tre egna hundar efter ägarens bilder, i spelets tecknade stil. De bor vid vagnen: ligger, sitter, nosar, följer Roffe, skäller på Rosa och går undan när det blir farligt.
+- Tre egna hundar efter ägarens bilder, i spelets tecknade stil. De bor på gården och är aldrig i stan. När vagnen står där håller de till vid den: ligger, sitter, nosar, följer Roffe, skäller på Rosa och går undan när det blir farligt.
 - E klappar (tålamod), eller ger en färdig korv, en per hund och kväll. Knappar i testmenyn under Hundarna.
 - Inte provat: riktig telefon och ljudet. Hundarna saknar namn och syns inte i filmscener.
 
 ## Telefonen i spelets stil (28 december 2026)
 - Handen är skulpterad och tuschad som figurerna (`src/telefonhand.js`, görs med `verktyg/telefonhand.html`). Apparna har tecknade saker som bilder, gatan är bakgrund, målen ligger på en papperslapp.
 - Prövat i en ruta med en iPhones mått i Brave, inte på en riktig telefon.
+
+## Större toalett på puben (28 december 2026)
+- Tre bås, två pissoarer med skärm emellan (går att använda), två handfat, städhink och skylt. Rummet är ungefär tre gånger så stort och går ända fram till grannhuset, så att ingen gatsten syns inne i puben. Grannhuset fälls när Roffe är där.
+- `tests/gatan.py` missar ibland av slump (en fotgängare i vägen till Grossen, eller fler öl än väntat). Det gjorde den även före den här ändringen.
+
+## Skogen väster om gården (28 december 2026)
+- Skogen (`skogstig.js`) är byggd efter ägarens foton. Styggens stuga (`styggen.js`) ligger ensam djupt in och går att gå in i, efter bilder av den riktiga stugan. Inte provad på en riktig telefon.

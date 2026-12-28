@@ -328,4 +328,18 @@ Fjorton scener med Satan, högst en per kväll. Regissören `BIO` väljer, spara
 - Slutar en kväll med en scen visas den i stället för den vanliga slutfilmen, och dagsavslutet kommer efteråt.
 
 ## Beaglarna
-`src/hundar.js`. Lägen: `ligg`, `sitt`, `sta`, `nosa`, `ga`, `folj` och `radd`. `HUNDAR.tick()` kör dem, `HUNDAR.nara()` är E och kommer sist i `near()`. Hund 1 ligger helst, hund 2 nosar och följer efter, hund 3 sitter och vaktar (`V` i `HUNDAR.tick()`). Klapp ger `HUNDK.klapp` i tålamod och en korv `HUNDK.korv`, högst var `HUNDK.vila` sekund per hund. Ingen moral, inga pengar och ingen sparning.
+`src/hundar.js`. De finns bara på gården i skogen, i stan är `HUNDAR.L` tom. Lägen: `ligg`, `sitt`, `sta`, `nosa`, `ga`, `folj` och `radd`. `HUNDAR.tick()` kör dem, `HUNDAR.nara()` är E och kommer sist i `near()`. Hund 1 ligger helst, hund 2 nosar och följer efter, hund 3 sitter och vaktar (`V` i `HUNDAR.tick()`). Klapp ger `HUNDK.klapp` i tålamod och en korv `HUNDK.korv`, högst var `HUNDK.vila` sekund per hund. Ingen moral, inga pengar och ingen sparning.
+
+## Skogen väster om gården (`skogstig.js`)
+En barrstig går in genom stängslet vid X -690, förbi dasset, och ut vid timmerboden vid X -1800. Från den går en lång stig norrut till Styggens stuga (`styggen.js`), ensam i en glänta med gärsgård vid Z -1945. En smal stig leder till en stubbe längst in.
+
+- **Styggens stuga**: man går in genom dörren. Taket och de två närmaste väggarna fälls medan Roffe är inne (`iStuga()`). `S.styggen` är 1 när han varit inne och 2 när han läst brevet i grytan.
+- **Ljuset och böckerna där inne**: bara elden i spisen lyser (`STUGU()`). Vid bordet läser man boken om stugan (planscher ur spelets egna figurer, `styggbilder.js`) och gästboken, där Roffe kan skriva en rad (`S.gast`).
+  - Vita stolen, pallen och bänken går att sitta på: tålamodet stiger `LIVT.eld` per sekund. Vid bordet (pallen och bänken) öppnar E bordet uppifrån med boken om stugan, gästboken och grytan. I gästboken skriver Roffe en rad en gång (`S.gast`).
+  - Spisen +28 (70 s), byrån +5 (60 s), skjulet +8 (50 s).
+  - Järngrytan: första gången brevet, sedan kan man lägga en tia (10 kr, +22 tålamod, vila 60 s).
+  - Tavlan vid öppningen berättar sägnen. Man kan aldrig ta något därifrån.
+- **Skjulet, dasset, stubben**: lite tålamod och en replik.
+- **Timmerboden**: högst en gång per dag en flaska senap (`S.dag.tbod`).
+- **Blåbär**: fem ställen, en gång per dag (`S.dag.blabar`), +12 tålamod.
+- Inget här ger pengar. Klockan går under tiden. Hundarna följer med på promenaden.
