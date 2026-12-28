@@ -1,13 +1,18 @@
 # Nästa steg
 
+## Efter session 13B (Satans filmscener, klar)
+- **SESSION 14: GUBBEN, THE MYSTERIOUS STRANGER, COMPASSION AND THE OPPOSING SUPERNATURAL FORCE.** Börja med sista avsnittet i `SATAN_CINEMATICS.md`.
+- Provspela hur ofta scenerna kommer (vikterna i `BIOK`).
+- Prova scenerna på en riktig telefon, särskilt stående.
+- Ett sjukhus i spelet, så att SATAN_HOSPITAL_VISIT kan komma.
+
 ## Efter session 13A.5 (Kommun-Kent och ekonomin, klar)
 - Provspela: är 26 kr per kväll lagom, och kommer Kent lagom ofta (`KOMK.besok`)?
 - Prova telefonens flikar på en riktig telefon.
-- En större egen gentjänst för skuldsaneringen (`k.major`) kan byggas i 13B. I dag används de vanliga tjänsterna.
+- En större egen gentjänst för skuldsaneringen (`k.major`) kan byggas. I dag används de vanliga tjänsterna.
 - Kräkningar som en brist, om de byggs.
 
 ## Efter session 13A (Satan och kontrakten, klar)
-- **SESSION 13B: SATAN CINEMATIC ENCOUNTERS, POLICE CAR, DRUNK CELL, BLACKOUT AND HOSPITAL SCENES.** Börja med sista avsnittet i `SATAN_SYSTEM.md`.
 - Provspela hur ofta han kommer (`SATK.fysiska`, `SATK.viskningar`) och om kontrakten är värda priset.
 - Prova papperet och det fjärde svaret på telefon.
 

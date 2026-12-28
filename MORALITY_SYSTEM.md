@@ -107,3 +107,6 @@ Mätt med robotspelare, tre kvällar: den som lugnar sig fick 0 i ondska och 16 
 
 ## Efter session 13A
 Satan och kontrakten finns, se `SATAN_SYSTEM.md`. Den hemlöse, drömmarna och sluten återstår. Regeln gäller fortfarande: ge aldrig ett svar en text som avslöjar vad det är värt. Kör `python3 tests/moral.py` och `python3 tests/satan.py` efter ändringar.
+
+## Filmscenerna (session 13B)
+Att se en scen ändrar aldrig moralen. Bara två saker räknas: ett undertecknat `skjuts` (+10) eller `skuld` (+30). Sovrumsscenen kräver medkänsla 275 och att ondskan inte är låst. Den låser ingenting.

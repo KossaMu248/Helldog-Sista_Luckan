@@ -4,7 +4,7 @@ Svenskt mörkt komiskt webbläsarspel om korvgubben Roffe, som blir en helvetesh
 
 ## Kommandon
 - Bygg: `python3 build.py` (skriver `dist/index.html`). Ändra i `src/`, aldrig i `dist/`.
-- Testa: `pip install playwright && playwright install chromium`, sedan `python3 tests/nights.py`, `python3 tests/workday.py`, `python3 tests/customers.py`, `python3 tests/strid.py`, `python3 tests/nemesis.py`, `python3 tests/live.py`, `python3 tests/borje.py`, `python3 tests/hell.py`, `python3 tests/vagn.py`, `python3 tests/hund.py`, `python3 tests/sas.py`, `python3 tests/moral.py`, `python3 tests/satan.py`, `python3 tests/kommun.py`, `python3 tests/pub.py`, `python3 tests/gatan.py`, `python3 tests/mobil.py`, `python3 tests/fall.py`, `python3 tests/bil.py`, `python3 tests/skog.py`, `python3 tests/vader.py`, `python3 tests/forsta.py`, `python3 tests/armar.py`, `python3 tests/gardliv.py`, `python3 tests/klofilm.py` och `python3 tests/transform.py`.
+- Testa: `pip install playwright && playwright install chromium`, sedan `python3 tests/nights.py`, `python3 tests/workday.py`, `python3 tests/customers.py`, `python3 tests/strid.py`, `python3 tests/nemesis.py`, `python3 tests/live.py`, `python3 tests/borje.py`, `python3 tests/hell.py`, `python3 tests/vagn.py`, `python3 tests/hund.py`, `python3 tests/sas.py`, `python3 tests/moral.py`, `python3 tests/satan.py`, `python3 tests/kommun.py`, `python3 tests/bio.py`, `python3 tests/pub.py`, `python3 tests/gatan.py`, `python3 tests/mobil.py`, `python3 tests/fall.py`, `python3 tests/bil.py`, `python3 tests/skog.py`, `python3 tests/vader.py`, `python3 tests/forsta.py`, `python3 tests/armar.py`, `python3 tests/gardliv.py`, `python3 tests/klofilm.py` och `python3 tests/transform.py`.
 - Spela: öppna `dist/index.html` i webbläsaren. Kräver nät (three.js r128 och typsnitt) och WebGL.
 
 ## Källkod
@@ -45,6 +45,8 @@ Filerna slås ihop i en gemensam scope, i den här ordningen:
 - `gfx.js`: three.js-scen, vagn, ljus, animation, efterbehandling
 - `ui.js`: gränssnitt, dialog, chatt, karta, pratbubblor
 - `film.js`: filmscener (mellanspel) och deras manus
+- `bio.js`: de stora filmscenerna med Satan: `BIOK` inställningar, `BIOS` scenerna, `BIO` regissören och filmvisaren. Läget i `S.bio`. Beskrivs i `CINEMATIC_SYSTEM.md` och `SATAN_CINEMATICS.md`
+- `biogfx.js`: rummen och sakerna i de scenerna (`KINOG()`, anropas från `gfx.js`)
 - `testmeny.js`: testmenyn (bara tangenten '). Lägg nya händelser i `TEST()`
 - `boot.js`: start
 
@@ -56,6 +58,7 @@ Filerna slås ihop i en gemensam scope, i den här ordningen:
 - Moralen (`moral.js`, `S.moral`) är dold: nämn aldrig värdena, stegen eller sluten i spelets text, menyer eller svar. Allt går genom `MORAL.handla(typ,{c,kr,ctx})`, handlingarna står i `MOR` och balansen i `MORK`. Ändra aldrig `S.moral` direkt. Kaxighet (`S.xp`) är aldrig moral. Nya vägar till hunden måste anropa `MORAL.forvandlad()` innan `P.beast` sätts.
 - Satan: högst en i taget (`SAT.fig()`), aldrig ikon eller markör, inga horn på själva figuren (bara i skuggan). Nya repliker in i `RAD`, nya kontrakt i `KON`: läget ändras bara med `kLage()`, `kJa()` och `kNej()`. Pengar från honom bokförs som `avtal`. Han får aldrig höja ondskan själv: bara det spelaren väljer räknas. Absolut ondska (300) låser slut A för alltid (`MORAL.last()`), inget annat låser.
 - Kommunen: skulder skapas bara med `KOM.nyObl()` (unik `key`) och betalas bara med `KOM.betala()`. Ändra aldrig beloppen direkt. Hyra, gas och el ligger i `avrakna()`: fakturera dem aldrig. Kent får bara anmärka på sådant som syns och som spelaren kan åtgärda, säger alltid Rolf, och får aldrig gå in i vagnen. Skulder och fel hos kommunen påverkar aldrig moralen. Inget där får ge pengar i kassan eller låsa spelaren ute. Med `window.TEST` är breven tysta om inte `window.KOMTEST` är satt.
+- Stora filmscener (`bio.js`): högst en per kväll, aldrig ondska av att titta, och hoppa över stannar vid nästa val utan att skriva under. Följder ligger i `gor` eller i ett riktigt kontrakt. Visa aldrig Satan i samma bild som någon annan än Roffe och Kent som ser honom. Mannen i kyrkan (`SP.okand`) får inte namnges före session 14. Kvällsläge i `G` som sätts under en kväll måste nollas i `reset()`.
 - Händelser är generatorer. `yield 2` väntar två sekunder, `yield()=>x` väntar tills x är sant.
 - `P.sp` växlar mellan `SP.roffe` och `SP.hund`. `P.beast` är sekunder kvar som hund.
 - Roffes humör styrs av `humor()` i `gfx.js` (tålamod, `P.glad`, `P.sad`). Gester per humör ligger i `GST`, ansiktsuttryck i `EXPR`, poser i `pose3()`.

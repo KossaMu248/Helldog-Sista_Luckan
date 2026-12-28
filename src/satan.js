@@ -12,6 +12,7 @@ const SATK={
  fjarde:{chans:.2,max:2},/* det fjärde svaret: chans per samtal, högst så många per kväll */
  sjal:{pris:500,mer:100,v:75,moten:4,fran:2},/* moten: så väl måste de känna varandra. fran: tidigast kapitel */
  girighet:{v:10,del:.3,ravaror:.2},vrede:{v:10,min:60,ggr:2,retlig:.6},beromd:{v:15,min:70,pub:2,brak:.35},hamnd:{v:25,sen:23*60,ilska:2.2},talamod:{v:15,min:120,kvar:20,vila:.12,till:22*60},chans:{v:10,under:25},nytt:{v:20},slapp:{v:10,hund:10},
+ skjuts:{v:10},/* taxiresan mot en gentjänst */
  skuld:{v:30,kr:300},/* kr: så mycket skuld han stryker som mest, en gång per spel */
  vagrat:{pat:-20,grin:2},/* nekar man en gentjänst: tålamod, och så många sura kunder */
  paus:2};/* så många kvällar innan samma kontrakt kan erbjudas igen */
@@ -113,6 +114,8 @@ const KON={
  skuld:{n:"Skuldsanering",v:SATK.skuld.v,tjanst:1,intro:[["s","Du har fått många brev på sistone."],["r","Läser du min post?"],["s","Jag skriver en del av den."]],nej:"Jag är hellre skyldig Kent.",vad:"Vad vill du ha för det?",hake:"Inget i kväll. Det är det som gör det dyrt.",
   ger:"Upp till trehundra kronor av dina förfallna skulder regleras. I kväll. Av ett bolag.",pris:["Gäller skulder som redan finns. Inga pengar betalas ut.","Det som överstiger trehundra kronor får du klara själv.","Undertecknad är skyldig innehavaren en större tjänst.","Avtalet kan bara ingås en gång."],
   kan:()=>P.in&&KOM.kanSaneras()&&!tjanstKvar()&&!s_().contracts.some(k=>k.type==="skuld"&&!/REJECTED|EXPIRED|OFFERED/.test(k.state)),vikt:()=>7,gynn(k){const r=KOM.sanera(SATK.skuld.kr);k.relief=r.kr;k.obl=r.L;k.state="AWAITING_PAYMENT";k.payDay=S.night+1;k.major=1}},
+ /* bara i taxin (bio.js), aldrig vid luckan */skjuts:{n:"Framkörningsavgift",v:SATK.skjuts.v,tjanst:1,intro:[],ger:"Resan hem till vagnen. Taxametern nollställs och nämns inte igen.",pris:["Undertecknad är skyldig innehavaren en gentjänst.","Gentjänsten väljs av innehavaren, en kväll som passar honom.","Undertecknad får neka. Innehavaren får minnas det."],
+  kan:()=>false,vikt:()=>0,gynn(k){k.state="AWAITING_PAYMENT";k.payDay=S.night+1}},
  sjal:{n:"Överlåtelse av själ",v:SATK.sjal.v,sjal:1,intro:[],ger:"Köpeskilling, femhundra kronor, kontant. Sedlarna är äkta. Kungen på dem är död.",pris:["Undertecknad överlåter sin själ, begagnad, i befintligt skick.","Ångerrätt, garanti och återköp förekommer ej.","Sidorna 3 till 46 handlar om parkering.","Själen hämtas när det passar innehavaren."],
   kan:()=>{const s=s_();return s.soul.state==="AVAILABLE"&&!s.hasPurchasedSoul&&(S.kap>=SATK.sjal.fran||s.prov)&&s.presented&&s.physicalEncounterCount>=SATK.sjal.moten&&s.contractsOffered>0},vikt:()=>3,gynn(k){k.state="FULFILLED"}}};
 const s_=()=>S.satan,tjanstKvar=()=>s_().contracts.some(k=>k.state==="AWAITING_PAYMENT"&&KON[k.type].tjanst);
@@ -137,17 +140,6 @@ const SIT={
  ansvar:{kan:c=>c&&MORAL.antal(e=>/eldOskyldig|atit/.test(e.actionType)&&S.night-e.workingDay<3)>0,*g(c){say(c,"Det var min kusin som brann här. Vem ansvarar?");yield 1;viska("Gasolen. Det är alltid gasolen.");const r=yield*ask(c.sp.n,"Det var min kusin som brann här. Vem ansvarar?",["Jag. Här är för jackan. Säg att jag är ledsen.","Gasolflaskan. Den har egen försäkring.","Jag minns inte. Det är hela sanningen."],12,c);if(r<0||c.gone)return;
   if(r===0){roffe("Jag. Säg att jag är ledsen.");bokfor("skadestand",-60);kassa();S.rep+=3;yield 1.4;reta(c,"ursakt",1.3);yield say(c,"Det var mer än jag räknat med.")}else if(r===1){roffe("Gasolflaskan.");MORAL.handla("lurat",{c,ctx:{sit:"ansvar"}});yield 1.4;yield say(c,"Då ringer jag den.")}else{roffe("Jag minns inte.");S.xp+=4;yield 1.4;reta(c,"tyst",.6);yield say(c,"Det gör kusinen.")}}}};
 /* ===== KROKAR FÖR SESSION 13B ===== Inget av det här spelas upp. kan() svarar på om läget finns, saknas är det som måste byggas först */
-const SATCINE={
- SATAN_POLICE_CAR:{kan:()=>(S.gripen||0)>0,finns:"gripenFilm() i film.js, kupén i gfx.js",saknas:"plats för en tredje person i kupén, repliker"},
- SATAN_DRUNK_CELL:{kan:()=>(S.gripen||0)>0||MORAL.flagga("experiencedAlcoholBlackout"),finns:"kvällen slutar vid gripandet",saknas:"cellen, natten i arresten"},
- SATAN_PUB_BLACKOUT:{kan:()=>MORAL.flagga("experiencedAlcoholBlackout"),finns:"FYL.sup(), VAKNA",saknas:"scenen mellan golvet och platsen man vaknar på"},
- SATAN_TAXI_RIDE:{kan:()=>true,finns:"taxin vid puben (PUB.taxi)",saknas:"åka taxi, kupé för taxin"},
- SATAN_BATHROOM_FLOOR:{kan:()=>MORAL.flagga("experiencedAlcoholBlackout"),finns:"toaletten på Sista Utvägen",saknas:"att spelaren kan gå in där, spegel"},
- SATAN_HOSPITAL_VISIT:{kan:()=>false,finns:"",saknas:"sjukhuset"},
- SATAN_MORNING_AFTER:{kan:()=>S.vakS!=null,finns:"FYL.vakna()",saknas:"scenen, tidningen bredvid"},
- SATAN_FINANCIAL_DISASTER:{kan:()=>/BANKRUPTCY/.test(KOM.lage())||S.kommun.konkurser>0,finns:"skulderna, varningen och konkursen i kommun.js (KOM.lage())",saknas:"scenen"},
- SATAN_CHURCH_ENCOUNTER:{kan:()=>S.moral.compassion>=150,finns:"",saknas:"en kyrka"},
- SATAN_DESPERATION_BEDROOM:{kan:()=>S.moral.compassion>=250,finns:"",saknas:"Roffes lägenhet"}};
 /* viskningen: hans röst utan honom. Stoppar ingenting, tar inga tryck och försvinner själv */
 function viska(t,id){if(id)minns(id);const e=$("visk");e.textContent=t;e.hidden=false;e.style.animation="none";void e.offsetWidth;e.style.animation="";G.viskT=cl(2.6+t.length*.05,3.4,6.2);noise(.9,1500,.035);tone(74,1.1,"sine",.035,62);const s=s_();s.whisperCount++;s.totalEncounters++;kvall().visk++;BUSS.ut("SATAN_WHISPER",{t})}
 const minns=id=>{const L=s_().recentDialogueIds;L.push(id);while(L.length>SATK.minne)L.shift()};
@@ -316,5 +308,4 @@ const SAT=(()=>{
  function*fjardeKor(c,o){const f=o.f;roffe(f.t);MORAL.handla("viskning",{c,ctx:{sa:f.id}});yield 2.2;if(c.gone)return;chat("sark",1);yield say(c,f.s)*.9;if(!c.gone){f.f(c);hud()}}
  /* --- provläge i testmenyn: samma sak som MORAL.prov() --- */
  function prov(){const s=S.satan;if(s.prov)return;S.satan=Object.assign(Object.create({prov:1,akta:s,toJSON(){return s}}),JSON.parse(JSON.stringify(s)))}const slutProv=()=>{if(S.satan.prov)S.satan=S.satan.akta};
- const cine=()=>Object.keys(SATCINE).filter(k=>SATCINE[k].kan());
- return{fig,met,forsta,kund,tick,nara,prat,kom,ut,bort,mote,borja,arende,situation,regi,stilla,lugntNu,reagera,tal,vila,retlig,ravaror,paslag,rosaBorta,rosaArg,pub:()=>pub,fjarde,fjardeKor,prov,slutProv,cine,gest,GEST,OR,gar,valjPlats,namn,get vant(){return vant}}})();
+ return{fig,met,forsta,kund,tick,nara,prat,kom,ut,bort,mote,borja,arende,situation,regi,stilla,lugntNu,reagera,tal,vila,retlig,ravaror,paslag,rosaBorta,rosaArg,pub:()=>pub,fjarde,fjardeKor,prov,slutProv,gest,GEST,OR,gar,valjPlats,namn,get vant(){return vant}}})();

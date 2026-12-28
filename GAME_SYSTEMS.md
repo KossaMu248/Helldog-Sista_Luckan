@@ -321,3 +321,8 @@ Skickar `SATAN_WHISPER`, `SATAN_CONTRACT`, `SATAN_RELATION_CHANGED` och `SATAN_F
 
 ## Kommunen och räkningarna (`src/kommun.js`)
 Kents tillsyner, brev, skulder, överklagan, avbetalning och konkurs. Se `MUNICIPAL_SYSTEM.md`, och `ECONOMY_SYSTEM.md` för belopp och mätningar. Kopplingar: `WORKDAY_ENDED` räknar dygnet, `EQUIPMENT_CONTAMINATED`, `PROPERTY_DAMAGED` och `WORKSTATION_CLEANED` ger bevis, `CUSTOMER_SERVED` betalar av under rekonstruktionen, `KON.skuld` stryker skuld.
+
+## Filmscenerna (`src/bio.js`, `src/biogfx.js`)
+Fjorton scener med Satan, högst en per kväll. Regissören `BIO` väljer, sparar i `S.bio` och spelar. Se `CINEMATIC_SYSTEM.md`.
+- Ny möjlighet: taxin vid puben tar Roffe till vagnen för 79 kr (`BIOK.taxi.pris`).
+- Slutar en kväll med en scen visas den i stället för den vanliga slutfilmen, och dagsavslutet kommer efteråt.

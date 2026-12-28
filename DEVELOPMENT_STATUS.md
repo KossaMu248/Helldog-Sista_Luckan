@@ -289,3 +289,12 @@ Provat: alla 14 tester, bilder i 1280×720, 1600×900, 844×390 och 390×844. In
 - Testat i Brave med `tests/kommun.py` på vagn 1 till 4. Övriga tester, utom telefontestet, på vagn 1 och 3 eller på vagn 1 (figur- och områdestesterna).
 - Inte testat: telefon, bildfrekvens och balansen med riktiga spelare. Spelet har inget stöd för handkontroll.
 - Beskrivs i `MUNICIPAL_SYSTEM.md` och `ECONOMY_SYSTEM.md`.
+
+## Session 13B: Satans filmscener
+- Klart i spelet: polisbilen, fyllecellen, puben, taxin, katastrofen, Kent, toaletten, morgonen efter, sovrummet, kvittot, hållplatsen och den vanliga kunden.
+- Klart men väntar: sjukhuset (det finns inget sjukhus i spelet) och kyrkan (session 14). Båda går att se i filmvisaren.
+- Nytt: egna rum, egen kamera i perspektiv, val och kontrakt inne i filmen, ljud per plats, filmvisaren, taxiresan.
+- Rättat: `G.vaknat` nollades aldrig, så efter den första natten på okänd plats höll sig Satan borta före halv tio resten av spelet.
+- Testat: `tests/bio.py` på alla fyra vagnarna och övriga tester på vagn 1 och 3. Varje scen är granskad bild för bild i liggande format.
+- Inte testat: telefon och stående bild. Balansen är inte provspelad.
+- Kända brister: hårytan på figurerna är grov i närbild, bojorna är stora, munnen rör sig utan att följa orden.

@@ -1,0 +1,58 @@
+# De stora filmscenerna
+
+Session 13B, 28 december 2026. Scenerna och regissören ligger i `src/bio.js`, rummen och sakerna i `src/biogfx.js`, bildrutan i `src/film.js`. Innehållet beskrivs i `SATAN_CINEMATICS.md`.
+
+## Delar
+| Del | Var |
+|---|---|
+| Chanser, vikter, pauser | `BIOK` |
+| Ljuden och rummens bakgrund | `BIOL`, `BIOA` |
+| Scenerna | `BIOS` |
+| Regissören, minnet, visaren | `BIO` |
+| Rum (`RUM`) och lösa saker utomhus (`SAK`) | `KINOG()` |
+| Rita ett rum | `kino()` i `gfx.js` |
+| Rita på riktiga gatan | `draw()` med `fs.gata` |
+| Val, papper, hoppa över | `filmVal()`, `filmAvtal()`, `filmHoppa()` i `film.js` |
+
+## En scen
+`BIOS[ID]` har `n` (namn), `plats`, `pool` (när den kan väljas), `max` (gånger per spel), `varianter`, `stad` (bara i stan), `saknas` (väntar på ett annat system), `nar` (förklaring i visaren), `folk` (grundläget för var och en), `kam` (kameror), `kan(c)` (villkor) och `bild(c,v)` (stegen, `v` är varianten).
+
+Ett steg ändrar bara det som skiljer sig från steget innan. `f:{roffe:{mood:"irr"}}` byter min och låter resten vara. `f:{satan:0}` tar bort honom. `s:{...}` är saker om rummet. Samma `k` två steg i rad låter kamerarörelsen fortsätta i stället för att börja om. Alla fält står överst i `bio.js`.
+
+- Tal får vara funktioner av tiden i bilden: `x:t=>10*t`.
+- `fore` och `efter` är pauserna runt repliken. Vanlig replik .3 till .7 s, förvirring .8 till 1.5, pinsam tystnad 1.5 till 3.
+- `gor(){}` är följden. Den körs en gång, även när man hoppar över.
+- `val:[[text, ()=>steg, 1]]` väntar på spelaren. Ettan betyder att Roffe säger svaret högt. Stegen efter valet ersätter resten av scenen.
+- `avtal:"skuld"` visar det riktiga papperet ur `KON`. `ja` och `nej` är fortsättningen. Läggs papperet ner går kontraktet ut och `nej` spelas.
+
+## Regissören
+- `BIO.valj(pool,c)` väljer med vikterna i `BIOK[pool]`. "vanligt" betyder ingen scen.
+- Högst en stor scen per kväll (`BIOK.vila`). En scen man sett får lägre vikt (`igen`) och kommer tidigast efter `igenPaus` kvällar.
+- `BIO.bokat` är en lista funktioner. Svarar någon av dem sant för en pool visas ingen Satan där. Den är till för session 14.
+- `BIO.spela(id,klar,{v,...})` spelar direkt. `yield*BIO.scen(id)` gör det inuti en händelse.
+- `BUSS` skickar `CINEMATIC_STARTED`, `CINEMATIC_CHOICE` och `CINEMATIC_DONE`.
+
+## Krokarna
+| Pool | Var |
+|---|---|
+| gripen, fyllan, slut | `endNight()` i `main.js` via `BIO.slut()` |
+| morgonstart | `start()` via `BIO.morgon()` |
+| taxi, wc | `PUB.nara()` via `BIO.taxi()` och `BIO.wc()` |
+| morgon, kvitto, tomt | `BIO.tick()` |
+| kent | `motSatan()` i `kommun.js` |
+| sjukhus | `BUSS.ut("HOSPITAL_ADMITTED",{klar})`. Ingen skickar den i dag |
+| kyrka | `S.flagg.gubben`. Ingen sätter den i dag |
+
+## Sparat i `S.bio`
+`sedda` (antal, dag och varianter per scen), `sist` (senaste kvällen med en scen), `val`, `kvitto`, `tatuering`, `pagar` och `logg`. `bioFlytta()` tål gamla och trasiga sparningar. En scen räknas som sedd först när den är slut. Kvällens sista scen ligger i `pagar` tills den är klar, så att en omladdning spelar den igen. Kvällen avräknas alltid före scenen, alltså bara en gång.
+
+## Bilden
+Rummen har en egen scen med fast antal lampor: himmel, en riktad och två punktljus. Lägg aldrig till fler, sätt `ljus()` per rum. Väder och dagsljus (`VU`) nollas medan ett rum ritas och läggs tillbaka efteråt. Figurerna är egna modeller (`kFig`), aldrig de på gatan. Allt byggs medan bilden är svart (`kinoLadda()`).
+
+En ny plats: skriv `RUM.namn` i `biogfx.js` som ger `{g, ljus, rita}`, och en rad i `BIOA`. En ny sak utomhus: `SAK.namn`, och nämn den i `s:{sak:[...],lagen:{...}}`.
+
+## Filmvisaren
+Ligger i testmenyn under Filmscener. Den räknar på en kopia av spelet: ingen sparning, och `S`, `G` och `P` läggs tillbaka. Där väljer man läge (ondska, medkänsla, såld själ, skuld, tidigare gripen, Kent, berusad) och variant. Under filmen finns bild framåt och bakåt, paus, nästa replik, börja om, prova hoppa över och avsluta.
+
+## Test
+`tests/bio.py` spelar alla scener och varianter och kontrollerar villkor, val, papper, pengar, moral, omladdning och visaren. Med `window.TEST` visas inga scener av sig själva om inte `window.BIOTEST` är satt. `window.BIOVAL` bestämmer vilken som väljs.

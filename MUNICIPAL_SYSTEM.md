@@ -95,7 +95,14 @@ Läget räknas alltid ut ur skulder och kassa (`lage()`). Tom kassa räcker aldr
 - Kent tar upp det vid nästa besök, en gång.
 - Kent och Satan möts högst en gång i spelet, efter minst två tillsyner. Kent förstår aldrig vem det var.
 
+## Mötet med Satan
+Mötet är en filmscen (`SATAN_KENT_INSPECTION`). Villkoren och flaggan `motSatan` är som förut, men den räknas nu som kvällens stora scen. I testerna spelas mötet på gatan.
+
+Den ekonomiska katastrofen (`SATAN_FINANCIAL_DISASTER`) läser `KOM.lage()` och `KOM.kanSaneras()`. Skulden ändras bara genom Skuldsaneringen.
+
 ## Telefonen
+Kvittot på själen ligger överst i inkorgen när det finns. Det är ingen skuld.
+
 Flikarna Inkorg, Fakturor, Ekonomi, Tillstånd, Ärenden och Historik ligger i Roffes telefon och nås även från dagsavslutet, så en stulen telefon låser aldrig ute någon.
 
 ## Sparfiler

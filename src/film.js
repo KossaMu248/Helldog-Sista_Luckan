@@ -9,24 +9,36 @@ function pipNext(){const F=PIP;if(!F)return;if(++F.i>=F.L.length)return pipSlut(
 function pipSlut(){PIP=null;document.body.classList.remove("pip","narb")}
 function pipTick(dt){if(G.slakt&&PIP)pipSlut();if(!PIP)return;PIP.t+=dt;PIP.u+=dt;if(PIP.t>PIP.d)pipNext()}
 /* text, rubrik, ljud och röst när en bild börjar. Används av både rutan och helskärmen */
-function bildStart(F,id,fart=1){const s=F.L[F.i],t=s.t||"";F.d=(s.d||cl(1.5+t.length*.062,2.1,6))*fart;$(id+"N").textContent=t&&s.w?s.w==="hund"?"Helldog":SP_(s.w).n:id==="pi"&&s.r?s.r:"";$(id+"T").textContent=t||(id==="pi"&&s.r2)||"";
+function bildStart(F,id,fart=1){const s=F.L[F.i],t=s.t||"";if(s.bio){/* bio.js: pauser före och efter repliken */F.d=s.d||s.fore+cl(1.2+t.length*.062,1.7,6.5)+s.efter;$("fiN").textContent=t?s.namn||"":"";$("fiN").hidden=!t;$("fiT").textContent="";document.body.classList.toggle("tyst",!t);return}F.d=(s.d||cl(1.5+t.length*.062,2.1,6))*fart;$("fiN").hidden=false;$(id+"N").textContent=t&&s.w?s.w==="hund"?"Helldog":SP_(s.w).n:id==="pi"&&s.r?s.r:"";$(id+"T").textContent=t||(id==="pi"&&s.r2)||"";
  if(s.kl&&id==="fi"){/* fyra rivljud, ett per klo */for(let i=0;i<4;i++){noise(.13,1500-i*170,.34,.1+i*.075);tone(210-i*26,.12,"sawtooth",.05,70,.1+i*.075)}if(s.r){tone(58,1.2,"sawtooth",.18,36,.12);noise(.6,420,.3,.12)}}else if(s.rigg)DESO.ljud(s.rigg);else if(s.smäll){tone(s.w==="hund"?85:62,1.1,"sawtooth",.2,34);noise(.7,s.w==="hund"?300:700,.35)}else if(F.i===0){tone(55,2.4,"triangle",.14,49);tone(82,2.4,"triangle",.07,73)}
  if(t&&s.w)voice(SP_(s.w),t,s.lv||1)}
 /* introt: man kan inte röra sig förrän kameran är ute och alla figurer är laddade */
 const last=()=>mode==="spel"&&G.iz<1;
-function film(L,done,hel){if(!R3||!L.length||window.TEST&&!window.FILMTEST){done&&done();return}
+function film(L,done,hel,bio){if(!R3||!L.length||window.TEST&&!window.FILMTEST&&!bio){done&&done();return}
  /* hela skärmen. Bara hel===0 ger den lilla rutan */if(hel===0)return pip(L,done);if(PIP)pipSlut();
  if(FILM)filmSlut();/* två filmer samtidigt låser annars spelet */
- FILM={L,i:-1,t:0,u:0,done,m:mode};mode="scen";for(const k in K)K[k]=false;G.sw=false;P.goal=null;document.body.classList.add("film");$("film").hidden=false;filmNext()}
-function filmNext(){const F=FILM;if(!F)return;if(++F.i>=F.L.length)return filmSlut();const s=F.L[F.i];F.t=0;bildStart(F,"fi");document.body.classList.toggle("svart",!!s.svart);$("fiR").hidden=!s.r;$("fiR").classList.toggle("liten",!!s.rigg);{const R_=$("fiR"),k=s.kl||0;document.body.classList.toggle("klof",!!k);document.body.classList.toggle("oga",!!s.oga);R_.classList.toggle("klo",!!k);R_.classList.toggle("hoger",k<0);R_.style.animation="none";void R_.offsetWidth;R_.style.animation=""}$("fiR").innerHTML=s.r?`<b>${s.r}</b><span>${s.r2||""}</span>`:""}
-function filmSlut(){const F=FILM;if(!F)return;FILM=null;mode=F.m;document.body.classList.remove("film","svart","klof","oga");$("film").hidden=true;F.done&&F.done()}
+ FILM={L,i:-1,t:0,u:0,done,m:mode,bio};mode="scen";document.body.classList.toggle("bio",!!bio);for(const k in K)K[k]=false;G.sw=false;P.goal=null;document.body.classList.add("film");$("film").hidden=false;filmNext()}
+function filmNext(){const F=FILM;if(!F)return;if(++F.i>=F.L.length)return filmSlut();const s=F.L[F.i];F.t=0;valVisa(s.val?s:null);if(s.gor&&!s.gjort){s.gjort=1;s.gor()}if(s.avtal)filmAvtal(s);bildStart(F,"fi");document.body.classList.toggle("svart",!!s.svart);$("fiR").hidden=!s.r;$("fiR").classList.toggle("liten",!!s.rigg);{const R_=$("fiR"),k=s.kl||0;document.body.classList.toggle("klof",!!k);document.body.classList.toggle("oga",!!s.oga);R_.classList.toggle("klo",!!k);R_.classList.toggle("hoger",k<0);R_.style.animation="none";void R_.offsetWidth;R_.style.animation=""}$("fiR").innerHTML=s.r?`<b>${s.r}</b><span>${s.r2||""}</span>`:""}
+function filmStang(){valVisa(null);document.body.classList.remove("film","svart","klof","oga","bio");$("film").hidden=true}
+function filmSlut(){const F=FILM;if(!F)return;if(F.avt&&$("avJ"))$("cl")&&unsheet();FILM=null;mode=F.m;filmStang();F.done&&F.done()}
+/* --- BIO: val, papper och att hoppa över. Se bio.js --- */
+function valVisa(s){const e=$("fiV");e.hidden=!s;e.innerHTML=s?(s.fraga?`<p>${s.fraga}</p>`:"")+s.val.map((v,i)=>`<button data-fv="${i}"><kbd>${i+1}</kbd>${v[0]}</button>`).join(""):"";document.body.classList.toggle("fival",!!s)}
+/* byter ut det som är kvar av scenen mot svarets steg */
+function filmGren(s,steg){const F=FILM;F.L.splice(F.i+1,1e9,...BIO.bilder(s.scen,steg||[],s.lage))}
+function filmVal(n){const F=FILM,s=F&&F.L[F.i];if(!s||!s.val||!s.val[n]||F.t<.35)return;const v=s.val[n];BIO.vald(s.scen,n,v[0]);filmGren(s,[...(v[2]?[{v:"roffe",t:v[0],fore:.2}]:[]),...v[1]()]);filmNext()}
+/* det riktiga avtalspapperet, samma som när han står vid luckan */
+function filmAvtal(s){const F=FILM,typ=s.avtal,gar=()=>typ==="skuld"?BIO.skuldGar():typ==="skjuts"?!tjanstKvar():KON[typ].kan();if(!gar()){F.avt={v:()=>"nej"};return}const k=kErbjud(typ,typ==="sjal"?{kr:SATK.sjal.pris}:undefined);if(window.SATSVAR){const q=window.SATSVAR(k);F.avt={k,gar,v:()=>q};return}document.body.classList.remove("film");$("film").hidden=true;F.avt={k,gar,v:avtalVisa(k)}}
+function avtalKlar(){const F=FILM,s=F.L[F.i],A=F.avt;F.avt=null;document.body.classList.add("film");$("film").hidden=false;let ja=0;if(A.k){const v=A.v();if(v==="ja"&&A.gar())ja=kJa(A.k,null);else if(v==="nej")kNej(A.k,null);if(A.k.state==="OFFERED")kLage(A.k,"EXPIRED")}filmGren(s,((ja?s.ja:s.nej)||(()=>[]))());filmNext()}
+/* hoppa över: följderna körs ändå, och varje val väntar på spelaren */
+function filmHoppa(){const F=FILM;if(!F)return;if(!F.bio)return filmSlut();const n=F.L[F.i];if(F.avt||n&&n.val)return;for(let j=F.i+1;j<F.L.length;j++){const s=F.L[j];if(s.val||s.avtal){F.i=j-1;return filmNext()}if(s.gor&&!s.gjort){s.gjort=1;s.gor()}}filmSlut()}
 /* undertexten skrivs ut bokstav för bokstav. Resten ligger osynlig, så att raden inte hoppar */
-function skriv(){const F=FILM,s=F&&F.L[F.i],e=$("fiT");if(!s||!s.t)return;const n=RM?s.t.length:Math.min(s.t.length,Math.ceil(Math.max(0,F.t-(s.kl?.25:.05))*Math.max(30,s.t.length/Math.max(.5,F.d-1))));if(F.n===n&&F.ni===F.i)return;F.n=n;F.ni=F.i;const a=document.createElement("span"),b=document.createElement("span");a.textContent=s.t.slice(0,n);b.textContent=s.t.slice(n);b.style.opacity=0;e.replaceChildren(a,b)}
-function filmTick(dt){T+=dt;FILM.t+=dt;FILM.u+=dt;skriv();if(FILM.t>FILM.d)filmNext()}
-function filmTryck(){if(FILM&&FILM.u>.6&&FILM.t>.2)filmNext()}
+function skriv(){const F=FILM,s=F&&F.L[F.i],e=$("fiT");if(!s||!s.t)return;const n=s.bio?F.t<s.fore?0:RM?s.t.length:Math.min(s.t.length,Math.ceil((F.t-s.fore)*38)):RM?s.t.length:Math.min(s.t.length,Math.ceil(Math.max(0,F.t-(s.kl?.25:.05))*Math.max(30,s.t.length/Math.max(.5,F.d-1))));if(F.n===n&&F.ni===F.i)return;F.n=n;F.ni=F.i;const a=document.createElement("span"),b=document.createElement("span");a.textContent=s.t.slice(0,n);b.textContent=s.t.slice(n);b.style.opacity=0;e.replaceChildren(a,b)}
+function filmTick(dt){const F=FILM;if(F.still)return;T+=dt;if(F.avt){if(!$("avJ"))avtalKlar();return}F.t+=dt;F.u+=dt;const s=F.L[F.i];if(s&&s.ladda&&!s.klar&&F.u<20&&!window.TEST)F.t=0;if(s&&s.bio)bioLjud(F,s);skriv();if(F.t>F.d&&!s.val)filmNext()}
+function bioLjud(F,s){if(s.ljud)for(const l of s.ljud)if(!l[2]&&F.t>=l[0]){l[2]=1;BIOL[l[1]]&&BIOL[l[1]]()}if(s.t&&!s.sagt&&F.t>=s.fore){s.sagt=1;if(s.sp)voice(s.sp,s.t,s.lv||1)}}
+function filmTryck(){const F=FILM,s=F&&F.L[F.i];if(!F||F.avt||s&&(s.val||s.ladda))return;if(F.u>.6&&F.t>.2)filmNext()}
 const SP_=w=>SP[w]||TY[w].sp;
 function*scen(L){film(L);if(FILM)yield()=>!FILM}
-$("film").addEventListener("pointerdown",e=>{e.stopPropagation();if(e.target.closest("#fiX"))filmSlut();else filmTryck()});
+$("film").addEventListener("pointerdown",e=>{e.stopPropagation();const v=e.target.closest("[data-fv]");if(v)filmVal(+v.dataset.fv);else if(e.target.closest("#fiX"))filmHoppa();else filmTryck()});
 
 /* --- manus --- */
 /* starten: ingen film. Kameran börjar nära Roffe i riktiga spelvärlden och glider ut till spelvyn (R3.draw läser G.iz, 0 nära, 1 klar) */

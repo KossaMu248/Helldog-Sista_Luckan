@@ -16,7 +16,7 @@ Han vill inte alltid något. Ofta småpratar han, och ibland är han bara tyst. 
 | Gentjänster | `TJANST` |
 | Ordnade situationer | `SIT` |
 | Figur, regissör, möten | `SAT` |
-| Krokar till 13B | `SATCINE` |
+| Filmscenerna | `bio.js` |
 | Utseende | `SP.satan` i `data.js`, `djavul` i `build()` i `gfx.js` |
 
 ## Tre lager
@@ -109,20 +109,5 @@ Med `window.TEST` är regissören av. `window.SATTEST=1` slår på den, `window.
 - Frekvens och värden är satta efter robotkvällar, inte efter riktiga spelare.
 - Ingen förklaringsruta i `FORSTA`: papperet förklarar sig självt.
 
-## Till session 13B: SATAN CINEMATIC ENCOUNTERS, POLICE CAR, DRUNK CELL, BLACKOUT AND HOSPITAL SCENES
-`SATCINE` har tio krokar. `kan()` säger om läget finns, `finns` vad som går att bygga på och `saknas` vad som måste göras först. Inget spelas upp i dag.
-
-| Krok | Saknas |
-|---|---|
-| SATAN_POLICE_CAR | plats för en tredje person i kupén, repliker |
-| SATAN_DRUNK_CELL | cellen och natten i arresten |
-| SATAN_PUB_BLACKOUT | scenen mellan golvet och platsen man vaknar på |
-| SATAN_TAXI_RIDE | att åka taxi, kupén |
-| SATAN_BATHROOM_FLOOR | att gå in på toaletten, spegel |
-| SATAN_HOSPITAL_VISIT | sjukhuset, helt |
-| SATAN_MORNING_AFTER | scenen när man vaknar |
-| SATAN_FINANCIAL_DISASTER | scenen. Läget finns: `KOM.lage()`, `S.kommun.konkurser`, händelsen `KOMMUN_BANKRUPT` |
-| SATAN_CHURCH_ENCOUNTER | en kyrka |
-| SATAN_DESPERATION_BEDROOM | Roffes lägenhet |
-
-Börja med polisbilen och minnesluckan: där finns redan kupén, `gripenFilm()` och `FYL`. Läs `S.satan.hasPurchasedSoul` och `relation()` för repliker, och skriv scenen i `specialEncounterHistory` så att den bara visas en gång.
+## Filmscenerna
+De tio krokarna i `SATCINE` är borta och ersatta av fjorton riktiga scener. Se `SATAN_CINEMATICS.md` och `CINEMATIC_SYSTEM.md`. Kontraktet `skjuts` finns bara i taxin: `kan()` är alltid falsk, så han erbjuder det aldrig vid luckan.

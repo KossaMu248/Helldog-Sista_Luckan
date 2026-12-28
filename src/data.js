@@ -26,6 +26,11 @@ grossen:{n:"Grossen",w:1.2,skin:"#d79a7a",coat:"#4a5648",kind:"shirt",leg:"#2c2e
 arne:{n:"Arne",w:1.12,skin:"#d29a78",coat:"#4c5a3a",kind:"shirt",leg:"#3b4a63",hair:"#a9a294",hs:"crop",must:"#a9a294",v:125,b:6,sc:.99,ax:1,hk:.08,bx:"lapp",sk:"kanga",hat:"flat",hc:"#5a4a34",vila:["ficka","ficka"]},
  siv:{n:"Siv",w:1,skin:"#e2b294",coat:"#7a3a3a",kind:"shirt",leg:"#3a3a44",hair:"#c9c3b4",hs:"bun",gam:1,v:245,b:4,sc:.92,ax:.9,bx:"jeans",sk:"kanga",ac:[["halsduk","#4a6a5a"]]},
  benny:{n:"Benny",w:1.02,skin:"#dba284",coat:"#e0d8c4",kind:"shirt",leg:"#23262c",hair:"#6b4a2c",hs:"side",v:165,b:3,sc:1.02,ax:.96,sk:"gympa",ac:[["handduk","#8c2f26"]]},
+/* bara i de stora filmscenerna (bio.js) */
+ polis2:{n:"Polisen",w:.96,skin:"#d8a585",coat:"#1f2d4a",kind:"zip",leg:"#171e2d",hair:"#7a4a2c",hs:"bun",txt:"POLIS",v:215,sc:.98,ax:.92,ac:[["balte","#17171a"]],bx:"cargo",sk:"kanga",skf:"#1f1d1e"},
+ skot:{n:"Sjuksköterskan",w:1,skin:"#b98462",coat:"#7fa3a8",kind:"tee",leg:"#6f9398",hair:"#2a2019",hs:"short",v:190,sc:1,sk:"gympa",ac:[["bricka","#e2ddcb"]]},
+ sjukroffe:{n:"Roffe",w:1.2,b:8,h:-105,hy:59.5,short:1,skin:"#dfa68c",coat:"#b9c9c6",kind:"tee",leg:"#b9c9c6",hair:"#6f6259",hs:"shaved",goat:["#9c9085","#d8d2c6"],eye:"#3f5a70",v:120},
+ okand:{n:"",w:.96,skin:"#cfa084",coat:"#5a5348",kind:"long",leg:"#3d3a35",hair:"#b9b2a4",hs:"messy",must:"#b9b2a4",v:115,hk:.1,sc:.97,ax:.92,sk:"kanga",ac:[["halsduk","#6b6250"]]},
 /* en äldre herre i mörk kostym. Hornen är bara en skugga (djavul i gfx.js) */satan:{n:"Satan",w:.98,h:5,skin:"#c79a7e",coat:"#1d1a22",kind:"suit",leg:"#19171d",hair:"#8f8a88",hs:"slick",djavul:1,goat:["#6d6765","#a39c98"],slips:[.3,.035,.075],nasduk:"#8a1f2e",eye:"#a8701c",gam:1,v:70,sc:1.06,skf:"#0d0c0e",sk:"fin",hk:-.03},
 };
 /* tonlägen: sark, snall, konf, neka. [replik, ton, svar, 1=kunden vinner, handling i MOR (moral.js)] */
