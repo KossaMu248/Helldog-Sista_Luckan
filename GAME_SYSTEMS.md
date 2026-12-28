@@ -334,10 +334,10 @@ Fjorton scener med Satan, högst en per kväll. Regissören `BIO` väljer, spara
 En barrstig går in genom stängslet vid X -690, förbi dasset, och ut vid timmerboden vid X -1800. Från den går en lång stig norrut till Styggens stuga (`styggen.js`), ensam i en glänta med gärsgård vid Z -1945. En smal stig leder till en stubbe längst in.
 
 - **Styggens stuga**: man går in genom dörren. Taket och de två närmaste väggarna fälls medan Roffe är inne (`iStuga()`). `S.styggen` är 1 när han varit inne och 2 när han läst brevet i grytan.
-- **Ljuset och böckerna där inne**: bara elden i spisen lyser (`STUGU()`). Vid bordet läser man boken om stugan (planscher ur spelets egna figurer, `styggbilder.js`) och gästboken, där Roffe kan skriva en rad (`S.gast`).
+- **Ljuset och böckerna där inne**: bara elden i spisen lyser (`STUGU()`). Vid bordet läser man boken om stugan (planscher ur spelets egna figurer, `styggbilder.js`) och gästboken, där Roffe kan skriva en rad (`S.gast`). I grytan ligger sedlar, mynt, lappar och brevet. Roffe kan ge 10 eller 20 kr (tålamodet stiger högst en gång i minuten).
   - Vita stolen, pallen och bänken går att sitta på: tålamodet stiger `LIVT.eld` per sekund. Vid bordet (pallen och bänken) öppnar E bordet uppifrån med boken om stugan, gästboken och grytan. I gästboken skriver Roffe en rad en gång (`S.gast`).
   - Spisen +28 (70 s), byrån +5 (60 s), skjulet +8 (50 s).
-  - Järngrytan: första gången brevet, sedan kan man lägga en tia (10 kr, +22 tålamod, vila 60 s).
+  - Järngrytan: locket av och man ser ner i den. Brevet läser man genom att klicka på det (`S.styggen` 2). Man kan ge 10 kr (+22 tålamod) eller 20 kr (+30), men tålamodet stiger högst en gång i minuten. Det man gett ligger kvar (`S.gryt`).
   - Tavlan vid öppningen berättar sägnen. Man kan aldrig ta något därifrån.
 - **Skjulet, dasset, stubben**: lite tålamod och en replik.
 - **Timmerboden**: högst en gång per dag en flaska senap (`S.dag.tbod`).

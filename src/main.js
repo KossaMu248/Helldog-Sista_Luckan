@@ -256,7 +256,7 @@ function tele0(){NEM.finns("mobil")?tele():toast("Telefonen är stulen. Grossen 
 /* ===== MENYER ===== */
 let back=null;
 function sheet(h,close){$("sheet").classList.remove("fo");if(mode==="spel")mode="paus";$("ark").className="ark";$("ark").innerHTML=(close?`<div class="topp">${close===1?"":close}<button id="clT" aria-label="Stäng">✕</button></div>`:"")+h+(close?'<p style="margin-top:20px"><button class="stor" id="cl">Stäng</button></p>':"");$("sheet").hidden=false;$("sheet").scrollTop=0;if(close){$("cl").onclick=$("clT").onclick=unsheet;$("cl").focus({preventScroll:true})}}
-function unsheet(){if(!$("cl"))return;$("sheet").classList.remove("fo");$("sheet").hidden=true;$("ark").innerHTML="";if(mode==="paus")mode="spel";back&&back();back=null}
+function unsheet(){if(!$("cl"))return;$("sheet").classList.remove("fo");$("sheet").hidden=true;$("ark").innerHTML="";if(mode==="paus")mode="spel";const b=back;back=null;b&&b()}/* bladet under får sätta sin egen väg tillbaka */
 function menu(){mode="meny";document.body.classList.add("im");reset();$("menu").hidden=false;$("talk").hidden=true;$("log").replaceChildren();
  P.in=true;G.open=true;P.x=WX+18;P.dir=-1;G.actors=[];G.tasks=[];const b=act("krister",WX-62,440,{dir:-1});b.x=b.tx=WX+175;
  run((function*(){while(1){yield 16;b.look=1.4;yield 3;b.look=0;yield 5;const r=act("pant",WX+700,426,{sd:45});yield*go(r,WX-700);kill(r)}})());

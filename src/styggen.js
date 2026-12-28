@@ -12,7 +12,7 @@ STIG.hus=(X,Z,r)=>{if(Z>-1450)return false;const e=STIG.iGl(X,Z),d=Math.hypot(X-
  if(i([-455,-172,-125,98])||i([-268,-160,0,126]))return true;if(Math.abs(x)<=154-r&&Math.abs(z)<=99-r)return STIG.mobler.some(i);if(Math.abs(x+80)<=42-r&&z>70&&z<140)return false;return Math.abs(x)<167+r&&Math.abs(z)<112+r};
 /* ===== det man kan göra ===== */
 {const pl=(x,z,r,n,f)=>{const p=STIG.ut(x,z);stigPL(...p,punkt(...p,6),r,n,f)};
- pl(85,-34,48,()=>S.styggen>1?"Lägg en tia i järngrytan":"Titta i järngrytan",()=>S.styggen>1?tian():brevet());
+ pl(85,-34,48,"Titta i järngrytan",()=>grytan());
  pl(-112,-8,44,"Värm dig vid spisen",()=>{if(vila("spisen",70,"Du är varm. Skorna ryker."))return;noise(1.2,500,.12);pat(28);P.glad=2;roffe(pick(["Spisen är ett stenblock. Väggen är samma stenblock. Karln var ett geni.","Så här ska en grill se ut. Ingen lucka. Ingen kö.","Varm sten, tyst rum. Här skulle ingen hitta mig."]))});
  pl(-23,87,34,"Öppna byrån",()=>{if(vila("byran",60,"Du rör ingenting mer. Man vet aldrig."))return;noise(.35,330,.25);pat(5);roffe(pick(["Tomt. Och jag tog ingenting. Hör du det? Ingenting!","En låda med spik. De ligger kvar. Alla ligger kvar.","Tre lådor går att öppna. Den fjärde vill inte. Jag respekterar det."]))});
  pl(-300,96,38,"Titta in i skjulet",()=>{if(vila("skjul",50,"Det är lika mörkt som sist."))return;noise(.3,300,.22);pat(8);roffe(pick(["En yxa mot stenen och en spade. Jag rör dem inte.","Halva skjulet är sten. Resten är spindlar.","Ved för en vinter. Från vilken vinter säger de inte."]))});
