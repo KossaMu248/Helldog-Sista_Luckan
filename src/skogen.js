@@ -54,7 +54,7 @@ function res(till){const h=kanResa();if(h){toast(h);return false}if(till===(S.om
 /* bilen: köpet och kartan */
 const BILPRIS=3500,BILKAP=2;
 const bilTill=()=>!S.bil&&S.kap>=BILKAP;
-function kopBil(){if(S.bil||S.kap<BILKAP||S.cash<BILPRIS)return false;bokfor("utrustning",-BILPRIS);S.bil=1;S.omr="stad";BUSS.ut("EQUIPMENT_PURCHASED",{id:"bil",kr:BILPRIS});kassa();save();return true}
+function kopBil(){if(S.bil||KOM.sparrat()||S.kap<BILKAP||S.cash<BILPRIS)return false;bokfor("utrustning",-BILPRIS);S.bil=1;S.omr="stad";BUSS.ut("EQUIPMENT_PURCHASED",{id:"bil",kr:BILPRIS});kassa();save();return true}
 const omrKn=(attr,nu)=>`<div class="omr">${Object.keys(OMR).map(k=>`<button data-${attr}="${k}" class="${k===nu?"vald":""}"${attr==="res"&&k===nu?" disabled":""}><b>${OMR[k].n}</b><span>${OMR[k].t}</span></button>`).join("")}</div>`;
 /* vid dagsavslutet */
 const bilHtml=()=>S.bil?`<h3>Var står du i morgon?</h3>${omrKn("omr",S.omr||"stad")}`:S.kap>=BILKAP?`<h3>Till salu</h3><div class="kop"><span><b>Åttasitsig bil med dragkrok</b><br>Från 1952. Rosten ingår. Drar vagnen till platser dit ingen går till fots.</span><button id="kBil" ${S.cash<BILPRIS?"disabled":""}>${BILPRIS} kr</button></div>`:"";

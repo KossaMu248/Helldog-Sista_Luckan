@@ -34,6 +34,7 @@ tidigt:["redan?","jaha, det var det","han orkar inte heller","det var ju lugnt i
 natt:["godnatt Roffe","bra sändning","samma tid imorgon?","tack för ikväll","nu blir det kebab"],
 viral:["DEN HÄR ÄR ÖVERALLT NU","min chef skickade klippet till mig","är det här killen från klippet","vi är många ikväll"],
 forst:["första"],
+satan:["Vem fan pratar han med?","Han har stått där i tre minuter och pratat med luft.","Mod_Pelle: Vi kanske ska avsluta för ikväll.","Är det någon mer som hör två röster?","det är ingen där","han nickade åt nån","är det en övning","ljudet är konstigt. som om någon andas närmare","min hund morrar åt skärmen","kameran flimrar bara när han tittar åt höger"],
 tom:["säg nåt då","var är alla","jag tittar på en man som torkar en disk","sämsta avsnittet hittills","lugnt ikväll"],
 klar:["vänd korven","VÄND KORVEN","den till vänster är klar"],
 brand2:["den där börjar bli svart","det ryker om den där","det där är kol snart"],
@@ -62,7 +63,7 @@ const byt=st=>{const l=L();l.st=st;l.t=0};
 const grad=(f=S.live.folj)=>{let i=0;while(NIVA[i+1]&&f>=NIVA[i+1][0])i++;return i},niva=()=>NIVA[grad()][1];
 const tal=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g,"\u00a0");
 /* --- köpet: en gång, med pengar som finns --- */
-function kop(){if(S.live.ag||S.cash<SAND.pris)return false;bokfor("utrustning",-SAND.pris);S.live.ag=1;NEM.sk("strom").st="AVAILABLE";BUSS.ut("EQUIPMENT_PURCHASED",{id:"strom",kr:SAND.pris});kassa();save();return true}
+function kop(){if(S.live.ag||KOM.sparrat()||S.cash<SAND.pris)return false;bokfor("utrustning",-SAND.pris);S.live.ag=1;NEM.sk("strom").st="AVAILABLE";BUSS.ut("EQUIPMENT_PURCHASED",{id:"strom",kr:SAND.pris});kassa();save();return true}
 /* --- av och på --- */
 const kan=()=>mode==="spel"&&P.in&&NEM.finns("strom")&&!G.closing&&!G.slutar&&!G.over&&!G.strid&&!G.lag&&!G.slakt&&!P.lock;
 function starta(){if(status()!=="OWNED_OFFLINE")return false;if(!kan()){toast(P.in?"Det går inte att starta sändningen just nu.":"Mobilen sitter på vagnen. Gå in först.");return false}
@@ -80,15 +81,15 @@ function sluta(typ,allv=0){const l=L(),D=dag();if(l.st==="STARTING"){byt("OWNED_
 function vaxla(){const s=status(),l=L();if(s==="UNOWNED")return;if(s==="OWNED_OFFLINE")return starta();if(s==="STARTING")return sluta();if(s==="DEVICE_STOLEN")return toast(pa()?"Rosa Pantern har mobilen. Det är hans sändning nu.":"Streamingmobilen är borta. Leta på kartan eller köp en ny hos Grossen.");if(s==="INTERRUPTED")return toast("Bilden är borta. Hämta tillbaka mobilen.");
  if(s==="LIVE"){if(T-l.bekr<4&&T>=l.bekr){sluta("normal");if(!G.ask)roffe(pick(["Tack för ikväll. Gå och lägg er.","Nu stänger jag av er.","Hej då, internet."]))}else{l.bekr=T;toast("Tryck en gång till för att avsluta sändningen.")}}}
 /* --- det händer något: n är hur stort (1–20), k vilken sort --- */
-function hand(n,k="annat"){if(!sands())return;const l=L(),D=dag(),g=D.nov[k]=(D.nov[k]||0)+1,v=n*Math.max(.03,Math.pow(SAND.van,g-1)),pub=l.pub|0;l.en=cl(l.en+v*6,0,100);if(pub<1)return;
+function hand(n,k="annat"){if(!sands())return;const l=L(),D=dag(),g=D.nov[k]=(D.nov[k]||0)+1,v=n*Math.max(.03,Math.pow(SAND.van,g-1)),pub=l.pub/SAT.pub()|0;/* lånad publik ger inga följare */l.en=cl(l.en+v*6,0,100);if(pub<1)return;
  const f0=grad();D.frac+=v*SAND.folj*(1+Math.sqrt(pub)/SAND.rot);
  if(TITEL[k]&&v>D.hojdV){D.hojdV=v;D.hojd=TITEL[k]}
  /* ett klipp kan sprida sig. En torr replik eller en obekväm tystnad räcker långt */
  if(pub>7&&D.vir<2&&TITEL[k]&&Math.random()<cl(v*.012,0,.14)+(/sark|tyst|lost/.test(k)&&v>.5?.035:0)){D.vir++;D.frac+=10+Math.sqrt(S.live.folj)*2+pub*.15;l.en=100;S.live.rykte=cl(S.live.rykte+2,-100,100);D.hojd=TITEL[k];D.hojdV=Math.max(v,12);S.live.virala.push({n:S.night,k});if(S.live.virala.length>12)S.live.virala.shift();toast(`Klippet sprider sig: ”${TITEL[k]}”`);chat("viral",2);BUSS.ut("STREAM_VIRAL",{k})}
  const h=Math.floor(D.frac);if(h>0){D.frac-=h;D.nya+=h;S.live.folj+=h}if(grad()>f0)setTimeout(()=>toast(`${tal(NIVA[grad()][0])} följare: ”${niva()}”`),1800);donera(v,k)}
 /* pengarna bokförs här, en gång. Raden i chatten är bara text */
-function donera(v,k){const l=L(),D=dag(),d=SAND.don;if(l.dcd>T||l.pub<2||Math.random()>cl(d.chans+v*d.per,0,d.max)*Math.min(1,l.pub/14))return;const tak=Math.min(d.tak[2],d.tak[0]+S.live.folj*d.tak[1]);
- let kr=v>=8&&l.pub>120&&Math.random()<.25?pick([200,500]):pick(l.pub>60||v>=6?[10,20,20,50,50,100]:[5,5,10,10,20,20,50]);if(S.up.mick)kr*=2;if(D.don+kr>tak)kr=5;if(D.don+kr>tak)return;kr=bokfor("donationer",kr);D.don+=kr;S.live.don+=kr;l.dcd=T+d.paus;
+function donera(v,k){const l=L(),D=dag(),d=SAND.don;if(l.dcd>T||l.pub<2||Math.random()>cl(d.chans+v*d.per,0,d.max)*Math.min(1,l.pub/SAT.pub()/14))return;const tak=Math.min(d.tak[2],d.tak[0]+S.live.folj*d.tak[1]);
+ let kr=v>=8&&l.pub/SAT.pub()>120&&Math.random()<.25?pick([200,500]):pick(l.pub/SAT.pub()>60||v>=6?[10,20,20,50,50,100]:[5,5,10,10,20,20,50]);if(S.up.mick)kr*=2;if(D.don+kr>tak)kr=5;if(D.don+kr>tak)return;kr=bokfor("donationer",kr);D.don+=kr;S.live.don+=kr;l.dcd=T+d.paus;
  const m=nyRep("don_"+(DON[k]?k:"alla"),DON[k]&&Math.random()<.75?DON[k]:DON.alla);chQ.push({u:`${kr} kr – ${vem()}`,m:`”${m}”`,t:T+.7,d:1});tone(1180,.07,"square",.03,undefined,.7)}
 /* --- chatten --- */
 /* namn som hör ihop med någon syns först när tittarna har sett honom */
@@ -106,8 +107,8 @@ function tick(dt){const l=L();if(!S.live.ag||l.st==="OWNED_OFFLINE")return;l.t+=
   if(l.st==="INTERRUPTED"){l.gt=G.time;if(l.t>SAND.bruten&&!P.bar.includes("strom")){sluta("avbrott");toast("Sändningen bröts. Ingen klandrar dig för det.")}}
   else{D.min+=Math.max(0,G.time-l.gt);l.gt=G.time;l.tid+=dt}
   l.en*=Math.exp(-dt/SAND.lugn);if(G.hell>0)l.en=100;
-  const mal=l.st==="INTERRUPTED"?l.pub*.2:((SAND.bas+S.live.folj*SAND.andel)*(1+S.live.rykte/200)*(.5+l.en/100*SAND.topp)+l.en*SAND.het)*Math.min(1,l.tid/SAND.ramp)*(l.st==="DEVICE_STOLEN"?1.6:1);
-  l.pub+=(mal-l.pub)*dt*(mal>l.pub?SAND.upp:SAND.ner);D.max=Math.max(D.max,l.pub|0);S.live.rekord=Math.max(S.live.rekord,D.max);
+  const mal=l.st==="INTERRUPTED"?l.pub*.2:((SAND.bas+S.live.folj*SAND.andel)*(1+S.live.rykte/200)*(.5+l.en/100*SAND.topp)+l.en*SAND.het)*Math.min(1,l.tid/SAND.ramp)*(l.st==="DEVICE_STOLEN"?1.6:1)*SAT.pub();
+  l.pub+=(mal-l.pub)*dt*(mal>l.pub?SAND.upp:SAND.ner);D.max=Math.max(D.max,l.pub|0);S.live.rekord=Math.max(S.live.rekord,l.pub/SAT.pub()|0);
   if(l.pub>=1&&!l.forst){l.forst=1;skriv("forst",1,"KorvKungen92")}
   l.amb-=dt;if(l.amb<0){l.amb=cl(15-l.pub*.12,5,15)*rnd(.7,1.3);if(!G.hush&&!G.ask)smaprat()}}
  /* svar som blivit gamla visas inte. Donationer visas alltid */

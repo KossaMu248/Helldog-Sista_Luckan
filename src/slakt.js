@@ -17,7 +17,7 @@ function*slakt(c,bara,direkt){if(G.slakt||c.gone||!P.in)return;bara=bara||!TY[c.
  c.sayT=0;tone(80,.5,"sawtooth",.18,150);noise(.3,300,.3);if(yield*steg("grepp",.5))return;
  say(c,"Det här är inte självservering!",{lv:4,d:.9});noise(.5,420,.4);tone(140,.5,"sawtooth",.12,240);if(yield*steg("drag",.65))return;G.shake=9;noise(.2,140,.6);
  tone(60,.4,"sawtooth",.2,120);if(yield*steg("bett",.32))return;
- c.hl=1;c.sayT=0;G.shake=14;for(let i=0;i<4;i++)noise(.09,1100-i*180,.5,i*.045);tone(95,.25,"square",.2,35);blod(40,c.x-WX,122,-40,46,70);G.pol={x:c.x-WX,z:36,r:3,m:24,t:20};chat("slakt",4);for(const a of G.queue)if(a!==c)a.jump=1.2;
+ MORAL.handla("atit",{c,ctx:{oskyldig:MORAL.oskyldig(c)}});c.hl=1;c.sayT=0;G.shake=14;for(let i=0;i<4;i++)noise(.09,1100-i*180,.5,i*.045);tone(95,.25,"square",.2,35);blod(40,c.x-WX,122,-40,46,70);G.pol={x:c.x-WX,z:36,r:3,m:24,t:20};chat("slakt",4);for(const a of G.queue)if(a!==c)a.jump=1.2;
  for(let i=0;i<3;i++)noise(.13,700,.22,.25+i*.3);if(yield*steg("tugga",1.05))return;
  noise(.4,260,.4);if(yield*steg("ner",.7))return;
  /* köttkvarnen */
@@ -59,7 +59,7 @@ function*overfall(c,sk){const ater=sk?Math.random()<.5:S.night-(S.slN||-9)>1&&Ma
  G.shake=9;say(c,"AAAAAAAAH!",{lv:5,d:1});for(let i=0;i<5;i++)tone(620-i*25,.17,"sawtooth",.05,430,.1+i*.19);if(sk)vittnaGrand(c);else vittnen(ater?1:0);
  if(!ater){tone(48,1.4,"sawtooth",.2,38);if(yield*steg("eld",1.3))return;slutSlakt();yield*brannKund(c);return}
  if(!sk){S.slN=S.night;S.rep-=8;komm(1.2);viral(20,"hund");head("Lös hund på Kornhamnstorg. Ägaren säljer korv.")}
- if(yield*steg("grepp",.35))return;G.shake=14;c.hl=1;c.sayT=0;for(let i=0;i<4;i++)noise(.09,1100-i*180,.5,i*.045);tone(95,.25,"square",.2,35);blod(36,s.x,70,s.z,46,70);G.pol={x:s.x,z:s.z+20,r:3,m:22,t:20};
+ if(yield*steg("grepp",.35))return;MORAL.handla("atit",{c,ctx:{ute:true,skugga:!!sk,oskyldig:MORAL.oskyldig(c)}});G.shake=14;c.hl=1;c.sayT=0;for(let i=0;i<4;i++)noise(.09,1100-i*180,.5,i*.045);tone(95,.25,"square",.2,35);blod(36,s.x,70,s.z,46,70);G.pol={x:s.x,z:s.z+20,r:3,m:22,t:20};
  for(let i=0;i<3;i++)noise(.13,700,.22,.2+i*.3);if(yield*steg("tugga",1.2))return;S.stock.korv+=2;S.stock.burgare++;S.mk=(S.mk||0)+3;S.huv=(S.huv||0)+1;slutSlakt();toast("Lagret fylldes på: 2 korvar, 1 burgare");roffe(pick(MATT))}
 /* hunden i vagnen utan kund: han vaktar luckan tills någon kommer fram, eller går ut och letar. Ger 1 om han tog någon */
 function*lurar(t){roffe("GRRRAAAH!");G.shake=12;toast("Hunden väntar på nästa kund.");let m=0;for(;t>0&&!G.over&&!G.lag&&!G.closing;t-=.1){P.beast=Math.max(P.beast,1);if(!P.in)return yield*vild(t,iSkugga(P));const c=G.queue[0];if(c&&TY[c.id]&&at(c)&&!c.gone){if(G.ask)G.ask.res=-1;yield*tarKund(c);return 1}if((m-=.1)<0){m=rnd(4,7);G.shake=5;tone(60,.5,"sawtooth",.12,42)}yield .1}return 0}

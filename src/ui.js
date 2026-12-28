@@ -65,9 +65,9 @@ function hud(){const m=G.time|0;dagKlocka(m);
  if(mode==="spel"&&!P.lock&&!G.slutar&&!G.strid&&!G.kl&&!ks.includes('"G"')){kk.push(["G","Fingret"],["J","Båda"]);ks=JSON.stringify(kk)}
  if(ks!==keyOld){keyOld=ks;$("keys").innerHTML=kk.map(k=>`<span><kbd>${k[0]}</kbd>${k[1]}</span>`).join("");$("keys").hidden=!kk.length}upd()}
 /* ===== DIALOG OCH CHATT ===== */
-function whoSp(w){if(w==="Situationen")return SP.borje;if(w.startsWith("Roffe"))return P.sp;return[...Object.values(SP),...Object.values(TY).map(t=>t.sp)].find(s=>s.n===w||s.n.endsWith("-"+w))}
+function whoSp(w){if(w==="Situationen")return SP.borje;if(w.startsWith("Roffe"))return P.sp;if(w==="Mannen i kostym")return SP.satan;return[...Object.values(SP),...Object.values(TY).map(t=>t.sp)].find(s=>s.n===w||s.n.endsWith("-"+w))}
 const SILU='<svg viewBox="0 0 16 16" fill="#3a4652"><path d="M5 2h6v7H5zM2 11h12v5H2zM6 9h4v2H6z"/></svg>';/* tills porträttet finns */
-function drawAsk(){const A=G.ask;$("talk").hidden=!A;document.body.classList.toggle("fraga",!!A);$("cook").hidden=!P.in||mode==="meny"||!!A;if(!A)return;const sp=whoSp(A.who),im=sp&&R3&&R3.portrait(sp);$("ti").hidden=!im;$("tk").hidden=!!im;if(im)$("ti").src=im;else $("tk").innerHTML=sp?SILU:IC.tel;$("tn").textContent=A.who;$("tq").textContent="”"+A.q+"”";$("to").replaceChildren(...A.opts.map((o,i)=>{const b=document.createElement("button");b.innerHTML=`<kbd>${i+1}</kbd>`;b.append(o);b.onclick=()=>choose(i);return b}));hud()}
+function drawAsk(){const A=G.ask;$("talk").hidden=!A;document.body.classList.toggle("fraga",!!A);$("cook").hidden=!P.in||mode==="meny"||!!A;if(!A)return;const sp=whoSp(A.who),im=sp&&R3&&R3.portrait(sp);$("ti").hidden=!im;$("tk").hidden=!!im;if(im)$("ti").src=im;else $("tk").innerHTML=sp?SILU:IC.tel;$("tn").textContent=A.who;$("tq").textContent="”"+A.q+"”";$("to").replaceChildren(...A.opts.map((o,i)=>{const b=document.createElement("button");b.innerHTML=`<kbd>${i+1}</kbd>`;if(o.vk)b.className="vk";b.append(String(o));b.onclick=()=>choose(i);return b}));hud()}
 function choose(i){if(G.ask&&G.ask.res===null&&i<G.ask.opts.length&&G.ask.t<G.ask.d-.35){G.ask.res=i;tone(420,.05,"square",.04)}}
 /* ===== ÖVERLÄGG: regn, bubblor, karta ===== */
 let rl=0,vw=960,DPR=1;

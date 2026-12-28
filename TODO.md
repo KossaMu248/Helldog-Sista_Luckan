@@ -1,5 +1,20 @@
 # Nästa steg
 
+## Efter session 13A.5 (Kommun-Kent och ekonomin, klar)
+- Provspela: är 26 kr per kväll lagom, och kommer Kent lagom ofta (`KOMK.besok`)?
+- Prova telefonens flikar på en riktig telefon.
+- En större egen gentjänst för skuldsaneringen (`k.major`) kan byggas i 13B. I dag används de vanliga tjänsterna.
+- Kräkningar som en brist, om de byggs.
+
+## Efter session 13A (Satan och kontrakten, klar)
+- **SESSION 13B: SATAN CINEMATIC ENCOUNTERS, POLICE CAR, DRUNK CELL, BLACKOUT AND HOSPITAL SCENES.** Börja med sista avsnittet i `SATAN_SYSTEM.md`.
+- Provspela hur ofta han kommer (`SATK.fysiska`, `SATK.viskningar`) och om kontrakten är värda priset.
+- Prova papperet och det fjärde svaret på telefon.
+
+## Efter session 12 (moral och historik, klar)
+- Fler tillfällen till omtanke i hela världen, annars går slut B och F inte att nå.
+- Provspela värdena i `MOR` och `MORK`.
+
 ## Efter väder och dagsljus (klar)
 - Provspela: hur mycket vädret påverkar (`VADER`), dagspassets takt och pris (`passTakt()`, `passPris()`) och om rutorna i `FORSTA` kommer i rätt ögonblick.
 - Idéer: kunder med paraply, egna repliker om vädret, dagspass på gården med fler familjer.

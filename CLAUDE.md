@@ -4,7 +4,7 @@ Svenskt mörkt komiskt webbläsarspel om korvgubben Roffe, som blir en helvetesh
 
 ## Kommandon
 - Bygg: `python3 build.py` (skriver `dist/index.html`). Ändra i `src/`, aldrig i `dist/`.
-- Testa: `pip install playwright && playwright install chromium`, sedan `python3 tests/nights.py`, `python3 tests/workday.py`, `python3 tests/customers.py`, `python3 tests/strid.py`, `python3 tests/nemesis.py`, `python3 tests/live.py`, `python3 tests/borje.py`, `python3 tests/hell.py`, `python3 tests/vagn.py`, `python3 tests/hund.py`, `python3 tests/sas.py`, `python3 tests/pub.py`, `python3 tests/gatan.py`, `python3 tests/mobil.py`, `python3 tests/fall.py`, `python3 tests/bil.py`, `python3 tests/skog.py`, `python3 tests/vader.py`, `python3 tests/forsta.py`, `python3 tests/armar.py`, `python3 tests/gardliv.py`, `python3 tests/klofilm.py` och `python3 tests/transform.py`.
+- Testa: `pip install playwright && playwright install chromium`, sedan `python3 tests/nights.py`, `python3 tests/workday.py`, `python3 tests/customers.py`, `python3 tests/strid.py`, `python3 tests/nemesis.py`, `python3 tests/live.py`, `python3 tests/borje.py`, `python3 tests/hell.py`, `python3 tests/vagn.py`, `python3 tests/hund.py`, `python3 tests/sas.py`, `python3 tests/moral.py`, `python3 tests/satan.py`, `python3 tests/kommun.py`, `python3 tests/pub.py`, `python3 tests/gatan.py`, `python3 tests/mobil.py`, `python3 tests/fall.py`, `python3 tests/bil.py`, `python3 tests/skog.py`, `python3 tests/vader.py`, `python3 tests/forsta.py`, `python3 tests/armar.py`, `python3 tests/gardliv.py`, `python3 tests/klofilm.py` och `python3 tests/transform.py`.
 - Spela: öppna `dist/index.html` i webbläsaren. Kräver nät (three.js r128 och typsnitt) och WebGL.
 
 ## Källkod
@@ -26,6 +26,7 @@ Filerna slås ihop i en gemensam scope, i den här ordningen:
 - `dag.js`: arbetsdagen, kassaboken, kapitlen och dagsavslutet. Inställningar i `EKO`, händelser i `BUSS`. Beskrivs i `GAME_SYSTEMS.md`
 - `kunder.js`: kundernas personlighet, irritation, gräl och minne. Inställningar i `PSY`, typer i `ARK`. Beskrivs i `GAME_SYSTEMS.md`
 - `vagn.js`: de fyra vagnarna (`VAGN`), vagnhandeln, affischerna (`AFF`) och kundflödet (`dragning()`). Beskrivs i `GAME_SYSTEMS.md`
+- `moral.js`: de två dolda värdena, historiken, flaggorna och slutens villkor. Beskrivs i `MORALITY_SYSTEM.md`
 - `main.js`: spellogik, händelser (EV), ljud, menyer, tangenter
 - `slakt.js`: Helldog tar en kund. `slakt(c)` är hela förloppet (eld, grepp, drag över disken, bett, kvarn), `slakt(c,1)` bara elden. `slaktTick()` flyttar figurerna. `beslag()` tar köttet
 - `polis.js`: följderna. `vittnen()` (kön flyr, någon ringer), `kolna()` och `sopa()` (kolhög, `G.kol`), `polis()`, `forhor()` (frågor och balansnål, `G.fh`), `jakt()` med gömställena `GOM`, `leta()`, `gripen()`. `lagTick()` körs varje bildruta, `nara()` avgör vad E gör
@@ -39,6 +40,8 @@ Filerna slås ihop i en gemensam scope, i den här ordningen:
 - `lucka.js`: kaststriden, "Försvara luckan". `G.strid`, inställningar i `STRID` och `KAST`, det som blir kvar i `S.dag.smuts`. Beskrivs i `GAME_SYSTEMS.md`
 - `live.js`: livestreamen, allt i `LIVE`, inställningar i `SAND`. Köpt streamingmobil (`SAK.strom`), publik, chatt, donationer, nivåer (`NIVA`), kunder som känner igen Roffe. `viral()` och `chat()` bor här. Beskrivs i `GAME_SYSTEMS.md`
 - `borje.js`: Börjes scen i kapitel 3 (`vasten()`), hans vanliga besök, sista kunden (`sistaKund()`) och slutet (`spelaSlut()`, `finalFilm()`). Flaggor i `S.flagg`. Beskrivs i `GAME_SYSTEMS.md`
+- `satan.js`: Satan från kapitel 1: `SATK` inställningar, `RAD` repliker, `KON` kontrakten, `SIT` situationerna, `SAT` figuren och regissören, `avtalVisa()` papperet. Läget i `S.satan`. Beskrivs i `SATAN_SYSTEM.md`
+- `kommun.js`: kommunen: `KOMK` inställningar, `BREV` brevmallar, `BRIST` det Kent kan anmärka på, `KRAD`/`KSCEN` repliker, `KOM` allt annat (skulder, tillsyn, överklagan, konkurs, telefonens flikar). Läget i `S.kommun`. Beskrivs i `MUNICIPAL_SYSTEM.md` och `ECONOMY_SYSTEM.md`
 - `gfx.js`: three.js-scen, vagn, ljus, animation, efterbehandling
 - `ui.js`: gränssnitt, dialog, chatt, karta, pratbubblor
 - `film.js`: filmscener (mellanspel) och deras manus
@@ -50,6 +53,9 @@ Filerna slås ihop i en gemensam scope, i den här ordningen:
 - Vagnen: skriv aldrig fasta x-mått för vagnen. Använd `LA` (kanter `x0`/`x1`, Roffes gräns `r0`/`r1`, grillen `GX`/`GW`), `ST`, `DISK`, `iVagn()`, `paGrill()` och `paMat()`. `VAGN[3]` är originalvagnen: ändra inte dess utseende. Alla vagnar ska ha Helldog-stil men gå att skilja åt direkt: 1 hopspikade brädor med röd färg som inte räckte, plåt, tejp och sneda bokstäver (ska alltid se klart sämst ut), 2 mintgrön glassvagn med svart sprej ovanpå (inga lågor), 3 klassisk röd och benvit, 4 svart med märket i färg. Testerna kan köras på en annan vagn med `window.VAGN0`.
 - Såserna tar slut: `S.sas[k]` är `[portioner i flaskan, flaskor i reserv]`, `SAS` och `FLASKA` i `vagn.js`. De fylls aldrig på vid dagsavslutet, bara hos Grossen. `G.ket` är ett annat namn på `S.sas.ketchup[0]`. Är såsen slut tar `NEM.justera()` bort den från beställningen mot avdrag, så att ingen fastnar.
 - Köpta tillbehör (`UPS`, `S.up`) ska alltid synas på vagnen: `upG` i `gfx.js`, plats per vagn i `upFlytta()`, synlighet i `upRita()`. Det som står på gatan ska också in i `NEM.vagnMatt()`.
+- Moralen (`moral.js`, `S.moral`) är dold: nämn aldrig värdena, stegen eller sluten i spelets text, menyer eller svar. Allt går genom `MORAL.handla(typ,{c,kr,ctx})`, handlingarna står i `MOR` och balansen i `MORK`. Ändra aldrig `S.moral` direkt. Kaxighet (`S.xp`) är aldrig moral. Nya vägar till hunden måste anropa `MORAL.forvandlad()` innan `P.beast` sätts.
+- Satan: högst en i taget (`SAT.fig()`), aldrig ikon eller markör, inga horn på själva figuren (bara i skuggan). Nya repliker in i `RAD`, nya kontrakt i `KON`: läget ändras bara med `kLage()`, `kJa()` och `kNej()`. Pengar från honom bokförs som `avtal`. Han får aldrig höja ondskan själv: bara det spelaren väljer räknas. Absolut ondska (300) låser slut A för alltid (`MORAL.last()`), inget annat låser.
+- Kommunen: skulder skapas bara med `KOM.nyObl()` (unik `key`) och betalas bara med `KOM.betala()`. Ändra aldrig beloppen direkt. Hyra, gas och el ligger i `avrakna()`: fakturera dem aldrig. Kent får bara anmärka på sådant som syns och som spelaren kan åtgärda, säger alltid Rolf, och får aldrig gå in i vagnen. Skulder och fel hos kommunen påverkar aldrig moralen. Inget där får ge pengar i kassan eller låsa spelaren ute. Med `window.TEST` är breven tysta om inte `window.KOMTEST` är satt.
 - Händelser är generatorer. `yield 2` väntar två sekunder, `yield()=>x` väntar tills x är sant.
 - `P.sp` växlar mellan `SP.roffe` och `SP.hund`. `P.beast` är sekunder kvar som hund.
 - Roffes humör styrs av `humor()` i `gfx.js` (tålamod, `P.glad`, `P.sad`). Gester per humör ligger i `GST`, ansiktsuttryck i `EXPR`, poser i `pose3()`.
@@ -134,4 +140,4 @@ Filerna slås ihop i en gemensam scope, i den här ordningen:
 - Burkar ger inga pengar på gatan, bara i automaten (`panta()`). Affischer får aldrig sitta intill vagnen.
 - Spelet sparas i localStorage under `sistaluckan` vid dagens början, var trettionde spelminut när det är lugnt (`sparaDag()`), i pausmenyn och vid dagsavslutet. `sistaluckan.start` är dagens början, för "Börja om".
 
-Systemen och deras kopplingar: `GAME_SYSTEMS.md`. Status och kända brister: `DEVELOPMENT_STATUS.md`. Nästa steg: `TODO.md`.
+Systemen och deras kopplingar: `GAME_SYSTEMS.md`. Pengarna: `ECONOMY_SYSTEM.md`. Status och kända brister: `DEVELOPMENT_STATUS.md`. Nästa steg: `TODO.md`.

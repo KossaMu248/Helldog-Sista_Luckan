@@ -26,9 +26,9 @@ grossen:{n:"Grossen",w:1.2,skin:"#d79a7a",coat:"#4a5648",kind:"shirt",leg:"#2c2e
 arne:{n:"Arne",w:1.12,skin:"#d29a78",coat:"#4c5a3a",kind:"shirt",leg:"#3b4a63",hair:"#a9a294",hs:"crop",must:"#a9a294",v:125,b:6,sc:.99,ax:1,hk:.08,bx:"lapp",sk:"kanga",hat:"flat",hc:"#5a4a34",vila:["ficka","ficka"]},
  siv:{n:"Siv",w:1,skin:"#e2b294",coat:"#7a3a3a",kind:"shirt",leg:"#3a3a44",hair:"#c9c3b4",hs:"bun",gam:1,v:245,b:4,sc:.92,ax:.9,bx:"jeans",sk:"kanga",ac:[["halsduk","#4a6a5a"]]},
  benny:{n:"Benny",w:1.02,skin:"#dba284",coat:"#e0d8c4",kind:"shirt",leg:"#23262c",hair:"#6b4a2c",hs:"side",v:165,b:3,sc:1.02,ax:.96,sk:"gympa",ac:[["handduk","#8c2f26"]]},
-satan:{n:"Satan",w:1.1,h:8,skin:"#b8382c",coat:"#241a20",kind:"suit",leg:"#1c151a",hair:"#1b1216",hs:"slick",horn:1,must:"#1b1216",v:70,sc:1.04,ac:[["kedja","#c9a14a","30"]]},
+/* en äldre herre i mörk kostym. Hornen är bara en skugga (djavul i gfx.js) */satan:{n:"Satan",w:.98,h:5,skin:"#c79a7e",coat:"#1d1a22",kind:"suit",leg:"#19171d",hair:"#8f8a88",hs:"slick",djavul:1,goat:["#6d6765","#a39c98"],slips:[.3,.035,.075],nasduk:"#8a1f2e",eye:"#a8701c",gam:1,v:70,sc:1.06,skf:"#0d0c0e",sk:"fin",hk:-.03},
 };
-/* tonlägen: sark, snall, konf, neka. [replik, ton, svar, 1=kunden vinner] */
+/* tonlägen: sark, snall, konf, neka. [replik, ton, svar, 1=kunden vinner, handling i MOR (moral.js)] */
 const TY={
 meny:{sp:{n:"Menyläsaren",skin:"#e2b295",coat:"#5b7285",kind:"zip",leg:"#3b3f49",hair:"#7a5a3a",hs:"short",gl:"#333",v:170,b:1.5,hk:.07,bx:"jeans",ac:[["ryggsack","#6b5a3c","#3f3626"]],vila:[0,"ficka"]},ex:[
 {q:"Jag har läst menyn nu. Vad finns det?",o:[["Korv. Och hamburgare.","snall","Jaha. Stod det?"],["Det som står på menyn du precis läste.","sark","Den var ganska lång."],["Fyra rader. Jag räknade medan du läste.","sark","Fem. Du har stavat fel på en.",1]],t:"…Jag tar väl nåt då."},
@@ -59,7 +59,7 @@ jurist:{sp:{n:"Den självutnämnda juristen",w:.95,skin:"#e1ae90",coat:"#4b3a55"
 {q:"Jag har rättigheter.",o:[["Och jag har öppettider. Vi är båda besvikna.","sark","Det där går att överklaga."],["Du har rätt till en korv för 40 kronor.","snall","Jag accepterar under protest."],["Du har rätt att gå.","neka","Jag vill ha det skriftligt."]],t:"Jag åberopar servetten."}]},
 fred:{sp:{n:"Fredagsalkisen",w:1.05,skin:"#d98d78",coat:"#7a8291",kind:"zip",leg:"#3d4558",hair:"#8c6a3e",hs:"messy",v:155,sway:1,b:5,bx:"lapp",sk:"kanga",hk:.06,ac:[["halsduk","#2d4f86","#d8c447"]]},ex:[
 {q:"Brorsan. Jag känner ägaren.",o:[["Vad trevligt. Hälsa honom.","sark","Ska jag göra! Vem är du?"],["Var är din jacka?","snall","Den gick hem tidigare."],["Du håller upp vagnen just nu.","sark","Varsågod."]],t:"Fan vad du lyssnar bra."},
-{q:"Är det här taxikön?",o:[["Ja. Den kommer med bröd.","sark","Till Bagarmossen."],["Taxi är där borta. Vill du ha mat?","snall","Jag vill ha båda men samma bil."],["Nej.","konf","Är det säkert? Du har ju lampa."]],t:"Han kör inte om man inte säger adress."}]},
+{q:"Är det här taxikön?",o:[["Ja. Den kommer med bröd.","sark","Till Bagarmossen."],["Taxi är där borta. Vill du ha mat?","snall","Jag vill ha båda men samma bil.",0,"hjalptFull"],["Nej.","konf","Är det säkert? Du har ju lampa."]],t:"Han kör inte om man inte säger adress."}]},
 turist:{sp:{n:"Turisten",w:1,skin:"#f0c3a8",coat:"#c4553d",kind:"zip",leg:"#b9a985",hat:"cap",hc:"#e6dfcd",hair:"#c79a55",v:215,b:3,bx:"cargo",ac:[["ryggsack","#39617a","#27404f"],["kamera","#2a292c"]]},ex:[
 {q:"Hello! Is this the Vasa Museum?",o:[["Yes. It sank.","sark","Oh no! Recently?"],["No. But I have korv.","snall","I will have one korv museum."],["Ja.","sark","Amazing. It is smaller than I thought."]],t:"So quiet. So Nordic."}]},
 };

@@ -39,6 +39,7 @@ const FOP=(()=>{
   far(c){skugga(c,0,62,72,11);for(const x of[-32,-14,20,38]){R(c,x-5,22,10,40,3);kn(c,"#1c1a1d",3)}c.beginPath();for(const[x,y,r]of[[-38,4,24],[-18,-16,27],[14,-18,28],[40,-2,26],[20,14,26],[-14,16,27]]){c.moveTo(x+r,y);c.arc(x,y,r,0,7)}c.strokeStyle=TU;c.lineWidth=13;c.stroke();c.fillStyle="#dcd5c2";c.fill();for(const[x,y]of[[-24,-10],[4,-22],[28,-6],[-4,10],[36,10]]){c.beginPath();c.arc(x,y,9,.4,3);c.strokeStyle="#a89f8a";c.lineWidth=4;c.stroke()}O(c,-62,-8,19,25,.25);kn(c,"#211e22",6);O(c,-44,-22,14,6,-.5);kn(c,"#211e22",4);for(const x of[-70,-56]){O(c,x,-14,5);c.fillStyle="#e8d27a";c.fill();O(c,x,-14,2.2);c.fillStyle="#000";c.fill()}},
   skylt(c,t="GÅRDEN"){R(c,-5,0,10,84,2);kn(c,"#4a3c2e",5);c.rotate(-.03);R(c,-80,-32,160,48,5);kn(c,"#6d4a2e",6);ord(c,t,0,-7,26,"#ecdfb8",0)},
   flote(c){O(c,0,42,82,17);c.fillStyle="#1f3a48";c.fill();for(const[a,b]of[[78,15],[50,9]]){O(c,0,42,a,b);c.strokeStyle="#9fbcc6";c.lineWidth=4;c.stroke()}c.save();c.rotate(.28);R(c,-4,-58,8,48,3);kn(c,"#c22a1c",5);O(c,0,10,24,29);kn(c,"#c22a1c",6);c.beginPath();c.ellipse(0,10,21,26,0,.1,3.04);c.closePath();c.fillStyle="#efe6cd";c.fill();c.restore();c.beginPath();c.moveTo(-14,-56);c.quadraticCurveTo(-70,-116,-170,-128);c.strokeStyle="#e8ecea";c.lineWidth=2.5;c.stroke()},
+  brev(c){c.rotate(-.06);R(c,-66,-42,132,88,7);kn(c,"#e3d9bc",7);c.beginPath();c.moveTo(-62,-37);c.lineTo(0,12);c.lineTo(62,-37);c.lineJoin="round";c.strokeStyle=TU;c.lineWidth=6;c.stroke();O(c,0,14,13);kn(c,"#26406b",5)},
   utrop(c){ord(c,"!",0,0,104,"#f0b93a",20)},
   anga(c){for(let i=0;i<4;i++){const x=-54+i*36;c.beginPath();c.moveTo(x,44);c.bezierCurveTo(x-28,14,x+28,-14,x,-50);c.lineCap="round";c.strokeStyle="#0007";c.lineWidth=17;c.stroke();c.strokeStyle="#e4e8e6";c.lineWidth=10;c.stroke()}},
   bastu(c){skugga(c,0,60,90,12);R(c,-72,-22,144,80,3);kn(c,"#75695a",7);for(let i=1;i<5;i++){c.fillStyle="#4a4238";c.fillRect(-70,-22+i*16,140,3)}R(c,-4,-2,38,58,2);kn(c,"#6d4a30",5);R(c,-54,-2,34,28,2);kn(c,"#e8a24a",5);P(c,-92,-18,-48,-62,70,-62,92,-18);c.lineJoin="round";kn(c,"#59652c",7);R(c,38,-88,18,34,2);kn(c,"#5a5450",5)}
@@ -66,6 +67,8 @@ const FOBILD={
  gard:{s:{w:"siv",z:48,cx:29,dy:0,bg:"gata",ry:.15},r:[["skylt",420,120,1.15],["far",575,180,1.4]]},
  fiske:{s:{w:"roffe",z:44,cx:27,dy:-2,bg:"gata",mood:"lugn",ry:.35},r:[["flote",500,185,1.35],["utrop",630,120,1.1]]},
  bastu:{s:{w:"badroffe",z:60,cx:36,dy:-9,bg:"ljus",mood:"glad"},r:[["bastu",505,185,1.3],["anga",620,85,.8],["anga",140,60,.7]]},
+ kent:{s:{w:"kent",z:62,cx:37,dy:-8,bg:"gata",ry:.2,arm:"hold",item:"skrivplatta"},r:[["brev",470,165,1.1],["fara",620,150,1]]},
+ brev:{s:{w:"kent",z:44,cx:27,dy:-2,bg:"gata",ry:.15},r:[["brev",470,165,1.3],["sedel",625,185,.9,"85"]]},
  stang:{s:{w:"roffe",z:44,cx:27,dy:-2,bg:"gata",mood:"lugn"},r:[["klocka",530,150,1.55]]}
 };
 /* ritar bilden i två dukar: närbilden underst, tecknat överst */

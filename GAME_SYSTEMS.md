@@ -209,7 +209,7 @@ Han löser en konflikt en enda gång: `vasten()`, händelsen `borje1` i kapitel 
 
 **Publik:** `viral(värde, sak)` höjer stämningen, ger följare och kan ge en donation. Värdet gånger `SAND.van` för varje gång samma sak hänt samma kväll. Tittarna rör sig mot ett mål som beror på följare, stämning och internetrykte, och går när det är lugnt.
 
-**Donationer:** bokförs en gång i `donera()` under `donationer`, med tak per kväll. Dricks från Satan ligger under `dricks`.
+**Donationer:** bokförs en gång i `donera()` under `donationer`, med tak per kväll. Pengar från Satan ligger under `avtal`.
 
 **Chatt:** `chat(sak)` väljer ur `CHAT`, med fördröjning, väntan per sak och utan upprepning. Småpratet (`smaprat()`) utgår från det som syns.
 
@@ -300,3 +300,24 @@ Det man gör där ligger i `gardliv.js`. Klockan och kön går som vanligt under
 
 ## När saker låses upp
 Bilen går att köpa från kapitel 2. Första gången vagnen kommer till gården låses vädret och dagspasset upp (`S.vad`), och en ruta förklarar det. Sparade spel som redan varit på gården eller jobbat dagpass har allt upplåst.
+
+## Moral och historik (`src/moral.js`)
+Två dolda värden och en permanent historik i `S.moral`. Skild från kaxighet, rykte och pengar. Skickar `MORAL_EVENT_RECORDED`, `CORRUPTION_STAGE_CHANGED`, `CORRUPTION_THRESHOLD_REACHED`, `ABSOLUTE_CORRUPTION_REACHED` och samma tre för `COMPASSION`, samt `FINAL_EPISODE_STARTED`. Allt om den står i `MORALITY_SYSTEM.md`.
+
+## Satan (`src/satan.js`)
+Återkommande figur från kapitel 1 med tre lager: möten, viskningar och ordnade situationer. Läget ligger i `S.satan`, planen för kvällen i `S.satan.evening`. Andra system frågar honom på dessa ställen:
+
+| Fråga | Används i |
+|---|---|
+| `SAT.tal(n)`, `SAT.vila(v)` | `pat()` och tålamodets vila i `main.js` |
+| `SAT.prat()` | klockor, grill, kvällens händelser, Rosa |
+| `SAT.ravaror()`, `SAT.paslag()` | Grossens priser och avräkningen |
+| `SAT.retlig(p)` | `reta()` i `kunder.js` |
+| `SAT.pub()` | publiken i `live.js`. Delas bort för följare, donationer och rekord |
+| `SAT.rosaBorta()`, `SAT.rosaArg()` | `NEM.tick()` och `regi()` |
+| `SAT.fjarde()` | `banter()` |
+
+Skickar `SATAN_WHISPER`, `SATAN_CONTRACT`, `SATAN_RELATION_CHANGED` och `SATAN_FIRST_ENCOUNTER`. Allt om honom står i `SATAN_SYSTEM.md`.
+
+## Kommunen och räkningarna (`src/kommun.js`)
+Kents tillsyner, brev, skulder, överklagan, avbetalning och konkurs. Se `MUNICIPAL_SYSTEM.md`, och `ECONOMY_SYSTEM.md` för belopp och mätningar. Kopplingar: `WORKDAY_ENDED` räknar dygnet, `EQUIPMENT_CONTAMINATED`, `PROPERTY_DAMAGED` och `WORKSTATION_CLEANED` ger bevis, `CUSTOMER_SERVED` betalar av under rekonstruktionen, `KON.skuld` stryker skuld.

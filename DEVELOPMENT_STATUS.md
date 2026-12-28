@@ -267,3 +267,25 @@ Provat: alla 14 tester, bilder i 1280×720, 1600×900, 844×390 och 390×844. In
 - Vägen är längre västerut, stånden står glest på båda sidor, utedass i trä, egna saker att välta.
 - Vädret och dagspasset låses upp på gården.
 - Inforutorna har bilder.
+
+## Session 12: moral, följder och historik (28 december)
+- Klart: två dolda värden, historik, skydd mot dubbletter och mjölkning, steg med händelser, flaggor, villkor för sex slut, flytt av gamla sparfiler, verktyg i testmenyn och `tests/moral.py`.
+- Inkopplat: förvandling, eld, uppätna, mutat vittne, lurad kund, sabotage mot Benny, förnedring, hjälpt full, gratis mat, Börjes hamburgare, självkontroll, gripen, minneslucka och mötet med Satan.
+- Inte byggt i session 12: kontrakten (kom i 13A), den hemlöse, drömmar, synliga följder och själva sluten. Omtanken når bara ungefär 35 av 300 tills mer innehåll finns.
+- Inte testat: balansen med riktiga spelare, och på telefon.
+
+## Session 13A: Satan, kontrakt och frestelser (28 december)
+- Klart: ny figur (äldre herre i kostym), regissör, viskningar, elva lägen i relationen, nio kontrakt, gentjänster, fem ordnade situationer, det fjärde svaret, chattens reaktioner, låset vid absolut ondska, flytt av gamla sparfiler, testmeny och `tests/satan.py`.
+- Borttaget: Satans 666 kr. Förut gick de att få om och om igen.
+- Rättat: 300 i båda värdena gav blandat slut, nu ger det alltid A.
+- Provat i Brave: `tests/satan.py` på alla fyra vagnarna, övriga tester på vagn 1 och 3 eller på standardvagnen, nio robotkvällar med Satan på, papperet med riktiga tangenter, och bilder på poserna, puben, vagnen, papperet och presentationen.
+- Inte testat: telefon och pekskärm, handkontroll, bildfrekvens, balans med riktiga spelare.
+- Inte byggt: scenerna i 13B. Skuldsaneringen kom i session 13A.5. Rörelser som saknas står i `SATAN_SYSTEM.md`.
+
+## Session 13A.5: Kommun-Kent, post, räkningar och konkurs
+- Kent gör riktiga tillsyner av det som syns. Frågesporten och den raka avgiften på 120 kr är borta.
+- Brev, fakturor, förfallodagar, påminnelser, överklagan, avbetalning, klagomål, tillstånd och avfall. Allt i telefonen och vid dagsavslutet.
+- Konkursvarning, konkurs och vägen ut. Satans skuldsanering är inkopplad.
+- Testat i Brave med `tests/kommun.py` på vagn 1 till 4. Övriga tester, utom telefontestet, på vagn 1 och 3 eller på vagn 1 (figur- och områdestesterna).
+- Inte testat: telefon, bildfrekvens och balansen med riktiga spelare. Spelet har inget stöd för handkontroll.
+- Beskrivs i `MUNICIPAL_SYSTEM.md` och `ECONOMY_SYSTEM.md`.

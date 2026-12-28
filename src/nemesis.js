@@ -188,7 +188,7 @@ function*borjeSpringer(B){const b=B.a;tystnad(2.4);yield 1.6;b.nod=0;B.titta=G.n
   if(!n||n.sak!=="borje")break;till(B,n.X,n.Z,Math.min(196,120+t*9));if((t*2.4|0)!==((t-.12)*2.4|0)){noise(.05,120,.35);G.shake=Math.max(G.shake||0,2)}if(t>1&&pick2(B,n)<44&&!(n.ner>0)&&!G.kl){ramla(n,2.4,1);slapp(n);say(b,"Den var min.",{lv:3})}}
  B.mal=null;if(b.item){yield 1.2;yield say(b,"Tack.");toast("Börje åt upp den. Han sa ingenting mer.");S.xp+=60;S.rep+=2;viral(12,"borjes");chat("fred",2);head("Man i rutig väst sprang. Forskare på plats.")}else if(G.bj===B){yield 1;yield say(b,ny("bju",["Jaha.","Den var varm."]))}
  if(!uteSaker().length&&!(G.nem&&G.nem.sak)&&!P.bar.length)malbort();G.bj=null;b.sd=80;b.ry3=null;b.lean=0;yield*bye(b)}
-function geBorje(){const i=P.bar.indexOf("borje");if(i<0||!G.bj)return;P.bar.splice(i,1);P.item=P.bar.length?"st_"+P.bar[P.bar.length-1]:null;sk("borje").st="AVAILABLE";G.bj.a.item="burger";G.bj.a.arm="hold"}
+function geBorje(){const i=P.bar.indexOf("borje");if(i<0||!G.bj)return;P.bar.splice(i,1);P.item=P.bar.length?"st_"+P.bar[P.bar.length-1]:null;sk("borje").st="AVAILABLE";G.bj.a.item="burger";G.bj.a.arm="hold";MORAL.handla("aterlamnat",{c:G.bj.a,ctx:{sak:"hamburgaren"}})}
 /* ===== DRAGKAMPEN ===== */
 /* A och D håller balansen, mellanslag på rätt ögonblick ger övertag, F släpper */
 function kanTa(){const n=G.nem;return n&&!P.in&&!G.kl&&!(P.fall>0)&&!G.lag&&!n.a.dold&&!n.klar&&/ESCAP|CONFR|STEAL|SEARCH|RECOV|ARGU|PROVO|SABOT|OBSERV|DISTR/.test(n.st)&&av(n.a,PX(),PZ())<66?n:null}
@@ -213,6 +213,7 @@ const VAD={forbi,titta,kom,prata,sabotage,stold,borjes,anfall,vagnsab,falsk};
 function kalla(typ,k){if(G.nem)bort_(G.nem);const p=PX(),e=[...UT].filter(e=>!e.g||Math.abs(e.X-p)>150).sort((a,b)=>Math.abs(b.X-p)-Math.abs(a.X-p)+rnd(-700,700))[0],a=act("pant",e.X+WX,y0(e.Z),{sd:0}),n=G.nem=Object.assign(lopare(a,e.X,e.Z),{st:"ROAMING",typ,sak:null,g:null,w:0});minne().mot++;S.met.pant=1;n.g=VAD[typ](n,k);const L=minne().log;L.push(typ);if(L.length>12)L.shift();return n}
 function regi(){const m=minne(),n0=S.kap,L=m.log,W_={forbi:3,titta:3};if(n0>1){W_.kom=1.6;W_.prata=2.2*(1+.5*spand());W_.sabotage=G.los.some(l=>!l.ne)?2.2:0;const ute=uteSaker().length+P.bar.length;W_.stold=(G.stN||0)<(n0>3?3:2)&&!ute&&T-(G.stT||-999)>110?(n0>2?4.4:3.2)*(.6+mod())*(distr()?1.5:1)*(publik()?1.25:1)*(1+.4*spand()):0;if(n0===2&&!(G.stN>0)&&G.time>22.4*60&&!ute)W_.stold=30;if(n0>3&&!G.anf&&P.in&&!ute)W_.anfall=(G.time>23*60?16:4)*(1+spand())}
  if(n0>2&&!G.sedd.borjes&&borjeKlar()&&!G.actors.some(a=>a.id==="borje")&&!uteSaker().length)W_.borjes=n0===4?4:1.4;
+ if(SAT.rosaArg())for(const k of["stold","sabotage","anfall","prata"])if(W_[k])W_[k]*=SATK.hamnd.ilska;
  for(const k of L.slice(-2))if(W_[k]&&W_[k]<30)W_[k]*=.25;let s=0;for(const k in W_)s+=W_[k];let r=Math.random()*s;for(const k in W_){r-=W_[k];if(r<=0){if(k==="borjes")G.sedd.borjes=1;return kalla(k)}}}
 /* ===== VARJE BILDRUTA ===== */
 let gl_=null;
@@ -222,7 +223,7 @@ function tick_(dt){const n=G.nem,q=G.kl;if(G.tystT>0){G.tystT-=dt;if(G.tystT<=0)
  if(P.kx&&!P.in&&!q){const X=PX()+P.kx*dt;if(fri(X,PZ()))P.x=X+WX;P.kx*=Math.exp(-7*dt);if(Math.abs(P.kx)<8)P.kx=0}
  /* det som ligger omkull gör lite skada, inte mer */
  if(P.in&&P.bar.length)lamna();lamnad(dt);
- if(!n){if(lugnt()&&!last()){G.nemCd-=dt;if(G.nemCd<=0){if(andrum())G.nemCd=6;else{G.nemCd=20;regi()}}}}
+ if(!n){if(lugnt()&&!last()&&!SAT.rosaBorta()&&!SAT.prat()){G.nemCd-=dt*(SAT.rosaArg()?1.5:1);if(G.nemCd<=0){if(andrum())G.nemCd=6;else{G.nemCd=20;regi()}}}}
  else if(n.strid){/* striden äger honom */if(n.g){if(typeof n.w==="number"){n.w-=dt;if(n.w<=0)steg(n)}else if(n.w())steg(n)}}
  else{sista=n.sak||sista;if(skydd()&&!n.stop&&!n.sak&&!q&&!(n.ner>0)&&!n.klar){n.stop=1;satt(n,retratt(n,1))}if(G.hold&&!n.stop&&!n.sak&&!q&&!(n.ner>0)&&/ROAM|OBSERV|HIDING|APPROACH|DISTR|SEARCH/.test(n.st)&&!n.klar){n.stop=1;satt(n,retratt(n))}
   if(!lugnt()&&!n.stop&&!q&&(G.lag||G.closing||G.over||G.slakt||G.meter)){n.stop=1;if(n.sak)undan(n);else satt(n,retratt(n,1))}

@@ -162,7 +162,7 @@ function humanParts_(sp){
    if(vst){const v=(y-25)*.36;if(z>1&&y>25&&k<v){if(y>35&&k<(y-35)*.36)return mulc(hx3(sp.skin),f*1.02);if(k<.5&&y>25)return mulc(q,.5);return q}if(y>49)return q;if(z>1&&y>25&&k<v+1)return mulc(V2,f);
     if(k>13.6*w+(y<30?9:0)&&y>27)return q;if(z>3)for(const by of[21,13,5])if(hyp(x,y-by)<1.15)return[.09,.06,.04];if(z>3&&k<.35&&y<25)return mulc(V2,.8);
     const u=Math.abs(z)>Math.abs(x)*.55?x:z,a=((u+90)%2.9)<1.05,e=((y+90)%2.9)<1.05;return mulc(a&&e?mulc(V2,.75):a||e?mixc(V1,V2,.6):V1,f*(ny<-.4?.78:1))}
-   if(z>2&&su&&y>20){const v=(y-20)*.27;if(k<v){if(k<1.7+(y<30?.4:0))return sp.horn?[.72,.52,.1]:[.42,.13,.12];return mulc([.86,.82,.74],f)}if(k<v+2.2)return mulc(q,.72)}
+   if(z>2&&su&&y>20){const v=(y-20)*.27;if(k<v){if(k<1.7+(y<30?.4:0))return sp.slips||[.42,.13,.12];return mulc([.86,.82,.74],f)}if(k<v+2.2)return mulc(q,.72)}
    else if(sp.ap&&z>0&&y<29+Math.max(0,(9-k))*.2&&k<13){const A=mulc(hx3(sp.ap),f);if(k>12||y>28)return mulc(A,.55);if(y<14&&y>3&&k<8&&(k>7.2||y>13))return mulc(A,.5);if(n3(x*.22+4,y*.22,2)>.7)return mulc(A,.55);return A}
    else if(sp.ap&&z>0&&y>=28&&Math.abs(k-8)<1.5)return mulc(hx3(sp.ap),.8);
    else if(tee){if(y>49.5||z>1&&y>39&&k<(y-39)*.62)return[...mulc(hx3(sp.skin),f),1];return ny<-.35?mulc(q,.75):q}
