@@ -2,7 +2,7 @@
 /* ===== FIGURER ===== */
 const SP={
 roffe:{n:"Roffe",w:1.2,b:8,h:-105,short:1,skin:"#dfa68c",coat:"#17181d",kind:"sweat",print:1,leg:"#2d3038",hair:"#6f6259",hs:"shaved",goat:["#9c9085","#d8d2c6"],eye:"#3f5a70",v:120,bx:"jeans"},
-/* Roffe i bastun: ett stort vitt badlakan från bröstet och ner, med märket på, och tofflor. Samma kropp, bara andra kläder */
+/* Roffe i bastun: ett stort vitt badlakan från bröstet och ner, utan märke, och tofflor. Samma kropp, bara andra kläder */
 badroffe:{n:"Roffe",w:1.2,b:8,h:-105,hy:59.5,short:1,skin:"#dfa68c",coat:"#e2dccd",kind:"tee",rock:"#e2dccd",leg:"#dfa68c",hair:"#6f6259",hs:"shaved",goat:["#9c9085","#d8d2c6"],eye:"#3f5a70",v:120,sk:"fin",skf:"#5a3f2e"},
 hund:{n:"Roffe",dog:1,h:0,v:62},
 borje:{n:"Börje",w:1.14,b:6,h:-12,hy:60.5,skin:"#e9b799",coat:"#161d30",kind:"vest",vest:["#b07c38","#55331a"],leg:"#24262e",hair:"#38281f",hs:"crop",eye:"#6b5240",ring:1,v:135,dead:1,bx:"jeans",ax:.97},
