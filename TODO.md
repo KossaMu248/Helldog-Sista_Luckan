@@ -65,7 +65,9 @@
 ## Efter session 7 (Sista Utvägen, klar)
 - Lyssna på pubens ljud på riktiga högtalare: `styrka()` i `pub.js`.
 - Provspela hur ofta kunder kommer från puben (`PUBT.tillVagn`) och hur fullt det är (`PUBT.gaster`, `PUBT.kom`).
-- Session 8: berusning och socialt liv. Börja med `fyll` och `grupp` i `folk`, se `GAME_SYSTEMS.md`.
+- Session 8 till 11: texterna har inte funnits i projektet. Grunden till nattlivet är byggd (`nattliv.js`). Jämför med texterna när de kommer.
+- Provspela hur ofta gäster ramlar, mår illa och grälar (`NATK`).
+- Rosa Pantern gör ännu inget på puben.
 - Nätkaféet: bestäm om det ska bort eller få en uppgift.
 - Provspela ölens styrka (`FYLT`), Bennys påverkan (`GRO.drag()`) och hur ofta burkar dyker upp (`burkTick()`).
 - Välj stil för kunderna: proven ligger i grenarna `stilprov` och `formprov`, inte i spelet.

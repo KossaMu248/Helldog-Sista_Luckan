@@ -7,7 +7,7 @@ const KOMK={
  sopor:{pris:35,var:3},
  frist:2,/* betalas senast så många arbetsdagar efter att brevet kom */
  paminnelse:25,steg:2,/* avgift per påminnelse, och hur många påminnelser som kostar */
- bot:{kladd:85,flaskor:50,skrap:60,valt:50,brant:50,kol:120,kott:200},tak:300,upprepat:1.5,minns:10,/* avgift per brist. Upprepat inom så många dagar kostar mer */
+ bot:{kladd:85,flaskor:50,skrap:60,valt:50,brant:50,kol:120,kott:200,spy:70},tak:300,upprepat:1.5,minns:10,/* avgift per brist. Upprepat inom så många dagar kostar mer */
  kladd:[8,30],/* smutsprocent: från när det syns, och när det är allvarligt */
  farskt:45,vanta:22,/* sekunder: så nytt är färskt, och så länge väntar han medan man städar */
  besok:{bra:3,nojd:4,brist:2},/* kvällar till nästa tillsyn */
@@ -36,6 +36,7 @@ const BRIST={
  skrap:{n:"skräp kring verksamheten",k:"Skräpet är kvar. Eller så är det nytt. Båda är fel.",f:"Det ligger skräp här. Jag har räknat det."},
  valt:{n:"inventarier i liggande ställning",k:"Något ligger omkull igen. Det börjar likna ett mönster.",f:"Den här ska stå upp. Det framgår av formen."},
  brant:{n:"livsmedel i kolform",k:"Du bränner fortfarande. Jag trodde vi var överens.",f:"Det där på grillen. Är det mat eller en restprodukt?"},
+ spy:{n:"kroppsvätska av okänt ursprung",k:"Det är inte samma pöl som sist. Det är värre.",f:"Den där. Är det en maträtt eller en åsikt om en maträtt?"},
  kol:{n:"okänd kolhög",k:"Ännu en kolhög. Jag hade hoppats att den förra var ett undantag.",f:"Den här högen har en klocka på sig."},
  kott:{n:"ofullständig innehållsförteckning",k:"Den här korven har också en tatuering.",f:"Den här korven har en tatuering. Det måste stå i innehållsförteckningen."}};
 const BREV={
@@ -171,7 +172,7 @@ const KOM=(()=>{
   if(p>=KOMK.kladd[0])L.push({typ:"kladd",grad:p>=KOMK.kladd[1]?2:1,X:LA.sas,Z:44});if(s.valt)L.push({typ:"flaskor",grad:1,X:LA.sas+8,Z:44});
   if(U.length>2){const u=U.find(q=>q[3]>5)||U[0];L.push({typ:"skrap",grad:1,X:cl(u[1],LA.x0-60,LA.x1+60),Z:Math.max(46,u[3]+24)})}
   const l=(G.los||[]).filter(l=>l.ne&&nara(l)).sort((a,b)=>Math.abs(a.X)-Math.abs(b.X))[0];if(l)L.push({typ:"valt",grad:1,X:l.X+26,Z:Math.max(24,l.Z+26)});
-  if(G.slots.some(b=>b&&(b.a>1.9||b.b>1.9)))L.push({typ:"brant",grad:1,X:LA.GX,Z:44});const h=G.kol.find(q=>nara({X:q.x-WX}));if(h)L.push({typ:"kol",grad:2,X:h.x-WX+30,Z:Z0(h.y)+20});
+  if(G.slots.some(b=>b&&(b.a>1.9||b.b>1.9)))L.push({typ:"brant",grad:1,X:LA.GX,Z:44});const y_=(G.spy||[]).find(q=>nara(q)&&q.Z>-240);if(y_)L.push({typ:"spy",grad:1,X:y_.X+28,Z:Math.max(24,y_.Z+26)});const h=G.kol.find(q=>nara({X:q.x-WX}));if(h)L.push({typ:"kol",grad:2,X:h.x-WX+30,Z:Z0(h.y)+20});
   if(S.mk>0||G.warm.some(b=>b.hk))L.push({typ:"kott",grad:2,X:LA.klart[0],Z:44});return L}
  let fT={},tT=0,ko=[],koT=0,segT=0,gest=0;/* fT: när bristen uppstod, i spelets sekunder */
  const farsk=t=>T-(fT[t]??T)<KOMK.farskt,tidigare=t=>K_().previousViolations.filter(v=>v.typ===t&&v.day<S.night&&S.night-v.day<=KOMK.minns).length;

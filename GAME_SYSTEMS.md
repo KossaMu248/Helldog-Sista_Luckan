@@ -259,9 +259,23 @@ Vägar mellan puben och vagnen: gränden vid vagnen, gränden vid X 1200, gränd
 
 **Ljudet.** En egen slinga med två låtar, sorl, glas och skratt går genom ett filter. Styrka och klang följer avståndet till dörren, om den är öppen och om man är inne (`styrka()`). Spelets egen basgång tystnar medan pubens musik hörs tydligt.
 
-**Till session 8 (berusning).** Varje person i `folk` har `fyll` (0–1, alltid 0 nu) och `grupp`. Höj `fyll` när personen dricker i `steg()` och läs den i gång, prat och val i `vidare()`. Lutning finns redan som `a.lean`, `a.rock` och `NEM.ramla()`. Micke är `SP.micke` med fast plats vid dörren. Illamående kan använda WASTE_BIN, DRAIN och WALL_LEAN_POINT.
+**Berusning.** Varje person i `folk` har `fyll` (0–1) och `grupp`. Resten finns under Nattlivet.
 
 Tillagt efteråt: två nischer i gränden (`NISCH`) där gäster ringer, pratar eller tar luft (platserna `nis1` till `nis3`), en toalett man kan gå in på (`iWc()`, dörren `wc`), och öl i baren.
+
+## Nattlivet (`NL` i `src/nattliv.js`)
+
+`NATK` har alla inställningar. Gästerna har `fyll` från början (`start`, `stam`) och blir fullare vid ett glas (`drick` per sekund, olika för olika personer).
+
+- **Går hem:** från `svaj` vinglar de och går långsammare. De kan ramla (`ramla`, en åt gången) och ligger `ligg` sekunder. Från `illa` kan de må illa vid ett av ställena i `STALLEN`. Fläcken (`G.spy`, högst fyra) sköljs bort av regnet eller av Roffe.
+- **Vänner:** gästerna hör ihop två och två. Går en full gäst hem följer vännen ofta med, stannar och hjälper till.
+- **Roffe:** E hjälper den som ligger eller mår illa (`hjalptFull`, medkänsla 4, en gång per person och dag, rykte +1). E spolar bort fläckar (rykte +1 nära vagnen) och säger åt dem som grälar.
+- **Gräl:** ungefär varannan minut, utanför uteserveringen. Tre repliker, sedan tar det slut eller blir en knuff. Micke går emellan.
+- **Micke:** nekar den som kommer med `fyll` över `nekas`, hämtar den som nått `ut` inne, och kommer till gräl. Roffe nekas när `G.full` är över 0,9.
+- **Stängningen:** en del blir stående utanför (`SAML`), går till vagnen, taxin eller hem. Kunderna kommer 1,7 gånger så ofta (`rusch()`), och taxin oftare.
+- **Kunder från puben** är så berusade som de hunnit bli (`psy.ber`). Kent anmärker på en fläck nära vagnen (`spy` i `BRIST`).
+
+Händelser: NPC_FELL, NPC_SICK, NPC_ARGUMENT, BOUNCER_ACTION (`typ`: nekad, ut, brak), NIGHTLIFE_RUSH.
 
 ## Grossen (`GRO` i `src/butik.js`)
 

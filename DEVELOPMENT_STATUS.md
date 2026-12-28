@@ -325,3 +325,8 @@ Provat: alla 14 tester, bilder i 1280×720, 1600×900, 844×390 och 390×844. In
 
 ## Skogen väster om gården (28 december 2026)
 - Skogen (`skogstig.js`) är byggd efter ägarens foton. Styggens stuga (`styggen.js`) ligger ensam djupt in och går att gå in i, efter bilder av den riktiga stugan. Inte provad på en riktig telefon.
+
+## Nattlivet på Sista Utvägen (28 december 2026)
+Session 7 gicks igenom mot spelet: allt i den fanns redan. Det som sparats till senare är nu byggt: berusning, fall, illamående, vänner som hjälps åt, gräl, Micke som ingriper och trängseln vid stängning (`src/nattliv.js`). Byggt utan texten till session 8. Kommer den, jämför med den först.
+
+Provat: `tests/nattliv.py` (varje händelse och tre hela nätter), bilder på dator och stående telefon. Inte provat: riktig telefon, ljud, hur ofta det känns lagom.
