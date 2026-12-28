@@ -309,3 +309,12 @@ Provat: alla 14 tester, bilder i 1280×720, 1600×900, 844×390 och 390×844. In
 - Provat i Brave på dator: `tests/slut.py` och övriga testfiler på vagn 1 och 3 utom de som bara går på en vagn, 60 bilder i sekunden i båda spelbara delarna. Inte körda: `nights.py`, `transform.py`, `mobil.py`.
 - Inte provat: telefon, ljudet, och om svårigheten känns rätt för en människa.
 - Slut B går nästan inte att nå i vanligt spel innan det finns mer omtanke. F väntar på session 14.
+
+## Ägarens tre beaglar (28 december 2026)
+- Tre egna hundar efter ägarens bilder, i spelets tecknade stil. De bor vid vagnen: ligger, sitter, nosar, följer Roffe, skäller på Rosa och går undan när det blir farligt.
+- E klappar (tålamod), eller ger en färdig korv, en per hund och kväll. Knappar i testmenyn under Hundarna.
+- Inte provat: riktig telefon och ljudet. Hundarna saknar namn och syns inte i filmscener.
+
+## Telefonen i spelets stil (28 december 2026)
+- Handen är skulpterad och tuschad som figurerna (`src/telefonhand.js`, görs med `verktyg/telefonhand.html`). Apparna har tecknade saker som bilder, gatan är bakgrund, målen ligger på en papperslapp.
+- Prövat i en ruta med en iPhones mått i Brave, inte på en riktig telefon.
