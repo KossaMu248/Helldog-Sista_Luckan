@@ -42,7 +42,7 @@ function*bilUt(){if(!G.bil)return;G.bil.mal=2250;for(let i=0;i<5;i++)tone(980,.2
 function*polis(nu){G.pvag=1;if(!nu)yield rnd(7,14);const ok=()=>mode==="spel"&&!G.hold&&!G.ask&&!G.combo&&!G.kok&&!G.vild&&!G.slakt&&!(G.hell>0)&&!G.lag&&!G.meter&&(G.open||!P.in)&&!PUB.inne(P)&&!GRO.inne(P)&&!G.supt;yield()=>G.over||G.closing||ok();if(G.over||G.closing){G.pvag=0;return}
  G.hold++;yield*bilIn(370);const d0=dorr(370),k=act("polis",d0.x,d0.y,{sd:120});noise(.12,500,.4);
  const vid=()=>P.in?[WX+128,438]:[P.x+(k.x>P.x?64:-64),P.y];for(let i=0;i<600;i++){const m=vid(),w=NEM.vag(k,{x:m[0],y:m[1]});k.tx=w.x;k.ty=w.y;if((Math.hypot(k.x-m[0],(k.y-m[1])*KZ)<6||!P.in&&Math.hypot(k.x-P.x,(k.y-P.y)*KZ)<75)&&!P.sop)break;yield .1}k.tx=k.x;k.ty=k.y;k.dir=k.x>P.x?-1:1;k.arm=k.arm2="hips";
- yield()=>!G.ask&&!G.combo&&!G.kok&&!G.slakt&&!(G.hell>0);const klar=yield*forhor(k);
+ yield()=>!G.ask&&!G.combo&&!G.kok&&!G.slakt&&!(G.hell>0);yield*engang("polis",polisFilm);const klar=yield*forhor(k);
  if(klar){S.xp+=40;S.rep+=2;ach("forhor");head("Polisen besökte korvvagn. Hittade inget. Åt inget.");say(k,"Då så. Ha en trevlig kväll. Och släck grillen när du går.");yield 1.6;G.lag=null;P.lock=false;chat("sark",2);yield*hem(k);toast("Polisen åkte. Den här gången.")}
  else yield*jakt(k)}
 /* polisen går till bilen och åker */

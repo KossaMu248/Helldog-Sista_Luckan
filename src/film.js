@@ -9,21 +9,23 @@ function pipNext(){const F=PIP;if(!F)return;if(++F.i>=F.L.length)return pipSlut(
 function pipSlut(){PIP=null;document.body.classList.remove("pip","narb")}
 function pipTick(dt){if(G.slakt&&PIP)pipSlut();if(!PIP)return;PIP.t+=dt;PIP.u+=dt;if(PIP.t>PIP.d)pipNext()}
 /* text, rubrik, ljud och röst när en bild börjar. Används av både rutan och helskärmen */
-function bildStart(F,id,fart=1){const s=F.L[F.i],t=s.t||"";F.d=(s.d||cl(1.5+t.length*.062,2.1,6))*fart;$(id+"N").textContent=t&&s.w?SP_(s.w).n:id==="pi"&&s.r?s.r:"";$(id+"T").textContent=t||(id==="pi"&&s.r2)||"";
- if(s.rigg)DESO.ljud(s.rigg);else if(s.smäll){tone(s.w==="hund"?85:62,1.1,"sawtooth",.2,34);noise(.7,s.w==="hund"?300:700,.35)}else if(F.i===0){tone(55,2.4,"triangle",.14,49);tone(82,2.4,"triangle",.07,73)}
+function bildStart(F,id,fart=1){const s=F.L[F.i],t=s.t||"";F.d=(s.d||cl(1.5+t.length*.062,2.1,6))*fart;$(id+"N").textContent=t&&s.w?s.w==="hund"?"Helldog":SP_(s.w).n:id==="pi"&&s.r?s.r:"";$(id+"T").textContent=t||(id==="pi"&&s.r2)||"";
+ if(s.kl&&id==="fi"){/* fyra rivljud, ett per klo */for(let i=0;i<4;i++){noise(.13,1500-i*170,.34,.1+i*.075);tone(210-i*26,.12,"sawtooth",.05,70,.1+i*.075)}if(s.r){tone(58,1.2,"sawtooth",.18,36,.12);noise(.6,420,.3,.12)}}else if(s.rigg)DESO.ljud(s.rigg);else if(s.smäll){tone(s.w==="hund"?85:62,1.1,"sawtooth",.2,34);noise(.7,s.w==="hund"?300:700,.35)}else if(F.i===0){tone(55,2.4,"triangle",.14,49);tone(82,2.4,"triangle",.07,73)}
  if(t&&s.w)voice(SP_(s.w),t,s.lv||1)}
 /* introt: man kan inte röra sig förrän kameran är ute och alla figurer är laddade */
 const last=()=>mode==="spel"&&G.iz<1;
 function film(L,done,hel){if(!R3||!L.length||window.TEST&&!window.FILMTEST){done&&done();return}
- if(!hel)return pip(L,done);
+ /* hela skärmen. Bara hel===0 ger den lilla rutan */if(hel===0)return pip(L,done);if(PIP)pipSlut();
  if(FILM)filmSlut();/* två filmer samtidigt låser annars spelet */
  FILM={L,i:-1,t:0,u:0,done,m:mode};mode="scen";for(const k in K)K[k]=false;G.sw=false;P.goal=null;document.body.classList.add("film");$("film").hidden=false;filmNext()}
-function filmNext(){const F=FILM;if(!F)return;if(++F.i>=F.L.length)return filmSlut();const s=F.L[F.i];F.t=0;bildStart(F,"fi");document.body.classList.toggle("svart",!!s.svart);$("fiR").hidden=!s.r;$("fiR").classList.toggle("liten",!!s.rigg);$("fiR").innerHTML=s.r?`<b>${s.r}</b><span>${s.r2||""}</span>`:""}
-function filmSlut(){const F=FILM;if(!F)return;FILM=null;mode=F.m;document.body.classList.remove("film","svart");$("film").hidden=true;F.done&&F.done()}
-function filmTick(dt){T+=dt;FILM.t+=dt;FILM.u+=dt;if(FILM.t>FILM.d)filmNext()}
+function filmNext(){const F=FILM;if(!F)return;if(++F.i>=F.L.length)return filmSlut();const s=F.L[F.i];F.t=0;bildStart(F,"fi");document.body.classList.toggle("svart",!!s.svart);$("fiR").hidden=!s.r;$("fiR").classList.toggle("liten",!!s.rigg);{const R_=$("fiR"),k=s.kl||0;document.body.classList.toggle("klof",!!k);document.body.classList.toggle("oga",!!s.oga);R_.classList.toggle("klo",!!k);R_.classList.toggle("hoger",k<0);R_.style.animation="none";void R_.offsetWidth;R_.style.animation=""}$("fiR").innerHTML=s.r?`<b>${s.r}</b><span>${s.r2||""}</span>`:""}
+function filmSlut(){const F=FILM;if(!F)return;FILM=null;mode=F.m;document.body.classList.remove("film","svart","klof","oga");$("film").hidden=true;F.done&&F.done()}
+/* undertexten skrivs ut bokstav för bokstav. Resten ligger osynlig, så att raden inte hoppar */
+function skriv(){const F=FILM,s=F&&F.L[F.i],e=$("fiT");if(!s||!s.t)return;const n=RM?s.t.length:Math.min(s.t.length,Math.ceil(Math.max(0,F.t-(s.kl?.25:.05))*Math.max(30,s.t.length/Math.max(.5,F.d-1))));if(F.n===n&&F.ni===F.i)return;F.n=n;F.ni=F.i;const a=document.createElement("span"),b=document.createElement("span");a.textContent=s.t.slice(0,n);b.textContent=s.t.slice(n);b.style.opacity=0;e.replaceChildren(a,b)}
+function filmTick(dt){T+=dt;FILM.t+=dt;FILM.u+=dt;skriv();if(FILM.t>FILM.d)filmNext()}
 function filmTryck(){if(FILM&&FILM.u>.6&&FILM.t>.2)filmNext()}
 const SP_=w=>SP[w]||TY[w].sp;
-function*scen(L){film(L)}
+function*scen(L){film(L);if(FILM)yield()=>!FILM}
 $("film").addEventListener("pointerdown",e=>{e.stopPropagation();if(e.target.closest("#fiX"))filmSlut();else filmTryck()});
 
 /* --- manus --- */
@@ -41,13 +43,35 @@ const BILQ=[["Vad heter du?","Roffe. Det står på vagnen.","Det vet du. Du har 
 function bilFragor(){const alla=[...BILQ,...BILHUND],m=S.fr=(S.fr||[]).filter(i=>i<alla.length),v=[];const ok=i=>!m.includes(i)&&(i<BILQ.length||G.sedd.hund||G.sedd.slakt);let L=alla.map((_,i)=>i).filter(ok);if(L.length<3){m.length=0;L=alla.map((_,i)=>i).filter(ok)}while(v.length<3){const i=L.splice(Math.random()*L.length|0,1)[0];m.push(i);v.push([alla[i][0],alla[i][1+(Math.random()*3|0)]])}return v}
 const gripenFilm=n=>{const fr=(t,z=66)=>({w:"polis",z,dy:-5,bg:"bil",kup:"fram",x:-3,ry:1.85,vand:-1.2,push:.6,t}),ba=(t,i=0)=>({w:"roffe",z:[84,70,84,92][i],dy:[-19,-13,-19,-22][i],bg:"bil",kup:"bak",ry:[-.12,.1,-.05,0][i],arm:"boja",arm2:"boja",item:"boja",item2:"boja",mood:"ledsen",hdx:.12,push:.8,t});
  return[{sc:{at:[620,62,60],vh:330,el:.42},bil:960,bg:"gata",d:2.4},...bilFragor().flatMap(([f,s],i)=>[fr(f,[66,60,66][i]),ba(s,i)]),fr(pick(BILSLUT)),Object.assign(ba("",3),{t:undefined,r:n+" är över",r2:"Den slutade i arresten.",d:3.4})]};
-const hundFilm=()=>[...(S.film.hund?[]:[{w:"roffe",z:40,dy:-1,bg:"ilska",mood:"arg",ro:-.06,t:"Jag är lugn."}]),{w:"roffe",z:35,dy:-.5,bg:"ilska",mood:"rasande",sk:1,push:5,lv:4,t:"JAG ÄR LUGN!",d:1.7},{w:"hund",z:74,dy:3,bg:"ilska",ry:-.3,sk:1,push:4,lv:5,smäll:1,t:"GRRRAAAH!",d:2}];
+/* visas EFTER första förvandlingen, när allt lugnat sig (hundTick()): själva händelsen ska komma som en överraskning. Klösmärkena är bara hans */
+const hundFilm=()=>[KL("roffe",-1,"…Vad fan var det som hände?",{mood:"ledsen",kam:KAM.gata}),KL("hund",1,"GRRRAAAH!",{klo:1,bg:"ilska",z:74,dy:3,sk:1,lv:5,smäll:1,d:3.2,kam:KAM.tak,r:"HELLDOG",r2:"Roffe, fast utan tålamod."}),KL("roffe",-1,"Varför luktar det blöt hund?",{mood:"irr",kam:KAM.vagn})];
 const maskFilm=()=>[{w:"roffe",z:40,dy:-1,bg:"gift",mood:"irr",ry:-.25,t:"Håll i korven."},{w:"roffe",z:36,bg:"gift",mood:"arg",gm:1,dy:3,smäll:1,d:1.7},{w:"roffe",z:84,dy:-14,bg:"gift",gm:2,arm:"cheer",arm2:"cheer",mood:"rasande",sk:1,push:3,lv:4,t:"NU KÖR VI!",d:1.6}];
-const borjeFilm=()=>[{w:"borje",z:78,dy:-17,bg:"ljus",ry:.25,arm:"hips",arm2:"hips",push:3,d:2.2,r:"Börje",r2:""},{w:"borje",z:31,bg:"ljus",ry:.2,t:"Två hamburgare."},{w:"roffe",z:38,bg:"gata",mood:"irr",dy:-1,t:"Han säger alltid lika mycket."}];
-const kentFilm=()=>[{w:"kent",z:39,dy:2,bg:"ljus",ry:.25,ro:-.05,t:"Kommunen. Vi har fått ett tips."},{w:"roffe",z:38,bg:"gata",mood:"irr",dy:-1,t:"Ge tillbaka det."}];
-const pantFilm=()=>[{w:"pant",z:80,dy:-15,bg:"gata",ry:1.15,arm:"peka",arm2:"down",push:3,t:"Den där.",d:2.2},{w:"pant",z:40,dy:-1,bg:"gata",ry:.3,t:"Nej. Den andra.",d:1.8},{w:"roffe",z:38,bg:"gata",mood:"irr",dy:-1,t:"Vilken jävla andra?"}];
-const satanFilm=()=>[{w:"satan",z:42,dy:4,bg:"ilska",ry:.2,smäll:1,t:"God kväll, Roffe."},{w:"roffe",z:38,bg:"gata",mood:"irr",dy:-1,t:"Jaså. Du också."}];
+/* ===== INTRODUKTIONERNA: så presenteras viktiga personer =====
+   Spelet stannar och personen kommer in stor i närbild på ena sidan (kl:1 höger, kl:-1 vänster). r/r2 är namnskylten. KL(vem, sida, replik, mer) är en sådan bild, OGA(vem) ett hårt klipp till ögonen.
+   Bakom personen, välj efter vem det är och låt inte alla se likadana ut:
+   ingenting = hela den riktiga miljön (det vanliga) · yta:[r,g,b] = snedskuren färgyta bakom personen och miljön bredvid · klo:1 = svart med klösmärken, BARA för Helldog.
+   KAM är kamerarörelsen genom miljön: från och till [x,y,z,mot x,mot y,mot z].
+   Ny person: skriv en film här, visa den med engang() i händelsen eller en rad i MOTEN */
+const KAM={gata:[[-560,80,330,-40,70,-80],[-400,74,300,20,72,-80]],vagn:[[300,120,300,20,84,-60],[190,96,250,0,86,-60]],lucka:[[60,104,150,-10,92,-60],[20,100,120,-20,94,-60]],bort:[[420,70,260,1000,80,-120],[520,70,240,1100,84,-120]],kaj:[[-240,150,-160,200,20,420],[-120,140,-160,320,20,420]],
+ gross:[[560,96,120,760,70,-240],[640,86,60,780,74,-260]],kebab:[[250,96,120,430,80,-230],[330,86,40,440,84,-250]],pub:[[450,112,-1000,640,64,-1250],[520,100,-1030,650,68,-1250]],tak:[[-500,620,520,40,0,-80],[-300,540,470,60,10,-80]],torg:[[-560,90,190,-250,70,-200],[-460,84,150,-260,74,-200]],hage:[[700,130,200,960,70,-420],[820,120,120,1000,70,-450]]};
+const KL=(w,kl,t,o={})=>({w,kl,t,z:42,dy:-1,ry:-kl*.42,bg:"gata",push:1.2,kam:KAM.gata,...o}),OGA=(w,o={})=>({w,oga:1,z:17,dy:3.2,bg:"gata",d:.75,smäll:1,push:3,...o});
+const borjeFilm=()=>[KL("borje",1,"",{d:2.8,r:"BÖRJE",r2:"Två hamburgare. Alltid två.",bg:"ljus",kam:KAM.tak,z:46}),KL("borje",1,"Två hamburgare.",{bg:"ljus",z:38}),KL("roffe",-1,"Han säger alltid lika mycket.",{mood:"irr",kam:KAM.vagn})];
+const kentFilm=()=>[KL("kent",1,"Kommunen. Vi har fått ett tips.",{r:"KOMMUN-KENT",r2:"Har en blankett för det mesta.",z:44}),KL("roffe",-1,"Ge tillbaka det.",{mood:"irr",kam:KAM.vagn}),KL("kent",1,"Det går inte. Då behövs en annan blankett.",{z:36,ro:-.05,kam:KAM.torg})];
+const pantFilm=()=>[KL("pant",1,"Den där.",{r:"ROSA PANTERN",r2:"Rör allt. Köper inget.",arm:"peka",z:50,dy:-4,d:3.2,yta:[.40,.11,.23]}),KL("roffe",-1,"Den där vad?",{mood:"irr",kam:KAM.lucka}),OGA("pant",{mood:"arg"}),KL("pant",1,"Nej. Den andra.",{z:38,yta:[.40,.11,.23],kam:KAM.lucka}),KL("roffe",-1,"Vilken jävla andra?",{mood:"arg",kam:KAM.vagn,z:36,ro:.04})];
+const satanFilm=()=>[KL("satan",1,"God kväll, Roffe.",{r:"SATAN",r2:"Har väntat i sextusen år. I kö.",bg:"ilska",z:48,dy:3,kam:KAM.tak,d:3.4}),OGA("satan",{bg:"ilska",dy:6}),KL("roffe",-1,"Jaså. Du också.",{mood:"irr",kam:KAM.vagn})];
+const polisFilm=()=>[KL("polis",1,"God kväll. Någon har ringt om dig.",{r:"POLISEN",r2:"Undrar mest vad det luktar.",bg:"bil",z:44,yta:[.09,.15,.29]}),KL("roffe",-1,"Då är det fel på linjen.",{mood:"irr",kam:KAM.vagn})];
+const grossenFilm=()=>[KL("grossen",1,"Du ser inte klokt ut. Vad ska du ha?",{r:"GROSSEN",r2:"Säljer allt utom rabatter.",bg:"ljus",z:46,kam:KAM.gross}),KL("roffe",-1,"Korv. Bröd. Lugn och ro.",{mood:"lugn",kam:KAM.vagn}),KL("grossen",1,"De två första har jag.",{bg:"ljus",z:40,kam:KAM.gross})];
+const bennyFilm=()=>[KL("benny",1,"Grannen! Går det bra med korven?",{r:"BENNY",r2:"Kebabkompaniet. Tre meter bort.",bg:"ljus",z:46,mood:"glad",kam:KAM.kebab}),KL("roffe",-1,"Det gick bra tills du sa hej.",{mood:"irr",kam:KAM.vagn}),KL("benny",1,"Vi får väl se vem som står kvar.",{bg:"ljus",z:38,kam:KAM.kebab})];
+const magganFilm=()=>[KL("maggan",1,"Du luktar grill, Roffe.",{r:"MAGGAN",r2:"Äger Sista Utvägen. Har sett allt.",bg:"ljus",z:44,kam:KAM.pub}),KL("roffe",-1,"Det är jag som är grillen.",{mood:"lugn",kam:KAM.vagn}),KL("maggan",1,"Sätt dig då. Och rör inte pianot.",{bg:"ljus",z:40,kam:KAM.pub})];
+const arneFilm=()=>[KL("arne",1,"Så det är du som ska stå här och lukta.",{r:"ARNE",r2:"Potatis, päron och åsikter.",bg:"gryning",z:46,kam:KAM.torg}),KL("roffe",-1,"Det är korv. Den ska lukta.",{mood:"irr",kam:KAM.hage}),KL("arne",1,"Fåren får avgöra det.",{bg:"gryning",z:40,kam:KAM.hage})];
+/* de man träffar genom att själv gå till dem: [namn, när, film]. Var och en en gång per sparat spel */
+const MOTEN=[["grossen",()=>!iSkog()&&GRO.inne(P)&&!P.dorr,grossenFilm],["maggan",()=>!iSkog()&&PUB.inne(P)&&!P.dorr&&PUB.oppet(),magganFilm],["benny",()=>!iSkog()&&!P.in&&!!GRO.B&&!GRO.B.gone&&Math.hypot(P.x-GRO.B.x,(P.y-GRO.B.y)*KZ)<125,bennyFilm],["arne",()=>iSkog()&&!P.in&&!!SALJ&&!SALJ[0].gone&&Math.hypot(P.x-SALJ[0].x,(P.y-SALJ[0].y)*KZ)<150,arneFilm]];
+/* Helldog förklaras först när allt är över: filmen, sedan rutan (FORSTA.vild). S.film.hundS betyder att det har hänt men inte visats */
+let motT=0,hunT=0;
+function hundTick(dt){if(!S.film.hundS||S.film.hund)return;if(window.TEST&&!window.FILMTEST||mode!=="spel"||P.beast>0||P.lock||P.fall>0||P.gomd||G.vild||G.slakt||G.ask||G.combo||G.kok||G.lag||G.strid||G.kl||G.hell>0||G.over||G.slutar||FILM||!$("sheet").hidden){hunT=0;return}if((hunT+=dt)<1.6)return;hunT=0;G.sedd.hund=S.film.hund=1;film(hundFilm())}
+
+function motTick(dt){if((motT-=dt)>0)return;motT=.3;if(window.TEST&&!window.FILMTEST||mode!=="spel"||last()||P.in||P.lock||P.gor||P.sitt||P.gomd||P.beast>0||P.fall>0||G.ask||G.combo||G.kok||G.slakt||G.lag||G.pvag||G.strid||G.kl||G.nem&&G.nem.sak||G.hell>0||G.vild||G.over||G.slutar||G.borjeEv||FILM||!$("sheet").hidden)return;for(const[k,nar,f]of MOTEN)if(!S.film[k]&&nar()){G.sedd[k]=S.film[k]=1;film(f());return}}
 /* alla scener i rad, i sin fulla längd */
-function allaScener(){const f=S.film;S.film={};const L=[hundFilm,maskFilm,borjeFilm,kentFilm,pantFilm,satanFilm].flatMap(x=>x()).concat(slutFilm(S.night,S.cash-G.start));S.film=f;film(L)}
+function allaScener(){const f=S.film;S.film={};const L=[pantFilm,kentFilm,satanFilm,borjeFilm,polisFilm,grossenFilm,bennyFilm,magganFilm,arneFilm,hundFilm,maskFilm].flatMap(x=>x()).concat(slutFilm(S.night,S.cash-G.start));S.film=f;film(L)}
 /* visa en scen högst en gång per kväll (varje=1) eller en gång per sparat spel */
 function*engang(k,L,varje){if(varje?G.sedd[k]:S.film[k])return;G.sedd[k]=S.film[k]=1;yield*scen(L())}

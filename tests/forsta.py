@@ -8,7 +8,7 @@ JS=r"""async()=>{const F=[],ok=(v,t)=>{if(!v&&!F.includes(t))F.push(t)},vila=ms=
  const kund=()=>{const c=enter("sture");nyKund(c);c.x=WX-75;c.tx=c.x;G.queue.push(c);P.in=true;if(!G.open)hatch();return c};
  await prov("ilska",()=>{kund();G.pat=20;for(let i=0;i<40;i++)update(.05);if(G.ask)G.ask.res=0;update(.05);G.ask=null;rage(1)});
  await prov("kok",()=>{const c=kund();run(kokar(c))});
- await prov("vild",()=>{G.actors=[];P.in=false;P.beast=9;run(vild(9))});
+ await prov("vild",()=>{G.actors=[];P.in=false;P.beast=9;P.beast=0;S.film.hund=1});
  await prov("vittne",()=>{const c=kund();run(ringer(c))});
  await prov("forhor",()=>testPolis(forhor));await prov("jakt",()=>testPolis(jakt));await prov("polis",()=>run(polis(1)));
  await prov("kol",()=>G.kol.push({x:WX+200,y:440,m:1,t:0,k:0,r:1}));

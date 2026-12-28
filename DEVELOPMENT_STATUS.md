@@ -46,7 +46,7 @@ Saknas: peka på menyn (posen finns men används inte), egen rörelse för att �
 - Börje i samma detaljnivå som hunden.
 
 ## Filmscener
-Kvällen börjar utan film: kameran startar nära Roffe i spelvärlden och glider ut till spelvyn (`intro()`). Man kan inte röra sig under introt, och det väntar tills alla figurer är laddade. Närbilder i samma stil som spelet, framför riktiga gatan, visas i en liten ruta medan spelet går vidare; bara kvällens slut tar hela skärmen: slutet av varje kväll, hunden, gasmasken och Börje (en gång per kväll), samt första mötet med Kommun-Kent, Rosa Pantern och Satan (en gång per sparat spel). Manus och regi i `src/film.js`, bilden i `src/gfx.js`.
+Kvällen börjar utan film: kameran startar nära Roffe i spelvärlden och glider ut till spelvyn (`intro()`). Man kan inte röra sig under introt, och det väntar tills alla figurer är laddade. Viktiga personer introduceras i helskärm (stor närbild framför den riktiga miljön, Rosa och polisen med färgyta, Helldog med klösmärken på svart, namnskylt, text som skrivs ut), en gång per sparat spel: Helldog, Rosa Pantern, Kommun-Kent, Börje, Satan, polisen, Grossen, Benny, Maggan och Arne. Helldog visas först efter första förvandlingen. Spelet står stilla under tiden. Tryck går vidare, "Hoppa över" avslutar. Manus och regi i `src/film.js`, bilden i `src/gfx.js`.
 
 ## Helldog tar en kund (2026-12-26)
 - `src/slakt.js`: vrål, grepp, drag in över disken, bett, kvarn. Kunden blir korv och burgare i lagret. Händer sällan (`SLUMP`, aldrig två kvällar i rad) när Roffe inte lyckats lugna sig, eller via testmenyn. Han äter direkt, utan eld först.

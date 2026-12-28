@@ -156,7 +156,7 @@ function*kokar(c){reta(c,"harakiri");yield .5;G.combo=null;const k=G.kok={t:KOK,
 function doppa(){const k=G.kok;if(!k||k.ok)return;k.ok=1;P.lock=true;P.mov=false;P.x=WX+TUNNA.X-37;P.y=412+(TUNNA.Z+32)/KZ;G.dopp={t:0,d:2.8,n:0}}
 function doppTick(dt){const k=G.kok,D=G.dopp;if(k&&!k.ok){k.t-=dt;if((k.t*3|0)!==k.n){k.n=k.t*3|0;tone(k.n%2?70:90,.09,"sine",.2)}}if(!D)return;D.t+=dt;if(!D.n&&D.t>.45){D.n=1;noise(.6,900,.5);noise(1.6,4200,.28,.1);G.shake=4}if((D.t*7|0)!==D.b&&D.t>.6&&D.t<2.1){D.b=D.t*7|0;tone(rnd(180,420),.07,"sine",.1,rnd(420,700))}if(D.t>=D.d)G.dopp=null}
 /* han hann inte: hunden tar över, tar sig till vagnen och ger sig på kunden */
-function*helldog(){const ute=!P.in;P.beast=HUNDT+4;P.fuck=P.sad=P.glad=0;P.item=null;if(P.gomd)P.gomd=null;const sk=!P.in&&iSkugga(P);if(!sk){viral(14,"hund");komm(.5);chat("sark",6);head("Korvgubben tappar det över ingenting. Igen.")}yield 1;
+function*helldog(){S.film.hundS=1;const ute=!P.in;P.beast=HUNDT+4;P.fuck=P.sad=P.glad=0;P.item=null;if(P.gomd)P.gomd=null;const sk=!P.in&&iSkugga(P);if(!sk){viral(14,"hund");komm(.5);chat("sark",6);head("Korvgubben tappar det över ingenting. Igen.")}yield 1;
  if(!P.in&&!G.lag&&!G.over){const tog=yield*vild(HUNDT,sk||iSkugga(P));if(tog||sk){pat(60);P.beast=Math.min(P.beast,.4);if(!tog){S.xp+=10;roffe(pick(["Så. Ingen såg något.","Bara jag och soptunnorna.","Det där behövde jag."]))}return}}
  if(!P.in){P.lock=true;P.led={x:WX+190,y:440,v:430};yield()=>!P.led;P.lock=false;P.in=true;P.x=WX+18;P.dir=-1;renderCook()}
  pat(60);if(G.lag||G.over){P.beast=Math.min(P.beast,1);return}if(!G.open)hatch();yield .3;const c=G.queue[0];if(c&&TY[c.id]&&at(c)&&!c.gone){if(G.ask)G.ask.res=-1;yield*tarKund(c)}else{/* har han redan letat ute väntar han kortare */const t=ute?8:HUNDT;P.beast=t;yield*lurar(t);P.beast=Math.min(P.beast,.4)}}
@@ -297,7 +297,7 @@ function update(dt){if(forstaTick())return;
  // tålamod
  if(!G.combo&&!G.kok&&!G.slakt&&!G.lag&&!G.strid&&!G.borjeEv){pat(dt*(G.open?-.22-(NEM.finns("skylt")?0:.1)-(G.queue.length>3?.15:0):P.in?3.2:.8));if(G.ring){pat(-dt);if((T*2|0)%3&&(T*20|0)!==G.rl){G.rl=T*20|0;tone(G.rl%2?1050:840,.05,"square",.035)}}}
  const low=G.pat<=35;if(low!==G.low){G.low=low;if(P.in)renderCook()}
- slaktTick(dt);smackTick(dt);lagTick(dt);NEM.tick(dt);PUB.tick(dt);GRO.tick(dt);gardTick(dt);GOR.tick(dt);VAD.tick(dt);FYL.tick(dt);burkTick(dt);if(G.pat<=0&&!G.strid&&!G.smack&&!G.lag&&!G.slakt&&!G.combo&&!G.ask&&G.queue[0]&&TY[G.queue[0].id])rage(1);
+ slaktTick(dt);smackTick(dt);lagTick(dt);NEM.tick(dt);PUB.tick(dt);GRO.tick(dt);gardTick(dt);GOR.tick(dt);VAD.tick(dt);hundTick(dt);motTick(dt);FYL.tick(dt);burkTick(dt);if(G.pat<=0&&!G.strid&&!G.smack&&!G.lag&&!G.slakt&&!G.combo&&!G.ask&&G.queue[0]&&TY[G.queue[0].id])rage(1);
  komboTick(dt);doppTick(dt);kundTick(dt);luckTick(dt);dagTick(dt);
  // regi
  if(!G.slakt)if(G.open||G.time>EKO.oppnar+15){if(!G.closing){G.spawnT-=dt;const big=G.order&&!TY[G.order.c.id]||G.hold;if(!NEM.finns("skylt"))G.spawnT+=dt*.3;if(G.spawnT<0&&G.queue.length+PUB.pavag()<(S.night%7<3?4:3)+LA.ko&&!big&&G.time<EKO.stanger-20&&G.open){G.spawnT=rnd(...EKO.takt)*LA.takt*omrTakt()*passTakt()/VAD.kunder()/dragning();const inq=G.actors.filter(a=>!a.amb).map(a=>a.id),l=Object.keys(TY).filter(k=>!inq.includes(k)&&k!==G.lastT);const id=G.lastT=S.kap===1&&S.met.goran===1&&G.time>24*60&&!S.ach.goran?"goran":PUB.kund(l)||valjKund(l);run(cust(id))}
