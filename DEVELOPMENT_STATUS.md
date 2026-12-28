@@ -347,4 +347,6 @@ Provat: `tests/nattliv.py` (varje händelse och tre hela nätter), bilder på da
 
 **Inte provat:** riktig iPhone, WebKit (gick inte att installera här), riktigt grafikkort.
 
+**iPhone 14 Pro, Brave, iOS 18.7 (ägarens telefon, 28 december):** två rapporter utan fel med version 105e753e. Meny 2,1-2,3 s, första kunderna 4,0-4,3 s, alla 7,5-9,3 s, ingen tappad grafik. Efter fem minuter hade `tune()` sänkt bilden till 511x824. Regeln räknade 30 bilder i sekunden som långsamt, vilket är taket i strömsparläge. Nu provas en sänkning och tas tillbaka om den inte hjälper. En tråd dog i en tidigare start (Krister), reserven för det finns. Ägaren har inte bekräftat färgerna än.
+
 **Felrapport på telefon:** startmenyn eller pausmenyn, Grafik, Kopiera felrapport.
