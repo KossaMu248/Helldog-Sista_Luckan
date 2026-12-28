@@ -1,9 +1,14 @@
 /* ===== RITNING ===== */
 const W=2400,H=540,WX=1180,INK="#15100f";
 const rnd=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a),pick=a=>a[Math.random()*a.length|0],cl=(v,a,b)=>v<a?a:v>b?b:v;
-function sr(s){return()=>{s=(s*16807)%2147483647;return s/2147483647}}
+/* fast slump. SRR minns var varje slumpföljd stod när en bild började målas, så att bilden kan målas om likadant senare (se lat() i gfx.js) */
+let SRR=null;function sr(s){const g=()=>{if(SRR&&!SRR.has(g))SRR.set(g,s);s=(s*16807)%2147483647;return s/2147483647};g.st=v=>v===undefined?s:(s=v);return g}
+/* målar f och lämnar tillbaka var slumpen stod innan */
+function srMinns(f){const u=SRR,m=SRR=new Map();try{f()}finally{SRR=u;if(u)for(const[g,v]of m)if(!u.has(g))u.set(g,v)}return m}
+/* målar f med slumpen från m, och ställer sedan tillbaka allt som det var */
+function srIgen(m,f){const nu=new Map();for(const[g,v]of m){nu.set(g,g.st());g.st(v)}const u=SRR;SRR=null;try{return f()}finally{SRR=u;for(const[g,v]of nu)g.st(v)}}
 const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
-function cv(w,h,k){const c=document.createElement("canvas");c.width=w*k;c.height=h*k;const x=c.getContext("2d");x.scale(k,k);return[c,x]}
+function cv(w,h,k){const c=document.createElement("canvas");c.width=w*k;c.height=h*k;const x=c.getContext("2d");if(!x){c.width=c.height=0;const e=new Error("Slut på bildminne ("+Math.round(w*k)+"x"+Math.round(h*k)+")");e.minne=1;throw e}x.scale(k,k);return[c,x]}
 const TUNNA={X:514,Z:-206};/* vattentunnan, där Roffe kan kyla ner sig */
 /* gatans ändar i spelmått (x). Husen fortsätter en bit utanför */
 const GA0=-240,GA1=2740,/* gården är längre västerut än gatan */GS0=GA0-900,gA0=()=>iSkog()?GS0:GA0;

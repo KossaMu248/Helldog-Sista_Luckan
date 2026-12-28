@@ -330,3 +330,21 @@ Provat: alla 14 tester, bilder i 1280×720, 1600×900, 844×390 och 390×844. In
 Session 7 gicks igenom mot spelet: allt i den fanns redan. Det som sparats till senare är nu byggt: berusning, fall, illamående, vänner som hjälps åt, gräl, Micke som ingriper och trängseln vid stängning (`src/nattliv.js`). Byggt utan texten till session 8. Kommer den, jämför med den först.
 
 Provat: `tests/nattliv.py` (varje händelse och tre hela nätter), bilder på dator och stående telefon. Inte provat: riktig telefon, ljud, hur ofta det känns lagom.
+
+## Session 7.2: svarta ytor, minne och start (28 december 2026)
+**Bevisat i testmiljön**
+- Orsaken till startfelet på telefon: spelet hade 452 MB målade dukar redan i menyn och 531 MB när alla laddat. Med Safaris gamla tak (384 MB) gav nästa duk ingen yta, `cv()` kraschade och felet visades som "Spelet kräver WebGL".
+- Orsaken till svarta kläder och ansikten vid ett lite högre tak: `malaPlagg()` och `malaAnsikte()` fick ingen duk.
+- Orsaken till att laddningen fastnade: ett fel i `onmessage` (porträtt, kläder) gjorde att uppdraget aldrig räknades av. Vakten startade om samma figur efter 20 s, upp till fyra gånger, och reservvägen räknade om från början.
+- Ett enda fel i en bildruta stoppade spelet för alltid, eftersom nästa bildruta beställdes sist.
+- Förklaringsrutorna gick att stänga direkt på långsamma enheter.
+
+**Troligt, inte bevisat:** att telefonen laddade om sidan själv när minnet tog slut. Det syns nu i felrapporten som "avbruten".
+
+**Före och efter (telefonläge i Chromium med programvarugrafik):** dukar 531 till 32-53 MB, texturer vid vagnen 452 till 214 MB, menyn 5,5 till 4,9 s. Alla 399 målade bilder är identiska med de gamla.
+
+**Provat:** `tests/start.py` (tak 224 MB, inga trådar, tyst tråd, trasig figur, trasigt porträtt, trasig shader, tappad grafik, utan three.js, avbrutna starter, säkert läge, upprepade starter, tråd mot direkt för alla figurer).
+
+**Inte provat:** riktig iPhone, WebKit (gick inte att installera här), riktigt grafikkort.
+
+**Felrapport på telefon:** startmenyn eller pausmenyn, Grafik, Kopiera felrapport.

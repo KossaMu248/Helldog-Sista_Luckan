@@ -1,5 +1,9 @@
 # Nästa steg
 
+## Efter session 7.2 (minne och start, klar)
+- Prova på ägarens iPhone i Brave: startar det, är färgerna rätt, och vad säger felrapporten?
+- Formerna tar ungefär 100 MB. Nästa steg om minnet fortfarande är för mycket: bygg gårdens och pubens former först när man går dit.
+
 ## Efter sluten A till E (klara)
 - Slut F efter session 14: scenen i `SLUTS`, raden i `DEL`, och ändra testet i `tests/moral.py`.
 - Provspela svårigheten i A (`SLK.A`) och längden på B (`SLK.B`), också på telefon.
