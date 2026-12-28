@@ -337,6 +337,7 @@ En barrstig går in genom stängslet vid X -690, förbi dasset, och ut vid timme
 - **Ljuset och böckerna där inne**: bara elden i spisen lyser (`STUGU()`). Vid bordet läser man boken om stugan (planscher ur spelets egna figurer, `styggbilder.js`) och gästboken, där Roffe kan skriva en rad (`S.gast`). I grytan ligger sedlar, mynt, lappar och brevet. Roffe kan ge 10 eller 20 kr (tålamodet stiger högst en gång i minuten).
   - Vita stolen, pallen och bänken går att sitta på: tålamodet stiger `LIVT.eld` per sekund. Vid bordet (pallen och bänken) öppnar E bordet uppifrån med boken om stugan, gästboken och grytan. I gästboken skriver Roffe en rad en gång (`S.gast`).
   - Spisen +28 (70 s), byrån +5 (60 s), skjulet +8 (50 s).
+  - Första gången boken om stugan öppnas (`SAGA.natt()` i `sagan.js`): sidorna blir filmscener på gammalt papper, Roffe somnar och arbetsdagen slutar (`endNight("saga")`, halva svinnet, inget tapp i rykte). Nästa dag vaknar han vid bordet med fullt tålamod (`S.sov`), om han inte valde stan. Pågår något annat (`SAGA.kan()`) är det en vanlig bok och sagan väntar. `S.saga` är 1 när det har hänt. Knapp i testmenyn: "Skogen: läs boken och somna".
   - Järngrytan: locket av och man ser ner i den. Brevet läser man genom att klicka på det (`S.styggen` 2). Man kan ge 10 kr (+22 tålamod) eller 20 kr (+30), men tålamodet stiger högst en gång i minuten. Det man gett ligger kvar (`S.gryt`).
   - Tavlan vid öppningen berättar sägnen. Man kan aldrig ta något därifrån.
 - **Skjulet, dasset, stubben**: lite tålamod och en replik.
