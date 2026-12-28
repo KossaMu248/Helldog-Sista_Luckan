@@ -25,4 +25,4 @@ T='''()=>{const fel=[],ok=(v,t)=>{if(!v)fel.push(t)};window.SLUTTEST=1;
  }catch(e){fel.push(String(e.stack).slice(0,600))}window.SLUTTEST=0;return JSON.stringify({fel:fel.length?fel:"inga"})}'''
 if __name__=="__main__":
   with sync_playwright() as p:
-    b,pg=page(p,{'width':1280,'height':720});pg.evaluate("window.TEST=1;requestAnimationFrame=()=>0;document.getElementById('nytt').click()");print(pg.evaluate(T));b.close()
+    b,pg=page(p,{'width':1280,'height':720},alla=True);pg.evaluate("window.TEST=1;requestAnimationFrame=()=>0;document.getElementById('nytt').click()");print(pg.evaluate(T));b.close()

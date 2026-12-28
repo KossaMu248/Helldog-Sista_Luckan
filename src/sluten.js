@@ -149,7 +149,7 @@ const SLUT=(()=>{
   F.mal=.3+.7*cl(F.serv/16,0,1);F.oga+=(cl((F.serv-3)/15,0,1)-F.oga)*Math.min(1,dt);
   if(F.fas==="start"){fas("alla")}
   if(F.fas==="alla"){if(F.fi.length<C.samtidigt&&F.ny_<C.antal&&(F.spT-=dt)<0){F.spT=.25;gast()}if(F.t>C.max&&(F.auT=(F.auT||0)-dt)<0&&F.fi.length){F.auT=.7;servera(F.fi[0])}
-   if(F.serv>=C.antal){fas("en");F.ny=act("roffe",WX+210,412+120/KZ,{ry3:.5,sitt:1,arm:"belly",arm2:"belly",mood:"ledsen"});G.slutscen=F.ny;mal("En till","Han sitter vid vagnen. Han har aldrig bett om något.")}}
+   if(F.serv>=C.antal||/* kommer det inga gäster alls går det vidare ändå */F.ft>C.max+25&&!F.fi.length){fas("en");F.ny=act("roffe",WX+210,412+120/KZ,{ry3:.5,sitt:1,arm:"belly",arm2:"belly",mood:"ledsen"});G.slutscen=F.ny;mal("En till","Han sitter vid vagnen. Han har aldrig bett om något.")}}
   else if(F.fas==="en"){const a=F.ny,d=Math.hypot(X_(a)-X,Z_(a)-Z);if(F.ft>25&&d>110)ga(P,X_(a)-60,Z_(a)+20,300,dt);if(d<96||F.ft>40){fas("ge");F.las=1;P.mov=false;{const px=X_(a)-(X>X_(a)?-92:92),ok=NEM.fri(px,Z_(a)+30);satt(P,ok?px:X_(a)-(X>X_(a)?92:-92),Z_(a)+30)}F.ry=Math.atan2(X_(a)-X_(P),Z_(a)-Z_(P));for(const f of F.glada)if(Math.hypot(f.a.x-a.x,(f.a.y-a.y)*KZ)<120)satt(f.a,X_(f.a)+(Math.random()<.5?-1:1)*150,cl(Z_(f.a)-70,-60,280));a.item="dog";a.arm=a.arm2="hold";mal("","");say(a,"Vad är jag skyldig?",{d:3})}}
   else if(F.fas==="ge"){F.syfte=1;if(F.ft>2.6&&!F.r1){F.r1=1;say(P,"Ingenting.",{d:3})}if(F.ft>4.6&&!F.r2){F.r2=1;F.stopp=1;say(F.ny,"Då är du den fö",{d:2});for(let i=0;i<3;i++)tone(988,.11,"sine",.12,undefined,i*.42)}if(F.ft>5.9){G.slutscen=null;slut()}}}
  /* ---- musiken: en takt i taget, görs i spelet ---- */

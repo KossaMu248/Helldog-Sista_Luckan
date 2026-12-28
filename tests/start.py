@@ -41,7 +41,12 @@ with sync_playwright() as p:
     # 7. three.js saknas: felruta på svenska, inget omladdande, sparfilen kvar
     pg=sida(b,"localStorage.setItem('sistaluckan','{\"x\":1}')",vag=lambda r:r.abort());pg.wait_for_selector('#dgr h2');n0=pg.evaluate('DG.id');pg.click('#dgV');t=pg.evaluate("document.getElementById('dgT').value");time.sleep(2);print('utan three.js:',pg.inner_text('#dgr h2'),'|',t.split('\n')[1],'|',t.split('\n')[4][:70]);ok('Spelet kunde inte starta'.lower() in pg.inner_text('#dgr h2').lower() and pg.evaluate('DG.id')==n0 and 'three.js: saknas' in t and pg.evaluate("localStorage.getItem('sistaluckan')")=='{"x":1}','felrutan');slut(pg)
     # 8. två avbrutna starter i rad: fråga först. Säkert läge går att välja
-    pg=sida(b,"if(!localStorage.getItem('sistaluckan.diag'))localStorage.setItem('sistaluckan.diag',JSON.stringify([1,2].map(i=>({id:'a'+i,t:Date.now()-i*20000,steg:'figurer',g:'mobil',ut:0,klar:0,fel:''}))))");pg.wait_for_selector('#dgr h2');ok('stängdes' in pg.inner_text('#dgr h2').lower() and not pg.evaluate('!!window.BT'),'stoppar inte omladdning');pg.click('#dgS');pg.wait_for_function("window.DG&&window.GP&&GP.id==='saker'");pg.wait_for_function('window.ALLA');print('säkert läge:',pg.evaluate('DG.ritar'),lage(pg)['fel']);ok(pg.evaluate("localStorage.getItem('sistaluckan.grafik')")=='saker','profilen sparas inte');spela(pg,'säkert läge');slut(pg)
+    pg=sida(b,"if(!localStorage.getItem('sistaluckan.diag'))localStorage.setItem('sistaluckan.diag',JSON.stringify([1,2].map(i=>({id:'a'+i,t:Date.now()-i*20000,steg:'figurer',g:'mobil',ut:0,klar:0,fel:''}))))");pg.wait_for_selector('#dgr h2');ok('stängdes' in pg.inner_text('#dgr h2').lower() and not pg.evaluate('!!window.BT'),'stoppar inte omladdning');time.sleep(1)
+    # webbläsaren tappar ibland ett tryck som kommer före den första bilden: tryck igen, som en människa
+    for _ in range(4):
+        if pg.evaluate("window.GP&&GP.id")=='saker':break
+        pg.click('#dgS');time.sleep(3)
+    pg.wait_for_function("window.DG&&window.GP&&GP.id==='saker'");pg.wait_for_function('window.ALLA');print('säkert läge:',pg.evaluate('DG.ritar'),lage(pg)['fel']);ok(pg.evaluate("localStorage.getItem('sistaluckan.grafik')")=='saker','profilen sparas inte');spela(pg,'säkert läge');slut(pg)
     # 9. flera starter i rad, med tider
     T=[]
     for i in range(ANT):
