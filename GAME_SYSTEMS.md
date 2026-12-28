@@ -333,6 +333,7 @@ Fjorton scener med Satan, högst en per kväll. Regissören `BIO` väljer, spara
 ## Skogen väster om gården (`skogstig.js`)
 En barrstig går in genom stängslet vid X -690, förbi dasset, och ut vid timmerboden vid X -1800. Från den går en lång stig norrut till Styggens stuga (`styggen.js`), ensam i en glänta med gärsgård vid Z -1945. En smal stig leder till en stubbe längst in.
 
+- **Styggens tomt**: `STIG.tomt()` är gränsen (gärsgården). Innanför växer ingenting (`STIG.vaxer()`), och `STIG.fredat()` håller alla utom Roffe och hundarna ute. Till vänster om stugan och bakom den stiger marken (`STIG.kulle()`): man går uppför kullen och runt bakom, och syns genom taket där (`STIG.bakom()`). Tavlan berättar sägnen.
 - **Styggens stuga**: man går in genom dörren. Taket och de två närmaste väggarna fälls medan Roffe är inne (`iStuga()`). `S.styggen` är 1 när han varit inne och 2 när han läst brevet i grytan.
 - **Ljuset och böckerna där inne**: bara elden i spisen lyser (`STUGU()`). Vid bordet läser man boken om stugan (planscher ur spelets egna figurer, `styggbilder.js`) och gästboken, där Roffe kan skriva en rad (`S.gast`). I grytan ligger sedlar, mynt, lappar och brevet. Roffe kan ge 10 eller 20 kr (tålamodet stiger högst en gång i minuten).
   - Vita stolen, pallen och bänken går att sitta på: tålamodet stiger `LIVT.eld` per sekund. Vid bordet (pallen och bänken) öppnar E bordet uppifrån med boken om stugan, gästboken och grytan. I gästboken skriver Roffe en rad en gång (`S.gast`).

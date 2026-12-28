@@ -24,7 +24,7 @@ const NORR=-1290,PB={x0:370,x1:804,z0:-1290,z1:-965,dX:700,dB:28,bZ:-1236,bX:804
   [506,-808,136,3],[640,-938,3,23],[640,-831,3,24],[425,-932,42,14],[520,-935,42,14],[605,-944,24,13],[430,-842,42,14],[530,-845,44,14],[788,-828,10,10],[662,-818,11,8],
   [985,-912,32,50],[834,-1090,15,44],[985,-1232,27,32],[832,-945,14,30],[842,-837,29,5],[985,-837,34,5],[1290,-582,7,7],...GROH,[116,-272,7,24],[1134,-330,7,24],[-846,-330,7,24]];
 /* sluttningen ner mot sjön på gården. SJO är strandlinjen, skM markens höjd, skH även bryggans däck */
-const SJO=X=>812+46*Math.sin(X*.006+1)+24*Math.sin(X*.017),skM=(X,Z)=>{if(Z<455)return 0;const u=cl((Z-455)/150,0,1),s=Z-(SJO(X)-34);return-44*u*u*(3-2*u)-(s>0?s*.32:0)},skH=(X,Z)=>Z>764&&Math.abs(X-SYD.brygga.X)<34?-35:skM(X,Z);
+const SJO=X=>812+46*Math.sin(X*.006+1)+24*Math.sin(X*.017),skM=(X,Z)=>{if(Z<455)return Z<-1500&&X<-1400?STIG.kulle(X,Z):0;const u=cl((Z-455)/150,0,1),s=Z-(SJO(X)-34);return-44*u*u*(3-2*u)-(s>0?s*.32:0)},skH=(X,Z)=>Z>764&&Math.abs(X-SYD.brygga.X)<34?-35:skM(X,Z);
 const TRO=6.5,markH=(X,Z)=>iSkog()?skH(X,Z):iPub(X,Z)?PB.golv:Z<=PB.z1+27&&Z>=PB.z1-3&&Math.abs(X-PB.dX)<34?PB.golv*.5:Z>-142||Z<-236||GRAND.some(g=>X+WX>g[0]&&X+WX<g[1])?0:TRO*Math.min(1,(-142-Z)/9);
 /* bilarna: halva längden och halva bredden. BILZ är polisbilens körfält. Roffes egen bil ligger i desoto.js */
 const BILM=[150,54],BILZ=92;

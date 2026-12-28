@@ -187,7 +187,7 @@ const SAT=(()=>{
   {id:"pub_seat",plats:"ute3",vad:"sitt",stad:1,pub:1},{id:"pub_seat",plats:"ute7",vad:"sitt",stad:1,pub:1},{id:"pub_inside",plats:"mit2",vad:"sitt",stad:1,pub:1,inne:1},{id:"smoking_area",plats:"rok2",vad:"rok",stad:1,pub:1},{id:"pub_entrance",plats:"rok3",vad:"sta",stad:1,pub:1},{id:"courtyard",X:()=>900,Z:-1010,ry:.5,vad:"rok",stad:1},{id:"taxi_area",X:()=>1290,Z:-600,ry:-.8,vad:"klocka",stad:1},
   {id:"market_road",X:()=>-560,Z:120,ry:.6,vad:"sta",skog:1},{id:"market_lamp",X:()=>470,Z:150,ry:-.6,vad:"rok",skog:1}];
  const plats=o=>o.plats?PUB.PLATS.find(p=>p.id===o.plats):null,pos=o=>{const p=plats(o);return p?[p.X,p.Z]:[o.X(),o.Z]};
- const gar=o=>{if(o.skog&&!iSkog()||(o.stad&&iSkog()))return false;if(o.pub&&(!PUB.oppet()||!plats(o)||plats(o).av))return false;const[X,Z]=pos(o);if(!o.plats&&!NEM.fri(X,Z,8))return false;return!G.actors.some(a=>!a.gone&&Math.hypot(X_(a)-X,Z_(a)-Z)<30)};
+ const gar=o=>{if(o.skog&&!iSkog()||(o.stad&&iSkog()))return false;if(o.pub&&(!PUB.oppet()||!plats(o)||plats(o).av))return false;const[X,Z]=pos(o);if(!o.plats&&(!NEM.fri(X,Z,8)||STIG.iTomt(X,Z,60)))return false;return!G.actors.some(a=>!a.gone&&Math.hypot(X_(a)-X,Z_(a)-Z)<30)};
  /* syns platsen? Han får aldrig dyka upp eller försvinna mitt i bild */
  const dolt=(X,Z)=>Math.hypot(X-px(),(Z-pz())*.8)>(P.in?640:560);
  /* --- figuren --- */
