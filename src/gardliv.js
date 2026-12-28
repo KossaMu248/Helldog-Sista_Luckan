@@ -54,6 +54,7 @@ const GOR=(()=>{
    if(q.fas==="ga"){if(ga(a,dt)){fas("sitt");q.u=0;q.nl=1.5;noise(.3,240,.14)}return}
    if(q.fas==="res"){q.u-=dt/.5;if(q.u<=0)return slut(1)}else q.u=Math.min(1,q.u+dt/.8);const e=mj(q.u);satt(a[0]+(b[0]-a[0])*e,a[1]+(b[1]-a[1])*e);if(q.fas==="res"||q.u<1)return;
    pat(LIVT.eld*dt);P.glad=Math.max(P.glad||0,.3);if(q.t>q.nl){q.nl=q.t+rnd(11,16);roffe(pick(STYGGPRAT[s.bord?"bord":"stol"]))}if(styr())fas("res")},
+  /* dansa på rejvet */rejv(q,dt){REJV.dans(q,dt);if(q.fas==="ga")fas("dans");else if(q.t>.4&&styr()||!REJV.pa()||q.trott)slut()},
   salj(q){if(q.fas==="ga")fas("ge");if(q.t>1.2)slut()}};
  const ut_=q=>{fas("oppUt",q);noise(.35,320,.22);noise(.9,2400,.16)};
  return{start,slut,planta,FLOT,mj,
@@ -61,12 +62,14 @@ const GOR=(()=>{
   nara(){const q=P.gor;if(!q)return;const f=q.fas;
    if(q.k==="fiska")return f==="vanta"?{n:"Vänta tills flötet dyker",f(){if(q.t<.3)return;fas("tidig");plask(.12);roffe(pick(["För tidigt. Den tittade på mig.","Tålamod. Det är just det jag inte har."]))}}:f==="napp"?{n:"DRA UPP!",f(){fas("dra");plask(.4);tone(300,.25,"sawtooth",.05,700)}}:f==="klar"?{n:"Kasta igen",f(){fas("kast");noise(.3,1500,.12)}}:null;
    if(q.k==="stol")return f==="sitt"&&q.u>=1?STIG.sits[q.s].bord?{n:"Titta på bordet",f:bordet}:{n:"Res dig",f(){fas("res")}}:null;
+   if(q.k==="rejv")return q.t>.4?{n:"Sluta dansa",f(){slut()}}:null;
    if(q.k==="eld")return f==="sitt"?{n:"Res dig",f(){fas("res")}}:null;
    if(q.k==="bastu")return f==="inne"&&q.t>.6?{n:q.v2?"GÅ UT!":"Gå ut",f(){ut_(q)}}:null;return null},
   /* null: han går, och ritas som vanligt */
   pose(){const q=P.gor;if(!q||P.mov||q.fas==="ga")return null;const t=q.t,f=q.fas,o={arm:"skaft",arm2:"skaft"};
    if(q.k==="fiska"){const F=FLOT();o.ry=Math.atan2(F[0]-X_(),F[1]-Z_());let a=.62+Math.sin(T*1.3)*.02;if(f==="kast")a=t<.42?.62+mj(t/.42)*1.5:t<.6?2.12-mj((t-.42)/.18)*1.85:.27+mj((t-.6)/.35)*.35;else if(f==="napp")a=.5+Math.sin(T*34)*.05;else if(f==="dra")a=.5+mj(t/.4)*.95;else if(f==="tidig")a=.62+Math.sin(cl(t/.7,0,1)*3.14)*.6;
     if(f==="visa"){o.arm="offer";o.arm2="hips";o.lean=-.04;o.mood=q.s==="abborre"||q.s==="flaska"?"glad":"irr"}else{q.a=a;o.sk=[5,-19,22,a,11];o.lean=f==="dra"?-.16*mj(t/.3):f==="kast"&&t<.42?-.08:.04;if(f==="napp")o.mood="arg"}return o}
+   if(q.k==="rejv")return REJV.pose({},1,AZ);
    if(q.k==="stol"){const e=mj(q.u||0);return Object.assign(o,{arm:"belly",arm2:"belly",ry:STIG.stuga.ry+STIG.sits[q.s].ry,sitt:e,mood:"lugn",look3:Math.sin(T*.4)*.25,sigh:Math.max(0,Math.sin(T*.4)-.88)*8})}
    if(q.k==="eld"){const e=mj(q.u||0),b=q.t%13>9;return Object.assign(o,{arm:b?"belly":"varm",arm2:b?"belly":"varm",ry:Math.atan2(SYD.eld.X-X_(),SYD.eld.Z-Z_()),sitt:e,mood:"lugn",look3:Math.sin(T*.4)*.25,sigh:Math.max(0,Math.sin(T*.4)-.88)*8})}
    if(q.k==="bastu")return{arm:"down",arm2:"down",ry:f==="opp"?Math.PI:f==="byt"?AZ:0,mood:f==="byt"?"glad":"lugn"};

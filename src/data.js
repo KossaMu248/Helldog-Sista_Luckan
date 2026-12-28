@@ -25,6 +25,7 @@ ronny:{n:"Ronny",w:1,skin:"#cf957a",coat:"#2c3f5a",kind:"zip",leg:"#39414f",hair
 bettan:{n:"Bettan",w:1.05,skin:"#e6b79c",coat:"#4a5a3a",kind:"zip",leg:"#2f3138",hair:"#6b3a2a",hs:"curl",gl:"#5a2a2a",v:260,b:4,sc:.95,ax:.9,ac:[["vaska","#4a3a2a","#2f261c"]]},
 grossen:{n:"Grossen",w:1.2,skin:"#d79a7a",coat:"#4a5648",kind:"shirt",leg:"#2c2e33",hair:"#8a8378",hs:"crop",must:"#8a8378",v:105,b:7,sc:1.02,ax:1,bx:"cargo",sk:"kanga",hat:"flat",hc:"#2f3a34",ac:[["handduk","#b8ad93"]]},
 arne:{n:"Arne",w:1.12,skin:"#d29a78",coat:"#4c5a3a",kind:"shirt",leg:"#3b4a63",hair:"#a9a294",hs:"crop",must:"#a9a294",v:125,b:6,sc:.99,ax:1,hk:.08,bx:"lapp",sk:"kanga",hat:"flat",hc:"#5a4a34",vila:["ficka","ficka"]},
+ /* skivvändaren på rejvet i skogen (rejvet.js) */kada:{n:"DJ Kåda",w:.98,skin:"#d8a486",coat:"#23252b",kind:"hood",leg:"#2d3038",hair:"#2a201c",hs:"messy",v:215,b:1,sc:1,bx:"cargo",sk:"gympa",skf:"#8d8f94",ac:[["lur","#23252b","#c23a9a"]]},
  siv:{n:"Siv",w:1,skin:"#e2b294",coat:"#7a3a3a",kind:"shirt",leg:"#3a3a44",hair:"#c9c3b4",hs:"bun",gam:1,v:245,b:4,sc:.92,ax:.9,bx:"jeans",sk:"kanga",ac:[["halsduk","#4a6a5a"]]},
  benny:{n:"Benny",w:1.02,skin:"#dba284",coat:"#e0d8c4",kind:"shirt",leg:"#23262c",hair:"#6b4a2c",hs:"side",v:165,b:3,sc:1.02,ax:.96,sk:"gympa",ac:[["handduk","#8c2f26"]]},
 /* bara i de stora filmscenerna (bio.js) */
