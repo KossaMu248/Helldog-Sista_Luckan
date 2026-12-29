@@ -1,6 +1,6 @@
 # Stockholm minns
 
-Session 11. Koden: `src/minns.js` (`MINNS`, inställningar i `MINK_`, texterna i `RYKTE`). Del A, det här dokumentet, är klar. Del B (folk som kommer tillbaka) och del C (spår i stan) står i `TODO.md`.
+Session 11. Koden: `src/minns.js` (`MINNS`, inställningar i `MINK_`, texterna i `RYKTE`). Det som kommer tillbaka och spåren i stan ligger i `src/aterliv.js` (`ATER`, inställningar i `ATERK`).
 
 ## Minnet
 Något händer, och de som ser det minns. Ser ingen det finns inget minne.
@@ -25,12 +25,50 @@ Något händer, och de som ser det minns. Ser ingen det finns inget minne.
 - Andra kommer till luckan, men aldrig färre.
 - På puben pratar gästerna, och Rune har alltid frågat någon som var där.
 
+## Det som kommer tillbaka
+Händelserna ligger i `GATL.HEND` med `mn:1`, högst `ATERK.max` per kväll. De sker bara om orsaken finns, och samma minne kommer tillbaka en gång (`at`).
+
+| Id | Händelse | Kräver |
+|---|---|---|
+| m01 | Den som kom tillbaka | Roffe hjälpte, bjöd, lämnade tillbaka eller förlät |
+| m02 | Inför hela kön | Roffe förnedrade, lurade eller skrek |
+| m03 | Hemma igen | Roffe stannade hos den som mådde dåligt |
+| m04 | Berättelsen har vuxit | ett rykte som finns i flera versioner |
+| m05 | Spåren | någon såg hunden |
+| m06 | En vid båge | eld vid vagnen |
+| m07 | Den som skulle köpa korv | någon försvann |
+| m08 | Vadet | jakten på Rosa |
+| m09 | Är det här det är gratis? | Roffe bjöd på mat |
+| m10 | Skjutsen | Roffe åkte med polisen |
+| m11 | Har du en minut? | en öppen historia från ett samtal |
+| m12 | Första träffen | två har börjat ses |
+| m13 | Två om en korv | de är ihop |
+| m14 | Jackan tillbaka | det tog slut |
+| m15 | På var sin sida | två är ovänner |
+| m16 | Ingen sa förlåt | de är vänner igen |
+| m17 | Kontorets måndag | årets julbord, några dagar senare |
+
+Ber Roffe om ursäkt i m02 bleknar minnet fortare och personen tycker bättre om honom. Säger han emot blir det värre.
+
+## Par och ovänner
+`S.minns.par`, högst `ATERK.parMax`. Lägena och hur länge de varar står i `PARV`: traffas, ihop, slut, ovan, sams. De ändras på natten (`ATER.natt()`). Riktiga gräl på gatan kan ge ovänner. Pratar Roffe med någon av dem berättar hen, en gång per läge (`PARP`).
+
+## Rune
+Hans historia har sex delar (`RUNEH`, `S.minns.rune`), minst tre dagar emellan, och bara om Roffe pratar med honom på puben.
+
+## Spåren
+- **Kiosken på torget:** löpsedeln handlar om det som flest har hört, alltid i en förvrängd version (`LOPS`).
+- **Busskuren:** varannan gång en lapp på glaset (`LAPPAR`).
+- **Statyn:** någon skriver under med tusch om Roffe har gjort mycket gott eller mycket ont.
+- **Telefonen:** appen Klipp visar det andra har filmat (`S.grupp.klipp`), aldrig den som mådde dåligt.
+- **Slut B:** upp till tre av gästerna är sådana som Roffe har gjort något bra för. De väljer inte slutet.
+
 ## Regler
 - Aldrig moral, aldrig pengar, aldrig siffror i spelet.
 - Hunden är ett rykte som folk är oense om, aldrig ett faktum.
 - Den som mådde dåligt (`ren:1`) förvrängs aldrig och blir aldrig ett skämt.
-- Bara i stan, aldrig i sluten, aldrig hos Styggen.
+- Bara i stan, aldrig hos Styggen. I sluten bara de bekanta ansiktena i B.
 - Ett nytt rykte: en rad i `RYKTE` med tre versioner, tre svar när det är sant och tre när det är förvrängt. Texten måste fungera efter både "Korvgubben" och "du", annars `s:1`.
 
 ## Pröva
-Testmenyn, gruppen "Stan minns": plantera ett rykte, låt dagar gå, se vem som vet vad. Inget sparas. Test: `python3 tests/minns.py`. I andra tester är minnet av om inte `window.MINNSTEST` är satt.
+Testmenyn, gruppen "Stan minns": plantera ett rykte, låt dagar gå, se vem som vet vad. Inget sparas. Test: `python3 tests/minns.py` och `python3 tests/aterliv.py`. I andra tester är minnet av om inte `window.MINNSTEST` är satt.

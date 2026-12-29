@@ -424,4 +424,8 @@ Inte provat: riktig telefon, ljudet med öronen, Playwright. En robot går rakt 
 - Lasse heter nu Rune.
 - Biotaket göms när husen fälls: det låg kvar som en gul matta på trottoaren.
 - Testat med `minns.py` och testerna för gatan, puben, sällskapen, samtalen, moralen, torget och kunderna.
-- Inte gjort: del B och C, och de bekanta ansiktena i sluten.
+
+## Session 11, del B och C (29 december 2026)
+- Klart: sjutton händelser som kräver att något hände förut, par och ovänner som ändras över nätterna, Runes historia i sex delar, löpsedlar, lappar, statyn, appen Klipp och bekanta ansikten i slut B. Se `CITY_MEMORY_SYSTEM.md`.
+- Testat med `aterliv.py` och testerna för gatan, puben, sällskapen, samtalen, telefonen, kommunen och sluten.
+- Inte testat: riktig telefon, och hur tätt det känns över en hel kampanj.

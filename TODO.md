@@ -1,10 +1,7 @@
 # Nästa steg
 
 ## Efter session 10 (En jävla kväll, klar)
-- **SESSION 11: STOCKHOLM MINNS.** Del A är klar (`CITY_MEMORY_SYSTEM.md`): minnen, rykten och vad folk tycker. Kvar:
-  - **Del B:** den Roffe hjälpte kommer tillbaka dagar senare med en vän, den han förnedrade tar upp det inför kön, öppna historier får slut. Par, ovänner och kontorets måndag lever vidare mellan kvällarna. Runes historia går framåt. Att läsa: `S.grupp.hist`, `S.grupp.stam`, `S.grupp.foretag`, `S.folk.m[i]`.
-  - **Del C:** spår i stan (löpsedlar i kiosken, lappar vid busskuren, klipp i telefonen ur `S.grupp.klipp`, en rad på statyn) och ungefär femton nya händelser som bara kan ske för att något hände förut.
-  - Ägaren har bestämt: det ska märkas men aldrig straffa, det går att reparera långsamt genom handling, och sluten får några bekanta ansikten men väljs inte av det.
+- **Session 11 (Stockholm minns) är klar**, se `CITY_MEMORY_SYSTEM.md`. Provspela: märks det lagom mycket (`MINK_`, `ATERK`), och hinner man höra att ryktet har ändrats? Slut A har inga bekanta ansikten.
 - Torget kan användas mer: sluten har inga platser där än, och man kan inte ställa vagnen där.
 - Provspela: är det lagom många sällskap (`GRPT.plan`), händelser (`GLIVK.max`), bråk (`AKUTK.tvist`) och samtal?
 - Lyssna på ljuden, och prova på en riktig telefon.
