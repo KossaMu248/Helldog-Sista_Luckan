@@ -78,7 +78,7 @@ function undan(B,s,dt){for(const a of[...G.actors,P]){if(flyg(a)||a===P&&(P.in||
 /* ===== VARJE BILDRUTA ===== */
 function lagTick(dt){if(P.sop>0)P.sop-=dt;const F=G.fh;if(F&&F.on&&!F.kl){F.t+=dt;const inn=(K.right?1:0)-(K.left?1:0);F.v+=(F.x*1.5+Math.sin(F.t*1.7+1)*.5+Math.sin(F.t*3.1)*.35+inn*3.4)*dt;F.v*=Math.exp(-1.25*dt);F.x+=F.v*dt;if(Math.abs(F.x)>1){F.x=Math.sign(F.x);F.v*=-.25}F.ute=Math.abs(F.x)>.42;F.m+=dt*(F.ute?G.lag==="jakt"?26:13:-3);F.m=cl(F.m,0,100);if(F.ute&&(F.t*6|0)!==F.p){F.p=F.t*6|0;tone(180,.05,"square",.04)}if(F.m>=100&&G.ask&&G.ask.res===null)G.ask.res=-1;fhRita(F)}
  if(P.led){const l=P.led,sk=iSkugga(P),w=NEM.vag(P,l),dx=w.x-P.x,dy=w.y-P.y,d=Math.hypot(dx,dy)||1;if(Math.hypot(l.x-P.x,l.y-P.y)<4){P.led=null;P.mov=false}else{const v=Math.min(d,(l.v||(sk?170:78))*dt);P.x+=dx/d*v;P.y+=dy/d*v;P.dir=dx>0?1:-1;P.mov=true;P.ph+=dt*8}}
- const B=G.bil;if(B){const d=B.mal-B.X,v=Math.min(620,Math.abs(d)*1.9+26)*dt;B.v=d;B.X+=Math.abs(d)<v?d:Math.sign(d)*v;if(Math.abs(d)>3)undan(B,Math.sign(d),dt)}
+ const B=G.bil;if(B){const d=B.mal-B.X,v=Math.min(620,Math.abs(d)*1.9+26)*dt;B.v=d;B.X+=Math.abs(d)<v?d:Math.sign(d)*v;if(Math.abs(d)>3&&!B.stopp)undan(B,Math.sign(d),dt)}
  for(const k of G.kol){k.t+=dt;k.k-=dt;const c=G.queue[0];if(k.k<=0&&k.t>12&&c&&at(c)&&!G.ask&&!G.lag&&!(c.sayT>0)&&dist(c.x,k.x)<140){k.k=28;say(c,pick(["Vad är det jag står i?","Högen har glasögon.","Är det där gratis?"]));S.rep--}
   if(k.t>60&&!k.anm&&!G.pvag&&!G.lag&&!G.closing&&!G.slakt){k.anm=1;toast("Någon har anmält kolhögen till polisen.");run(polis())}}}
 function fhVisa(v){$("fh").hidden=!v;$("fh").classList.remove("nu");if(v){$("fhT").textContent=G.fh.n;$("fhL").textContent=G.fh.kl?"Grepp":"Misstanke";$("fh").classList.toggle("brott",!!G.fh.kl)}}

@@ -46,8 +46,16 @@ Högst varannan kund (`FOLKT.kund`) är någon som redan går på gatan. `cust()
 ## Borttappade saker
 `G.skr` är allt på marken, högst 14. En sak med ägare (`s.ag`) städas aldrig bort. Ägaren märker det och går tillbaka. Tar Roffe upp saken (`G.hit`, `S.folk.hit`) letar ägaren vid vagnen, och den kan lämnas tillbaka en gång: medkänsla och lite kaxighet, aldrig pengar. Behåller han den kommer ägaren tillbaka en annan kväll.
 
-## Prat
-Högst två bubblor från gatan samtidigt, aldrig när något viktigt pågår (`FOLK.viktigt()`). I vagnen hörs bara händelserna, och bara när ingen beställning pågår. På telefon hörs inget inne i vagnen. Ljud tonar ut med avståndet (`FOLK.lj`).
+## Pratet (`src/snack.js`)
+Den som man pratar med på gatan har något eget på gång. `SLIV` är historierna (24), `ROLLP` frågorna för den som är ute av en särskild anledning (turist, burksamlare, bud, städare, morgonresenär, musikant, hundägare), `NU_` det som händer just nu (full, mat i handen, såg ett bråk, blöt, sent).
+- Första gången berättar personen, och Roffe väljer ett av tre svar som hör till just den frågan. Svaret sparas i `S.folk.m[i].s`.
+- En senare kväll fortsätter samma historia efter just det svaret, och tar slut. Nästa gång börjar en ny.
+- `m.v` (-5 till 5) är vad personen tycker om Roffe. Den som tycker om honom ger lite dricks vid luckan, högst tre per kväll. Den som är sårad vill inte prata, eller säger det vid luckan.
+- Följder: `kop` ställer sig i kön (också med sitt sällskap), `van` tar med en vän, `ut` handlar inte, `hem`, `pub`, `sitt`, `ring`, `tak` är vad personen gör sedan, `pant` ger burkar, `rosa` säger var Rosa Pantern är just nu, `prog` ger morgondagens väder.
+- Aldrig moral och aldrig pengar direkt på gatan. En gång per person och kväll, sedan en rad som hör ihop med det de sagt.
+- Rutan visar personens eget ansikte.
+
+Test: `python3 tests/snack.py`.
 
 ## Hunden, elden och de andra
 De som är nära flyr och kommer inte tillbaka samma kväll. Folket på gatan är aldrig hundens byte, annars tar jakten slut direkt. Ingen går till gården, skogen eller Styggens stuga: där är listan tom, och stan sparas tills Roffe kommer tillbaka.
@@ -64,3 +72,6 @@ Folket och pubens gäster har samma del (`p.rus`, se `INTOXICATION_SYSTEM.md`). 
 
 ## Till session 9, "Sisten ut är nykter"
 Folket som går in på puben (`p.pub`) är inte samma lista som pubens egna gäster (`PUB.folk`, `NL`), och de blir inte fulla. Det är det första som behöver bindas ihop.
+
+## Sällskap (session 10)
+En person med typ `grupp` hör till ett sällskap (`p.gr`). Kärnan i `folk.js` flyttar dem som alla andra, `grupper.js` säger vart. Se `SOCIAL_GROUP_SYSTEM.md`.

@@ -55,3 +55,6 @@ De läggs i samma lista och följer samma regler, men kommer tidigast 22.18, är
 
 ## Lägga till en ny
 En rad i `HEND` med `n`, `v`, `vila`, `kan` och `f`. Låna folk med `lan()`, ställ dem med `samla()`, gå med `ga()`, prata med `yield sag()`. Lägg sedan id:t i `IDS` i `tests/staden.py`.
+
+## Session 10
+Tjugofyra händelser till på gatan och två inne på puben hör till sällskapen (`gr:1`), och tvisten (`tvist`) har egna orsaker. De står i `SOCIAL_INCIDENTS.md` och `EMERGENCY_RESPONSE.md`, och prövas av `tests/grupper.py`.

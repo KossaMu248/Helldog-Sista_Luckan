@@ -127,7 +127,7 @@ const RUS=(()=>{
  const viktigt=()=>FOLK.viktigt()||G.hell>0||!!G.slakt||!!P.sp.dog;
  /* så fort man går: långsammare, och ojämnt */const fart=o=>{if(!o.rus)return 1;const k=gang(o.rus.v);return k<.03?1:(1-.36*k)*(1+.3*k*brus(T*.9,o.rus.sd+7))*(o.nl&&o.nl.snub?1.25:1)};
  /* ===== PUBEN: glasen ===== */
- function dricker(f,dt){const a=f.a,r=f.rus,n=n_(f),p=f.plats;if(!a||f.mal!=="plats"||!p||f.vag.length||f.res||p.sitt&&!(f.sit>=1)||/TOILET|ALLEY/.test(p.kat)){r.glas=null;return}
+ function dricker(f,dt){if(f.id==="lasse"&&LASSE.nykter())return;const a=f.a,r=f.rus,n=n_(f),p=f.plats;if(!a||f.mal!=="plats"||!p||f.vag.length||f.res||p.sitt&&!(f.sit>=1)||/TOILET|ALLEY/.test(p.kat)){r.glas=null;return}
   if(a.item==="ol"){if(!r.glas)r.glas={u:0,d:rnd(...RUSK.glasTid)};r.glas.u+=dt/r.glas.d;if(r.glas.u>=1){r.glas=null;drick(r);BUSS.ut("DRINK_CONSUMED",{id:f.id});a.item=null;a.arm=p.sitt?"belly":"down";a.arm2="belly";a.hdx=0;n.nyT=rnd(...RUSK.nytt)}}
   else{r.glas=null;if(n.nyT==null)n.nyT=rnd(...RUSK.nytt)*(p.inne?1:2.5);if(!n.dans&&(n.nyT-=dt)<0){n.nyT=null;if(PUB.oppet())bestall(f)}}}
  const NEJ=[["Nu räcker det för dig.","Jag har bara tagit två.","Du har beställt av mig i fyra timmar."],["Du får ett glas vatten.","Är det starkt?","Det är blött."],["Inte en till.","Fråga honom bredvid. Jag är nykter.","Det står ingen bredvid dig."]];

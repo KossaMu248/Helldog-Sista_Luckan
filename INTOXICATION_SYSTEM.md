@@ -45,3 +45,6 @@ Inga nya figurer, lampor eller shaders. Mätt på ägarens dator, 1470 x 783, mi
 
 ## Pröva
 Testmenyn, rubriken Fyllan. Allt prövas på en kopia: medan `RUSPROV` är satt sparar varken `save()` eller `sparaDag()`. "Sluta pröva" läser in sparfilen igen.
+
+## Session 10
+Sällskapen använder samma `p.rus`. Glasen räknas på puben som för alla andra. En ledare som blir för full byts ut, och den nyktra kompisen (k21) är någon med låg nivå på riktigt.

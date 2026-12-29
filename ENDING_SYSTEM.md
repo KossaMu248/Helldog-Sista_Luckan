@@ -40,3 +40,6 @@ Testmenyn (se `CLAUDE.md`) har tre flikar: "Slut A: Helldog", "Slut B: Heavendog
 - Tak: `SLK.B.blom` blommor, 90 gnistor (`gnS`), 8 i tåget. Allt i förråd som återanvänds.
 - Filmernas färger kommer från `VU.fin`, inte från `FBG`: annars blir det varmt gatuljus i mardrömmen.
 - En ny plats i `SLP` kan behöva en rad i `PLAT` och `PYNT` (B) eller `PLR` (A).
+
+## Vägvisaren
+Vägen visas med pilar på marken som följer rutnätet runt hus och hinder (`rutt()`, `pilRita()`), och målet ligger fast tills det är klart (`valjMal()`).

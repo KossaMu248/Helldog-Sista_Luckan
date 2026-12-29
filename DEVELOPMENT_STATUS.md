@@ -404,3 +404,11 @@ Inte provat: riktig telefon, ljudet med öronen, Playwright. En robot går rakt 
 - Slutstriden har ett eget sätt att spela för varje rond.
 - Stan är längre åt båda håll, med stadens utkant runt om. Lösa högar av lådor och stolar är borta.
 - Kvar att pröva: en riktig telefon.
+
+## Session 10: En jävla kväll (29 december 2026)
+- Klart: tio sorters sällskap, ledare och relationer, tappa bort och hitta varandra, gemensamma beställningar och fyra sätt att betala, 26 händelser, årets julbord i sju steg, Lasse, tvister med arton orsaker, Micke, polis och ambulans, vittnen och klipp, sparning och testmenyn.
+- Klart: pratet på gatan är nytt. Var och en har en egen historia, svaren sparas och ger följder.
+- Vägvisaren i sluten är pilar på marken, och Roffes röda ansikte slår som en puls.
+- Testat i webbläsare: `grupper`, `snack` och de äldre testerna för gatan, puben, berusningen, pengarna, Rosa, kommunen, moralen, gården, skogen och sluten. Mobiltestet (`mobil.py`) är inte kört, efter ägarens önskan.
+- Prestanda på ägarens dator i 1470 x 839: 8 ms per bild utan folk, 16 till 17 ms med trettio figurer i bild.
+- Förberett men inte gjort: att stan minns och reagerar på det (session 11).
