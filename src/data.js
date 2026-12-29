@@ -5,7 +5,7 @@ roffe:{n:"Roffe",w:1.2,b:8,h:-105,short:1,skin:"#dfa68c",coat:"#17181d",kind:"sw
 /* Roffe i bastun: ett stort vitt badlakan från bröstet och ner, utan märke, och tofflor. Samma kropp, bara andra kläder */
 badroffe:{n:"Roffe",w:1.2,b:8,h:-105,hy:59.5,short:1,skin:"#dfa68c",coat:"#e2dccd",kind:"tee",rock:"#e2dccd",leg:"#dfa68c",hair:"#6f6259",hs:"shaved",goat:["#9c9085","#d8d2c6"],eye:"#3f5a70",v:120,sk:"fin",skf:"#5a3f2e"},
 hund:{n:"Roffe",dog:1,h:0,v:62},
-hevhund:{n:"Roffe",dog:1,hev:1,h:0,v:62},/* slut B: samma nät som hunden i andra färger, se hevhund() i slutgfx.js */
+
 borje:{n:"Börje",w:1.14,b:6,h:-12,hy:60.5,skin:"#e9b799",coat:"#161d30",kind:"vest",vest:["#b07c38","#55331a"],leg:"#24262e",hair:"#38281f",hs:"crop",eye:"#6b5240",ring:1,v:135,dead:1,bx:"jeans",ax:.97},
 pant:{n:"Rosa Pantern",w:1.1,b:4,h:-4,skin:"#e3ac90",coat:"#ee4390",kind:"tee",leg:"#2b2f3a",hair:"#75675c",hs:"shaved",gam:1,v:145,ac:[["kedja","#c9a14a","34"]],bx:"cargo",hk:.05,sk:"gympa",skf:"#d0c8ba"},
 kent:{n:"Kommun-Kent",w:.95,skin:"#e6b797",coat:"#7f8b99",kind:"suit",leg:"#444c58",hair:"#a58a5a",hs:"side",gl:"#444",v:165,clip:1,ac:[["bricka","#2f5f8a"]],hk:.04,ax:.9},

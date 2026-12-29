@@ -58,4 +58,6 @@ Ligger i testmenyn under Filmscener. Den räknar på en kopia av spelet: ingen s
 `tests/bio.py` spelar alla scener och varianter och kontrollerar villkor, val, papper, pengar, moral, omladdning och visaren. Med `window.TEST` visas inga scener av sig själva om inte `window.BIOTEST` är satt. `window.BIOVAL` bestämmer vilken som väljs.
 
 ## Slutens scener
-`SLUTS` i `src/sluten.js` har samma format som `BIOS`, men visas aldrig av sig själva: bara `SLUT.spela()` och testmenyn startar dem.
+`SLUTS` (C till E i `src/sluten.js`, A och B i `src/slutfilm.js`) har samma format som `BIOS`, men visas aldrig av sig själva: bara `SLUT` och testmenyn startar dem.
+
+Egna fält där: `kam` på filmen med namngivna kameror som bilderna väljer med `k:"namn"`, `stopp:1` (Hoppa över stannar här), `liten:1` (mindre skylt), `s.fin:{k,amt}` (slutets färger), `s.skada`, `s.hel`, `s.blom`, `s.vagnX`, `s.desoto`, och på en figur `bet` (Bettan, eller `"tidning"`), `sikt`, `rek`, `pump`, `hem` (tröjan 0 till 1), `oga`, `kind`, `flin`, `ving`, `gloria`, `krita`, `tar`, `lyft`. `DUO()` ger ett möte mellan Roffe och en till med färdiga kameror, `SKAM()` är kamerorna för den som är huvudet högre.

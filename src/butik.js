@@ -38,4 +38,4 @@ const GRO=(()=>{
   if((P.in||G.slakt||P.beast>0)&&korg.length){korg=[];visa()}
   if(F.a&&!F.a.gone){const a=F.a;a.arm=a.arm2=korg.length?"hips":"cross";a.look3=i?cl(Math.atan2(P.y*KZ-a.y*KZ,P.x-a.x)*-.2,-.5,.5):0}
   if(B&&!B.gone&&G.actors.includes(B)){const d=Math.hypot(P.x-B.x,(P.y-B.y)*KZ);B.tx=B.x;B.ty=B.y;B.ry3=d<200&&!P.in?cl(Math.atan2(P.x-B.x,(P.y-B.y)*KZ),-1.4,1.4):.3+Math.sin(T*.2)*.4;B.arm=T%23<5?"phone":"cross";B.arm2=T%23<5?"down":"cross";B.item=T%23<5?"cigg":null}}
- return{nara,naraB,tick,reset,inne,inU:()=>u,drag,ta,betala:betala_,lagg,gaUt,get korg(){return korg},get F(){return F},get B(){return B},benny,sum,MAX,HYLLA}})();
+ return{nara,naraB,tick,reset,inne,inU:()=>u,slutLage(dt,op){u=cl(u+cl((op&&inne(P)?1:0)-u,-dt*2.6,dt*3),0,1)},drag,ta,betala:betala_,lagg,gaUt,get korg(){return korg},get F(){return F},get B(){return B},benny,sum,MAX,HYLLA}})();

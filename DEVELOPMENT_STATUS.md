@@ -381,3 +381,12 @@ Testat i webbläsaren med testfilernas egen kod (Playwright finns inte på dator
 Känt:
 - Inte provat på en riktig telefon, och ljuden är inte avlyssnade.
 - `GUBBEN_BLACKOUT_ALLEY` är bara en krok.
+
+## Slut A och B ombyggda (29 december 2026)
+Klart: gemensam öppning, A "Sista beställningen" och B "Kärlek med bröd" på båda kartorna, tre stora ras med film, sju möten i B och sex figurer i A, resor med bil och vagn, spegelstriden, uppstigningen, sjukhuset i två varianter, eget sparat läge, vägen tillbaka till före slutet, 56 knappar i testmenyn. Borttaget: kolfigurerna, jätten, den färdiga Heavendog-kroppen, vågorna och de 24 korvarna.
+
+Provat i Brave på dator med testfilernas egen kod: `tests/slut.py` (regler, två hela genomspelningar, alla förhandsvisningar), A och B spelade 78 gånger i rad av en robot utan att fastna, alla övriga sviter. Telefonstorlek stående och liggande i en ruta i Brave.
+
+**Mätt** (en bild, 1456 x 831, Hög): vanlig kväll 15,7 ms, A i stan 8,1, A på gården 14,3, B i stan vid 99 % 12,5, B på gården vid 99 % 17,4.
+
+Inte provat: riktig telefon, ljudet med öronen, Playwright. En robot går rakt på målen och är klar med det spelbara på ungefär två och en halv (A) och tre och en halv minut (B): en människa behöver längre.

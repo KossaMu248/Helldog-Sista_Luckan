@@ -154,7 +154,7 @@ function PUBSC(K_){const{sc,husG,bakG,mk,mat,toon,tex,speck,q,steel,G3,tak,cols,
   /* en trött lampa i skylten */skyltM.emissiveIntensity=pa<.5?0:(Math.sin(T*.83)>.93||Math.sin(T*2.7+1)>.985)&&!RM?.25+.6*(T*17%1>.5?1:0):.9;
   const t=PUB.taxi();if(t){taxG.visible=true;taxG.position.set(t.X,0,t.Z)}if(innG.visible){tvRita();klRita();tvM.emissiveIntensity=pa>.5?.75+.1*Math.sin(T*7):0}}
  function varm(){for(const t of TX)try{r.initTexture(t)}catch(e){}}
- return{rita,ljus,lampor,varm,lan:()=>lan,verk:{smalt,G,bx,cy,pl,golv,skylt,tx_,sken,pV,ljusM,flaska,BW}}}
+ return{rita,ljus,lampor,varm,/* för sluten */hus:{fasG,innG,takO,ytG,dorG,bakD,fa,zf:Zf,w:W_},lan:()=>lan,verk:{smalt,G,bx,cy,pl,golv,skylt,tx_,sken,pV,ljusM,flaska,BW}}}
 
 /* ===== GROSSEN: lagerbutiken. Samma verktyg som puben (V), samma lånade lampor ===== */
 function GROSC(K_,V){const{sc,mk,mat,toon,speck,q,steel,G3,tag,BXG,tak}=K_,{smalt,G,bx,cy,pl,golv,skylt,tx_,sken,pV,ljusM,flaska}=V,g=G(),gG=G(),dG=G(),x0=GROR[0]-6,x1=GROR[1]+6,z0=GROR[2]-6,z1=GROR[3]+6,mX=(x0+x1)/2,mZ=(z0+z1)/2,W=x1-x0,D=z1-z0,hh=128,GRON="#2e4a3c";sc.add(gG,dG);
@@ -185,4 +185,4 @@ function GROSC(K_,V){const{sc,mk,mat,toon,speck,q,steel,G3,tag,BXG,tak}=K_,{smal
  {const t=tx_(38,112,6,c=>{c.fillStyle="#24382e";c.fillRect(0,0,38,112);c.fillStyle="#0b0d0c";c.fillRect(6,8,26,52);const e=c.createLinearGradient(0,8,0,60);e.addColorStop(0,"#c9b27a");e.addColorStop(1,"#6a5a34");c.fillStyle=e;c.fillRect(8,10,22,48);c.strokeStyle="#0007";c.strokeRect(6,68,26,36);c.fillStyle="#b9ae90";c.fillRect(10,28,18,11);c.fillStyle="#7a2a20";c.font=`700 5.6px ${K_.FN}`;c.textAlign="center";c.fillText("ÖPPET",19,36);c.fillStyle="#a99a72";c.fillRect(32,62,2.6,12);speck(c,38,112,60,"#0005",1.6)}),m=mat({map:t}),k=toon("#1a2821");mk(G3.BOX,[k,k,k,k,m,m],dG,19,56,0,38,112,3);dG.position.set(704,TRO-4,V.gz+3)}
  const spill=sken(sc,pV,723,-196,90,90,0,0,TRO+1.4);
  function rita(o){const u=GRO.inU(),nar=!o.me&&!o.fs;gG.visible=nar&&u>.01;dG.visible=!o.me&&!o.fs;for(const t of V.skal)t.visible=u<=0;const d=PUB.D.gro.o;dG.rotation.y=d*1.6;dG.scale.y=1-.62*Math.max(u,o.ner);spill.visible=dG.visible;spill.material.opacity=d*.6}
- return{rita}}
+ return{rita,gG}}

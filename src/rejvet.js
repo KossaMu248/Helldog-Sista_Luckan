@@ -8,7 +8,7 @@ const REJV=(()=>{
  const R_=STIG.rejv,BPM=126,ST=60/BPM/4,/* platser på golvet: X, Z och åt vilket håll de helst tittar */PLATS_=[[205,-1925,2.6],[268,-1908,.5],[388,-1914,-.6],[318,-1918,3],[452,-1896,-1.9],[238,-1864,1.2],[372,-1866,.4],[506,-1930,-1],[432,-1848,-2.5],[152,-1886,1.5]],
   VILKA=["ronny","isab","simon","trev","uffe","viktor","radd","fred","turist","meny","sture","jurist"];
  let L=[],dj=null,sagT=6,sist=-1,rad=0;
- const pa=()=>iSkog()&&!iDag()&&!(S.dag&&S.dag.rejvS),avst=()=>P.in?9e3:Math.hypot(P.x-WX-R_.X,Z0(P.y)-R_.Z);
+ const pa=()=>iSkog()&&!iDag()&&!(S.dag&&S.dag.rejvS)&&!(G&&G.final&&G.final.k==="A"),avst=()=>P.in?9e3:Math.hypot(P.x-WX-R_.X,Z0(P.y)-R_.Z);
  /* hur starkt det hörs, 0 till 1. Tyst hos Styggen */
  const niva=()=>{if(typeof S==="undefined"||!S||mode==="meny"||!pa()||G.final)return 0;const X=P.x-WX,Z=Z0(P.y);if(P.in||STIG.iTomt(X,Z))return 0;const u=cl((1250-avst())/1050,0,1);return u*u};
  const takt=()=>(AC&&AC.state==="running"?AC.currentTime:T)/ST/4;

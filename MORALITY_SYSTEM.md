@@ -82,15 +82,15 @@ Annars läses `SLUTEN` uppifrån, första som stämmer gäller: F, D, A, C, B, E
 
 `MORAL.preliminart()` är bara för utveckling. `MORAL.borjaSista()` avgör slutet en enda gång, bara i kapitel 4. `spelaSlut()` i `borje.js` anropar den efter sista kunden och kör `SLUT.spela(id)`. Uppfylls villkoren för F väljs nästa slut i listan, tills F är byggt (`SLUT.finns`).
 
-| Slut | Innehåll (`src/sluten.js`) |
+| Slut | Innehåll (`ENDING_SYSTEM.md`) |
 |---|---|
-| A | film, strid (tre vågor med Gamla Bettan, en våg som hund, jätten som är Roffe själv), sjukhuset |
-| B | film, Heavendog delar ut 24 korvar och sist en till sig själv, sjukhuset |
+| A | Sista beställningen: Roffe som människa med Gamla Bettan genom stan och gården, till sist han själv bakom disken, sjukhuset. `HELLDOG_ENDING.md` |
+| B | Kärlek med bröd: Heavendog gör alla lyckliga i stan och på gården, uppstigningen, sjukhuset. `HEAVENDOG_ENDING.md` |
 | C | film: arkivet, paragraf fjorton |
 | D | film: väntrummet med dem han skadat och hjälpt |
 | E | Börjes morgon, sedan köket |
 
-Gamla Bettan är här Roffes gasdrivna korvkanon. Specen säger inte vad hon är.
+Gamla Bettan är ett gammalt pumphagelgevär. Lyckan i slut B (`happinessProgress`) är något annat än omtanken och ändrar den aldrig.
 
 ## Sparning
 Ligger i `S` och följer med i alla sparningar. `moralFlytta()` tar hand om gamla och trasiga filer. En äldre fil får noll, tom historik och `from.migrated`. Människor som Helldog åt före uppdateringen räknas inte in.

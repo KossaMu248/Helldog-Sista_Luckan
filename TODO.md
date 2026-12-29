@@ -1,5 +1,11 @@
 # Nästa steg
 
+## Efter ombyggnaden av slut A och B (klar)
+- Provspela båda som människa: är det lagom mycket att göra (`SLK.A.minnen`, `SLK.B.gast`, `SLK.B.plats`), och är det roligt att skjuta och att bjuda?
+- Lyssna på musiken och ljuden i båda. De är inte avlyssnade.
+- Prova på en riktig telefon.
+- Slut B kräver mer omtanke än vad som finns att göra i vanligt spel (se nedan). Tills session 14 nås det mest via testmenyn.
+
 ## Efter session 9 (Sisten ut är nykter, klar)
 - **SESSION 10: EN JÄVLA KVÄLL.** Sällskap, svensexor och möhippor, julbord, kontorsfester, fotbollssupportrar, konflikter som växer, slagsmål på puben, vakter och händelser som hänger ihop. Börja i `FOLK` (`foljs`, `led`) för sällskap, `NL.brak()` för gräl och `RUSLIV` för taken. Personlighetsdragen (`PROFIL`) gör ingen aggressiv: aggression måste byggas som något eget.
 - Provspela: är det lagom många konstigheter vid luckan (`RUSKT`), händelser (`RUSLIV.max`) och illamående (`RUSK.spyNatt`)?

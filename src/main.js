@@ -28,7 +28,7 @@ function voice(sp,txt,lv){if(!AC)return;const n=Math.min(26,txt.length*.55|0),st
 const kassa=()=>{tone(1250,.09,"square",.05);tone(1680,.2,"square",.05,undefined,.08)};
 const BAS=[98,0,117,0,131,0,117,104,98,0,87,0,78,0,87,92],VIB=[392,466,523,587,466];let mT=0,mI=0;
 function music(dt){if(!AC)return;PUB.ljud(dt);if(BIO.ljud(dt))return;if(G.hell>0&&!hellUt()){if(mode==="spel")hellMusic();rainG.gain.value*=.9;sizG.gain.value*=.9;return}LJB.regn(dt);const hot=G.slots.filter(Boolean).length;sizG.gain.value+=((G.combo||!P.in&&(dist(P.x,WX)>500||Z0(P.y)<-500)?0:hot*.006)-sizG.gain.value)*.08;
- if(LJB.tick(dt))return;mT-=dt;if(mT>0)return;mT+=G.combo?.17:.33;if(PUB.musik())return;if(G.hush||G.slutscen||hellUt()&&hellUt()<2.8)return;const i=mI++%16,b=BAS[i];
+ if(LJB.tick(dt)||G.final)return;mT-=dt;if(mT>0)return;mT+=G.combo?.17:.33;if(PUB.musik())return;if(G.hush||G.slutscen||hellUt()&&hellUt()<2.8)return;const i=mI++%16,b=BAS[i];
  if(G.combo){tone([73,73,87,73,98,73,87,110][i%8],.16,"sawtooth",.07);if(i%2)noise(.05,6000,.05);return}
  const vm=LJB.volM();if(vm<.02)return;if(b)tone(b,.34,"triangle",.1*vm);if(i%4===2)noise(.06,7000,.025*vm);if(i%2===1&&Math.random()<.22)tone(pick(VIB),.7,"sine",.035*vm)}
 /* ===== HJÄLPARE ===== */

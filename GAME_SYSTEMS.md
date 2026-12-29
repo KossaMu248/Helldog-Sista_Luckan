@@ -349,6 +349,9 @@ Fjorton scener med Satan, högst en per kväll. Regissören `BIO` väljer, spara
 - Ny möjlighet: taxin vid puben tar Roffe till vagnen för 79 kr (`BIOK.taxi.pris`).
 - Slutar en kväll med en scen visas den i stället för den vanliga slutfilmen, och dagsavslutet kommer efteråt.
 
+## Sluten (`src/sluten.js`, `slutA.js`, `slutB.js`)
+Börjar efter sista kunden i kapitel 4 (`spelaSlut()` i `borje.js`). Allt sker på en kopia av spelet med eget sparat läge. Beskrivs i `ENDING_SYSTEM.md`, `HELLDOG_ENDING.md` och `HEAVENDOG_ENDING.md`.
+
 ## Beaglarna
 `src/hundar.js`. De finns bara på gården i skogen, vid elden nere vid sjön (`HUNDK.hem`), i stan är `HUNDAR.L` tom. Lägen: `ligg`, `sitt`, `sta`, `nosa`, `ga`, `folj` och `radd`. `HUNDAR.tick()` kör dem, `HUNDAR.nara()` är E och kommer sist i `near()`. Hund 1 ligger helst, hund 2 nosar och följer efter, hund 3 sitter och vaktar (`V` i `HUNDAR.tick()`). Klapp ger `HUNDK.klapp` i tålamod och en korv `HUNDK.korv`, högst var `HUNDK.vila` sekund per hund. Ingen moral, inga pengar och ingen sparning.
 

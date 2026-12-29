@@ -74,7 +74,7 @@ function*sistaKund(){G.closing=true;G.mis="Klockan är två. En kund är kvar.";
 /* ===== SLUTET ===== */
 /* visas en gång, efter kvällen då sista kunden fått sin korv. Avbryts den (stängd flik) visas den nästa gång spelet öppnas */
 const slutKvar=()=>!!S.epilog&&!S.flagg[SLUT_KLAR];
-function spelaSlut(klar){const id=MORAL.borjaSista()||"E";save();SLUT.spela(id,()=>{S.flagg[SLUT_KLAR]=1;S.moral.flags.endingCompleted=true;BUSS.ut("ENDING_COMPLETED",{ending:id});save();klar()})}
+function spelaSlut(klar){const id=MORAL.borjaSista()||"E";save();if(id==="A"||id==="B")SLUT.foreSpara();SLUT.spela(id,()=>{S.flagg[SLUT_KLAR]=1;S.moral.flags.endingCompleted=true;BUSS.ut("ENDING_COMPLETED",{ending:id});save();klar()})}
 const finalFilm=()=>{const g={bg:"gryning",torr:1},R=o=>Object.assign({w:"roffe",sitt:1,mood:"ledsen"},g,o),B=o=>Object.assign({w:"borje",arm:"offer",item:"burger"},g,o),R2=o=>Object.assign({w:"roffe",sitt:1,mood:"lugn"},o),B2=o=>Object.assign({w:"borje",x:42,ry:-1.25,dj:4,arm:"offer",item:"burger"},o);return[
  {sc:{at:[60,80,0],vh:520,el:.34},...g,d:4.4},{sc:{at:[150,58,90],vh:230,el:.26},...g,d:3.8},
  R({z:66,dy:-12,ry:-.2,arm:"belly",arm2:"belly",t:"Jag har inte ätit på hela kvällen.",d:3.4}),R({z:44,dy:-2,ry:-.2,hdx:.3,d:2.6}),
