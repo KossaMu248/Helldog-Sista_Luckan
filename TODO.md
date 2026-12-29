@@ -1,5 +1,11 @@
 # Nästa steg
 
+## Efter session 8 (folket på gatan, klar)
+- **SESSION 9: SISTEN UT ÄR NYKTER.** Bind ihop gatans folk (`FOLK`) med pubens gäster och berusningen (`PUB.folk`, `NL`). Se sist i `STREET_LIFE_SYSTEM.md`.
+- Provspela: är det lagom många ute (`FOLKT.mal`), lagom mycket prat (`FOLKT.bubblor`) och lagom ofta händelser (`FOLKT.hand`)?
+- Prova på en riktig telefon, och lyssna: ljuden är inte provade med öronen.
+- Personens minne påverkar bara en hälsning. Låt det betyda mer.
+
 ## Efter session 7.2 (minne och start, klar)
 - Prova på ägarens iPhone i Brave: startar det, är färgerna rätt, och vad säger felrapporten?
 - Formerna tar ungefär 100 MB. Nästa steg om minnet fortfarande är för mycket: bygg gårdens och pubens former först när man går dit.

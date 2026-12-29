@@ -277,6 +277,9 @@ Tillagt efteråt: två nischer i gränden (`NISCH`) där gäster ringer, pratar 
 
 Händelser: NPC_FELL, NPC_SICK, NPC_ARGUMENT, BOUNCER_ACTION (`typ`: nekad, ut, brak), NIGHTLIFE_RUSH.
 
+## Folket på gatan (`FOLK` i `src/folk.js`, `GATL` i `src/gatliv.js`)
+120 fasta personer, av dem 7 till 36 ute samtidigt beroende på klockslag, veckodag och väder. De går ärenden, sitter, ringer, rastar hund, cyklar, samlar burkar, städar, och ungefär var tredje kund är någon som redan gick på gatan. Tjugotre små händelser. Beskrivs i `STREET_LIFE_SYSTEM.md` och `AMBIENT_INCIDENTS.md`.
+
 ## Grossen (`GRO` i `src/butik.js`)
 
 Roffe går in genom dörren vid X 723, plockar varor från hyllorna (`HYLLA`) till famnen (`GRO.korg`, högst 8) och betalar i kassan. Inget dras eller levereras före kassan. Han släpps inte ut med obetalda varor. Priser: `VARA`, `SAS` och `NEM.SAK`. Stulna saker säljs på pallen mitt på golvet. Händelse: GROSSEN_KOP (`kr, n`).

@@ -12,7 +12,7 @@ function*fly(a,brinner){tappadKund(a,"flydde");const ute=!iSkugga(a);const i=G.q
 function vittnen(grov){const off=G.slakt&&G.slakt.c,ko=G.queue.filter(a=>a!==off&&TY[a.id]&&!a.gone),gata=G.actors.filter(a=>a.amb&&TY[a.id]&&!a.gone&&!iSkugga(a)&&dist(a.x,WX)<480);if(!ko.length&&!gata.length)return;
  let r=null;if(!G.vittne&&!G.pvag&&!G.lag&&!G.closing&&Math.random()<(grov?1:.6)){r=ko.pop();if(!r){const a=gata.pop();kill(a);r=act(a.id,a.x,a.y)}run(ringer(r))}
  ko.forEach((a,i)=>run((function*(){yield i*.18;yield*fly(a)})()));S.rep-=ko.length;
- for(const a of gata){a.sd=240;a.tx=cl(a.x+(a.x<WX?-1:1)*700,40,W-40);a.arm="up";a.arm2="up";say(a,pick(FLY),{lv:3,d:1.6});run((function*(){yield 4;a.arm=a.sp.phone?"phone":"down";a.arm2=undefined;a.sd=70})())}}
+ for(const a of gata){if(a.folk&&FOLK.fly(a))continue;a.sd=240;a.tx=cl(a.x+(a.x<WX?-1:1)*700,40,W-40);a.arm="up";a.arm2="up";say(a,pick(FLY),{lv:3,d:1.6});run((function*(){yield 4;a.arm=a.sp.phone?"phone":"down";a.arm2=undefined;a.sd=70})())}}
 const RING=["Hej, är det polisen?","Han sprutar eld. Ja, med munnen.","Nej, jag har inte druckit. Mycket.","Korvvagnen. Den där det brinner folk."];
 function*ringer(a,rad=RING){const i=G.queue.indexOf(a);if(i>=0)G.queue.splice(i,1);a.gone=true;if(G.order?.c===a)G.order.done="ut";G.pvag=1;const V=G.vittne={a,t:0,eld:rad===RING};a.arm=a.arm2="up";a.item=null;a.item2=null;a.sd=250;say(a,pick(FLY),{lv:4,d:1.6});yield*urGrand(a);yield*go(a,WX+(a.x<WX+60?-420:430),478);a.arm="ear";a.arm2="cross";a.item="phone";a.dir=a.x<WX?1:-1;yield()=>!G.slakt;
  toast("Ett vittne ringer polisen. Hinner du ut kan du muta personen.");chat("polis",2);

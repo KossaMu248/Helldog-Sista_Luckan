@@ -33,6 +33,9 @@ const SJO=X=>812+46*Math.sin(X*.006+1)+24*Math.sin(X*.017),skM=(X,Z)=>{if(Z<455)
 const TRO=6.5,markH=(X,Z)=>iSkog()?skH(X,Z):iPub(X,Z)?PB.golv:Z<=PB.z1+27&&Z>=PB.z1-3&&Math.abs(X-PB.dX)<34?PB.golv*.5:Z>-142||Z<-236||GRAND.some(g=>X+WX>g[0]&&X+WX<g[1])?0:TRO*Math.min(1,(-142-Z)/9);
 /* bilarna: halva längden och halva bredden. BILZ är polisbilens körfält. Roffes egen bil ligger i desoto.js */
 const BILM=[150,54],BILZ=92;
+/* husens portar mot gatan: fylls i när fasaderna målas (gfx.js), används av folket (folk.js). o är hur öppen den är */
+const PORTAR=[];
+/* bänkarna: X, Z, riktning. Två platser på varje, se PLA i folk.js */const BANKAR=[[-560,350,0],[420,350,0],[985,350,0],[1085,-207,0]];
 const PLATSER={pant:{X:-1245,Z:-196},kikare:{X:-1190,Z:396},brunn:{X:1370,Z:235},affisch:{X:1345,Z:-176}};/* de nya platserna, X och Z i världsmått */
 const LAMPS=[190,560,940,1480,1780,2120,-150,2480,2750];
 const SIGNS=[[60,190,"#6b2f2a","Sista rundan","#f3b657"],[690,170,"#24405c","Nätkafé","#a3c9b6"],[1500,190,"#7a5a1c","Kebabkompaniet","#efe9d6"],[1770,170,"#2e4a3c","Grossen","#efe9d6"],[2080,230,"#3c4652","Kommunens hus","#efe9d6"]];

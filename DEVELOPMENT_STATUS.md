@@ -350,3 +350,25 @@ Provat: `tests/nattliv.py` (varje händelse och tre hela nätter), bilder på da
 **iPhone 14 Pro, Brave, iOS 18.7 (ägarens telefon, 28 december):** två rapporter utan fel med version 105e753e. Meny 2,1-2,3 s, första kunderna 4,0-4,3 s, alla 7,5-9,3 s, ingen tappad grafik. Efter fem minuter hade `tune()` sänkt bilden till 511x824. Regeln räknade 30 bilder i sekunden som långsamt, vilket är taket i strömsparläge. Nu provas en sänkning och tas tillbaka om den inte hjälper. En tråd dog i en tidigare start (Krister), reserven för det finns. Ägaren har inte bekräftat färgerna än.
 
 **Felrapport på telefon:** startmenyn eller pausmenyn, Grafik, Kopiera felrapport.
+
+## Session 8: staden sover aldrig (29 december 2026)
+Klart: folket på gatan (`folk.js`), 20 händelser ur specen och tre till (`gatliv.js`), cyklar, stadshundar med koppel, bänkar, portar, paraplyer, städvagn, gitarr, skräp och borttappade saker (`gatgfx.js`), testfliken Staden och `tests/staden.py`.
+
+**Mätt i Brave på dator, 1470 x 783, Hög** (median per bild, samma mätning före och efter):
+
+| Figurer i bild | Före | Efter, alla olika |
+|---|---|---|
+| 0 | 13,6 ms | 8,8 ms |
+| 10 | 16,5 ms | 12-21 ms |
+| 20 | 21,9 ms | 15-19 ms |
+| 30 | 34,3 ms | 23-24 ms |
+
+Trianglar med 30 figurer: 9,2 till 2,3 miljoner, för att figurer längre bort har glesare nät. Mätningarna varierar några millisekunder mellan körningarna. Sex kvällar i rad med full gata och en resa till gården: minnet planar ut (989 till 994 former de tre sista). Kunder per kväll är oförändrat: 32 till 34 mot 31 till 36.
+
+**Fel som hittades och rättades på vägen:** den som flytt från hunden sprang resten av spelet, hunden tog folk på gatan direkt så att jakten blev fyra sekunder, folk gick genom hus när en port var inbyggd bakom saker.
+
+**Kända brister**
+- Arbetsdagen slutar 02.00. Det som ska hända 02.45, 03.15 och 04.30 går bara att se i testmenyn.
+- Folk kan ibland nudda ett hörn i ett par sekunder (en gång på 54 körda kvällar).
+- `tests/nattliv.py` missar ibland av slump ("inget gräl", "släpptes in"). Det gjorde den oftare före den här ändringen.
+- Inte provat: riktig telefon, ljud.

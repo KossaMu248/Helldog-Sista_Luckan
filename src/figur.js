@@ -4,7 +4,7 @@
 const figur=u=>s=>{Object.assign(s.uniforms,u);
  s.vertexShader=s.vertexShader.replace("#include <common>","#include <common>\nattribute float mt;varying vec3 vP,vO,vS;varying float vT;").replace("#include <begin_vertex>","#include <begin_vertex>\nvP=position;vO=normal;vT=mt;vS=normalize(normalMatrix*vec3(position.x,position.y*.62,position.z+2.));");
  s.fragmentShader=s.fragmentShader.replace("#include <common>",`#include <common>
-varying vec3 vP,vO,vS;varying float vT;uniform sampler2D fm;uniform vec4 fr;uniform float fk,hem,fold,sot,glod,vat;float fW;float fG;uniform vec3 hc;float fH,fV;`+NOISE)
+varying vec3 vP,vO,vS;varying float vT;uniform sampler2D fm;uniform vec4 fr;uniform float fk,hem,fold,sot,glod,vat,pn,rx;uniform vec3 pf[6],pt[6];float fW;float fG;uniform vec3 hc;float fH,fV;`+NOISE)
  .replace("#include <color_fragment>",`#include <color_fragment>
  float fine=clamp(1.5-fwidth(vP.y)*2.6,0.,1.);bool hud=vT>.5&&vT<1.5,har=vT>=1.5&&vT<2.5,lad=vT>=2.5&&vT<3.5,byx=vT>=3.5;
  if(hem>-90.&&vP.y<hem){diffuseColor.rgb=hc*(vP.y>hem-.5?.35:1.);byx=true;}
@@ -23,6 +23,9 @@ varying vec3 vP,vO,vS;varying float vT;uniform sampler2D fm;uniform vec4 fr;unif
  /* huden får samma smuts, dova färg och ljus som gatan och vagnen */
  if(rit);else if(hud){float n=.56+.36*vn(vP*.22+5.)+.3*vn(vP*vec3(.95,.4,.95))+.2*vn(vP*1.9);diffuseColor.rgb*=mix(.93,n,.68*vat);diffuseColor.rgb=mix(vec3(dot(diffuseColor.rgb,vec3(.3,.59,.11))),diffuseColor.rgb,1.02)*vec3(.98,.9,.84);fH+=(vn(vP*1.5)*.16+vn(vP*.55)*.3)*fine*vat;}
  else if(har&&vat>0.)diffuseColor.rgb=mix(vec3(dot(diffuseColor.rgb,vec3(.3,.59,.11))),diffuseColor.rgb,.8)*.8;
+ /* folket på gatan (folk.js): samma former och målade bilder, men egna färger. Varje tygfärg och hårfärg som liknar pf byts mot samma ton av pt */
+ if(pn>.5&&!hud){float bd=.0036;vec3 bc=vec3(-1.);for(int i=0;i<6;i++){if(float(i)>=pn)break;vec3 F=pf[i];float r=dot(diffuseColor.rgb,F)/max(dot(F,F),.0001);vec3 e=diffuseColor.rgb-F*r;float d=dot(e,e)/max(dot(diffuseColor.rgb,diffuseColor.rgb),.0004)+(har?(i==1?0.:.004):(i==1?.004:0.));if(d<bd&&r<2.4){bd=d;bc=pt[i]*min(r,1.5);}}if(bc.x>=0.)diffuseColor.rgb=bc;
+  if(rx>.5&&fk>1.5&&(abs(vP.y-13.)<1.7||abs(vP.y-25.)<1.7))diffuseColor.rgb=vec3(.82,.84,.78);}
  fG=0.;if(sot>0.){float n=vn(vP*.12)*.7+vn(vP*.4)*.3,A=sot*1.5*(fk>1.5?mix(smoothstep(2.,44.,vP.y),1.,smoothstep(.45,.95,sot)):fk>.5?1.:.72),k=smoothstep(n-.02,n+.16,A);if(fk>.5&&fk<1.5)k*=1.-smoothstep(.7,.84,min(ft.r,min(ft.g,ft.b)))*ft.a*fi;
   diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.03,.026,.025)+.05*vn(vP*3.),k);float sp_=1.-smoothstep(.0,.07,abs(vn(vP*.35+3.)-.5));fG=(k*sp_*sp_*.9+smoothstep(n-.1,n,A)*(1.-smoothstep(n,n+.13,A)))*glod;fH+=vn(vP*1.4)*.5*k;}`)
  .replace("#include <specularmap_fragment>",`#include <specularmap_fragment>
