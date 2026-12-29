@@ -2,6 +2,7 @@
 
 ## Efter session 10 (En jävla kväll, klar)
 - **SESSION 11: STOCKHOLM MINNS.** Det som redan sparas och väntar på att betyda mer: `S.grupp.hist` (vad som hänt, vilka som var med, vittnen, vad Roffe gjorde och sa), `S.grupp.klipp` (det som filmades), `S.grupp.stam` och `S.grupp.foretag` (samma personer kommer tillbaka), `S.grupp.lasse`, och `S.folk.m[i]` (`v` vad personen tycker, `s` öppen historia, `k` avslutade). `GRUPP.hist(id)`, `GRUPP.rel()` och `SNACK.M(p)` läser dem.
+- Torget kan användas mer: sluten har inga platser där än, och man kan inte ställa vagnen där.
 - Provspela: är det lagom många sällskap (`GRPT.plan`), händelser (`GLIVK.max`), bråk (`AKUTK.tvist`) och samtal?
 - Lyssna på ljuden, och prova på en riktig telefon.
 

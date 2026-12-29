@@ -11,3 +11,14 @@ En kort karta över var saker finns. Måtten ligger i `src/draw.js`.
 
 ## Gatans längd och stadens utkant
 Gatan går från `GA0` till `GA1` (`draw.js`), 320 enheter längre åt varje håll än från början. Gårdens ände (`GS0`) är oberoende av den. Bortom avspärrningarna stänger två husrader gatan, och längre bort ligger andra stranden och taken bakom husen som tecknade bilder (`plan()` i `gfx.js`), så att filmerna aldrig visar svart tomrum. Lösa högar av lådor, backar och stolar finns inte: gatan ska gå att gå på.
+
+## Den nya delen i öster (29 december 2026)
+Gatan går nu till X 3450 i stället för 1880 (`OST` = 1570), ungefär 45 procent längre. I ordning österut från Kommunens hus: två hus, Tvättomaten, busskuren med kaffeautomaten, en ny gränd, Bio Mörkret, torget, Hotell Kajen och två hus till. Bakgatan går hela vägen bakom.
+- **Torget** (`TORG`, X 2800 till 3280): statyn av den som väntade på sin tur, fyra kala träd, två bänkar och en stängd tidningskiosk. Det är öppet ut mot bakgatan. Husen fälls som i gränderna när Roffe är där uppe, men torget räknas inte som skugga: där syns allt.
+- **Kajen**: M/S Sista Turen ligger förtöjd med avspärrad landgång. Den är låg så att den aldrig skymmer gatan.
+- **Att göra** (`TORGPL`): läsa på statyn, köpa automatkaffe (10 kr, lugnar), läsa busstidtabellen (rätt klockslag), se kvällens film (byts varje dag), titta in i tvättomaten, ringa på hotellets nattklocka, läsa löpsedlarna (byts med det som hänt) och läsa om färjan.
+- **Folket**: lika många som förut, men de rör sig runt Roffe var han än är (`FOLK.bredd()`, `vX()`, `oX()`). Sällskapen har fyra mötesplatser till och väljer dem som ligger nära.
+- **Bilarna** kommer alltid utifrån bilden, också när Roffe står längst österut.
+- Gården är orörd. Inga nya ljuskällor.
+
+Test: `python3 tests/torget.py`.

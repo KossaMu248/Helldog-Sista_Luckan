@@ -11,9 +11,11 @@ const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 function cv(w,h,k){const c=document.createElement("canvas");c.width=w*k;c.height=h*k;const x=c.getContext("2d");if(!x){c.width=c.height=0;const e=new Error("Slut på bildminne ("+Math.round(w*k)+"x"+Math.round(h*k)+")");e.minne=1;throw e}x.scale(k,k);return[c,x]}
 const TUNNA={X:514,Z:-206};/* vattentunnan, där Roffe kan kyla ner sig */
 /* gatans ändar i spelmått (x). Husen fortsätter en bit utanför */
-const GA0=-560,GA1=3060,/* gården är längre västerut än gatan */GS0=-1140/* gårdens ände, oberoende av gatans */,gA0=()=>iSkog()?GS0:GA0;
+/* OST är hur mycket längre österut stan är sedan den byggdes ut (torget, bion, hotellet). oX(a,b): en punkt som från början låg vid x = b, vid gatans gamla ände. Är Roffe långt österut följer den med, a framför honom, så att folk och bilar alltid kommer in utanför bild och aldrig mitt framför honom. vX är samma sak åt väster */
+const OST=1570,oX=(a,b)=>iSkog()?b:Math.min(b+OST,Math.max(b,P.x-WX+a)),vX=b=>iSkog()?b:Math.max(b,P.x-WX-2400);
+const GA0=-560,GA1=3060+OST,/* gården är längre västerut än gatan */GS0=-1140/* gårdens ände, oberoende av gatans */,gA0=()=>iSkog()?GS0:GA0;
 /* gränderna (x från, till) leder upp från gatan till bakgatan. BAK är bakgatans djup i Z, HUSF husens framkant */
-const GRAND=[[330,470],[1290,1450],[2310,2450]],BAK=[-800,-556],HUSF=-225;
+const GRAND=[[330,470],[1290,1450],[2310,2450],[3640,3780],/* torget: räknas som en bred gränd */[3980,4460]],BAK=[-800,-556],HUSF=-225;
 /* trottoaren: kantstenen går vid Z -148, stenen är TRO hög och bryts av gränderna. markH är markens höjd, med ett mjukt steg vid kanten */
 /* ===== SISTA UTVÄGEN: mått för puben, uteserveringen, bakgården och passagen. Allt i världsmått (X, Z) =====
    NORR är hur långt upp man kan gå. PB är huset: x0-x1, bakvägg z0, fasad z1, dörrens mitt dX, bakdörrens Z bZ, golvets höjd. PUBR är ytorna norr om bakgatan där man får gå */
@@ -39,8 +41,10 @@ const TRO=6.5,markH=(X,Z)=>iSkog()?skH(X,Z):iPub(X,Z)?PB.golv:Z<=PB.z1+27&&Z>=PB
 const BILM=[150,54],BILZ=92;
 /* husens portar mot gatan: fylls i när fasaderna målas (gfx.js), används av folket (folk.js). o är hur öppen den är */
 const PORTAR=[];
-/* bänkarna: X, Z, riktning. Två platser på varje, se PLA i folk.js */const BANKAR=[[-560,350,0],[420,350,0],[985,350,0],[1085,-207,0]];
+/* torget i öster: ytan, statyn, träden, tidningskiosken, busskuren, kaffeautomaten och färjan vid kajen. H är hindren [X, Z, halva bredden, halva djupet]. Se torget.js */
+const TORG={x0:2800,x1:3280,staty:[3040,-392],trad:[[2872,-300],[3208,-300],[2872,-470],[3208,-470]],kiosk:[3222,-388],kur:[2405,-196],kaffe:[2327,-206],tavla:[2520,392],farja:[2740,590],klocka:[3330,-215],H:[[3040,-392,34,34],[2872,-300,9,9],[3208,-300,9,9],[2872,-470,9,9],[3208,-470,9,9],[3222,-388,44,30],[2405,-216,58,8],[2327,-216,17,12],[2520,398,7,7]]},iTorg=(X,Z)=>!iSkog()&&X>TORG.x0&&X<TORG.x1&&Z>-556;
+/* bänkarna: X, Z, riktning. Två platser på varje, se PLA i folk.js */const BANKAR=[[-560,350,0],[420,350,0],[985,350,0],[1085,-207,0],[2960,-296,0],[3120,-296,0],[2000,350,0],[2700,350,0],[3180,350,0]];
 const PLATSER={pant:{X:-1245,Z:-196},kikare:{X:-1190,Z:396},brunn:{X:1370,Z:235},affisch:{X:1345,Z:-176}};/* de nya platserna, X och Z i världsmått */
-const LAMPS=[190,560,940,1480,1780,2120,-150,2480,2750];
-const SIGNS=[[60,190,"#6b2f2a","Sista rundan","#f3b657"],[690,170,"#24405c","Nätkafé","#a3c9b6"],[1500,190,"#7a5a1c","Kebabkompaniet","#efe9d6"],[1770,170,"#2e4a3c","Grossen","#efe9d6"],[2080,230,"#3c4652","Kommunens hus","#efe9d6"]];
+const LAMPS=[190,560,940,1480,1780,2120,-150,2480,2750,3130,3420,3800,4220,4640];
+const SIGNS=[[60,190,"#6b2f2a","Sista rundan","#f3b657"],[690,170,"#24405c","Nätkafé","#a3c9b6"],[1500,190,"#7a5a1c","Kebabkompaniet","#efe9d6"],[1770,170,"#2e4a3c","Grossen","#efe9d6"],[2080,230,"#3c4652","Kommunens hus","#efe9d6"],[3340,180,"#2f5a6a","Tvättomaten","#e6efe9"],[3780,200,"#5a2030","Bio Mörkret","#f3b657"],[4460,180,"#33413a","Hotell Kajen","#efe9d6"]];
 function burger(c,x,y,s=1){c.save();c.translate(x,y);c.scale(s,s);c.lineWidth=2;c.strokeStyle=INK;const R=(yy,h,f,r,w=22)=>{c.fillStyle=f;c.beginPath();c.roundRect(-w/2,yy,w,h,r);c.fill();c.stroke()};R(2,6,"#c98a45",[1,1,5,5]);R(-1,4,"#5b2f1e",2,25);R(-3,2.5,"#7faa4a",1,24);R(-12,9,"#d99a50",[10,10,2,2]);c.fillStyle="#f6e3b8";for(const p of[[-5,-8],[0,-10],[5,-7]])c.fillRect(p[0],p[1],2,1.3);c.restore()}

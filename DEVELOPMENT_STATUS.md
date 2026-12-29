@@ -412,3 +412,9 @@ Inte provat: riktig telefon, ljudet med öronen, Playwright. En robot går rakt 
 - Testat i webbläsare: `grupper`, `snack` och de äldre testerna för gatan, puben, berusningen, pengarna, Rosa, kommunen, moralen, gården, skogen och sluten. Mobiltestet (`mobil.py`) är inte kört, efter ägarens önskan.
 - Prestanda på ägarens dator i 1470 x 839: 8 ms per bild utan folk, 16 till 17 ms med trettio figurer i bild.
 - Förberett men inte gjort: att stan minns och reagerar på det (session 11).
+
+## Större stad (29 december 2026)
+- Klart: ungefär 45 procent längre gata med torg, bio, hotell, tvättomat, buss, färja, en gränd och åtta saker att göra. Se `CITY_WORLD.md`.
+- Testat: `torget.py` och alla tester för gatan, puben, sällskapen, Rosa, kommunen, gården, skogen och sluten. 8 ms per bild på torget, 11 vid vagnen, 14 på puben (1470 x 839).
+- Inte testat: minnestaket på en riktig telefon. De nya husen lägger till bilder på grafikkortet.
+- Känt: `nattliv.py` kan ibland säga "släpptes in", när en full gäst slinker förbi Micke medan han är upptagen.

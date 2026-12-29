@@ -76,10 +76,10 @@ const AKUT=(()=>{
  const PERSONAL={amb:[["Amina",31],["Jocke",64]]},vast=new Map();/* sjukvårdarna: samma kroppar som folket på gatan, i varselgult */
  const personalSp=i=>{if(!vast.has(i)){const b=FOLK.person(PERSONAL.amb[i][1]),s=b.sp0||b.sp;vast.set(i,FOLK.kla({i:900+i,sp:{...s,n:PERSONAL.amb[i][0]}},"jobb"))}return vast.get(i)};
  /* platsen att stanna på: nära, men aldrig framför luckan, i kön, i dörren eller på någon */
- function stoppPl(X,Z){if(Z<-400)return[cl(X-175,-700,AKUTK.bakMax),AKUTK.kO,1];let x=cl(X+190,-900,1150);if(x>-560&&x<430)x=X<-60?-560:430;return[x,BILZ,-1]}
+ function stoppPl(X,Z){if(Z<-400)return[X>1500?X-175:cl(X-175,-700,AKUTK.bakMax),AKUTK.kO,1];let x=X>1300?Math.min(X+190,GA1-WX-170):cl(X+190,-900,1150);if(x>-560&&x<430)x=X<-60?-560:430;return[x,BILZ,-1]}
  const ivagen=(X,Z)=>{const B=G.bil||(stopp?{X:stopp[0],Z:stopp[1]}:null);return!!B&&Math.abs(X-B.X)<BILM[0]+34&&Math.abs(Z-B.Z)<BILM[1]+24};
- function*bilFram(typ,s){stopp=s;/* ingen signal om det inte behövs, och mjuk om man vill ha det lugnt */const R=S.lugnB;G.bil={X:s[2]>0?-1980:2150,mal:s[0],Z:s[1],typ,v0:s[2]};const B=G.bil,t=T;let n=0;while(G.bil===B&&Math.abs(B.X-B.mal)>4&&T-t<16){if(!R&&n++%4===0&&!P.in)lj(B.X,B.Z,v=>tone(n%8<4?660:520,.32,"triangle",.045*v),900);yield .25}if(G.bil!==B)return null;B.stopp=1;yield .5;return B}
- function*bilHem(B){if(G.bil!==B)return;B.stopp=0;B.mal=B.v0>0?-2050:2250;const t=T;yield()=>G.bil!==B||Math.abs(B.X-B.mal)<8||T-t>14;if(G.bil===B)G.bil=null}
+ function*bilFram(typ,s){stopp=s;/* ingen signal om det inte behövs, och mjuk om man vill ha det lugnt */const R=S.lugnB;G.bil={X:s[2]>0?vX(-1980):oX(1250,2150),mal:s[0],Z:s[1],typ,v0:s[2]};const B=G.bil,t=T;let n=0;while(G.bil===B&&Math.abs(B.X-B.mal)>4&&T-t<16){if(!R&&n++%4===0&&!P.in)lj(B.X,B.Z,v=>tone(n%8<4?660:520,.32,"triangle",.045*v),900);yield .25}if(G.bil!==B)return null;B.stopp=1;yield .5;return B}
+ function*bilHem(B){if(G.bil!==B)return;B.stopp=0;B.mal=B.v0>0?vX(-2050):oX(1350,2250);const t=T;yield()=>G.bil!==B||Math.abs(B.X-B.mal)<8||T-t>14;if(G.bil===B)G.bil=null}
  const bort=a=>{const i=G.actors.indexOf(a);if(i>=0){a.gone=true;kill(a)}};
  const gaA=function*(a,X,Z,max=16){const t=T;while(G.actors.includes(a)&&T-t<max){const d=Math.hypot(X_(a)-X,Z_(a)-Z);if(d<12)break;const w=NEM.vag(a,{x:WX+X,y:412+Z/KZ});a.tx=w.x;a.ty=w.y;yield .1}a.tx=a.x;a.ty=a.y},vand=(a,X,Z)=>{a.ry3=Math.atan2(X-X_(a),Z-Z_(a))};
  const pa=()=>!G.over&&!iSkog()&&!P.sp.dog&&!G.slakt&&!G.lag&&mode!=="final";

@@ -35,7 +35,7 @@ const NL=(()=>{
   if(f.mal==="plats"&&p&&p.inne&&p.kat!=="TOILET"&&RUS.illa(f.rus)===2&&!f.res&&(!p.sitt||f.sit>=1)&&!(n.wcT>T)){n.wcT=T+30;if(PUB.v.wc(f)){sag(f,["Ursäkta mig.","Jag ska bara... kolla en grej."]);return false}}
   if(p&&p.kat==="TOILET"&&f.sit>=1&&RUS.illa(f.rus)>=1&&RUS.illa(f.rus)<4&&!n.tT){n.tT=1;const h=PUB.inne(P)?cl(1.1-Math.hypot(P.x-WX-300,Z0(P.y)+1240)/420,0,1):0;if(h>0)RUS.ulk(h);f.rus.ill=.12;f.rus.ig=RUSK.ater;BUSS.ut("NPC_SICK",{id:f.id,a,typ:"wc"})}
   if(f.mal==="samlas"){n.t-=dt;if(!n.stannat){n.stannat=1;a.ry3=rnd(-.8,.8);a.arm=pick(["hips","cross","shrug"]);a.arm2="down";if(Math.random()<.5)sag(f,["Ska vi ta korv?","Vart går vi nu? Hem? Hem.","Någon har min jacka.","Klockan kan inte vara så mycket."])}a.look3=Math.sin(T*.6+(a.sp.v||0))*.5;if(n.t<0||PUB.pavag()>3){n.stannat=0;PUB.v.stall(a);if(n.taxi)PUB.v.ga(f,[{X:1180,Z:-712},{X:1262+rnd(-20,20),Z:-650+rnd(-14,14),h:"NPC_REACHED_TAXI_AREA"}],"taxiko"),n.t=70;else PUB.v.hemUte(f)}return true}
-  if(f.mal==="taxiko"){n.t-=dt;a.arm=a.arm2="ficka";a.ry3=.4;const x=PUB.taxi();if(x&&x.st==="vantar"&&!x.f){x.f=f;f.vantar=0;PUB.v.stall(a);PUB.v.ga(f,[{X:1360,Z:-706}],"taxi")}else if(n.t<0){PUB.v.stall(a);PUB.v.ga(f,[{X:1200,Z:-690},{X:1200,Z:-150},{X:1215,Z:130},{X:2100,Z:150}],"hem")}return true}
+  if(f.mal==="taxiko"){n.t-=dt;a.arm=a.arm2="ficka";a.ry3=.4;const x=PUB.taxi();if(x&&x.st==="vantar"&&!x.f){x.f=f;f.vantar=0;PUB.v.stall(a);PUB.v.ga(f,[{X:1360,Z:-706}],"taxi")}else if(n.t<0){PUB.v.stall(a);PUB.v.ga(f,[{X:1200,Z:-690},{X:1200,Z:-150},{X:1215,Z:130},{get X(){return oX(1200,2100)},Z:150}],"hem")}return true}
   return f.mal==="brak"}
  const lugn=(a,n)=>{n.sv=0;if(n.sd0){a.sd=n.sd0;n.sd0=0}};
  /* --- går hem: en full gäst får sällskap av sin vän --- */
