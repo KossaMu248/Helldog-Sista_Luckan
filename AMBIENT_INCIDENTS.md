@@ -40,6 +40,11 @@ Alla är färdiga och går att starta i testmenyn under Händelser på gatan.
 | `fredag` | Varenda jävla fredag | två städare | efter 01.18 | gatan | "Varenda jävla fredag." "Det är tisdag." Rätt veckodag varje kväll | De sopar vidare | 2 |
 | `bild_gral` | Litet gräl | två eller tre | alltid | gatan | Nio gräl med orsak (`GRAL_`): hemgången, Emma, krocken, taxin, vägen, notan, telefonen, bänken, löken | En går och den andra går efter, åt var sitt håll, eller tillsammans | 0 |
 
+## Berusade händelser (session 9, `src/rusliv.js`)
+De läggs i samma lista och följer samma regler, men kommer tidigast 22.18, är högst fem per kväll och har egen vila (45 till 80 sekunder). Test: `tests/staden.py`.
+
+`r_vagg` Den osynliga väggen, `r_ganget` Det försvunna gänget, `r_taxi` Närmaste taxi, `r_ursakt` Den stora ursäkten, `r_omvag` Den onödiga omvägen, `r_efterfest` Efterfest, `r_jacka` Hämta jackan, `r_samtal` Det personliga samtalet, `r_hjalpsam` Den hjälpsamma, `r_kanner` Du känner mig, `r_bank` Bänken, `r_telefon` Fel telefon, `r_kebab` Kebabkonspirationen, `r_coach` Livscoachen, `r_cigg` En sista cigarett, `r_pendel` Det sista pendeltåget, `r_nykter` Nykterhetskontrollen, `r_jocke` Din taxi är här, `r_sopko` Är du sist?, `r_hejda` Hej då, `r_port` Fel port, `r_selfie` Gruppbilden. Tre av specens händelser sker vid luckan i stället (`ruskund.js`): hemlagat, det starkaste och tredje korven.
+
 ## Kopplingar
 - `bussen` gör personen sugen på korv, så hen kan bli kund.
 - `korven` startas av `FOLK.efter()` när en kund går från luckan.

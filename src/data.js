@@ -71,6 +71,8 @@ turist:{sp:{n:"Turisten",w:1,skin:"#f0c3a8",coat:"#c4553d",kind:"zip",leg:"#b9a9
 {q:"Hello! Is this the Vasa Museum?",o:[["Yes. It sank.","sark","Oh no! Recently?"],["No. But I have korv.","snall","I will have one korv museum."],["Ja.","sark","Amazing. It is smaller than I thought."]],t:"So quiet. So Nordic."}]},
 };
 const CHAT={
+full:["ROFFE ÄR JU PACKAD","Han har stått och vänt samma korv i tre minuter.","Är det där senap eller öl?","Mod_Pelle: Ska vi stänga för idag kanske?","Han glömde ju precis vad han sålde.","Det här kommer inte sluta bra."],
+ligger:["Vem fan ligger bakom vagnen?","Kan någon hjälpa den där killen?","ring nån då","han andas. bra."],
 stold:["HAN TOG DEN","STOPPA HONOM","ROSA HAR DEN","spring gubbe spring","korven brinner sen spring","det där är stöld","han gick bara fram och TOG den"],
 jakt:["SPRING","han är 50 plus låt honom vara","KORVEN BRÄNNS","ta vänster","jag håller på Rosa","vem vaktar vagnen??"],
 fall:["HAN RAMLADE","aj aj aj","det där gjorde ont i mig","ingen såg det. alla såg det.","klipp det"],

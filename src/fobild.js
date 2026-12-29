@@ -72,6 +72,7 @@ const FOBILD={
  sas:{s:{w:"roffe",z:44,cx:27,dy:-2,bg:"gata",mood:"irr"},r:[["flaska",440,165,1.5,"#c22a1c",1],["flaska",550,165,1.5,"#c98f28",1],["utrop",645,150,1]]},
  live:{s:{w:"roffe",z:40,cx:25,dy:-1,bg:"ljus",mood:"glad"},r:[["live",500,80,1.15],["hjarta",430,190,1.1],["hjarta",520,215,.8],["hjarta",605,170,1.3]]},
  ligger:{s:{w:"uffe",z:46,cx:27,dy:-2,ro:.16,bg:"gata",mood:"ledsen"},r:[["snurr",600,110,1.4],["ol",470,190,1.3]]},
+ flack:{s:{w:"roffe",z:44,cx:27,dy:-2,bg:"gata",mood:"irr"},r:[["kvast",480,150,1.3],["snurr",620,130,1.2]]},
  full:{s:{w:"roffe",z:44,cx:27,dy:-2,ro:.09,bg:"ljus",mood:"glad"},r:[["ol",470,175,1.5],["snurr",620,120,1.3]]},
  halt:{s:{w:"roffe",z:44,cx:27,dy:-2,bg:"gata",mood:"ledsen"},r:[["fara",540,160,1.3],["sno",410,90,1],["sno",660,75,.8],["sno",400,225,.7],["sno",670,220,1]]},
  vader:{s:{w:"roffe",z:44,cx:27,dy:-2,bg:"gata",mood:"irr"},r:[["regn",420,120,1.2],["aska",540,120,1.2],["sno",655,150,1.1]]},

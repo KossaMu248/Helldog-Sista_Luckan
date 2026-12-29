@@ -372,3 +372,12 @@ Trianglar med 30 figurer: 9,2 till 2,3 miljoner, för att figurer längre bort h
 - Folk kan ibland nudda ett hörn i ett par sekunder (en gång på 54 körda kvällar).
 - `tests/nattliv.py` missar ibland av slump ("inget gräl", "släpptes in"). Det gjorde den oftare före den här ändringen.
 - Inte provat: riktig telefon, ljud.
+
+## Session 9: Sisten ut är nykter (29 december 2026)
+Klart i spelet: en egen berusning per person med sex steg och tolv drag, gång, stöd, snubblande och fall, magen, fläckar och städning, 12 förvirrade beställningar, 9 sätt att betala, 22 nya händelser på gatan, Roffes egen fylla ute och i vagnen, Maggan och Micke som säger nej, fem nya filmscener efter minnesluckan, baksmälla, meddelanden i telefonen, en tappad sko, och testmenyns avdelning Fyllan (87 knappar som ändrar något, 89 i allt).
+
+Testat i webbläsaren med testfilernas egen kod (Playwright finns inte på datorn): alla sviter på vagn 1 och 3 utan fel, `tests/rus.py` 26 gånger i rad, fem simulerade kvällar (måndag, fredag, lördag, tisdag i regn med Roffe lite full, måndag i regn med honom packad). Kunder per kväll 32 till 33 mot 32 till 34 förut. Telefon: fyra storlekar i en ram på datorn, ingenting ligger över något annat, högst 6 på gatan och 8 på puben.
+
+Känt:
+- Inte provat på en riktig telefon, och ljuden är inte avlyssnade.
+- `GUBBEN_BLACKOUT_ALLEY` är bara en krok.

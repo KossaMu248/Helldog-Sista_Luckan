@@ -292,6 +292,9 @@ Benny står utanför sin dörr och minns (`rel`). Kebab: 75 kr, +30 tålamod, ka
 
 `G.full` går från 0 till 1 och sjunker av sig själv. En stor stark (49 kr) ger 0,2 och en dans 0,06. Från 0,2 svajar gången och bilden (`FYL.f()`), från 0,3 vågar han dansa, vid 0,62 kommer en varning. Vid 1, eller efter sex danser, kör `sup()`: rundan till baren (45 % av kassan, minst 200 kr), golvet, dagsavslutet `fyllan`, och nästa arbetsdag börjar liggande på en plats ur `VAKNA`.
 
+## Berusningen (`RUS`, `RUSKU`, `RUSLIV`, `MIN`)
+En del per person för alla som dricker, även Roffe: nivå, det som är på väg, magen, personlighet. `src/rus.js` räknar, `folk.js` och `pub.js` använder den, `ruskund.js` ändrar hur berusade beställer och betalar, `rusliv.js` lägger till 22 händelser på gatan, `minneslucka.js` tar hand om natten och dagen efter. Händelser andra system kan lyssna på: `DRINK_CONSUMED`, `NPC_SICK`, `NPC_FELL`, `CONTAMINATION`, `CONTAMINATION_CLEANED`, `SERVICE_REFUSED`. Allt står i `INTOXICATION_SYSTEM.md` och `BLACKOUT_EVENTS.md`.
+
 ## Panten (`PANT`, `S.pase`)
 
 Burkar hamnar i påsen (högst 20, sparas mellan kvällar) och ger 2 kr styck i automaten. Nya burkar dyker upp under kvällen (`burkTick()`).

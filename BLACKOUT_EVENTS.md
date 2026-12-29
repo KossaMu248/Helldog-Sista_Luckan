@@ -1,0 +1,41 @@
+# Minnesluckor och baksmälla
+
+Session 9. Koden: `src/minneslucka.js` (`MIN`, `MINK`, fem scener i `BIOS`) och `sup()` i `src/fylla.js`. Test: `tests/rus.py` och `tests/bio.py`.
+
+## Vad som utlöser den
+Roffe når `FYLT.slut` (.97) genom att dricka fort eller dansa för mycket. Runda till hela baren, golvet, svart. Den kan inte starta när hunden, polisen eller vagnen har honom. Har han somnat med boken hos Styggen är kvällen redan slut: de två kan aldrig räkna av samma kväll.
+
+## Ordningen
+1. `sup()` bokför rundan (`fylla`), en gång.
+2. `MIN.borja()` sätter baksmällan för nästa dag, väljer högst två saker som hände och lägger meddelanden i telefonen.
+3. `endNight("fyllan")` räknar av kvällen en gång.
+4. `BIO.valj("fyllan")` väljer scen efter vikt. "Vanligt" ger den gamla filmen, och då vaknar han på en plats i `VAKNA`.
+5. Scenens följd (`MIN.folj()`) ligger i den sista bildens `gor`, så den blir av även om man hoppar över.
+
+## Utfallen
+| id | Vad | Följd |
+|---|---|---|
+| (vanligt) | Vaknar på en av åtta platser | måste gå till vagnen |
+| `FEL_HALLPLATS` | Hållplats Slakthusgatan, 04.12 | börjar vid vagnen |
+| `MYSTISK_PASE` | En påse med sex saker | påsen nämns på morgonen, en gång |
+| `EFTERFESTEN` | Ett kök. Någons. | ett meddelande |
+| `SAKNAD_SKO` | En sko borta | han går i strumpan tills skon hittas på en av platserna i `SKOPL` |
+| `OVANTAD_VAN` | Vän med någon han var osams med | relationen upp, avstängningen hävd |
+| `SATAN_PUB_BLACKOUT` | Sista rundan (session 13B) | som förut |
+
+De fem nya har `egen:1`: de kräver inte att Satan är presenterad och räknas inte mot hans kvot. De spelas bara i stan. Scener som redan är sedda blir ovanligare.
+
+## Pengar och moral
+Bara rundan kostar. Inga pengar försvinner i scenerna. `blackout` i moralen är minne, inte ondska.
+
+## Dagen efter
+`MIN.bak()` går från 1 till 0 på 75 spelminuter: 18 mindre tålamod från början, lite långsammare steg, fem repliker, dämpad bild. Meddelandena (`HAND_`) kommer bara ur det som faktiskt kan ha hänt: Kebabkompaniet om man mött Benny, Kent om man mött honom, Maggan om rundan kostade något. Högst 14 sparas. Appen Meddelanden syns när det finns något.
+
+## Satan
+Står det en sko någonstans och han är presenterad skickar han två rader. Annars bara `RAD.full` och reaktioner när någon mår illa eller Roffe dricker.
+
+## Reserverat: Gubben (session 14B)
+`GUBBEN_BLACKOUT_ALLEY` är bara en krok: `S.rus.gub` sparar dag, tid, nivå och plats. Ingen scen, ingen ledtråd, och inget i spelet nämner honom.
+
+## Flaggor
+`S.fylN` antal kvällar, `S.rus.utf` historiken (högst 20), `S.rus.bak`, `S.rus.sko`, `S.rus.pase`, `S.rus.van`, `S.rus.sms`, `S.bio.sedda` och `alcoholBlackoutCount` i moralens flaggor.

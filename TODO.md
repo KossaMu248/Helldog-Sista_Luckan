@@ -1,5 +1,11 @@
 # Nästa steg
 
+## Efter session 9 (Sisten ut är nykter, klar)
+- **SESSION 10: EN JÄVLA KVÄLL.** Sällskap, svensexor och möhippor, julbord, kontorsfester, fotbollssupportrar, konflikter som växer, slagsmål på puben, vakter och händelser som hänger ihop. Börja i `FOLK` (`foljs`, `led`) för sällskap, `NL.brak()` för gräl och `RUSLIV` för taken. Personlighetsdragen (`PROFIL`) gör ingen aggressiv: aggression måste byggas som något eget.
+- Provspela: är det lagom många konstigheter vid luckan (`RUSKT`), händelser (`RUSLIV.max`) och illamående (`RUSK.spyNatt`)?
+- Lyssna på ljuden och prova på en riktig telefon.
+- `GUBBEN_BLACKOUT_ALLEY` är bara en krok och hör till session 14B.
+
 ## Efter session 8 (folket på gatan, klar)
 - **SESSION 9: SISTEN UT ÄR NYKTER.** Bind ihop gatans folk (`FOLK`) med pubens gäster och berusningen (`PUB.folk`, `NL`). Se sist i `STREET_LIFE_SYSTEM.md`.
 - Provspela: är det lagom många ute (`FOLKT.mal`), lagom mycket prat (`FOLKT.bubblor`) och lagom ofta händelser (`FOLKT.hand`)?

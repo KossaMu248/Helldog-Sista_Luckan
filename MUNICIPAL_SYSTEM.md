@@ -108,5 +108,8 @@ Flikarna Inkorg, Fakturor, Ekonomi, Tillstånd, Ärenden och Historik ligger i R
 ## Sparfiler
 `kommunFlytta()`: gamla sparfiler får inga skulder. Tillståndet gäller i sju kvällar från laddningen. Trasiga och dubbla poster tas bort.
 
+## Fläckar (session 9)
+`BRIST.spy`: en fläck som ligger inom vagnens område och har legat längre än `RUSK.farskt` sekunder. 70 kr, som vanligt efter en varning. Färska fläckar, sådana på puben och längre bort på gatan räknas aldrig. Ingen avgift kommer av sig själv: Kent måste se fläcken på plats. Uppgifterna kommer från `RUS`, fläcken har ansvar `ROFFE`, `PUB` eller `KOMMUN`.
+
 ## Inte byggt
 Kräkningar finns inte i spelet. När de gör det: lägg en sort i `BRIST`, `KOMK.bot` och `brister()`.

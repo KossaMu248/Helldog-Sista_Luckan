@@ -2,12 +2,13 @@
    tele() är hemskärmen. APPAR är det som inte hör till kommunen, kommunens sidor ligger i KOM (VY). telefon(app,h) ritar en sida i luren,
    med Roffes hand runt. Klockan syns bara här. data-kf="hem" går hem, annars appens namn */
 /* apparnas bilder: tecknade saker ur FOP (fobild.js): [namn, skala, x, y, ...]. Ritas en gång och sparas i TIKB */
-const TIK={hem:["vagn",.98,0,4],inkorg:["brev",1.12],fakturor:["rakning",1.02],ekonomi:["pengar",1],tillstand:["tillstand",1.02],arenden:["parm",1],historik:["klocka",1.16],kvall:["korv",1.08],vader:["regn",1.12,0,-8],nyheter:["tidning",1.02],portade:["portad",1.02],medaljer:["medalj",1.02],live:["kamera",1]},TIKB={};
+const TIK={hem:["vagn",.98,0,4],inkorg:["brev",1.12],fakturor:["rakning",1.02],ekonomi:["pengar",1],tillstand:["tillstand",1.02],arenden:["parm",1],historik:["klocka",1.16],kvall:["korv",1.08],sms:["brev",1.05],vader:["regn",1.12,0,-8],nyheter:["tidning",1.02],portade:["portad",1.02],medaljer:["medalj",1.02],live:["kamera",1]},TIKB={};
 const tik=k=>{if(!TIKB[k]){const v=document.createElement("canvas"),c=v.getContext("2d"),[n,s,x=0,y=0,...a]=TIK[k];v.width=v.height=176;c.translate(88+x,88+y);c.scale(s,s);FOP[n](c,...a);TIKB[k]=v.toDataURL()}return`<img src="${TIKB[k]}" alt="" draggable="false">`};
 /* bakgrunden på hemskärmen är gatan utanför, som en närbild utan någon framför. En bild per kväll och plats */
 let tapN="",tapB="";function tapet(){const n=S.night+S.omr+mode;if(n===tapN)return tapB;try{const v=document.createElement("canvas");v.width=Math.min(330,R3.gc.width);v.height=Math.min(660,R3.gc.height);R3.pip({w:"roffe",z:46,cx:900,bg:"gata",push:0},2,0,v);tapB=v.toDataURL("image/jpeg",.8);tapN=n}catch(e){tapB=""}return tapB}
 const APPAR={
  kvall:{n:"Kvällen",f:"#7d5a2c",h:()=>`<h2>Kvällen</h2><p>${cap_(veckodag())}, arbetsdag ${S.night}. Rykte ${S.rep>0?"+":""}${S.rep}. ${KT[S.komm|0]||(S.kommun.kent.met?"Kommunen har inget emot dig just nu":"Kommunen vet inte att du finns")}.</p><h3>Kapitel ${S.kap}: ${kapNu().n}</h3>${S.epilog?"<p>Klart. Vagnen står kvar.</p>":kapHtml()}<h3>Kassan ikväll</h3><div class="krad"><span>In</span><b>${summa(S.dag.bok,v=>v>0)} kr</b></div><div class="krad"><span>Ut</span><b>${-summa(S.dag.bok,v=>v<0)} kr</b></div><div class="krad"><span>Serverade</span><b>${S.dag.nojda}</b></div><div class="krad"><span>Förlorade</span><b>${S.dag.forlorade}</b></div>`},
+ sms:{n:"Meddelanden",f:"#4a3f5c",nar:()=>S.rus.sms.some(m=>m.l),h:()=>MIN.html()},
  vader:{n:"Vädret",f:"#46616e",nar:()=>vadUpp(),h:()=>`<h2>Vädret</h2><p>Just nu: ${VAD.nam.toLowerCase()}.</p>${progHtml(S.night,iDag())}`},
  nyheter:{n:"Rubriker",f:"#5d2f2a",h:()=>`<h2>Rubriker</h2>${G.heads.map(h=>`<p class="tlr">${h}</p>`).join("")||"<p>Inga än. Kvällen är ung.</p>"}`},
  portade:{n:"Portade",f:"#3c3f47",h:()=>`<h2>Portade</h2>${Object.keys(S.ban).map(k=>TY[k]?.sp.n).filter(Boolean).map(n=>`<p class="tlr">${n}</p>`).join("")||"<p>Ingen. Än.</p>"}`},

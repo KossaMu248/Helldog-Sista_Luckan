@@ -39,7 +39,8 @@ const RAD={
   ["En liten elakhet. Som fredagsmys.",{k:[50,300]}],["Ingen blir helig av att steka burgare.",{k:[100,300]}],["Vem har du hjälpt i dag som skulle hjälpa dig?",{k:[150,300]}],["Jag ber dig. Och jag ber aldrig.",{k:[250,300]}],["Han i rutig väst. Han betalar jämnt. Det stör mig.",{kap:3}]],
  /* reaktioner på det som hänt */
  forlust:[["Du gick back i går. Jag sa ingenting. Nu säger jag det."],["Siffrorna såg ledsna ut i går. Jag höll om dem en stund."],["Du betalar alltså för att stå här. Intressant hobby."]],
- krak:[["Den där kom upp fortare än den gick ner."],["Jag har sett bättre recensioner. Men sällan ärligare."]],/* väntar på ett system där kunder mår illa */
+ krak:[["Den där kom upp fortare än den gick ner."],["Jag har sett bättre recensioner. Men sällan ärligare."]],
+ full:[["Imponerande."],["Du har precis betalat för att må så här."],["Jag börjar känna att min roll här är överflödig."]],
  rosa:[["Den rosa igen. Jag har honom inte på min lista. Han är för jobbig."],["Han tog din sak och log. Bara så att vi är överens om vad som hände."],["Jag kunde ha sagt till. Men du såg så upptagen ut."]],
  skada:[["Det där såg dyrt ut."],["Plåt går att laga. Stoltheten får du ta svart."],["Jag hörde smällen. Jag var i Sundsvall."]],
  stangt:[["Du stängde tidigt i går. Jag stod och väntade med jämna pengar."],["Stänga i förtid. Vackert. Ansvarslöst, men vackert."]],
@@ -270,7 +271,7 @@ const SAT=(()=>{
  const reagera=(k,p,till=50)=>{if(mode!=="spel"||!s_().firstEncounterCompleted||kvall().visk>=6||Math.random()>p)return;vant={k,till:T+till}};
  const pa=()=>!window.TEST||window.SATTEST;
  BUSS.on("MORAL_EVENT_RECORDED",e=>{const s=S.satan;if(!s)return;if(e.compassionChange>0){s.hasWitnessedCompassion=true;reagera("god",.6)}if(e.corruptionChange>=20)s.hasWitnessedMajorCorruption=true;if(e.actionType==="forvandling"){s.hasWitnessedTransformation=true;reagera("hund",.6,90)}else if(e.corruptionChange>0&&e.category!=="kontrakt")reagera("ond",.5);if(e.actionType==="sjalvkontroll")reagera("kontroll",.6);relation()});
- BUSS.on("OBJECT_STOLEN",()=>{s_().rosaDay=S.night;reagera("rosa",.6,90)});BUSS.on("PROPERTY_DAMAGED",()=>{if(G.nem)s_().rosaDay=S.night;reagera("skada",.4,90)});
+ BUSS.on("NPC_SICK",()=>reagera("krak",.18,120));BUSS.on("DRINK_CONSUMED",d=>{if(d.id==="roffe"&&G.full+RUS.R.p>.5)reagera("full",.3,120)});BUSS.on("OBJECT_STOLEN",()=>{s_().rosaDay=S.night;reagera("rosa",.6,90)});BUSS.on("PROPERTY_DAMAGED",()=>{if(G.nem)s_().rosaDay=S.night;reagera("skada",.4,90)});
  BUSS.on("ORDER_REFUNDED",()=>reagera("aterbetalt",.3));BUSS.on("CUSTOMER_LOST",()=>{if(S.dag&&S.dag.forlorade>2)reagera("tappad",.25)});BUSS.on("EARLY_CLOSURE",()=>{s_().next="stangt"});
  BUSS.on("ABSOLUTE_CORRUPTION_REACHED",()=>{s_().next="seger"});
  BUSS.on("CUSTOMER_SERVED",d=>{if(!S.dag||!(d.kr>0))return;/* Girighet: bara betald mat */if(kAktiv("girighet")){const b=bokfor("avtal",Math.round(d.kr*SATK.girighet.del));if(b)kassa()}if(G.satExtra){bokfor("dricks",G.satExtra);G.satExtra=0;kassa()}});

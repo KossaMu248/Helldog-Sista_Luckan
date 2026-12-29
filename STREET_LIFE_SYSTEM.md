@@ -59,5 +59,8 @@ De som är nära flyr och kommer inte tillbaka samma kväll. Folket på gatan ä
 - Personens minne (`S.folk.m`: `kop`, `hjalpt`) påverkar bara en hälsning.
 - `BUSS` skickar `NPC_ENTERED_PUB`, `NPC_EXITED_PUB`, `NPC_REACHED_CART`, `NPC_LEFT_CART`, `ITEM_DROPPED`, `ITEM_RETURNED`, `CITY_DOG_REACTION`, `CITY_INCIDENT`. Bara testerna lyssnar på dem i dag.
 
+## Berusade på gatan (session 9, klar)
+Folket och pubens gäster har samma del (`p.rus`, se `INTOXICATION_SYSTEM.md`). Den som sitter ensam kan somna på en bänk (`RUS.sover()`), och en vän kan stötta. Avsnittet nedan är hur det såg ut innan session 9.
+
 ## Till session 9, "Sisten ut är nykter"
 Folket som går in på puben (`p.pub`) är inte samma lista som pubens egna gäster (`PUB.folk`, `NL`), och de blir inte fulla. Det är det första som behöver bindas ihop.

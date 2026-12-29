@@ -132,17 +132,17 @@ const BIO=(()=>{
  function kan(id,c){const D=BIOS[id],s=sedd(id);if(!D||D.saknas&&!c.krok)return false;if(s){if(s.n>=(D.max||99))return false;if(S.night-s.dag<BIOK.igenPaus)return false}if(D.stad&&iSkog())return false;return!!D.kan(c)}
  /* platser som en framtida händelse har bokat: returnera sant för att hålla undan Satan (session 14) */
  const bokat=[],upptaget=p=>bokat.some(f=>{try{return f(p)}catch(e){return false}});
- function valj(pool,c){if(!ledig()||!kvot()||upptaget(pool))return null;const V=BIOK[pool];const L=Object.keys(V).filter(k=>k==="vanligt"||kan(k,c)).map(k=>[k,V[k]*(sedd(k)?BIOK.igen:1)]);let r=Math.random()*L.reduce((s,q)=>s+q[1],0);if(window.BIOTEST&&window.BIOVAL)return L.some(q=>q[0]===window.BIOVAL)?window.BIOVAL:null;for(const[k,v]of L)if((r-=v)<0)return k==="vanligt"?null:k;return null}
+ function valj(pool,c){if(!ledig()||pool!=="fyllan"&&!kvot()||upptaget(pool))return null;const V=BIOK[pool],sat=kvot();const L=Object.keys(V).filter(k=>k==="vanligt"||(sat||BIOS[k].egen)&&kan(k,c)).map(k=>[k,V[k]*(sedd(k)?BIOK.igen:1)]);let r=Math.random()*L.reduce((s,q)=>s+q[1],0);if(window.BIOTEST&&window.BIOVAL)return window.BIOVAL!=="vanligt"&&L.some(q=>q[0]===window.BIOVAL)?window.BIOVAL:null;for(const[k,v]of L)if((r-=v)<0)return k==="vanligt"?null:k;return null}
  const slump=p=>window.BIOTEST||Math.random()<p;
  /* spelar en scen. klar körs alltid, även när man hoppat över. Markeras som sedd när den är slut, så att en omladdning mitt i inte hoppar över den */
  function spela(id,klar,o={}){const c=ctx(id,o),v=o.v??variant(id);BUSS.ut("CINEMATIC_STARTED",{id,v});film(manus(id,c,v),()=>{notera(id,v);klar&&klar()},1,{id,v})}
- function notera(id,v){const b=b_(),s=b.sedda[id]||(b.sedda[id]={n:0,dag:0,v:[]});s.n++;s.dag=S.night;s.v.push(v);if(s.v.length>12)s.v.shift();b.sist=dagNu();b.pagar=null;b.logg.push([id,v,S.night]);if(b.logg.length>40)b.logg.shift();BUSS.ut("CINEMATIC_DONE",{id,v})}
+ function notera(id,v){const b=b_(),s=b.sedda[id]||(b.sedda[id]={n:0,dag:0,v:[]});s.n++;s.dag=S.night;s.v.push(v);if(s.v.length>12)s.v.shift();if(!BIOS[id]||!BIOS[id].egen)b.sist=dagNu();b.pagar=null;b.logg.push([id,v,S.night]);if(b.logg.length>40)b.logg.shift();BUSS.ut("CINEMATIC_DONE",{id,v})}
  /* dagsavslutets scener räknas till kvällen som var, fast S.night redan gått vidare */
  const dagNu=()=>mode==="slut"&&S.dag&&S.dag.fas==="PREPARATION"?S.night-1:S.night;
  function*scen(id,o){let k=0;spela(id,()=>k=1,o);yield()=>k}
  /* ===== KROKARNA: här möter scenerna spelet ===== */
  /* kvällens slut (endNight). Ger false om det vanliga slutet ska visas */
- function slut(typ,R,sen){if(!ledig()||R.klart)return false;const pool=typ==="gripen"?"gripen":typ==="fyllan"?"fyllan":"slut",c={full:full(),vinst:R.res,tid:R.tid,brak:R.konflikter};if(b_().sist===R.n)return false;const id=valj(pool,c);if(!id)return false;b_().pagar={id,c,v:variant(id)};save();spela(id,()=>{save();sen()},c);return true}
+ function slut(typ,R,sen){if(!ledig()||R.klart)return false;const pool=typ==="gripen"?"gripen":typ==="fyllan"?"fyllan":"slut",c={full:full(),vinst:R.res,tid:R.tid,brak:R.konflikter};if(b_().sist===R.n&&pool!=="fyllan")return false;const id=valj(pool,c);if(!id)return false;b_().pagar={id,c,v:variant(id)};save();spela(id,()=>{save();sen()},c);return true}
  /* laddade man om mitt i kvällens sista scen börjar den om */
  function fortsatt(sen){const p=b_().pagar;if(!p||!R3||window.TEST&&!window.BIOTEST)return sen();if(R3.kino)spela(p.id,()=>{save();sen()},{...p.c,v:p.v});else sen()}
  /* en ny dag börjar */
