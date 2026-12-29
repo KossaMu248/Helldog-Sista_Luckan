@@ -186,7 +186,7 @@ let hist=[];try{hist=JSON.parse(las(D))||[]}catch(e){}if(!Array.isArray(hist))hi
 /* en start som varken blev lämnad eller gömd avbröts av webbläsaren, oftast för att minnet tog slut */
 let kraschar=0;for(let i=hist.length-1;i>=0;i--){const h=hist[i];if(h.ut||Date.now()-h.t>6e5)break;kraschar++}
 const rec={id:Math.random().toString(36).slice(2,8),t:Date.now(),steg:"start",g:namn,ut:0,klar:0,fel:""};hist.push(rec);hist=hist.slice(-5);const spara=()=>skriv(D,JSON.stringify(hist));spara();
-const t0=performance.now(),DG=window.DG={v:"4565f452",id:rec.id,kraschar,boot:0,tider:[],fel:[],nfel:0,forlorad:0,omstart:0,trad:0,klara:0,alla:0,sist:"",nu:"",misslyckade:[],bild:0,fps:0,kv:[],
+const t0=performance.now(),DG=window.DG={v:"f84b0191",id:rec.id,kraschar,boot:0,tider:[],fel:[],nfel:0,forlorad:0,omstart:0,trad:0,klara:0,alla:0,sist:"",nu:"",misslyckade:[],bild:0,fps:0,kv:[],
  /* när bildens storlek ändras under spelet, och varför */kval(t){DG.kv.push(Math.round((performance.now()-t0)/1000)+" s: "+t);if(DG.kv.length>8)DG.kv.shift()},
  steg(n){const t=performance.now()-t0;DG.tider.push([n,Math.round(t)]);if(DG.tider.length>40)DG.tider.shift();rec.steg=n;spara()},
  klar(){rec.klar=1;spara()},
@@ -212,7 +212,7 @@ addEventListener("pagehide",()=>{rec.ut=1;spara()});addEventListener("pageshow",
 DG.hindra=kraschar>=2&&GP.id!=="saker"&&!window.TEST;
 })();
 </script>
-<script src="three.min.js?v=4565f452" onerror="DG.felet('three.js','filen three.min.js gick inte att hämta')"></script>
+<script src="three.min.js?v=f84b0191" onerror="DG.felet('three.js','filen three.min.js gick inte att hämta')"></script>
 <script>
 "use strict";
 /* ===== FIGURER ===== */
@@ -8039,7 +8039,7 @@ const SAGA=(()=>{const u=(x,z)=>STIG.ut(x,z);let spar=null;
   return[{svart:1,ladda:L.slice(),varma:[L[1],L[6],L[11],L[16]],r:"Styggens stuga",r2:"En liten bok om en svår man",d:2.2},...L]};
  function natt(){if(!kan())return false;back=null;unsheet();for(const k in K)K[k]=false;film(film_(),()=>{ater();S.saga=1;S.sov=1;if(P.gor)GOR.slut(1);G.over=true;head(pick(["Korvvagn stod tom hela natten. Ägaren läste.","Ljus i Styggens stuga. Ingen vågade titta in.","Snarkningar hörda i skogen. Älgjakten avbruten."]));endNight("saga")},1);return true}
  /* nästa arbetsdag: han sitter kvar vid bordet */
- function vakna(){S.sov=0;save();G.iz=1;document.body.classList.remove("intro","introut");const s=STIG.sits.pall,p=u(s.x,s.z);P.in=false;P.x=WX+p[0];P.y=412+p[1]/KZ;P.gor={k:"stol",s:"pall",fas:"sitt",t:0,u:1,nl:26,fr:u(...s.fr)};G.vaknat=1;S.dag.ljusUt=1;save();/* det brann ut i natt och brinner igen nästa dag */G.mis="Gå tillbaka till vagnen och öppna luckan.";pat(100);renderCook();
+ function vakna(){S.sov=0;/* Gubben frågar om det en annan kväll */S.gubben.sov=S.night;save();G.iz=1;document.body.classList.remove("intro","introut");const s=STIG.sits.pall,p=u(s.x,s.z);P.in=false;P.x=WX+p[0];P.y=412+p[1]/KZ;P.gor={k:"stol",s:"pall",fas:"sitt",t:0,u:1,nl:26,fr:u(...s.fr)};G.vaknat=1;S.dag.ljusUt=1;save();/* det brann ut i natt och brinner igen nästa dag */G.mis="Gå tillbaka till vagnen och öppna luckan.";pat(100);renderCook();
   run((function*(){yield 1.2;toast("Du somnade över boken och sov över hos Styggen.");yield 2.6;roffe("Jag sov. Utan att någon ropade. Hela natten.");yield 4.6;roffe("Vem la filten på mig?");yield 3;toast("Det finns ingen filt.")})())}
  return{kan,natt,vakna,film:film_}})();
 /* ===== BIO: de stora filmscenerna med Satan (session 13B) =====
