@@ -27,6 +27,10 @@ with sync_playwright() as p:
           const B=[...$('slots').children].map(b=>b.getBoundingClientRect()),s=$('stage').getBoundingClientRect();B.forEach((a,i)=>{const q=R3.slotPos(i,B.length),d=Math.hypot(a.x+a.width/2-s.x-q[0]*s.width,a.y+a.height/2-s.y-q[1]*s.height);if(d>75)u.push('knapp '+i+' långt från köttet: '+d.toFixed());if(a.left<s.left||a.right>s.right)u.push('knapp '+i+' utanför')});
           window.VALD=1;const a=B[1];return[u,a.x+a.width/2,a.y+a.height/2]}""")
         if r[0]:fel.append(f'{vp} {r[0]}')
+        # klasserna på body får aldrig träffas av en regel som är till för något annat (pappersramen när kassan ändrades)
+        r=pg.evaluate("""()=>{const B=document.body,g=()=>{const c=getComputedStyle(B),a=getComputedStyle(B,'::before').content,r=$('stage').getBoundingClientRect();return[c.transform,c.padding,c.margin,c.borderWidth,c.width,a,Math.round(r.width),Math.round(r.height)].join('|')},f=g(),u=[];for(const k of['kort','info','inne','fraga','strid','slakt','helv','sander','saga','svart','film','bio','final','narb','tyst']){if(B.classList.contains(k))continue;B.classList.add(k);const n=g();if(n!==f)u.push('klassen '+k+' ändrar hela sidan: '+n);B.classList.remove(k)}
+          const c0=S.cash;hud();bokfor('korv',35);G.heat=(G.heat||0)+20;hud();if(!B.classList.contains('kort'))u.push('kassans ruta visades inte');if(g()!==f)u.push('sidan ändras när kassan gör det');bokfor('korv',-35);return u}""")
+        if r:fel.append(f'{vp} {r}')
         # varje bit ska gå att ta för sig, även när en granne redan är klar
         for i in range(pg.evaluate("G.slots.length")):
             q=pg.evaluate("i=>{G.slots.forEach((_,j)=>G.slots[j]={k:'korv',a:1,b:0,f:false});renderCook();render();hud();const p=R3.slotPos(i,G.slots.length),s=$('stage').getBoundingClientRect();return[s.x+p[0]*s.width,s.y+p[1]*s.height]}",i)
