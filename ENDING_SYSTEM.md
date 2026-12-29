@@ -7,13 +7,14 @@ Se även `HELLDOG_ENDING.md` (A), `HEAVENDOG_ENDING.md` (B) och `CINEMATIC_SYSTE
 |---|---|
 | `src/sluten.js` | inställningar (`SLK`), platserna (`SLP`), motorn (`SLUT`), C, D och E |
 | `src/slutA.js` | det man spelar i A (`SLA`) |
+| `src/blodbad.js` | blodet, hopen vid luckan och avrättningarna i A |
 | `src/slutB.js` | det man spelar i B (`SLB`) |
 | `src/slutfilm.js` | alla filmer i A och B, resorna och sjukhuset |
 | `src/slutgfx.js` | Bettan, tröjan, ögonen, vingarna, husen som går sönder, pyntet, blommorna, himlen |
 
 ## Vägen genom A och B
 `SLUT.E.endingPhase`: `opening` · `world` · `boss` (A) eller `ascension` (B) · `resolution` · `hospital` · `credits`. `SLUT.till(fas)` byter. `G.final.lage` är `film` eller `varld`.
-Öppningen (`OPP()`) är samma bilder och samma repliker i båda, ända till det vänder. `tests/slut.py` kontrollerar det.
+Öppningen (`OPP()`) används av B. A har en egen öppning med en hop vid luckan (`SLHOP` i `blodbad.js`). De två första replikerna är samma. `tests/slut.py` kontrollerar det.
 
 ## Båda kartorna
 `SLP` är listan över platser i stan och på gården. Man reser med bilen (A och B) eller genom att köra vagnen ut ur bild (B). `SLUT.res(karta)` spelar en resa: hela första gången åt varje håll, sedan en kort. Det som har hänt på en karta är kvar när man kommer tillbaka. Ordningen är fri, pilen visar det närmaste som är kvar (`uppdrag()`).

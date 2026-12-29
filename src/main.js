@@ -243,7 +243,7 @@ function near(){if(P.in||G.vild||G.slakt||G.dopp||last())return null;if(G.kok&&!
  /* en ledig affischplats går före butiken bredvid, en som redan sitter gör det inte */const X=P.x-WX,Z=Z0(P.y),L=PL.filter(p=>!p.omr||p.omr===(iSkog()?"skog":"stad")).map(p=>[avL(p.b,X,Z),p]).filter(q=>q[0]<q[1].r&&!(q[1].ej&&q[1].ej(X,Z))).sort((a,b)=>a[0]-b[0]).map(q=>q[1]);return L.find(p=>p.aff&&!affUppe(p.aff))||L.find(p=>!p.aff)||L[0]||HUNDAR.nara()||FOLK.nara()}
 /* ===== KROCKAR ===== */
 /* figurer går runt varandra och runt polisbilen, och Roffe går inte igenom någon. Mått i världen (X,Z) */
-const KROPP=30,flyg=a=>a.dold||a.pos3||a.lut>.3||a.smul>0||G.slakt&&G.slakt.c===a;
+const KROPP=30,flyg=a=>a.dold||a.dod||a.pos3||a.lut>.3||a.smul>0||G.slakt&&G.slakt.c===a;
 /* håller en figur på väg åt (dx,dy) undan för de andra: väjer åt sidan i stället för att stanna. Nära målet får den stå där den ska */
 function undvik(a,dx,dy,v,l){if(flyg(a)||a.id==="pant"||G.nem&&G.nem.a===a)return;const X=a.x,Z=Z0(a.y);let ux=0,uz=0;const ko=G.queue.includes(a);
  const B=G.bil;let bil=0;if(B&&a.id!=="polis"){/* polisen går redan runt bilen med NEM.vag */const M=BILM[1]+26,x=X-B.X-WX,z=Z-B.Z;/* målet ligger under bilen: gå till kanten i stället */if(Math.abs(a.tx-WX-B.X)<BILM[0]+16&&Math.abs(Z0(a.ty)-B.Z)<BILM[1]+16)a.ty=412+(B.Z+(z>=0?1:-1)*(BILM[1]+20))/KZ;
@@ -330,7 +330,7 @@ const SPAKN="sistaluckan.spak",spakPa=()=>{let v=null;try{v=localStorage.getItem
  for(const t of["pointerup","pointercancel"])addEventListener(t,slapp,true);const allt=()=>{slapp();for(const k of["left","right","up","down","shift","touch"])K[k]=false;K.ax=K.ay=0;G.sw=false;if(G.hf)G.hf.ner=0};
  for(const t of["touchend","touchcancel"])addEventListener(t,ev=>{if(!ev.touches.length)allt()},{capture:true,passive:true});addEventListener("blur",()=>slapp());document.addEventListener("visibilitychange",()=>{if(document.hidden)allt()});
  let inne=P.in;spakKoll=()=>{if(P.in!==inne){inne=P.in;slapp()}else if(id!==null&&!e.offsetWidth)slapp()}}
-$("stage").addEventListener("pointerdown",e=>{if(mode==="final"){if(!e.target.closest("button"))SLUT.tryck();return}if(e.pointerType==="mouse"&&!e.target.closest("button")&&NEM.mus(e.button))return;if(G.hell>0&&!e.target.closest("button"))hellHit();else klickMat(e)});$("act").onclick=()=>{const n=near();n&&n.f()};$("bF1").onclick=()=>finger(1);$("bF2").onclick=()=>finger(2);$("bPaus").onclick=()=>mode==="spel"&&paus();$("bTel").onclick=()=>mode==="spel"&&tele0();
+$("stage").addEventListener("pointerdown",e=>{if(mode==="final"){if(!e.target.closest("button"))SLUT.tryck(e);return}if(e.pointerType==="mouse"&&!e.target.closest("button")&&NEM.mus(e.button))return;if(G.hell>0&&!e.target.closest("button"))hellHit();else klickMat(e)});$("act").onclick=()=>{const n=near();n&&n.f()};$("bF1").onclick=()=>finger(1);$("bF2").onclick=()=>finger(2);$("bPaus").onclick=()=>mode==="spel"&&paus();$("bTel").onclick=()=>mode==="spel"&&tele0();
 $("stang").onpointerdown=e=>{if(G.hf){G.hf.ner=1;$("stang").setPointerCapture(e.pointerId)}};$("stang").onpointerup=$("stang").onpointercancel=()=>{if(G.hf)G.hf.ner=0};
 /* huvudslingan. drift() startar den, och det finns aldrig mer än en. Ett fel i en bildruta stoppar inte spelet, men kommer det hela tiden visas felrutan */
 let lt=0,slN=0,felN=0,hopp=0;

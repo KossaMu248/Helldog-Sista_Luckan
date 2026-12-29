@@ -390,3 +390,7 @@ Provat i Brave på dator med testfilernas egen kod: `tests/slut.py` (regler, tv�
 **Mätt** (en bild, 1456 x 831, Hög): vanlig kväll 15,7 ms, A i stan 8,1, A på gården 14,3, B i stan vid 99 % 12,5, B på gården vid 99 % 17,4.
 
 Inte provat: riktig telefon, ljudet med öronen, Playwright. En robot går rakt på målen och är klar med det spelbara på ungefär två och en halv (A) och tre och en halv minut (B): en människa behöver längre.
+
+## Slut A: blodbadet (29 december 2026)
+- Klart: Roffe rasande i färg, hopen och massakern i öppningen, kroppar som ligger kvar, lemmar och blod med fysik, sårade på knä, avrättningsfilmer för Rosa, Kent, Lena, Micke, Benny, Börje och vanligt folk, färden genom stan i bilen, sikte med mus.
+- Tid per bild vid vagnen, mätt på ägarens dator med kropparna: 12,8 ms mot 9 utan. Inte provat på en riktig telefon. Ljudet är inte lyssnat på.

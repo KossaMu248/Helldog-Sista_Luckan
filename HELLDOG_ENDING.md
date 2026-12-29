@@ -1,8 +1,23 @@
 # Slut A: Sista beställningen
 
-Ondskan har vunnit, men ingen blir ett monster. Roffe är människa hela vägen, i sin vanliga svarta tröja. Allt runt honom blir kallt och urblekt. Bara det röda, huden och lågorna har färg kvar.
+Ondskan har vunnit, men ingen blir ett monster. Roffe är människa hela vägen, i sin vanliga svarta tröja, och rasande: rött ansikte och ånga ur öronen. Bilden är i färg.
 
-**Gamla Bettan** är ett gammalt slitet pumphagelgevär under disken. Hon träffar hus, skyltar och saker. Siktet väljer själv det närmaste och kan aldrig välja en människa: folk springer därifrån, hela och levande.
+**Öppningen** (`A1`): en hop står framför vagnen (`SLHOP`, sexton personer, nio på pekskärm) och säger åt honom att lugna sig, en efter en och sedan i kör. Han tar fram Bettan och skjuter rakt in i hopen, nio skott. Kropparna, lemmarna och blodet ligger kvar på samma ställen när man börjar spela, efter omladdning och efter resan till gården.
+
+**Gamla Bettan** är ett gammalt slitet pumphagelgevär under disken. Hon träffar hus, skyltar, saker och folk. Siktet väljer det närmaste, eller det man pekar på med musen. Djur kan aldrig träffas, och hos Styggen gäller inget av det.
+
+## Blodbadet (`src/blodbad.js`)
+| Avstånd | Vad som händer |
+|---|---|
+| Riktigt nära | ibland sprängs hela kroppen, annars slungas den iväg |
+| Nära | en eller två lemmar eller huvudet lossnar, kroppen flyger och studsar mot väggar |
+| Långt bort | ofta bara sårad: ner på knä, ber för sig, och kan avrättas (Mellanslag intill). Annars dör han av sig själv efter 9 till 14 sekunder |
+
+Lösa delar rullar, blöder och går att sparka på. Blod landar på gatan och på husväggar, och Roffe får blodiga fotspår. Den första avrättningen och sedan var tredje är en film. Taken står i `BBK`.
+
+**Avrättningarna.** Rosa, Kent, Lena, Micke, Benny och Börje har var sin film med ett val: Avrätta eller Låt gå. Den som skjutits ligger kvar (`E.avrattade`). Satan går att skjuta på, men det biter inte.
+
+**Genom stan.** Tar man bilen till gården kör den genom hela gatan med Roffe i takluckan (`bilTick()`). Den kör på folk, Upp och Ner byter fil, och E hoppar över.
 
 ## Vad man gör
 | Var | Vad |

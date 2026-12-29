@@ -4,7 +4,7 @@
    Villkoren står i SLUTEN i moral.js. A och B går i faser: opening, world, boss eller ascension, resolution, hospital, credits. Läget (E) sparas för sig i sistaluckan.slut och rör aldrig det vanliga spelet: allt sker på en kopia av S.
    Sjukhuset finns bara i A och B och får aldrig säga vad som stämmer */
 const SLK={spar:15,/* sekunder mellan sparningarna i A och B */
- A:{ga:150,spring:262,patroner:6,takt:.85,ladda:1.9,rackvidd:430,skada:13,folk:5,minnen:4,rond:5,rondTid:30,svar:.7,sikt:.4,lucka:1.25},
+ A:{ga:160,spring:270,patroner:8,takt:.62,ladda:1.4,rackvidd:430,skada:13,folk:9,bilV:255,lucka_:74,minnen:4,rond:5,rondTid:30,svar:.7,sikt:.4,lucka:1.25},
  B:{ga:195,spring:330,korg:8,blom:900,gast:[2.4,2],plats:[2.4,2],mote:4,tak:[62,38],tag:8,vagnV:250}};
 /* platserna. omr är kartan, X och Z var man står, r hur nära, A och B om de betyder något i det slutet */
 const SLP=[
@@ -48,7 +48,7 @@ const SLUT=(()=>{
  const NYCK="sistaluckan.slut",FORE="sistaluckan.fore",BYGGT={A:1,B:1,C:1,D:1,E:1},finns=id=>!!BYGGT[id],X_=a=>a.x-WX,Z_=a=>Z0(a.y),satt=(a,X,Z)=>{a.x=X+WX;a.y=412+Z/KZ;a.tx=a.x;a.ty=a.y},pek=()=>document.body.classList.contains("touch"),D=()=>G.final&&G.final.k==="A"?SLA:SLB;
  let E=null,klarF=null,fore="slut",egen=0,riktig=0,vad0=null,pub0=null,ljud=null;
  /* det som sparas. Namnen är samma som i ENDING_SYSTEM.md */
- const nyE=k=>({v:1,endingRoute:k,endingStarted:true,endingPhase:"opening",currentEndingMap:"stad",visitedMapIds:["stad"],visitedLocationIds:[],completedCharacterEncounters:[],completedCinematics:[],environmentDamage:{},destroyedBuildingIds:[],happinessProgress:0,happyNpcIds:[],transformedLocationIds:[],flowerTrailState:{stad:[],land:[]},vehicleState:{X:0,Z:0,korv:8},cabinBoundaryVisited:false,finalBossStarted:false,finalBossCompleted:false,ascensionStarted:false,hospitalRevealCompleted:false,endingCreditsCompleted:false,natt:S.night,pos:[90,130],hjalpt:[],sagt:[]});
+ const nyE=k=>({v:1,endingRoute:k,endingStarted:true,endingPhase:"opening",currentEndingMap:"stad",visitedMapIds:["stad"],visitedLocationIds:[],completedCharacterEncounters:[],completedCinematics:[],environmentDamage:{},destroyedBuildingIds:[],happinessProgress:0,happyNpcIds:[],transformedLocationIds:[],flowerTrailState:{stad:[],land:[]},vehicleState:{X:0,Z:0,korv:8},cabinBoundaryVisited:false,finalBossStarted:false,finalBossCompleted:false,ascensionStarted:false,hospitalRevealCompleted:false,endingCreditsCompleted:false,natt:S.night,pos:[90,130],hjalpt:[],sagt:[],avrattade:{},tagna:0});
  function lasE(k){try{const e=JSON.parse(localStorage.getItem(NYCK)||"null");return e&&e.v===1&&e.endingRoute===k&&e.natt===S.night&&!e.endingCreditsCompleted?Object.assign(nyE(k),e):null}catch(e){return null}}
  /* bara när det är på riktigt. Provet i testmenyn skriver aldrig något */
  function cp(){if(!riktig||!E)return;if(G.final&&G.final.lage==="varld")E.pos=[Math.round(X_(P)),Math.round(Z_(P))];try{localStorage.setItem(NYCK,JSON.stringify(E))}catch(e){}}
@@ -56,6 +56,7 @@ const SLUT=(()=>{
  function foreSpara(){if(BIO.prov)return;try{const f=JSON.parse(localStorage.getItem(FORE)||"null");if(!f||f.night!==S.night)localStorage.setItem(FORE,JSON.stringify(S))}catch(e){}}
  const foreFinns=()=>{try{return!!localStorage.getItem(FORE)}catch(e){return false}};
  function foreAter(){try{const f=localStorage.getItem(FORE);if(!f)return false;const q=JSON.parse(f);if(!q||!q.night)return false;localStorage.setItem("sistaluckan",f);localStorage.removeItem(NYCK);return true}catch(e){return false}}
+ /* någon viktig är skjuten: kroppen ligger kvar där när filmen är slut */const avr=(id,X,Z,hl,av)=>{if(E){E.tagna++;if(id)E.avrattade[id]=[Math.round(X),Math.round(Z),hl?1:0,Object.keys(av||{}).join(" ")];cp()}};
  const ny=(L,id)=>{if(!L.includes(id)){L.push(id);return true}return false};
  /* ---- filmerna ---- */
  const scen=(id,sen)=>{const L=BIO.manus(id,{},0);film(L,sen,1,{id,v:0})};
@@ -80,10 +81,10 @@ const SLUT=(()=>{
  function till(p){E.endingPhase=p;cp();fasen()}
  /* slut på riktigt, eller slut på provet */
  function klart(){if(E&&E.hospitalRevealCompleted)E.endingCreditsCompleted=true;rensa();if(riktig)try{localStorage.removeItem(NYCK)}catch(e){}const f=klarF;klarF=null;E=null;f&&f()}
- function rensa(){const F=G.final;G.final=null;G.actors=[];G.shake=0;$("slP").hidden=true;$("slH").hidden=true;$("slH").className="";document.body.classList.remove("final");for(const q in K)K[q]=false;SLHIN.length=0;NEM.vagnLage(0,-60);Object.assign(P,{sp:SP.roffe,in:true,glad:0,sad:0,sayT:0,item:null,gor:null,dold:0});PUB.nolla(pub0||"CLOSED");Object.assign(VAD.nu,vad0||{});tystL(0);if(egen){BIO.provUt();egen=0}satVagn();NEM.nyHin();SLA.nolla();mode=fore;size()}
+ function rensa(){BB.nolla();const F=G.final;G.final=null;G.actors=[];G.shake=0;$("slP").hidden=true;$("slH").hidden=true;$("slH").className="";document.body.classList.remove("final");for(const q in K)K[q]=false;SLHIN.length=0;NEM.vagnLage(0,-60);Object.assign(P,{sp:SP.roffe,in:true,glad:0,sad:0,sayT:0,item:null,gor:null,dold:0});PUB.nolla(pub0||"CLOSED");Object.assign(VAD.nu,vad0||{});tystL(0);if(egen){BIO.provUt();egen=0}satVagn();NEM.nyHin();SLA.nolla();mode=fore;size()}
  function borjeSlut(sen){const R=act("roffe",WX+150,462,{sitt:1,ry3:.95,arm:"down",arm2:"down",mood:"ledsen"});G.slutscen=R;film(finalFilm().slice(0,-2),()=>{G.slutscen=null;G.actors=[];sen()},1)}
  /* ---- världen ---- */
- function karta(o){const F=G.final,land=o==="land";S.omr=land?"skog":"stad";E.currentEndingMap=o;ny(E.visitedMapIds,o);G.actors=[];G.cans=[];P.gor=null;G.los=NEM.nyLos();hinder();if(F)F.karta=o}
+ function karta(o){BB.nolla();const F=G.final,land=o==="land";S.omr=land?"skog":"stad";E.currentEndingMap=o;ny(E.visitedMapIds,o);G.actors=[];G.cans=[];P.gor=null;G.los=NEM.nyLos();hinder();if(F)F.karta=o}
  /* rasmassorna finns bara i stan, vagnen står där den ställts */
  function hinder(){SLHIN.length=0;if(E.currentEndingMap==="stad")for(const id of E.destroyedBuildingIds)if(SLA.RAS[id])SLHIN.push(SLA.RAS[id]);NEM.vagnLage(E.vehicleState.X,-60+E.vehicleState.Z);NEM.nyHin()}
  function varld(){const F=G.final;F.lage="varld";F.moT=1.2;P.in=false;P.sp=SP.roffe;karta(E.currentEndingMap);const p=fri_(...E.pos);satt(P,...p);mode="final";$("slH").hidden=false;$("slH").classList.toggle("ljus",F.k==="B");D().in(F,E);R3.klipp&&R3.klipp();size();hudR()}
@@ -109,7 +110,7 @@ const SLUT=(()=>{
  /* bilen till den andra kartan */
  const vidBil=()=>avst(DESO.X,DESO.Z+30)<130;
  /* ---- en bildruta ---- */
- function tick(dt){const F=G.final;if(!F||F.lage!=="varld")return;if(F.paus||!$("sheet").hidden)return;T+=dt;F.t+=dt;for(const a of[...G.actors,P])if(a.sayT>0)a.sayT-=dt;for(const k of["cd","syfte","rek_","moT","nere","ge","kram"])F[k]=Math.max(0,(F[k]||0)-dt);
+ function tick(dt){const F=G.final;if(!F||F.lage!=="varld")return;if(F.paus||!$("sheet").hidden)return;/* träffen: en kort stund går allt långsamt */if(F.frys>0){F.frys-=dt;dt*=.18}T+=dt;F.t+=dt;for(const a of[...G.actors,P])if(a.sayT>0)a.sayT-=dt;for(const k of["cd","syfte","rek_","moT","nere","ge","kram"])F[k]=Math.max(0,(F[k]||0)-dt);
   for(const g of[...F.gn]){g.t+=dt;g.X+=g.vx*dt;g.Y+=g.vy*dt;g.Z+=g.vz*dt;g.vy-=(g.damm?18:g.c==="hj"?-10:150)*dt;if(g.t>g.T)F.gn.splice(F.gn.indexOf(g),1)}for(const l of G.los||[])l.u+=((l.ne?1:0)-l.u)*Math.min(1,dt*(l.ne?9:6));
   const hel=id=>(E.environmentDamage[id]||0)<100;PUB.slutLage(dt,hel("puben"));GRO.slutLage(dt,hel("grossen"));if(iSkog()){STIG.fredat();if(P.gor)GOR.tick(dt)}
   F.amt+=((frid()?0:F.mal)-F.amt)*Math.min(1,dt*(frid()||F.fr1?2.2:.8));const f=frid();if(f!==!!F.fr){F.fr=f;F.fr1=1;if(f&&ny(E.visitedLocationIds,"stugan")){}if(f){E.cabinBoundaryVisited=true;cp()}D().frid(f)}
@@ -126,15 +127,15 @@ const SLUT=(()=>{
  /* rummets ljud i filmerna: tyst när scenen säger det, annars regn i A och en öppen himmel i B */
  const amb=s=>{const F=G.final;if(!F)return null;if(tN)return BIOA.tyst;if(s&&s.gata)return F.k==="B"&&(s.fin&&s.fin.k==="B"||F.amt>.1)?BIOA.gladje:s.omr==="skog"?BIOA.landet:null;return null};
  /* ---- bilden ---- */
- const syn=()=>{const F=G.final;if(!F||!E)return null;const land=E.currentEndingMap==="land";return{k:F.k,amt:F.amt,land,skada:E.environmentDamage,fest:F.fest,blom:F.lage==="film"&&!F.blomF?null:E.flowerTrailState[E.currentEndingMap],vagn:F.k==="B"&&!FILM?{X:E.vehicleState.X,Z:E.vehicleState.Z,rull:E.vehicleState.X,rat:F.rat||0,Y:F.kor&&!RM?Math.abs(Math.sin(T*8))*1.2*(F.fart||0):0}:null,vit:F.vit,hel:F.hel,himmel:F.himmel,gn:F.gn,stopp:F.stopp,konf:F.konf}},ft=()=>FILM?FILM.t:0;
- const zoom=port=>{const F=G.final;if(!F||F.lage==="film")return 1;const X=X_(P),Z=Z_(P);if(F.boss)return port?.86:1.12;if(F.kor)return port?.84:1.02;if(iStuga(X,Z))return 1.45;return port?1:iSkog()&&Z<-640?1.1:Z<-640?1:1.2};
+ const syn=()=>{const F=G.final;if(!F||!E)return null;const land=E.currentEndingMap==="land";return{k:F.k,amt:F.amt,land,skada:E.environmentDamage,fest:F.fest,blom:F.lage==="film"&&!F.blomF?null:E.flowerTrailState[E.currentEndingMap],vagn:F.k==="B"&&!FILM?{X:E.vehicleState.X,Z:E.vehicleState.Z,rull:E.vehicleState.X,rat:F.rat||0,Y:F.kor&&!RM?Math.abs(Math.sin(T*8))*1.2*(F.fart||0):0}:null,vit:F.vit,hel:F.hel,himmel:F.himmel,gn:F.gn,bil:F.bil,stopp:F.stopp,konf:F.konf}},ft=()=>FILM?FILM.t:0;
+ const zoom=port=>{const F=G.final;if(!F||F.lage==="film")return 1;const X=X_(P),Z=Z_(P);if(F.zom>0)return(port?1:1.2)+.75*mjuk(cl(F.zom/.5,0,1));if(F.bil)return port?.84:.98;if(F.boss)return port?.86:1.12;if(F.kor)return port?.84:1.02;if(iStuga(X,Z))return 1.45;return port?1:iSkog()&&Z<-640?1.1:Z<-640?1:1.2};
  const pose=g=>{g.hop=g.stomp=g.tap=0;D().pose(g,G.final,E);const F=G.final;if(F.nere>0){g.kna=mjuk(cl(F.nere/.5,0,1));g.lean=.3}},vand=()=>{const F=G.final;return F.kor?.3:F.syfte>0||F.kram>0||F.ge>0?F.ry:null};
  /* ---- tangenter och tryck ---- */
  function ner(e){const F=G.final;if(!F||F.lage!=="varld")return;if(!$("sheet").hidden){if(e.code==="Escape")unsheet();return}if(e.code==="Escape"){e.preventDefault();return paus()}if(F.paus)return;if(MAP[e.code]){e.preventDefault();K[MAP[e.code]]=true;if(MAP[e.code]!=="shift"&&P.gor)return}else if(e.code==="Space"){e.preventDefault();if(!e.repeat)prim()}else if(e.code==="KeyE"||e.code==="Enter"){e.preventDefault();if(!e.repeat)kont()}}
  function prim(){const F=G.final;if(!F||F.lage!=="varld"||F.paus||F.las||F.nere>0)return;if(frid()||P.gor)return kont();D().tryck(F,E)}
  function kont(){const F=G.final;if(!F||F.lage!=="varld"||F.paus||F.las)return;const k=frid()?stugKn():D().kontext(F,E);if(k&&k.f){k.f();hudR()}}
  /* tryck på själva bilden gör det samma som mellanslag */
- const tryck=()=>prim();
+ const tryck=e=>{const F=G.final;if(F&&e&&e.pointerType==="mouse"){/* ortografisk kamera: tre punkter räcker för att veta var på marken man pekar */const r=$("stage").getBoundingClientRect(),X=X_(P),Z=Z_(P),p=(a,b)=>R3.proj(WX+a,0,b),o=p(X,Z),u=p(X+100,Z),w=p(X,Z+100),mx=(e.clientX-r.left)/r.width-o[0],my=(e.clientY-r.top)/r.height-o[1],a=u[0]-o[0],b=w[0]-o[0],c=u[1]-o[1],d=w[1]-o[1],D_=a*d-b*c;if(D_)F.mus=[X+(mx*d-my*b)/D_*100,Z+(a*my-c*mx)/D_*100]}prim();if(F)F.mus=null};
  function paus(p){const F=G.final;if(!F)return;F.paus=p??!F.paus;for(const q in K)K[q]=false;$("slP").hidden=!F.paus;$("slM").hidden=!riktig}
  /* hoppa till nästa del. Det som hänt ligger kvar */
  function hoppa(){const F=G.final;if(!F||F.lage!=="varld")return;F.paus=false;$("slP").hidden=true;if(F.k==="A"&&!E.finalBossStarted){karta("stad");E.pos=[-80,150];varld();return SLA.boss()}if(F.k==="A"){E.finalBossCompleted=true;return till("resolution")}till("ascension")}
@@ -143,4 +144,4 @@ const SLUT=(()=>{
  const kn=(id,f)=>{const e=$(id);e.onclick=q=>{q.stopPropagation();f()};e.onpointerdown=q=>q.stopPropagation()};kn("slX",hoppa);kn("slF",()=>paus(false));kn("slE",()=>paus());kn("slM",hem);kn("slC",kont);kn("slS",prim);
  /* testmenyn: allt på en kopia, inget sparas och inget räknas */
  function prov(id,o={}){BIO.provIn([]);const m="spel",K0=S.satan;if(id==="C"&&!slMinne().kontrakt.length){Object.assign(K0,{hasPurchasedSoul:true,soul:Object.assign(K0.soul,{state:"SOLD",price:500})});for(const t of["girighet","vrede"])K0.contracts.push({id:"prov"+t,type:t,state:"FULFILLED",history:[]})}spela(id,()=>{BIO.provUt();mode=m;size()},{...o,prov:1})}
- return{spela,prov,finns,tick,pose,vand,ner,tryck,paus,scen,syn,ft,zoom,mal,mote,filmer,res,cp,till,karta,hinder,varld,hoppa,ga,gaRunt,flytt,gnist,prata,plats,frid,avst,satt,fri_,vidBil,pek,ny,tyst,amb,foreSpara,foreFinns,foreAter,X_,Z_,lycka:()=>G.final&&E?E.happinessProgress:0,rasa:id=>SLA.rasa(id),grill(v){if(!v)G.slots=G.slots.map(()=>null)},himla(v){if(G.final)G.final.himmel=v},sjuk(){if(!E)return;E.endingPhase="hospital";E.hospitalRevealCompleted=true;if(G.final){G.final.himmel=0;G.final.gn=[]}cp()},efter(){if(!E)return;E.endingPhase="credits";cp()},get E(){return E},get riktig(){return riktig}}})();
+ return{spela,prov,finns,tick,pose,vand,ner,tryck,paus,scen,syn,ft,zoom,mal,mote,filmer,res,cp,till,karta,hinder,varld,hoppa,ga,gaRunt,flytt,gnist,prata,plats,frid,avst,satt,fri_,vidBil,pek,ny,tyst,amb,avr,foreSpara,foreFinns,foreAter,X_,Z_,lycka:()=>G.final&&E?E.happinessProgress:0,rasa:id=>SLA.rasa(id),grill(v){if(!v)G.slots=G.slots.map(()=>null)},himla(v){if(G.final)G.final.himmel=v},sjuk(){if(!E)return;E.endingPhase="hospital";E.hospitalRevealCompleted=true;if(G.final){G.final.himmel=0;G.final.gn=[]}cp()},efter(){if(!E)return;E.endingPhase="credits";cp()},get E(){return E},get riktig(){return riktig}}})();
