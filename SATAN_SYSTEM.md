@@ -111,3 +111,6 @@ Med `window.TEST` är regissören av. `window.SATTEST=1` slår på den, `window.
 
 ## Filmscenerna
 De tio krokarna i `SATCINE` är borta och ersatta av fjorton riktiga scener. Se `SATAN_CINEMATICS.md` och `CINEMATIC_SYSTEM.md`. Kontraktet `skjuts` finns bara i taxin: `kan()` är alltid falsk, så han erbjuder det aldrig vid luckan.
+
+## Gubben (session 14A)
+`regi()` skjuter upp Satans besök medan Gubben är nära (`GUBBE.har()`), och Gubben väntar på honom. `samtal()` börjar ibland med Satans obehag (`GUBBE.satan()`). Kvällen då Gubben varnat hålls Satans slutscen undan (`BIO.bokat`).

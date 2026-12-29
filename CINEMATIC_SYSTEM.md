@@ -41,7 +41,7 @@ Ett steg ändrar bara det som skiljer sig från steget innan. `f:{roffe:{mood:"i
 | morgon, kvitto, tomt | `BIO.tick()` |
 | kent | `motSatan()` i `kommun.js` |
 | sjukhus | `BUSS.ut("HOSPITAL_ADMITTED",{klar})`. Ingen skickar den i dag |
-| kyrka | `S.flagg.gubben`. Ingen sätter den i dag |
+| kyrka | `GUBBE.kyrkaKan()`: Satan presenterad, Gubben träffad två gånger, minst kapitel 2, inte absolut ondska |
 
 ## Sparat i `S.bio`
 `sedda` (antal, dag och varianter per scen), `sist` (senaste kvällen med en scen), `val`, `kvitto`, `tatuering`, `pagar` och `logg`. `bioFlytta()` tål gamla och trasiga sparningar. En scen räknas som sedd först när den är slut. Kvällens sista scen ligger i `pagar` tills den är klar, så att en omladdning spelar den igen. Kvällen avräknas alltid före scenen, alltså bara en gång.

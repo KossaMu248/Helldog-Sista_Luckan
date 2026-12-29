@@ -72,3 +72,6 @@ Hans historia har sex delar (`RUNEH`, `S.minns.rune`), minst tre dagar emellan, 
 
 ## Pröva
 Testmenyn, gruppen "Stan minns": plantera ett rykte, låt dagar gå, se vem som vet vad. Inget sparas. Test: `python3 tests/minns.py` och `python3 tests/aterliv.py`. I andra tester är minnet av om inte `window.MINNSTEST` är satt.
+
+## Gubben
+Han har ett eget minne (`S.gubben`) och är inte med i ryktena: ingen sprider något om honom.

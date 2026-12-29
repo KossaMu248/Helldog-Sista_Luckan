@@ -439,3 +439,6 @@ Inte provat: riktig telefon, ljudet med öronen, Playwright. En robot går rakt 
 - Bara Roffe i takluckan, ingen stadsfilm efter färden genom stan, fem omgjorda fynd på gården som öppnas med E.
 - Längre och lugnare väg från sista striden till sjukhuset.
 - Provat i Brave på dator. Inte provat på telefon.
+
+## Session 14A: Gubben (29 december 2026)
+Klart: figuren, tolv samtal och två händelser, kvällens plan, minnet, konstigheterna, folkets, Satans, Runes, Mickes, Lenas och Helldogs reaktioner, varningen, frågan om stugan, kyrkan, testmenyn och `tests/gubben.py`. Förberett men inte byggt: de åtta händelserna till 14B och tidningens avslöjande. Brister står i `GUBBEN_SYSTEM.md`.

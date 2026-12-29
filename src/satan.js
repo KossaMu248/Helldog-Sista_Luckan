@@ -222,7 +222,7 @@ const SAT=(()=>{
   const m=S.moral,k=iver(),g=k>0&&(k>2||m.compassion>m.corruption||Math.random()<.4)&&!MORAL.last()?rad("godhet",{traff:1}):null,h=g||rad("halsning",{traff:1});if(h){if(m.compassion>=300)gest(a,"tinning",3);yield sag(a,h,{lv:/!$/.test(h)&&m.compassion>=300?4:1,d:cl(1.6+h.length*.055,2.2,6)})+.2}
   undra();if(arende==="tjanst")yield*tjanst(a);else if(arende==="sjal")yield*sjal(a);else if(KON[arende])yield*affar(a,arende);else yield*samtal(a);
   if(a.gone)return;const e=rad("hejda");if(e&&!(P.beast>0))yield sag(a,e)*.8;ut(a)}
- function*samtal(a){const s=s_();let L=PRAT.map((_,i)=>i).filter(i=>!s.topics.includes(i));if(!L.length){s.topics=s.topics.slice(-4);L=PRAT.map((_,i)=>i).filter(i=>!s.topics.includes(i))}const i=pick(L),[q,o]=PRAT[i];s.topics.push(i);say(a,q);const r=yield*ask(namn(),q,o.map(e=>e[0]),12,a);if(a.gone)return;if(r<0){const t=rad("tyst");if(t)yield sag(a,t);return}roffe(o[r][0]);S.xp+=4;yield 1.2+o[r][0].length*.03;if(Math.random()<.5)gest(a,pick(["skratt","slips"]),2.4);yield say(a,o[r][1])}
+ function*samtal(a){if(yield*GUBBE.satan(a))return;const s=s_();let L=PRAT.map((_,i)=>i).filter(i=>!s.topics.includes(i));if(!L.length){s.topics=s.topics.slice(-4);L=PRAT.map((_,i)=>i).filter(i=>!s.topics.includes(i))}const i=pick(L),[q,o]=PRAT[i];s.topics.push(i);say(a,q);const r=yield*ask(namn(),q,o.map(e=>e[0]),12,a);if(a.gone)return;if(r<0){const t=rad("tyst");if(t)yield sag(a,t);return}roffe(o[r][0]);S.xp+=4;yield 1.2+o[r][0].length*.03;if(Math.random()<.5)gest(a,pick(["skratt","slips"]),2.4);yield say(a,o[r][1])}
  function*affar(a,typ){const D=KON[typ];if(!kFar(typ))return yield*samtal(a);for(const[v,t]of D.intro){if(v==="s")yield say(a,t);else{roffe(t);yield 1.2+t.length*.035}if(a.gone)return}if(!kFar(typ))return;const k=kErbjud(typ);a.item="kontrakt";a.arm=a.arm2="hold";
   for(let n=0;n<4;n++){const r=yield*ask(namn(),n?"Papperet ligger kvar.":D.fraga||"Allt står på papperet.",["Visa papperet.",D.nej,D.vad],14,a);if(a.gone||r<0){kLage(k,"EXPIRED");break}
    if(r===2){roffe(D.vad);yield 1.3;yield say(a,D.hake);continue}if(r===1){roffe(D.nej);kNej(k,a);yield 1.4;break}
@@ -259,7 +259,7 @@ const SAT=(()=>{
   lugntNu=()=>stilla()&&!G.evB&&!andrum();
  function kom(o,vad,nu){if(fig()||!o)return null;const a=fram(o,nu);a.sat.vill=vad||arende();fT=T;return a}
  /* en gång i sekunden: är det dags för något? Högst en sak åt gången */
- function regi(){const E=kvall(),t=G.time,f=fig();
+ function regi(){const E=kvall(),t=G.time,f=fig();/* den gamle är här: Satan väntar. Inget stryks, det skjuts upp */if(!f&&GUBBE.har()){for(const k of["F","K","V"])E[k]=E[k].map(x=>Math.max(x,t+5));return}
   /* de som väntat för länge faller bort hellre än att komma på rad */while(E.F.length&&t-E.F[0]>75)E.F.shift();
   if(!f&&lugntNu()&&(P.in?G.open:1)&&T-fT>SATK.vila.fys){if(P.in&&G.pat<=SATK.chans.under&&kFar("chans")&&S.night>1&&!E.akut){const o=OR.find(o=>o.id==="cart");if(gar(o)){E.akut=1;if(E.F.length)E.F.shift();return kom(o,"chans")}}
    if(E.F.length&&t>=E.F[0]){const o=valjPlats();if(o){E.F.shift();return kom(o,s_().next==="seger"?"prat":KON.sjal.kan()&&P.in&&Math.random()<.5?"sjal":null)}}}

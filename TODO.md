@@ -1,5 +1,10 @@
 # Nästa steg
 
+## Efter session 14A (Gubben, klar)
+- **14A.5 och 14B:** se sist i `GUBBEN_SYSTEM.md`. De åtta bokade händelserna, tidningen, och det som gör att han kan hjälpas eller behandlas illa.
+- Provspela: syns han lagom ofta (`GUBK.chans`), och märker man honom utan hjälp?
+- Lyssna på ljuden, och prova på en riktig telefon.
+
 ## Efter session 10 (En jävla kväll, klar)
 - **Session 11 (Stockholm minns) är klar**, se `CITY_MEMORY_SYSTEM.md`. Provspela: märks det lagom mycket (`MINK_`, `ATERK`), och hinner man höra att ryktet har ändrats? Slut A har inga bekanta ansikten.
 - Torget kan användas mer: sluten har inga platser där än, och man kan inte ställa vagnen där.
@@ -33,7 +38,7 @@
 - Provspela svårigheten i A (`SLK.A`) och längden på B (`SLK.B`), också på telefon.
 
 ## Efter session 13B (Satans filmscener, klar)
-- **SESSION 14: GUBBEN, THE MYSTERIOUS STRANGER, COMPASSION AND THE OPPOSING SUPERNATURAL FORCE.** Börja med sista avsnittet i `SATAN_CINEMATICS.md`.
+- **SESSION 14 (14A klar): GUBBEN, THE MYSTERIOUS STRANGER, COMPASSION AND THE OPPOSING SUPERNATURAL FORCE.** Börja med sista avsnittet i `SATAN_CINEMATICS.md`.
 - Provspela hur ofta scenerna kommer (vikterna i `BIOK`).
 - Prova scenerna på en riktig telefon, särskilt stående.
 - Ett sjukhus i spelet, så att SATAN_HOSPITAL_VISIT kan komma.

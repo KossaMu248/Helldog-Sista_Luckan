@@ -373,3 +373,6 @@ En barrstig går in genom stängslet vid X -690, förbi dasset, och ut vid timme
 
 ## Sällskap, bråk och utryckningar (session 10)
 `grupper.js` (sällskapen), `gruppliv.js` (händelser, Rune, årets julbord), `akut.js` (tvister, polis, ambulans), `snack.js` (pratet på gatan). De bygger på `FOLK`, `PUB`, `NL`, `RUS` och `GATL` och har inga egna figurer, ingen egen ekonomi och ingen egen moral. Händelser i `BUSS`: `GROUP_ARRIVED`, `GROUP_PHASE`, `GROUP_SEPARATED`, `GROUP_REUNITED`, `GROUP_MEMBER_LEFT`, `GROUP_ORDER`, `GROUP_SERVED`, `GROUP_DISBANDED`, `EMERGENCY_CALLED`, `NPC_TALK`. Beskrivs i `SOCIAL_GROUP_SYSTEM.md`, `SOCIAL_INCIDENTS.md` och `EMERGENCY_RESPONSE.md`.
+
+## Gubben (session 14A)
+`gubben.js`. Bygger på `FOLK` (figuren), `MORAL` (läser bara), `SAT` och `BIO` (turordning), `LIVE`, `PUB` och `LASSE`. Körs i `GUBBE.tick()` direkt efter `FOLK.tick()`. Se `GUBBEN_SYSTEM.md`.

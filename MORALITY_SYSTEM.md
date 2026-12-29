@@ -120,3 +120,6 @@ Satan och kontrakten finns, se `SATAN_SYSTEM.md`. Den hemlöse, drömmarna och s
 
 ## Filmscenerna (session 13B)
 Att se en scen ändrar aldrig moralen. Bara två saker räknas: ett undertecknat `skjuts` (+10) eller `skuld` (+30). Sovrumsscenen kräver medkänsla 275 och att ondskan inte är låst. Den låser ingenting.
+
+## Gubben (session 14A)
+Han ändrar aldrig moralen. Han läser den: varningen vid ondska 250 till 299, och vid absolut ondska kommer han inte mer. `S.gubben.tidn` sparar id på händelser i historiken. Moralhändelserna med honom hör till 14B.

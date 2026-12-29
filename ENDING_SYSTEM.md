@@ -43,3 +43,6 @@ Testmenyn (se `CLAUDE.md`) har tre flikar: "Slut A: Helldog", "Slut B: Heavendog
 
 ## Vägvisaren
 Det som är kvar att göra lyser i världen (`malRita()`), och en liten lapp i kanten visar riktningen när det är utanför bild (`kantR()`). Målet ligger fast tills det är klart (`valjMal()`). Inga pilar.
+
+## Gubben
+I AU och BU är han `SP.gubben`. Namnskylten är "Äldre man" om Roffe aldrig har pratat med honom. Han är med i sluten även vid absolut ondska.

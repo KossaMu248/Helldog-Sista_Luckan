@@ -75,3 +75,6 @@ Folket som går in på puben (`p.pub`) är inte samma lista som pubens egna gäs
 
 ## Sällskap (session 10)
 En person med typ `grupp` hör till ett sällskap (`p.gr`). Kärnan i `folk.js` flyttar dem som alla andra, `grupper.js` säger vart. Se `SOCIAL_GROUP_SYSTEM.md`.
+
+## Gubben (session 14A)
+En person med typ `gubbe` och `i:-9` i `FOLK.L`. Han skapas bara av `gubben.js`, flyr inte, blir aldrig kund och räknas inte som vittne. Folk som lånas till hans småhändelser har `p.han` som vanligt.

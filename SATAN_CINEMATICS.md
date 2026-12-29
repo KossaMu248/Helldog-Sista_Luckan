@@ -34,8 +34,8 @@ Klockan 06:66 i bilen, ärende 0201-666-16, taxikortet "L. Förvaltning", besök
 Fem scener till ligger i samma `BIOS` men har `egen:1`: de handlar om minnesluckor, visar aldrig Satan och räknas inte mot hans kvot. De står i `BLACKOUT_EVENTS.md`. `SATAN_PUB_BLACKOUT` finns kvar i samma lotteri. Bilen göms nu i alla scener vid busshållplatsen, eftersom den skymde kameran.
 
 ## Till session 14: GUBBEN, THE MYSTERIOUS STRANGER, COMPASSION AND THE OPPOSING SUPERNATURAL FORCE
-- Mannen längst fram i kyrkan är `SP.okand`. Han har inget namn, inga repliker och ingen förklaring. Satan blir allvarlig när mannen vänder sig om, tar av sig glasögonen och går.
-- Sätt `S.flagg.gubben` när Roffe lärt känna honom, och ta bort `saknas` på SATAN_CHURCH_ENCOUNTER. Scenen kräver också kapitel 4 och medkänsla 150. Anropa `BIO.spela("SATAN_CHURCH_ENCOUNTER",klar)` från platsen.
+- Mannen längst fram i kyrkan är Gubben (`SP.gubben`, session 14A). Han har inget namn på skylten, inga repliker och ingen förklaring. Satan blir allvarlig när mannen vänder sig om, tar av sig glasögonen och går.
+- Klart i 14A: scenen kommer efter stängning när `GUBBE.kyrkaKan()` är sant, en gång per spel, och sparas i `S.gubben.kyrka`.
 - Behöver hans scener en blackout, ett gripande eller en kvällsavslutning: lägg en funktion i `BIO.bokat`, så håller sig Satan borta.
 - Rummen går att använda igen: cellen, puben, sjukhuset, sovrummet och kyrkan.
 - Medkänslan får aldrig låsa ett slut. Det gör bara absolut ondska.

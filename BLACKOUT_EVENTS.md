@@ -35,7 +35,7 @@ Bara rundan kostar. Inga pengar försvinner i scenerna. `blackout` i moralen är
 Står det en sko någonstans och han är presenterad skickar han två rader. Annars bara `RAD.full` och reaktioner när någon mår illa eller Roffe dricker.
 
 ## Reserverat: Gubben (session 14B)
-`GUBBEN_BLACKOUT_ALLEY` är bara en krok: `S.rus.gub` sparar dag, tid, nivå och plats. Ingen scen, ingen ledtråd, och inget i spelet nämner honom.
+`GUBBEN_BLACKOUT_ALLEY` är bara en krok: `S.rus.gub` sparar dag, tid, nivå och plats. Ingen scen än. Figuren och resten av Gubben finns sedan 14A, se `GUBBEN_SYSTEM.md`.
 
 ## Flaggor
 `S.fylN` antal kvällar, `S.rus.utf` historiken (högst 20), `S.rus.bak`, `S.rus.sko`, `S.rus.pase`, `S.rus.van`, `S.rus.sms`, `S.bio.sedda` och `alcoholBlackoutCount` i moralens flaggor.

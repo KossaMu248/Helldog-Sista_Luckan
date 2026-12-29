@@ -33,7 +33,8 @@ arne:{n:"Arne",w:1.12,skin:"#d29a78",coat:"#4c5a3a",kind:"shirt",leg:"#3b4a63",h
  polis2:{n:"Polisen",w:.96,skin:"#d8a585",coat:"#1f2d4a",kind:"zip",leg:"#171e2d",hair:"#7a4a2c",hs:"bun",txt:"POLIS",v:215,sc:.98,ax:.92,ac:[["balte","#17171a"]],bx:"cargo",sk:"kanga",skf:"#1f1d1e"},
  skot:{n:"Sjuksköterskan",w:1,skin:"#b98462",coat:"#7fa3a8",kind:"tee",leg:"#6f9398",hair:"#2a2019",hs:"short",v:190,sc:1,sk:"gympa",ac:[["bricka","#e2ddcb"]]},
  sjukroffe:{n:"Roffe",w:1.2,b:8,h:-105,hy:59.5,short:1,skin:"#dfa68c",coat:"#b9c9c6",kind:"tee",leg:"#b9c9c6",hair:"#6f6259",hs:"shaved",goat:["#9c9085","#d8d2c6"],eye:"#3f5a70",v:120},
- okand:{n:"",w:.96,skin:"#cfa084",coat:"#5a5348",kind:"long",leg:"#3d3a35",hair:"#b9b2a4",hs:"messy",must:"#b9b2a4",v:115,hk:.1,sc:.97,ax:.92,sk:"kanga",ac:[["halsduk","#6b6250"]]},
+ /* den äldre mannen med tidningen (gubben.js, GUBBEN_SYSTEM.md). Samma figur på gatan, i kyrkan och i sluten. slit: trasigt blixtlås med tröjan under, skagg: helskägg, vante: vantar utan fingrar, rodn: röd om näsa och kinder */
+ gubben:{n:"Gubben",w:.98,skin:"#cf9c80",coat:"#55513a",kind:"zip",slit:"#7d6a52",leg:"#2e2d30",hair:"#b8ad9a",hs:"side",hat:"beanie",hc:"#26292d",must:"#c0b6a2",skagg:["#b5aa96","#cfc5b1"],bryn:1,rodn:1,vante:"#2f3230",eye:"#5d6f78",gam:1,v:92,b:1,hk:.13,sc:.96,ax:.92,sk:"kanga",skf:"#3b322a",lapp:"#37342a",ac:[["halsduk","#6a5a44","#4e4436"]]},
 /* en äldre herre i mörk kostym. Hornen är bara en skugga (djavul i gfx.js) */satan:{n:"Satan",w:.98,h:5,skin:"#c79a7e",coat:"#1d1a22",kind:"suit",leg:"#19171d",hair:"#8f8a88",hs:"slick",djavul:1,goat:["#6d6765","#a39c98"],slips:[.3,.035,.075],nasduk:"#8a1f2e",eye:"#a8701c",gam:1,v:70,sc:1.06,skf:"#0d0c0e",sk:"fin",hk:-.03},
 };
 /* tonlägen: sark, snall, konf, neka. [replik, ton, svar, 1=kunden vinner, handling i MOR (moral.js)] */
@@ -72,6 +73,7 @@ turist:{sp:{n:"Turisten",w:1,skin:"#f0c3a8",coat:"#c4553d",kind:"zip",leg:"#b9a9
 {q:"Hello! Is this the Vasa Museum?",o:[["Yes. It sank.","sark","Oh no! Recently?"],["No. But I have korv.","snall","I will have one korv museum."],["Ja.","sark","Amazing. It is smaller than I thought."]],t:"So quiet. So Nordic."}]},
 };
 const CHAT={
+ gubben:["Vem är gubben där bakom?","Ge honom en korv för fan.","Han verkar rätt skön ändå."],gubben2:["Han sitter där ibland ju.","Han verkar rätt skön ändå.","Ge honom en korv för fan."],gubbenKam:["Är det bara jag som såg honom i kameran?","Han stod ju precis där?"],gubbenMod:["Låt honom vara."],
 full:["ROFFE ÄR JU PACKAD","Han har stått och vänt samma korv i tre minuter.","Är det där senap eller öl?","Mod_Pelle: Ska vi stänga för idag kanske?","Han glömde ju precis vad han sålde.","Det här kommer inte sluta bra."],
 ligger:["Vem fan ligger bakom vagnen?","Kan någon hjälpa den där killen?","ring nån då","han andas. bra."],
 stold:["HAN TOG DEN","STOPPA HONOM","ROSA HAR DEN","spring gubbe spring","korven brinner sen spring","det där är stöld","han gick bara fram och TOG den"],
