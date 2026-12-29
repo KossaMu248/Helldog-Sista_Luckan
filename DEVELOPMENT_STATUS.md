@@ -442,3 +442,7 @@ Inte provat: riktig telefon, ljudet med öronen, Playwright. En robot går rakt 
 
 ## Session 14A: Gubben (29 december 2026)
 Klart: figuren, tolv samtal och två händelser, kvällens plan, minnet, konstigheterna, folkets, Satans, Runes, Mickes, Lenas och Helldogs reaktioner, varningen, frågan om stugan, kyrkan, testmenyn och `tests/gubben.py`. Förberett men inte byggt: de åtta händelserna till 14B och tidningens avslöjande. Brister står i `GUBBEN_SYSTEM.md`.
+
+## Session 14A.5: Styggens stuga (29 december 2026)
+Klart: första gåvan, raderna i gästboken, filten, Satan vid gärsgården, frågan om boken, Gubbens tre samtal, tomten som fredad plats för andra system, Heavendogs stopp vid gränsen, raden efter slut E, testmenyn och `tests/stugan.py`. Stugan, möblerna, bilderna, boken och musiken är inte ändrade. Ändrat efter önskemål: ljuset på bordet slocknar aldrig, Roffe är oftast tyst när han sitter.
+Inte provat: riktig telefon, ljudet.

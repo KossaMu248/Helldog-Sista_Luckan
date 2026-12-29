@@ -19,6 +19,9 @@ const GREP={
  tidning:[["r","Är det nåt intressant?"],["g","Det händer en del."],["r","I tidningen?"],"blick",1,["g","Ja."],.8],
  bank:[["g","Du ser trött ut."],["r","Jag jobbar med människor."],["g","Det gör jag också."],2,["r","Jaså?"],"drick",2.2,["g","På sätt och vis."],.6],
  stuga:["blick",["g","Sov du gott?"],["r","Va?"],["g","Du såg trött ut sist."],1.8,["r","När då?"],"las",1.2,["g","Det var ett tag sen."],.8],
+ stuga2:[["r","Du har väl aldrig varit uppe i skogen?"],"blick",1.4,["g","Jo."],["r","Vid stugan?"],"las",1.8,["g","Det finns mycket skog."],1],
+ gava:[["r","Hittat nåt?"],["g","En tia."],["r","Jaha."],1.2,["g","Det är fint när folk lämnar något efter sig."],.6,"fickan",1.6,"las",1],
+ gava20:[["r","Hittat nåt?"],["g","En tia."],["r","Jaha."],1.2,["g","Det behövs inte alltid så mycket."],["r","För vadå?"],1,["g","För att någon ska märka det."],.6,"fickan",1.6,"las",1],
  varning:[["r","Vad är det?"],["g","Du börjar få bråttom, Roffe."],["r","Till vadå?"],"blick",1.2,["g","Att bestämma dig."],4.5,"vik",1.8,"ga"],
  hjalpt:[["g","Tack för sist."],["r","Vadå för sist?"],["g","Du vet."],.8],
  ignorerad:[["r","Du igen?"],["g","Ja. Vi verkar ha ungefär samma arbetstider."],.8],
@@ -53,7 +56,9 @@ const GUBBE=(()=>{
   bank:{m:1,pl:["bank"],kap:2,vikt:()=>g_().talat&&W()<.5?3.4:0},
   hund:{m:1,pl:["bank","golv"],kap:2,vikt:()=>W()<.6?2:0},
   minne:{m:1,pl:["bank","golv"],kap:2,vikt:()=>minnen().length?4:0},
-  stuga:{m:1,pl:["bank","golv"],vikt:()=>g_().sov&&nr()>g_().sov&&g_().talat?9:0},
+  stuga:{m:1,pl:["bank","golv"],vikt:()=>g_().sov&&nr()>g_().sov&&g_().talat&&HOS.luft()?9:0},
+  /* det som rör stugan i skogen: högst två av de här tre i ett spel, aldrig tätt (stugminne.js) */
+  stuga2:{m:1,pl:["bank","golv"],vikt:()=>g_().talat&&HOS.gub.stuga2()?2:0},gava:{m:1,pl:["bank"],vikt:()=>g_().talat&&HOS.gub.gava()?3:0},rad:{m:1,pl:["bank","golv"],kap:2,vikt:()=>g_().talat&&HOS.gub.rad()?2:0},
   varning:{m:1,pl:["vagn"],tid:()=>rnd(23.4,24.8),vikt:()=>0},
   forbi:{bak:1,pl:["ga"],vikt:()=>0},burkar:{bak:1,pl:["ga"],vikt:()=>0},sitter:{bak:1,pl:["golv","bank"],vikt:()=>0}};
  /* det han kan minnas: bara sådant som verkligen har hänt */
@@ -103,7 +108,7 @@ const GUBBE=(()=>{
   vila:t=>({arm:"knappt",arm2:"knappt",lean:.16,hdx:.1,look3:Math.sin(t*.3)*.5}),titta:t=>({arm:"belly",arm2:"belly",look3:Math.sin(t*.23)*.75,hdx:-.02}),
   gnid:t=>({arm:"klapp",arm2:"klapp",lean:.1,hdx:.14,rock:Math.sin(t*5)*.008}),jacka:t=>({arm:"slips",arm2:"down",hdx:.24}),
   duvor:t=>({arm:t%4<1.4?"offer":"hold",arm2:"knappt",lean:.2,hdx:.3,look3:Math.sin(t*.6)*.25}),
-  plocka:()=>({arm:"offer",arm2:"down",lean:.72,hdx:.3,kna:0}),slata:t=>({arm:"hold",arm2:"hold",item:"tidnv",hdx:.4,rock:Math.sin(t*7)*.01}),hallt:()=>({arm:"hold",arm2:"down",item:"tidnv"}),ge:()=>({arm:"offer",arm2:"down",lean:.12}),filt:t=>({arm:"hold",arm2:"hold",lean:.3,hdx:.36})};
+  plocka:()=>({arm:"offer",arm2:"down",lean:.72,hdx:.3,kna:0}),slata:t=>({arm:"hold",arm2:"hold",item:"tidnv",hdx:.4,rock:Math.sin(t*7)*.01}),hallt:()=>({arm:"hold",arm2:"down",item:"tidnv"}),mynt:t=>({arm:"hold",arm2:"knappt",item:"mynt",hdx:.3+.03*Math.sin(t*.8)}),ge:()=>({arm:"offer",arm2:"down",lean:.12}),filt:t=>({arm:"hold",arm2:"hold",lean:.3,hdx:.36})};
  function gor(k){if(D&&D.akt!==k){D.akt=k;D.at=0}}
  function kropp(dt){const p=D.p,a=p.a;if(!a)return;a.skugg=D.av==="skugga"&&D.pr?1:0;D.at+=dt;if(p.st==="ga"){a.golv=0;a.hdx=.06;a.mood="lugn";if(D.pr)a.look3=0;/* golvet är hoptryckt på djupet: utan det här går han dubbelt så fort in i bilden */const dx=a.tx-a.x,dy=a.ty-a.y,l=Math.hypot(dx,dy);if(l>1){const v=p.sd*(p.nu&&p.nu.sd||1);a.sd=v/Math.hypot(dx/l,dy/l*KZ);a.ph+=dt*.105*(v-a.sd)}return}
   const f=AKT_[D.akt];if(!f)return;const o={arm:"down",arm2:"down",item:null,item2:null,lean:0,hdx:0,look3:0,rock:0,nod:0,mood:"lugn",...f(D.at)};
@@ -120,7 +125,7 @@ const GUBBE=(()=>{
  function*res(D){const p=D.p;if(!D.sitter)return;gor("vila");if(D.q.k==="bank"){p.nu.t=.78;yield .8;D.sitter=0;D.sak={};FOLK.lamna(p);p.nu={k:"gubbe",X:p.X,Z:p.Z,t:1e9};p.st="gor"}else{D.sitter=0;yield 1;gor("filt");yield 1.2;D.sak={}}p.sak="gpase";p.verk="tidnv";if(p.a)FOLK.bar(p)}
  const lj=(f,v)=>{const d=D?av(D.p):0;if(d<420)noise(.16,f,v*(1-d/480))};
  /* det vanliga: läser, skriver, dricker, tittar. Byter ibland, stirrar aldrig */
- const VANOR=()=>D.id==="faglar"?[["duvor",14],["duvor",12],["titta",6],["drick",7]]:D.q.k==="dorr"?[["vantar",9],["gnid",4],["termosen",3],["drick",7],["jacka",3],["titta",7]]:[["las",16],["las",13],["skriv",9],["termosen",3],["drick",7],["titta",7],["vila",6],["gnid",3]];
+ const VANOR=()=>D.id==="gava"&&!D.klar?[["mynt",16],["mynt",12]]:D.id==="faglar"?[["duvor",14],["duvor",12],["titta",6],["drick",7]]:D.q.k==="dorr"?[["vantar",9],["gnid",4],["termosen",3],["drick",7],["jacka",3],["titta",7]]:[["las",16],["las",13],["skriv",9],["termosen",3],["drick",7],["titta",7],["vila",6],["gnid",3]];
  function*vana(D){const L=VANOR().filter(v=>v[0]!==D.sistV),[k,t]=pick(L);D.sistV=k;if(k==="termosen"||k==="drick"&&!D.kopp){gor("termos");D.sak.termos_=D.sak.termos;delete D.sak.termos;lj(1800,.03);yield 2.2;if(D.sak.termos_){D.sak.termos=D.sak.termos_;delete D.sak.termos_}D.kopp=1;gor("drick");yield 6;return}gor(k);if(k==="las")lj(2600,.05);if(D.sak.kartong||D.q.k==="bank")D.sak.tidn=/las|skriv/.test(k)?null:D.q.k==="bank"?[D.q.X+(D.q.X<bankX(D.q)?-14:14),33,D.q.q.Z-2,.2]:[D.q.X+19,1,D.q.Z+30,.3];yield t*rnd(.7,1.2)}
  function*liv(D){const p=D.p,q=D.q,id=D.id;
   if(id==="forbi"){yield ga(p,q.X,q.Z,{ry:0});D.st="har";gor("sta");yield 2.5;gor("jacka");yield 2;return}
@@ -160,7 +165,7 @@ const GUBBE=(()=>{
  /* ===== SAMTALEN ===== */
  const borta=D=>!D||D!==GUBBE.nu||!D.p.a||!FOLK.L.includes(D.p)||G.over||mode!=="spel"&&mode!=="paus"&&mode!=="scen"||P.sp.dog||!!G.slakt||!!G.lag||!!G.combo||av(D.p)>(P.in?520:290);
  function*rep(D,L){for(const q of L){if(borta(D))return false;const a=D.p.a;if(typeof q==="number"){for(let t=q;t>0;t-=.25){if(borta(D))return false;yield Math.min(t,.25)}continue}
-   if(typeof q==="string"){if(q==="blick")D.titta=1;else if(q==="le")D.le=3;else if(q==="drick"){D.titta=0;gor("drick");yield 1.2;D.titta=1}else if(q==="duva")D.titta=0;else if(q==="las"){D.titta=0;gor("las")}else if(q==="vagnen")D.vand=vinkel(D,0,-60);else if(q==="vik"){gor("slata");lj(2600,.06);D.titta=1}else if(q==="ga"){D.vand=null;yield*reser(D)}else if(q==="stanna"){const p=D.p;still(p,"gubbe");D.ry=Math.atan2(px()-p.X,pz()-p.Z);gor("hallt")}continue}
+   if(typeof q==="string"){if(q==="blick")D.titta=1;else if(q==="le")D.le=3;else if(q==="drick"){D.titta=0;gor("drick");yield 1.2;D.titta=1}else if(q==="duva")D.titta=0;else if(q==="las"){D.titta=0;gor("las")}else if(q==="fickan"){D.titta=0;gor("jacka");lj(900,.04)}else if(q==="vagnen")D.vand=vinkel(D,0,-60);else if(q==="vik"){gor("slata");lj(2600,.06);D.titta=1}else if(q==="ga"){D.vand=null;yield*reser(D)}else if(q==="stanna"){const p=D.p;still(p,"gubbe");D.ry=Math.atan2(px()-p.X,pz()-p.Z);gor("hallt")}continue}
    const d=q[0]==="g"?say(a,q[1],{d:q[2]}):roffe(q[1]);yield d*.92+.35;D.n_=(D.n_||0)+1;if(q[0]==="g"&&D.vand!=null)D.vand=null}return!borta(D)}
  const vinkel=(D,X,Z)=>{let d=Math.atan2(X-D.p.X,Z-D.p.Z)-(D.ry??D.q.ry??0);d=Math.atan2(Math.sin(d),Math.cos(d));return cl(d,-1.2,1.2)};
  function*reser(D){yield*res(D);if(borta(D))return;const e=kant(D.p.X,D.p.Z);D.st="gick";ga(D.p,e[0],e[1])}
@@ -174,7 +179,7 @@ const GUBBE=(()=>{
  function nara(){if(!D||!D.p.a||D.pr||P.in||P.sp.dog||D.st==="kommer"&&!D.sitter&&D.id!=="forbi")return null;const p=D.p,id=D.id;if(P.sitt)return null;if(id==="bank"&&!D.klar&&D.sitter){const e=granne(D);if(e&&(!e.av||e.av===D)&&V2(e.X,e.Zf,px(),pz())<48)return{n:"Sätt dig bredvid",f(){satter(D,e)}}}
   if(V2(p.X,p.Z+(D.q.k==="golv"?14:0),px(),pz())>(D.q.k==="bank"?56:52)||p.a.sayT>0)return null;const m=vad(D);if(!m)return{n:NAMN_(),f(){D.blick=1.6;D.nar=1;yieldTom(D)}};return{n:m.n||NAMN_(),f(){m.f()}}}
  /* ibland har han inget att säga */const yieldTom=D=>{D.n_=1;const s=g_();roffe(pick(["Kväll.","Tja."]));const t=run((function*(){D.pr=1;try{yield 1.5;if(!borta(D))yield say(D.p.a,pick(["Kväll.","Mm.","Jo."]));}finally{D.pr=0}})());t.amb=1;if(!s.talat){s.talat=S.night;S.flagg.gubben=1;s.nT++;s.hist.push(["halsade",S.night,D.q.k,null]);s.sistDag=S.night}};
- function vad(D){if(D.klar||!D.klarI)return null;const id=D.id;if(id==="minne"){const k=minnen()[0];return k?{f:()=>prata(D,"minne",{L:GREP[k],id:"minne",sagt:k})}:null}if(id==="namn"||id==="kaffe"||id==="stuga"||id==="varning"||id==="stangning"||id==="bank")return null;if(id==="mat")return{n:"Bjud på en korv",f:()=>prata(D,"mat")};if(GREP[id])return{f:()=>prata(D,id)};if(!fanns("tidning")&&/bank|golv/.test(D.q.k))return{f:()=>prata(D,"tidning")};return null}
+ function vad(D){if(D.klar||!D.klarI)return null;const id=D.id;if(id==="minne"){const k=minnen()[0];return k?{f:()=>prata(D,"minne",{L:GREP[k],id:"minne",sagt:k})}:null}if(id==="namn"||id==="kaffe"||id==="stuga"||id==="varning"||id==="stangning"||id==="bank")return null;if(HOS.gub[id])return kan(id)||prov?{f:()=>prata(D,id,{L:HOS.gubL(id),sedan:function*(){HOS.sagt(id)}})}:null;if(id==="mat")return{n:"Bjud på en korv",f:()=>prata(D,"mat")};if(GREP[id])return{f:()=>prata(D,id)};if(!fanns("tidning")&&/bank|golv/.test(D.q.k))return{f:()=>prata(D,"tidning")};return null}
  /* bänken: Roffe sätter sig, och ingen säger något på en stund */
  function satter(D,e){e.av=D;P.sitt={p:{X:e.X,Z:e.Z,ry:e.ry,fr:[[e.X,e.Zf]],gub:1},u:0,fr:[px(),pz()]};P.mov=false;for(const q in K)K[q]=false;const t=run((function*(){for(let w=0;w<8;w+=.25){if(!P.sitt||borta(D))return;yield .25}if(!P.sitt||D.pr||D.klar)return;prata(D,"bank")})());t.amb=1}
  /* de som börjar av sig själva när Roffe är nära */

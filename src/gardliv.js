@@ -51,9 +51,9 @@ const GOR=(()=>{
    else if(q.fas==="upp"){if(q.t>1.25){fas("lagg");const n=S.dag.pot;if(n===1)roffe("Potatis. Den växer utan att klaga.");else if(n===6)roffe("Det var den sista. Ryggen också.");toast(`${n} av ${LIVT.PLANTOR.length} potatisar i hinken i dag. Arne köper dem vid sitt stånd.`)}}
    else if(q.t>.55){noise(.07,500,.3);slut()}},
   /* stolen, pallen och bänken hos Styggen */stol(q,dt){const s=STIG.sits[q.s],a=STIG.ut(...s.fr),b=STIG.ut(s.x,s.z);q.ut=a;
-   if(q.fas==="ga"){if(ga(a,dt)){fas("sitt");q.u=0;q.nl=1.5;noise(.3,240,.14)}return}
+   if(q.fas==="ga"){if(ga(a,dt)){fas("sitt");q.u=0;/* oftast säger han ingenting */q.nl=Math.random()<.4?rnd(5,14):1e9;noise(.3,240,.14)}return}
    if(q.fas==="res"){q.u-=dt/.5;if(q.u<=0)return slut(1)}else q.u=Math.min(1,q.u+dt/.8);const e=mj(q.u);satt(a[0]+(b[0]-a[0])*e,a[1]+(b[1]-a[1])*e);if(q.fas==="res"||q.u<1)return;
-   pat(LIVT.eld*dt);P.glad=Math.max(P.glad||0,.3);if(q.t>q.nl){q.nl=q.t+rnd(11,16);roffe(pick(STYGGPRAT[s.bord?"bord":"stol"]))}if(styr())fas("res")},
+   pat(LIVT.eld*dt);P.glad=Math.max(P.glad||0,.3);if(q.t>q.nl){const r=q.sen||pick(STYGGPRAT[s.bord?"bord":"stol"]);q.sen=null;if(Array.isArray(r)){roffe(r[0]);q.sen=r[1];q.nl=q.t+5.5}else{roffe(r);q.nl=q.t+rnd(70,140)}}if(styr())fas("res")},
   /* dansa på rejvet */rejv(q,dt){REJV.dans(q,dt);if(q.fas==="ga")fas("dans");else if(q.t>.4&&styr()||!REJV.pa()||q.trott)slut()},
   salj(q){if(q.fas==="ga")fas("ge");if(q.t>1.2)slut()}};
  const ut_=q=>{fas("oppUt",q);noise(.35,320,.22);noise(.9,2400,.16)};

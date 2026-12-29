@@ -114,3 +114,9 @@ De tio krokarna i `SATCINE` är borta och ersatta av fjorton riktiga scener. Se 
 
 ## Gubben (session 14A)
 `regi()` skjuter upp Satans besök medan Gubben är nära (`GUBBE.har()`), och Gubben väntar på honom. `samtal()` börjar ibland med Satans obehag (`GUBBE.satan()`). Kvällen då Gubben varnat hålls Satans slutscen undan (`BIO.bokat`).
+
+## Hos Styggen (session 14A.5)
+Han går aldrig in på tomten. `SAT.stilla()` är falskt medan Roffe är där (`HOS.inne()`), och kvällens planerade besök och viskningar skjuts upp glest. Avtal, tjänster och själen påverkas inte.
+- Mötet vid gärsgården (`scen()` i `stugminne.js`): en gång per spel, bara om han är presenterad och Roffe varit där en tidigare dag. Inget avtal, ingen moral.
+- Rader från L. i gästboken (`HOSL`): bara om det har hänt, högst fyra per spel. Hur de kom dit förklaras aldrig.
+- Frågan om boken (`HOS.fraga()`): i ett vanligt möte en senare dag, en gång, om Roffe har läst en rad och mötet vid gärsgården har hänt.

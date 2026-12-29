@@ -46,3 +46,6 @@ Det som är kvar att göra lyser i världen (`malRita()`), och en liten lapp i k
 
 ## Gubben
 I AU och BU är han `SP.gubben`. Namnskylten är "Äldre man" om Roffe aldrig har pratat med honom. Han är med i sluten även vid absolut ondska.
+
+## Hos Styggen, tillägg i session 14A.5
+I B stannar Roffe innanför gärsgården, ser ner i marken, vänder sig mot blommorna och tar ett steg till (`tomtSteg()` i `slutB.js`). Besök och gåvor under sluten räknas aldrig i `S.hos`. Efter slut E (och F när det finns) finns en ny osignerad rad i gästboken under den Roffe skrev, `HOS.epKan()`. Den är frivillig och ändrar inget.

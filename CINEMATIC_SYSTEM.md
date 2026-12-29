@@ -61,3 +61,6 @@ Ligger i testmenyn under Filmscener. Den räknar på en kopia av spelet: ingen s
 `SLUTS` (C till E i `src/sluten.js`, A och B i `src/slutfilm.js`) har samma format som `BIOS`, men visas aldrig av sig själva: bara `SLUT` och testmenyn startar dem.
 
 Egna fält där: `kam` på filmen med namngivna kameror som bilderna väljer med `k:"namn"`, `stopp:1` (Hoppa över stannar här), `liten:1` (mindre skylt), `s.fin:{k,amt}` (slutets färger), `s.skada`, `s.hel`, `s.blom`, `s.vagnX`, `s.desoto`, och på en figur `bet` (Bettan, eller `"tidning"`), `sikt`, `rek`, `pump`, `hem` (tröjan 0 till 1), `oga`, `kind`, `flin`, `ving`, `gloria`, `krita`, `tar`, `lyft`. `DUO()` ger ett möte mellan Roffe och en till med färdiga kameror, `SKAM()` är kamerorna för den som är huvudet högre.
+
+## Satan vid gärsgården
+Spelas i den vanliga världen, inte i filmvisaren: `scen()` i `stugminne.js`. Kameran går närmare medan de pratar vid öppningen (`HOS.nara()`), och Roffe står still tills Satan har sagt hej då.

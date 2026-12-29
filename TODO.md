@@ -116,3 +116,8 @@
 8. **Snabbläge:** en kväll på 2-3 minuter.
 9. Rosa Pantern: fler repliker och egna gester när han smyger.
 10. Testa flytet på riktigt grafikkort och telefon.
+
+## Efter session 14A.5
+- Lyssna på väggen som knakar i stugan på riktig enhet.
+- Kontrollera handstilarna i gästboken på telefon, särskilt sidan med fem rader att välja på.
+- Session 14B, "Ingen ser dig": inte påbörjad. Bokningarna finns i `GUBBE.BOK`. `S.hos.gav` och `S.hos.rad` går att läsa därifrån.

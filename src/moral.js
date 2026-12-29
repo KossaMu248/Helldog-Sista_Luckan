@@ -39,6 +39,7 @@ const MOR={
  gettUtrustning:{k:20,kat:"offer",per:"mote",avtar:.9,golv:.4,oater:1,kommer:1},
  gettJackan:{k:20,kat:"offer",per:"kampanj",oater:1,kommer:1,fl:{"!":["gaveAwayJacket"]}},
  storUppoffring:{k:30,kat:"offer",per:"mote",oater:1,kommer:1},
+ /* den första gåvan i grytan hos Styggen: o.vk är värdet, 2 eller 4 (stugminne.js) */styggenGava:{k:4,kat:"offer",per:"kampanj"},
  /* utan värde: skrivs upp för att de säger något om vem Roffe är */
  eldAngripare:{kat:"forsvar",per:"mote"},
  sjalvkontroll:{kat:"kontroll"},
@@ -83,7 +84,7 @@ const MORAL=(()=>{
  function handla(typ,o={}){const D=MOR[typ],m=S&&S.moral;if(!D){console.error("okänd handling",typ);return null}if(!m||mode==="meny")return null;
   const c=o.c||null,npc=c?c.id:o.npc||null,mid=mote(c),lika=m.history.filter(e=>e.actionType===typ),id=o.id!=null?`${typ}|${o.id}`:`${typ}|${S.night}|${++m.nr}`;
   if(lika.some(e=>e.id===id||D.per&&samma(e,D.per,npc,mid)))return null;
-  const n=(D.over==="npc"?lika.filter(e=>e.npcId===npc):lika).length,f=n>=(D.max||1/0)?0:Math.max(D.golv??0,Math.pow(D.avtar||1,n)),dc=o.v!=null?Math.round(o.v):Math.round((D.c||0)*f),dk=Math.round((D.k||0)*f);
+  const n=(D.over==="npc"?lika.filter(e=>e.npcId===npc):lika).length,f=n>=(D.max||1/0)?0:Math.max(D.golv??0,Math.pow(D.avtar||1,n)),dc=o.v!=null?Math.round(o.v):Math.round((D.c||0)*f),dk=o.vk!=null?Math.round(o.vk):Math.round((D.k||0)*f);
   const e={id,actionType:typ,category:D.kat,chapter:S.kap,workingDay:S.night,gameTime:kl(visTid(G.time)),location:o.plats||plats(),npcId:npc,npcName:c?c.sp.n:o.namn||null,encounter:mid,corruptionChange:dc,compassionChange:dk,financialImpact:Math.round(o.kr||0),supernaturalContractId:o.kontrakt||null,context:o.ctx||{},irreversible:!!D.oater,timestamp:Date.now()};
   m.history.push(e);for(const k in D.fl||{})if(k==="!")for(const q of D.fl[k])m.flags[q]=true;else m.flags[k]+=D.fl[k];
   BUSS.ut("MORAL_EVENT_RECORDED",e);if(dc)andra("corruption",m.corruption+dc);if(dk)andra("compassion",m.compassion+dk);return e}

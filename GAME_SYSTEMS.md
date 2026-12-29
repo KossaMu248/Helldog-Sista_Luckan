@@ -376,3 +376,6 @@ En barrstig går in genom stängslet vid X -690, förbi dasset, och ut vid timme
 
 ## Gubben (session 14A)
 `gubben.js`. Bygger på `FOLK` (figuren), `MORAL` (läser bara), `SAT` och `BIO` (turordning), `LIVE`, `PUB` och `LASSE`. Körs i `GUBBE.tick()` direkt efter `FOLK.tick()`. Se `GUBBEN_SYSTEM.md`.
+
+## Hos Styggen
+Stugan, tomten, böckerna och det som minns: se `STYGGENS_STUGA.md`. Kod: `skogstig.js`, `styggen.js`, `styggbok.js`, `sagan.js`, `stugminne.js`. Minnet ligger i `S.hos`.

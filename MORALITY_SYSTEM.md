@@ -123,3 +123,6 @@ Att se en scen ändrar aldrig moralen. Bara två saker räknas: ett undertecknat
 
 ## Gubben (session 14A)
 Han ändrar aldrig moralen. Han läser den: varningen vid ondska 250 till 299, och vid absolut ondska kommer han inte mer. `S.gubben.tidn` sparar id på händelser i historiken. Moralhändelserna med honom hör till 14B.
+
+## Gåvan hos Styggen (session 14A.5)
+`styggenGava`: den första gåvan i järngrytan ger 2 (en tia) eller 4 (en tjugolapp) i medkänsla, en gång per spel. Värdet skickas i `o.vk`. Resten av gåvorna ger bara tålamod. Inget syns. Satan kommenterar den inte, och en gåva från en äldre sparning ger aldrig poäng i efterhand.
