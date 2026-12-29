@@ -408,7 +408,7 @@ Inte provat: riktig telefon, ljudet med öronen, Playwright. En robot går rakt 
 ## Session 10: En jävla kväll (29 december 2026)
 - Klart: tio sorters sällskap, ledare och relationer, tappa bort och hitta varandra, gemensamma beställningar och fyra sätt att betala, 26 händelser, årets julbord i sju steg, Rune, tvister med arton orsaker, Micke, polis och ambulans, vittnen och klipp, sparning och testmenyn.
 - Klart: pratet på gatan är nytt. Var och en har en egen historia, svaren sparas och ger följder.
-- Vägvisaren i sluten är pilar på marken, och Roffes röda ansikte slår som en puls.
+- Roffes röda ansikte slår som en puls.
 - Testat i webbläsare: `grupper`, `snack` och de äldre testerna för gatan, puben, berusningen, pengarna, Rosa, kommunen, moralen, gården, skogen och sluten. Mobiltestet (`mobil.py`) är inte kört, efter ägarens önskan.
 - Prestanda på ägarens dator i 1470 x 839: 8 ms per bild utan folk, 16 till 17 ms med trettio figurer i bild.
 - Förberett men inte gjort: att stan minns och reagerar på det (session 11).
@@ -429,3 +429,13 @@ Inte provat: riktig telefon, ljudet med öronen, Playwright. En robot går rakt 
 - Klart: sjutton händelser som kräver att något hände förut, par och ovänner som ändras över nätterna, Runes historia i sex delar, löpsedlar, lappar, statyn, appen Klipp och bekanta ansikten i slut B. Se `CITY_MEMORY_SYSTEM.md`.
 - Testat med `aterliv.py` och testerna för gatan, puben, sällskapen, samtalen, telefonen, kommunen och sluten.
 - Inte testat: riktig telefon, och hur tätt det känns över en hel kampanj.
+
+## Slut A, nio synpunkter från ägaren
+- Pilarna, den stora texten och plattan mitt i bilden är borta. Det som är kvar att göra lyser i stället.
+- Hamnen har tecknat vatten med krusningar och vågor mot kajen, samma sätt som sjön på gården.
+- Husen tänds på med en flaska, brinner våning för våning och faller i block. Ny eld i `src/elden.js`.
+- Bettan hålls på riktigt: tvärs över bröstet eller med kolven i axeln, båda händerna på plats. Scenen där han tar fram den är omgjord.
+- Sju namngivna och sex vanliga avrättningar, alla olika.
+- Bara Roffe i takluckan, ingen stadsfilm efter färden genom stan, fem omgjorda fynd på gården som öppnas med E.
+- Längre och lugnare väg från sista striden till sjukhuset.
+- Provat i Brave på dator. Inte provat på telefon.

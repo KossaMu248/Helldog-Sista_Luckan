@@ -42,4 +42,4 @@ Testmenyn (se `CLAUDE.md`) har tre flikar: "Slut A: Helldog", "Slut B: Heavendog
 - En ny plats i `SLP` kan behöva en rad i `PLAT` och `PYNT` (B) eller `PLR` (A).
 
 ## Vägvisaren
-Vägen visas med pilar på marken som följer rutnätet runt hus och hinder (`rutt()`, `pilRita()`), och målet ligger fast tills det är klart (`valjMal()`).
+Det som är kvar att göra lyser i världen (`malRita()`), och en liten lapp i kanten visar riktningen när det är utanför bild (`kantR()`). Målet ligger fast tills det är klart (`valjMal()`). Inga pilar.
