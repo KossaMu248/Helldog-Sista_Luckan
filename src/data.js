@@ -15,7 +15,7 @@ stefan:{n:"Stängnings-Stefan",w:1,skin:"#dba788",coat:"#2f5d73",kind:"zip",leg:
 kalle:{n:"Kokt-Kalle",w:.95,skin:"#e6b697",coat:"#c08a2e",kind:"zip",leg:"#384456",hat:"cap",hc:"#33506b",hair:"#6b5236",v:190,b:3,bx:"jeans",hk:.06,vila:["ficka","ficka"],ac:[["halsduk","#47586a","#b9a66e"]]},
 polis:{n:"Polisen",w:1.08,h:4,skin:"#dfae8e",coat:"#1f2d4a",kind:"zip",leg:"#171e2d",hat:"cap",hc:"#151d30",hair:"#4a3626",must:"#4a3626",txt:"POLIS",v:150,b:2,sc:1.03,ac:[["balte","#17171a"]],bx:"cargo",sk:"kanga",skf:"#1f1d1e",vila:[0,"hips"]},
 /* kunden som väntar hela kvällen i kapitel 4 */
-lasse:{n:"Lasse",w:1,skin:"#d9a084",coat:"#23262b",kind:"zip",leg:"#34322f",hair:"#8f8a80",hs:"bald",v:118,b:3,sc:.98,hk:.12,bx:"jeans",sk:"kanga",gam:1,vila:["ficka","ficka"]},
+lasse:{n:"Rune",w:1,skin:"#d9a084",coat:"#23262b",kind:"zip",leg:"#34322f",hair:"#8f8a80",hs:"bald",v:118,b:3,sc:.98,hk:.12,bx:"jeans",sk:"kanga",gam:1,vila:["ficka","ficka"]},
 sista:{n:"Kunden",w:.97,skin:"#dca98a",coat:"#5f6b58",kind:"zip",leg:"#353a44",hair:"#6a5a48",hs:"short",v:205,b:2,hk:.06,bx:"jeans",vila:["ficka","ficka"],ac:[["halsduk","#6b6f76","#8f8a7a"]]},
 /* Sista Utvägen: personalen och stammisarna. Micke blir ordningsvakt i en senare session */
 maggan:{n:"Maggan",w:.98,skin:"#e0ab8d",coat:"#3a4a42",kind:"shirt",leg:"#26282e",hair:"#8a3f2a",hs:"bun",gam:1,v:225,b:2,sc:.97,ax:.9,bx:"jeans",sk:"kanga"},

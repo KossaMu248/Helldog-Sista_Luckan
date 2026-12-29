@@ -1,6 +1,6 @@
 /* ===== TILLSTÅND ===== */
 const $=i=>document.getElementById(i),cx=$("c").getContext("2d");
-const S0=()=>({v:2,night:1,kap:1,mal:{},dag:null,sista:null,hist:[],tot:{},cash:EKO.startkassa,xp:0,rep:0,komm:0,live:liveNy(),up:{},vagn:window.VAGN0||1,sas:sasNy(),pub:{},keb:{rel:0,spion:0,skylt:0,fred:0,svar:0},pase:0,vak:null,aff:{},ach:{},ban:{},flagg:{},moral:moralNy(),satan:satanNy_(),kommun:kommunNy_(),bio:bioNy_(),rus:rusNy_(),grupp:grNy_(),psy:{},km:{},served:0,tyst:0,odd:0,cans:0,neka:0,met:{},film:{},vol:.6,stock:{...VAGN[window.VAGN0||1].lager}});
+const S0=()=>({v:2,night:1,kap:1,mal:{},dag:null,sista:null,hist:[],tot:{},cash:EKO.startkassa,xp:0,rep:0,komm:0,live:liveNy(),up:{},vagn:window.VAGN0||1,sas:sasNy(),pub:{},keb:{rel:0,spion:0,skylt:0,fred:0,svar:0},pase:0,vak:null,aff:{},ach:{},ban:{},flagg:{},moral:moralNy(),satan:satanNy_(),kommun:kommunNy_(),bio:bioNy_(),rus:rusNy_(),grupp:grNy_(),minns:minnsNy_(),psy:{},km:{},served:0,tyst:0,odd:0,cans:0,neka:0,met:{},film:{},vol:.6,stock:{...VAGN[window.VAGN0||1].lager}});
 let S=S0(),SNAP=null,mode="meny",T=0;
 const G={};/* ketchupen i flaskan sparas mellan kvällarna */Object.defineProperty(G,"ket",{get:()=>S.sas.ketchup[0],set:v=>{S.sas.ketchup[0]=v}});
 function load(){try{const r=localStorage.getItem("sistaluckan");if(!r)return null;const q=JSON.parse(r);return flytta(Object.assign(S0(),q),q)}catch(e){return null}}
@@ -70,7 +70,7 @@ function*cust(id,o={}){/* sitter personen på Sista Utvägen kommer samma figur 
   if(r===2){roffe("Portad. Igen.");yield 1.5;yield say(c,"Hur visste du?")*.8;gone(c,"neka");left=true}else{delete S.ban[id];yield say(c,r===0?"Det är en medicinsk näsa.":r===1?"Så vänlig du är. Till skillnad från sist. Som jag inte var med om.":"Han känner inte igen mig.")*.9;c.fake=false;S.xp+=8}}
  else if(id==="goran"&&S.met.goran){ach("goran");const r=yield*ask("Göran","Jaha. En korv då.",["Det var en kort evighet.","Välkommen tillbaka, Göran."],9);if(r===0){roffe("Det var en kort evighet.");chat("sark",3);S.xp+=15;viral(4,"goran")}yield 1.4;yield say(c,r<0?"Titta inte på mig så där.":"Jag råkade ha vägarna förbi.")*.8}
  else if(LIVE.kand(c)){left=yield*LIVE.fan(c);if(id==="goran")S.met.goran=1}
- else if(yield*SNACK.vidLuckan(c)){if(c.gone)return}
+ else if(yield*MINNS.vidLuckan(c)){if(c.gone)return}else if(yield*SNACK.vidLuckan(c)){if(c.gone)return}
  else if(!(yield*aterblick(c))){const e=pick(D.ex);left=yield*banter(c,e.q,e.o,e.t);if(id==="goran")S.met.goran=1}
  {const m=kmin(id);m.n++;m.sist=S.night}if(left||c.gone)return;
  /* utan menyskylt eller namnskylt frågar alla */

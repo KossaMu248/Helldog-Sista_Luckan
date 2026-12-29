@@ -94,6 +94,7 @@ const SNACK=(()=>{
  function prata(p){const a=p.a,m=M_(p);/* p.pr och läget sköts av folk.js */
   return function*(klar){
    if(m.d===S.night&&!NU_.some(n=>n.kan(p)&&!(p.nu_||{})[n.id+S.night])){yield stt(p,igen(p));return null}
+   if(yield*MINNS.prata(p))return null;
    const nu=NU_.find(n=>n.kan(p)&&!(p.nu_||{})[n.id+S.night]);let q,o,typ;
    if(nu){(p.nu_=p.nu_||{})[nu.id+S.night]=1;q=pick(nu.q);o=nu.o}
    else if(m.s&&m.s[3]<S.night&&hist_(m.s)){const h=hist_(m.s).n[m.s[2]]||hist_(m.s).n[0];q=h[0];o=h[1];typ="n"}

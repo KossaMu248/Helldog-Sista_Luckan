@@ -46,7 +46,7 @@ T='''()=>{const fel=[],ok=(v,t)=>{if(!v)fel.push(t)},ut={};window.TEST=1;window.
  /* Som nytt */
  {dag();ok(!KON.nytt.kan(),"lagar inget");smu().grill=1;smu().terminal=1;const l0=JSON.stringify(S.stock),c0=S.cash,k=mote("nytt",["Visa papperet"],["ja"]);ok(k&&!smu().grill&&!smu().terminal&&k.state==="AWAITING_PAYMENT"&&m().corruption===20,"som nytt");ok(S.cash===c0&&JSON.stringify(S.stock)===l0,"pengar eller varor");smu().grill=1;ok(!kFar("nytt"),"lagar igen");rensa()}
  /* Släpp loss: 10 vid ja, 10 vid förvandlingen, en gång */
- {dag();ok(!KON.slapp.kan(),"hunden före första förvandlingen");m().flags.firstTransformationCompleted=true;const k=mote("slapp",["Visa papperet"],["ja"]);till(()=>k.state==="FULFILLED"&&!(P.beast>0),3000);ok(k.state==="FULFILLED"&&m().corruption===20&&MORAL.antal("forvandling")===1,"släpp loss "+k.state+" "+m().corruption);ok(!(P.beast>0)&&!P.in,"hunden kvar");rensa()}
+ {dag();ok(!KON.slapp.kan(),"hunden före första förvandlingen");m().flags.firstTransformationCompleted=true;const k=mote("slapp",["Visa papperet"],["ja"]);till(()=>k.state==="FULFILLED"&&!(P.beast>0),3000);/* står någon för nära hinner hunden ta den: det räknas för sig */const eld_=m().history.filter(e=>/^(eldOskyldig|atit)$/.test(e.actionType)).reduce((s,e)=>s+e.corruptionChange,0);ok(k.state==="FULFILLED"&&m().corruption-eld_===20&&MORAL.antal("forvandling")===1,"släpp loss "+k.state+" "+m().corruption);ok(!(P.beast>0)&&!P.in,"hunden kvar");rensa()}
  /* 17, 18 inga 3000 kr, ingen skuldsanering */
  ok(!KON.skuld.kan()&&!Object.values(KON).some(D=>/3 ?000|tretusen/i.test(D.ger+D.pris.join())),"3000 kr");
  /* 18-27 själen */

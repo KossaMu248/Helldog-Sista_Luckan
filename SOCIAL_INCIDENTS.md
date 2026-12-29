@@ -19,7 +19,7 @@ Koden: `src/gruppliv.js` (`GLIV`). De som sker på gatan (`H`) ligger i `GATL.HE
 | k13 | Den oönskade föreläsningen |
 | k14 | Den stora ursäkten |
 | k15 | Mickes tålamod |
-| k16 | Lasses historia (inne) |
+| k16 | Runes historia (inne) |
 | k17 | Fel begravning |
 | k18 | Gratis konsultation |
 | k19 | Bilden på alla |

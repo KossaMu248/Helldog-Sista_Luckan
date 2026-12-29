@@ -14,4 +14,4 @@ Kvar till session 9: gatans folk blir inte berusade, och pubens gäster (`PUB.fo
 `f.fyll` finns kvar men är nu en väg in till `f.rus.v`. Att kräkas gör ingen nykter. Maggan slutar servera gäster vid `RUSK.nekar` (.76). Roffes egen gräns är `FYLT.nekar` (.86). Dans, sömn, vänner, stöd och magen ligger i `rus.js`, och `nattliv.js` styr stängningen, grälen och Mickes jobb. Hela beskrivningen: `INTOXICATION_SYSTEM.md`.
 
 ## Session 10
-Sällskap från gatan sitter på puben som gäster (`PUB.gr`, `f.gr`). Nattlivets gräl och Mickes ingripanden är oförändrade; tvister med orsak ligger i `akut.js` och använder samma Micke. Lasse har en egen stol och räknas alltid som nykter.
+Sällskap från gatan sitter på puben som gäster (`PUB.gr`, `f.gr`). Nattlivets gräl och Mickes ingripanden är oförändrade; tvister med orsak ligger i `akut.js` och använder samma Micke. Rune har en egen stol och räknas alltid som nykter.

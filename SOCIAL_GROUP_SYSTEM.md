@@ -24,14 +24,14 @@ En från sällskapet ställer sig i kön. Lappen visar allas mat, och betalninge
 ## På puben
 `PUB.gr` lånar samma figur in genom dörren. De sitter nära varandra och kommer ut som samma personer.
 
-## Lasse
+## Rune
 Stamgäst med fast stol (`bas3`), `LASSE` i `gruppliv.js`. Han är nykter fast ingen vet om det. Han säger aldrig något nytt om sig själv oftare än några gånger på hela spelet (`S.grupp.lasse`).
 
 ## Hur många
 `GRPT.samtidigt`, `GRPT.ute`, `GRPT.inne`, `GRPT.plan` (per vardag, kväll och helg) har egna tal för dator och pekskärm. Vardag ungefär två sällskap, helg ungefär fyra.
 
 ## Sparning
-`S.grupp`: historik (högst 40), klipp (högst 24), stamgänget, företaget, Lasse. Ungefär 1,5 till 8 kB. Sällskap som är ute mitt i kvällen sparas med `ut()` och ställs tillbaka med `in_()`.
+`S.grupp`: historik (högst 40), klipp (högst 24), stamgänget, företaget, Rune. Ungefär 1,5 till 8 kB. Sällskap som är ute mitt i kvällen sparas med `ut()` och ställs tillbaka med `in_()`.
 
 ## Pröva
 Testmenyn, gruppen "Sällskapen": alla sorter, storlek, fylla, ledarens läggning, försvinna, hitta, beställa, bråk, polis, ambulans, varje händelse, hela julbordet, vem som hör ihop och vart de går, relationer och historik, snabb tid. Inget där sparas (`RUSPROV`). Test: `python3 tests/grupper.py`.

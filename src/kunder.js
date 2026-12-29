@@ -30,7 +30,7 @@ const DRAG=["tal","tem","ber","sjalv","agg","hum"];
 const kmin=id=>S.km[id]||(S.km[id]={n:0,rel:0,nojd:0,brak:0,ater:0,neka:0,lov:0,borta:0,arg:0,sist:0,cb:{}});
 const relat=(id,n)=>{const m=kmin(id);m.rel=cl(m.rel+n,-100,100)};
 /* personligheten är samma från dag till dag, med dagsform. Den som har något otalt med Roffe kommer som "missnojd" */
-function nyPsy(c){const r=nyPsy_(c);if(c.psy&&!c.rd)RUS.koppla(c);return r}
+function nyPsy(c){const r=nyPsy_(c);if(c.psy&&!c.rd)RUS.koppla(c);/* den som har hört något bra har lite mer tålamod, och tvärtom */if(c.psy&&!c.mT&&/^f\d+$/.test(c.id)){c.mT=1;c.irr=cl(c.irr-MINNS.lust(FOLK.person(+c.id.slice(1)))*36,0,35)}return r}
 function nyPsy_(c){const id=c.id;if(!PSYK[id]||c.psy)return c;const B=S.psy[id]||(S.psy[id]=(()=>{const a=pick(PSYK[id]),o={a};for(const k of DRAG)o[k]=Math.round(rnd(...ARK[a][k]));return o})()),m=kmin(id),o={a:B.a};
  for(const k of DRAG)o[k]=cl(Math.round(B[k]+rnd(-9,9)),0,100);
  if(m.rel<=-30&&m.sist<S.night){o.a="missnojd";for(const k of DRAG)o[k]=Math.round((o[k]*2+rnd(...ARK.missnojd[k]))/3)}

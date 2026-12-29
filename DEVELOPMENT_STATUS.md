@@ -406,7 +406,7 @@ Inte provat: riktig telefon, ljudet med öronen, Playwright. En robot går rakt 
 - Kvar att pröva: en riktig telefon.
 
 ## Session 10: En jävla kväll (29 december 2026)
-- Klart: tio sorters sällskap, ledare och relationer, tappa bort och hitta varandra, gemensamma beställningar och fyra sätt att betala, 26 händelser, årets julbord i sju steg, Lasse, tvister med arton orsaker, Micke, polis och ambulans, vittnen och klipp, sparning och testmenyn.
+- Klart: tio sorters sällskap, ledare och relationer, tappa bort och hitta varandra, gemensamma beställningar och fyra sätt att betala, 26 händelser, årets julbord i sju steg, Rune, tvister med arton orsaker, Micke, polis och ambulans, vittnen och klipp, sparning och testmenyn.
 - Klart: pratet på gatan är nytt. Var och en har en egen historia, svaren sparas och ger följder.
 - Vägvisaren i sluten är pilar på marken, och Roffes röda ansikte slår som en puls.
 - Testat i webbläsare: `grupper`, `snack` och de äldre testerna för gatan, puben, berusningen, pengarna, Rosa, kommunen, moralen, gården, skogen och sluten. Mobiltestet (`mobil.py`) är inte kört, efter ägarens önskan.
@@ -418,3 +418,10 @@ Inte provat: riktig telefon, ljudet med öronen, Playwright. En robot går rakt 
 - Testat: `torget.py` och alla tester för gatan, puben, sällskapen, Rosa, kommunen, gården, skogen och sluten. 8 ms per bild på torget, 11 vid vagnen, 14 på puben (1470 x 839).
 - Inte testat: minnestaket på en riktig telefon. De nya husen lägger till bilder på grafikkortet.
 - Känt: `nattliv.py` kan ibland säga "släpptes in", när en full gäst slinker förbi Micke medan han är upptagen.
+
+## Session 11, del A: Stockholm minns (29 december 2026)
+- Klart: minnen med riktiga vittnen, rykten som förvrängs, fem kretsar, hälsningar, folk som byter sida, frågor med egna svar, rader vid luckan och på puben. Se `CITY_MEMORY_SYSTEM.md`.
+- Lasse heter nu Rune.
+- Biotaket göms när husen fälls: det låg kvar som en gul matta på trottoaren.
+- Testat med `minns.py` och testerna för gatan, puben, sällskapen, samtalen, moralen, torget och kunderna.
+- Inte gjort: del B och C, och de bekanta ansiktena i sluten.
