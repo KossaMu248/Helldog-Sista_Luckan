@@ -394,3 +394,13 @@ Inte provat: riktig telefon, ljudet med öronen, Playwright. En robot går rakt 
 ## Slut A: blodbadet (29 december 2026)
 - Klart: Roffe rasande i färg, hopen och massakern i öppningen, kroppar som ligger kvar, lemmar och blod med fysik, sårade på knä, avrättningsfilmer för Rosa, Kent, Lena, Micke, Benny, Börje och vanligt folk, färden genom stan i bilen, sikte med mus.
 - Tid per bild vid vagnen, mätt på ägarens dator med kropparna: 12,8 ms mot 9 utan. Inte provat på en riktig telefon. Ljudet är inte lyssnat på.
+
+## Slut A, andra omgången (29 december 2026)
+- Ljudet: regn och vind är borta ur slut A. Egen musik i fyra lägen som följer hur mycket som händer. Gårdens musik är omskriven till mjuka plockade ackord. Ljudet är bara kontrollerat med mätning, inte med öronen.
+- Siktet träffar den man pekar på. Kroppar landar aldrig i väggar eller bilar, mötena har egna fria platser.
+- Husen brinner, smäller och exploderar. Bilvraken går att spränga.
+- Öppningen: han svarar att han är lugn och blir rödare. Röken kommer efter geväret, och puffarna är riktiga former utan svarta prickar.
+- Mötena är utspridda, Maggan är med, Satan dyker upp längs vägen och sitter bredvid i bilen.
+- Slutstriden har ett eget sätt att spela för varje rond.
+- Stan är längre åt båda håll, med stadens utkant runt om. Lösa högar av lådor och stolar är borta.
+- Kvar att pröva: en riktig telefon.
