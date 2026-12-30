@@ -61,6 +61,7 @@ const STENP=["”Bertil. Väntade på sin tur.” Han fick den till slut.","”K
 const GOSTA=[["Gösta Lindh. Svängens Kött och Chark.","Du sparkade mig i november nittiosju. På fikarasten.","Du är skyldig mig en månadslön och en termos."],["Jag gick förbi din butik i flera år och hoppades att den skulle brinna.","Sedan brann den. Då kändes det också fel.","Jag köpte min första grill för det jag fick på a-kassan. Så. Tack, din jävel."],["De säger att ingen kom på begravningen.","Jag visste om den. Jag stod på andra sidan gatan med en korv."]];
 const SOPPG=[["Finns det något utan lök?",["Jag plockar bort den.","Löken är gratis. Det är du också."],"Du är inte som de säger om dig."],["Är det du som har vagnen? Du kastade ut mig en gång.",["Då har du väntat länge. Här är din soppa.","Jag kastar ut alla. Ta en slev."],"Jag hade förtjänat det. Lite."],["Jag kan betala. Nästan.",["Du är bjuden.","Nästan är ingen valuta."],"Ingen har sagt det till mig på hela hösten."],["Kan jag ta två? Den ena är till en kompis. Han orkade inte gå hit.",["Ta tre.","Säg åt honom att låna ben."],"Han kommer att fråga vem som var så snäll. Jag ljuger inte för honom."],["Den är kall.",["Jag värmer den.","Det är du också. Ät."],"Jag visste inte att man fick säga till."],["Min man brukade laga den här. Hans var sämre.",["Berätta om honom.","Alla är sämre än någon."],"Han saltade för mycket. Jag saknar det."],["Vad är det i den?",["Morötter. Jag har tittat efter själv.","Det frågar man inte en korvgubbe."],"Det smakar som om någon har brytt sig."]];
 
+const NERV_TR=[726,-206];/* där gubben sitter en enda kväll (nervos.js) */
 const KYBL=(()=>{
  const s_=()=>S.kb,px=()=>P.x-WX,pz=()=>Z0(P.y),stall=(X,Z,ry)=>{P.x=WX+X;P.y=412+Z/KZ;P.mov=false;P.sitt=null;P.kb_=ry??null;for(const k in K)K[k]=k==="ax"||k==="ay"?0:false;if(ry!=null)P.ry=ry};
  let M=null,/* det som pågår: {k, kam} */F={},B=null/* bussen */,biT=0,klT=0,sagt=0,byggd=0,test=0;
@@ -71,8 +72,8 @@ const KYBL=(()=>{
  function*rep(L){for(const e of L){if(typeof e==="number"){yield e;continue}const[w,t]=e,a=w==="r"?P:F[w];if(a&&!a.gone)yield say(a,t)*.92+.25;else{toast(t);yield 2.4}}}
  const val=function*(vem,q,L,d=45){const c=typeof vem==="string"?null:vem,n=yield*ask(c?c.sp.n:vem,q,L.map(e=>Array.isArray(e)?e[0]:e),d,c&&c!==P?c:undefined);return n<0||n==null?-1:n};
  /* en sak man gör: låser Roffe, sätter kameran och släpper allt igen vad som än händer */
- function borja(k,kam,g){if(M)return false;M={k,kam};P.lock=true;P.mov=false;P.goal=null;run((function*(){yield*g;slut()})());return true}
- function slut(){M=null;P.lock=false;P.sitt=null;P.dold=0;P.kna=0}
+ function borja(k,kam,g,sen){if(M)return false;M={k,kam,sen};P.lock=true;P.mov=false;P.goal=null;run((function*(){yield*g;slut()})());return true}
+ function slut(){const f=M&&M.sen;M=null;f&&f();P.lock=false;P.sitt=null;P.dold=0;P.kna=0}
  /* ===== FIGURERNA: bygger på folket i stan, aldrig nya under spelets gång ===== */
  const ny=(id,k,x,z,sp,o={})=>{if(!sp||R3&&!R3.har(sp))return null;const a=act("kb_"+id,WX+ax(k,x),412+z/KZ,Object.assign({amb:true,kb:1,sp,sd:60},o));if(o.sitt)a.pos3=[ax(k,x),o.h||0,z];return F[id]=a};
  let gunSp=null;const gun=()=>gunSp||(gunSp=Object.assign({},SP.ketch,{n:"Gun-Britt",bas:SP.ketch,pal:[[SP.ketch.coat,"#5a6a4a"],[SP.ketch.hair,"#a89f92"],[SP.ketch.leg,"#2f3644"]],v:255,utanAc:1}));
@@ -91,7 +92,8 @@ const KYBL=(()=>{
   if(v==="kyrka"){ny("prast","kyrka",104,-706,SP.prast,{ry3:0,arm:"belly",arm2:"belly"});const P_=[[-200,-420],[-70,-420],[190,-500],[70,-500],[-150,-260],[200,-260]];folk(6,1).forEach((p,i)=>ny("b"+i,"kyrka",P_[i][0],P_[i][1]-2,p.sp,{sitt:1,ry3:Math.PI,arm:"belly",arm2:"belly",nod:u()<.3?1:0}))}
   if(v==="hem"){ny("gun","hem",70,-402,gun(),{ry3:0,arm:"hips"});const P_=[[-240,-224,0],[-130,-224,0],[-180,-156,1],[130,-224,0],[240,-156,1]];folk(5,2).forEach((p,i)=>ny("b"+i,"hem",P_[i][0],P_[i][1],p.sp,{sitt:1,ry3:P_[i][2]?Math.PI:0,arm:"hold",arm2:"belly"}))}
   if(v==="sjuk"){ny("skot","sjuk",-268,-166,SP.skot,{ry3:0,arm:"down"});folk(1,3).forEach(p=>ny("vant","sjuk",-398,-338,p.sp,{sitt:1,ry3:Math.PI/2,arm:"belly",arm2:"belly"}));const L=skadade();if(L[0])ny("offer","sjuk",-60,-404,TY[L[0]].sp,LIGG),F.offer&&(F.offer.vem=L[0]);if(evertKan()){ny("evert","sjuk",280,-404,evert(),LIGG)}}
-  if(v==="ute"&&rosaKan()){const[x,z]=KYB.bankG;ny("rosa","ute",x+4,z,SP.pant,{sitt:1,ry3:0,arm:"belly",arm2:"belly",nod:1,mood:"ledsen"})}}
+  if(v==="ute"&&rosaKan()){const[x,z]=KYB.bankG;ny("rosa","ute",x+4,z,SP.pant,{sitt:1,ry3:0,arm:"belly",arm2:"belly",nod:1,mood:"ledsen"})}
+  if(v==="ute")NERV.trappFolk()}
  const LIGG={golv:1,pos3:null,h:38,lean:-.6,nick:.28,ry3:0,arm:"down",arm2:"down",ligg:1};
  function lagg(a){if(a&&a.ligg)a.pos3=[a.x-WX,38,Z0(a.y)]}
  /* ===== RESAN ===== */
@@ -202,7 +204,7 @@ const KYBL=(()=>{
  const PLK=[PK("ute",170,226,70,6,44,"Ta bussen till stan",()=>hem()),
   PK("ute",...KYB.dorr.hem,22,2,44,"Gå in i församlingshemmet",()=>dorr("hem")),PK("ute",...KYB.dorr.kyrka,32,2,44,"Gå in i kyrkan",()=>dorr("kyrka")),PK("ute",...KYB.dorr.sjuk,48,2,44,"Gå in på sjukhuset",()=>dorr("sjuk")),
   PK("ute",640,-196,28,4,40,"Läs anslagstavlan",()=>{toast(`Mässa ${KYBK.massa.tider.map(t=>kl(visTid(t),".")).join(", ")}. Bikt dygnet runt. ”Den som tar ljusen är känd av Gud och av vaktmästaren.”`)}),
-  PK("ute",...KYB.gosta,17,7,40,"Stå vid Göstas sten",gosta),PK("ute",...KYB.lund,26,12,42,"Läs på minneslunden",()=>toast("”För dem som ingen frågade efter.” Någon har lagt en servett från din vagn här.")),
+  PK("ute",NERV_TR[0],NERV_TR[1],24,8,46,"Prata med gubben",()=>NERV.trappa(),()=>NERV.trappP()),PK("ute",...KYB.gosta,17,7,40,"Stå vid Göstas sten",gosta),PK("ute",...KYB.lund,26,12,42,"Läs på minneslunden",()=>toast("”För dem som ingen frågade efter.” Någon har lagt en servett från din vagn här.")),
   PK("ute",...KYB.bankG,34,10,46,"Prata med Rosa Pantern",rosa,()=>F.rosa&&s_().rosa===0&&!G.vila.kbR),PK("ute",KYB.rut[0]+44,KYB.rut[1]+34,14,6,36,"Läs på den rosa stenen",()=>toast(s_().rosa===1?"”Rut. Sömmerska.” Det ligger en tång på stenen. Den är nyputsad.":"”Rut. Sömmerska.” Någon har lagt färska blommor. De är stulna från graven bredvid.")),
   PK("ute",KYB.evert[0]-34,KYB.evert[1]+6,12,6,38,"Stå vid Everts kors",()=>{if(vila("evert",300,"Han är framme."))return;pat(20);P.sad=2;roffe(pick(["Sista hållplatsen, Evert.","Femtiofem nu. Du hade rätt i att gå av.","Hej. Någon måste säga det till föraren."]))},()=>s_().vaka===1),
   ...KYB.tom.map(([x,z],i)=>PK("ute",x,z,11,8,38,"Stå vid det nya korset",()=>tomGrav(i),()=>tomma().length>i)),...KYB.sten.filter(([x,z])=>x!==KYB.gosta[0]||z!==KYB.gosta[1]).map(([x,z])=>PK("ute",x,z,17,7,30,"Läs på stenen",sten)),
@@ -223,6 +225,6 @@ const KYBL=(()=>{
  /* en natt till har gått: den som ingen stannade hos dör ensam */
  BUSS.on("WORKDAY_STARTED",({ater})=>{M=null;F={};B=null;VAK=null;blodPa=0;ljN=0;const s=s_();if(!s)return;if(s.vaka===2)s.vaka=0;/* stängdes spelet mitt i natten får han stanna igen */if(!ater&&!s.vaka&&s.vakaD&&S.night-s.vakaD>=KYBK.vaka.dagar)s.vaka=-1});
  const kam=()=>M&&M.kam?M.kam():null;
- return{kanAka,ak,hem,framme,bygg,tick,nara,kam,dorr,massan,massa,bonVal,bikt_:bikt,prast,ljus,gosta,tomGrav,rosa,gava,pass,utrust,skot,offer,blod_:blod,vaka,natt,folkIn:korRum,tomma,osams,skadade,evertKan,evertBorta,rosaKan,PLK,var_,ax,tid,buss:()=>B,bikt:()=>!!M&&M.k==="bikt",blod:()=>blodPa,vakan:()=>VAK,ljusN:()=>Math.min(9,s_().ljus+ljN),get M(){return M},get F(){return F},set test(v){test=v},get byggd(){return byggd}}})();
+ return{ny,rep,val,stall,borja,kanAka,ak,hem,framme,bygg,tick,nara,kam,dorr,massan,massa,bonVal,bikt_:bikt,prast,ljus,gosta,tomGrav,rosa,gava,pass,utrust,skot,offer,blod_:blod,vaka,natt,folkIn:korRum,tomma,osams,skadade,evertKan,evertBorta,rosaKan,PLK,var_,ax,tid,buss:()=>B,bikt:()=>!!M&&M.k==="bikt",blod:()=>blodPa,vakan:()=>VAK,ljusN:()=>Math.min(9,s_().ljus+ljN),get M(){return M},get F(){return F},set test(v){test=v},get byggd(){return byggd}}})();
 /* bussen i kuren vid torget */
 TORGPL.push({x:WX+TORG.kur[0]-34,y:412-196/2.2,b:[TORG.kur[0]-56,TORG.kur[0]-14,-206,-204],r:44,get n(){return`Ta nattbussen till Kyrkbacken, ${KYBK.biljett} kr`},f:()=>KYBL.ak(),omr:"stad",torg:1});PL.push(TORGPL[TORGPL.length-1]);

@@ -85,10 +85,10 @@ function hand(n,k="annat"){if(!sands())return;const l=L(),D=dag(),g=D.nov[k]=(D.
  const f0=grad();D.frac+=v*SAND.folj*(1+Math.sqrt(pub)/SAND.rot);
  if(TITEL[k]&&v>D.hojdV){D.hojdV=v;D.hojd=TITEL[k]}
  /* ett klipp kan sprida sig. En torr replik eller en obekväm tystnad räcker långt */
- if(pub>7&&D.vir<2&&TITEL[k]&&Math.random()<cl(v*.012,0,.14)+(/sark|tyst|lost/.test(k)&&v>.5?.035:0)){D.vir++;D.frac+=10+Math.sqrt(S.live.folj)*2+pub*.15;l.en=100;S.live.rykte=cl(S.live.rykte+2,-100,100);D.hojd=TITEL[k];D.hojdV=Math.max(v,12);S.live.virala.push({n:S.night,k});if(S.live.virala.length>12)S.live.virala.shift();toast(`Klippet sprider sig: ”${TITEL[k]}”`);chat("viral",2);BUSS.ut("STREAM_VIRAL",{k})}
+ if(pub>7&&D.vir<2&&TITEL[k]&&Math.random()<(cl(v*.012,0,.14)+(/sark|tyst|lost/.test(k)&&v>.5?.035:0))*(kAktiv("favorit")?NERK.favorit.klipp:1)){D.vir++;D.frac+=10+Math.sqrt(S.live.folj)*2+pub*.15;l.en=100;S.live.rykte=cl(S.live.rykte+2,-100,100);D.hojd=TITEL[k];D.hojdV=Math.max(v,12);S.live.virala.push({n:S.night,k});if(S.live.virala.length>12)S.live.virala.shift();toast(`Klippet sprider sig: ”${TITEL[k]}”`);chat("viral",2);BUSS.ut("STREAM_VIRAL",{k})}
  const h=Math.floor(D.frac);if(h>0){D.frac-=h;D.nya+=h;S.live.folj+=h}if(grad()>f0)setTimeout(()=>toast(`${tal(NIVA[grad()][0])} följare: ”${niva()}”`),1800);donera(v,k)}
 /* pengarna bokförs här, en gång. Raden i chatten är bara text */
-function donera(v,k){const l=L(),D=dag(),d=SAND.don;if(l.dcd>T||l.pub<2||Math.random()>cl(d.chans+v*d.per,0,d.max)*Math.min(1,l.pub/SAT.pub()/14))return;const tak=Math.min(d.tak[2],d.tak[0]+S.live.folj*d.tak[1]);
+function donera(v,k){const l=L(),D=dag(),d=SAND.don;if(l.dcd>T||l.pub<2||Math.random()>cl(d.chans+v*d.per,0,d.max)*(kAktiv("favorit")?NERK.favorit.don:1)*Math.min(1,l.pub/SAT.pub()/14))return;const tak=Math.min(d.tak[2],d.tak[0]+S.live.folj*d.tak[1]);
  let kr=v>=8&&l.pub/SAT.pub()>120&&Math.random()<.25?pick([200,500]):pick(l.pub/SAT.pub()>60||v>=6?[10,20,20,50,50,100]:[5,5,10,10,20,20,50]);if(S.up.mick)kr*=2;if(D.don+kr>tak)kr=5;if(D.don+kr>tak)return;kr=bokfor("donationer",kr);D.don+=kr;S.live.don+=kr;l.dcd=T+d.paus;
  const m=nyRep("don_"+(DON[k]?k:"alla"),DON[k]&&Math.random()<.75?DON[k]:DON.alla);chQ.push({u:`${kr} kr – ${vem()}`,m:`”${m}”`,t:T+.7,d:1});tone(1180,.07,"square",.03,undefined,.7)}
 /* --- chatten --- */

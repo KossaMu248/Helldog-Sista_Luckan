@@ -48,7 +48,7 @@ T='''()=>{const fel=[],ok=(v,t)=>{if(!v)fel.push(t)},ut={};window.TEST=1;window.
  /* Släpp loss: 10 vid ja, 10 vid förvandlingen, en gång */
  {dag();ok(!KON.slapp.kan(),"hunden före första förvandlingen");m().flags.firstTransformationCompleted=true;const k=mote("slapp",["Visa papperet"],["ja"]);till(()=>k.state==="FULFILLED"&&!(P.beast>0),3000);/* står någon för nära hinner hunden ta den: det räknas för sig */const eld_=m().history.filter(e=>/^(eldOskyldig|atit)$/.test(e.actionType)).reduce((s,e)=>s+e.corruptionChange,0);ok(k.state==="FULFILLED"&&m().corruption-eld_===20&&MORAL.antal("forvandling")===1,"släpp loss "+k.state+" "+m().corruption);ok(!(P.beast>0)&&!P.in,"hunden kvar");rensa()}
  /* 17, 18 inga 3000 kr, ingen skuldsanering */
- ok(!KON.skuld.kan()&&!Object.values(KON).some(D=>/3 ?000|tretusen/i.test(D.ger+D.pris.join())),"3000 kr");
+ ok(!KON.skuld.kan()&&!Object.values(KON).some(D=>/3 ?000|tretusen/i.test(D.ger+[].concat(typeof D.pris==="function"?D.pris({terms:{dag:1,kr:1,av:1,d:[]}}):D.pris).join())),"3000 kr");
  /* 18-27 själen */
  const sjalDag=()=>{dag({kap:3});s().physicalEncounterCount=5;s().contractsOffered=2};
  {dag({kap:3});ok(!KON.sjal.kan(),"själen direkt");sjalDag();ok(KON.sjal.kan(),"själen aldrig");const c0=S.cash,k=mote("sjal",["Vi har en deal"],["ja"]);ok(k&&S.cash===c0+500&&m().corruption===75&&s().hasPurchasedSoul&&m().flags.hasSoldSoul&&!s().soul.negotiated,"500 "+(S.cash-c0)+" "+m().corruption);ok(!KON.sjal.kan()&&!kJa(k)&&S.cash===c0+500,"säljs igen");save();S=load();ok(!KON.sjal.kan()&&s().soul.price===500,"efter laddning");rensa()}

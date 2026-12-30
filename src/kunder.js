@@ -90,7 +90,7 @@ const VAL_={proffs:"Proffsigt",ursakt:"Ursäkt",sark:"Ironi",konf:"Rakt på",ate
 const har_betalt=c=>(G.order?.c===c&&G.order.bet>0?G.order.bet:0)||c.betalt||0;
 function aterKund(c){if(G.order?.c===c&&G.order.bet>0)return aterbetala(G.order,"klagomål");if(!(c.betalt>0))return 0;const b=-bokfor("aterbet",-c.betalt);c.betalt=0;if(b){BUSS.ut("ORDER_REFUNDED",{id:c.id,kr:b,skal:"klagomål"});toast(`Återbetalt: −${b} kr`)}return b}
 /* får ett gräl börja nu? Ett per kund och besök, och med paus emellan */
-const kanGrala=c=>!c.gralat&&!c.gone&&!c.slutar&&!G.gral&&!G.ask&&!G.hold&&!G.closing&&!G.over&&!G.slutar&&!G.lag&&!G.slakt&&!G.combo&&!G.kok&&!(G.hell>0)&&!G.meter&&!G.ring&&!P.lock&&!(P.beast>0)&&P.in&&G.open&&at(c)&&T-(G.gralT??-99)>PSY.paus;
+const kanGrala=c=>!c.gralat&&!c.gone&&!c.slutar&&!G.gral&&!G.ask&&!G.hold&&!G.closing&&!G.over&&!G.slutar&&!G.lag&&!G.slakt&&!G.combo&&!G.kok&&!(G.hell>0)&&!G.meter&&!G.ring&&!P.lock&&!(P.beast>0)&&P.in&&G.open&&at(c)&&T-(G.gralT??-99)>PSY.paus*(NERV.lugn()?NERK.lugn.paus:1);
 function grals(c){if(!vantar(c)||!kanGrala(c))return false;run(grala(c));return true}
 /* hela grälet. o.amne: första ämnet, o.sist: kunden ska gå efteråt oavsett. Ger tillbaka utfallet */
 function*grala(c,o={}){if(c.gralat&&!o.om||c.gone||G.gral)return null;c.gralat=1;G.gral=c;G.hold++;G.gralT=T;konflikt(c);kst(c,"ARGUING");BUSS.ut("CONFLICT_STARTED",{id:c.id,irr:Math.round(c.irr)});

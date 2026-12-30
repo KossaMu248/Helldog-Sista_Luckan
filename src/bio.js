@@ -185,4 +185,4 @@ const BIO=(()=>{
  const vald=(id,n,t)=>{b_().val.push([id,t,S.night]);if(b_().val.length>30)b_().val.shift();BUSS.ut("CINEMATIC_CHOICE",{id,n})};
  /* får Kent och Satan mötas nu? film: ska det bli en filmscen. I testerna spelas mötet på gatan */
  const kent=film_=>film_?!!R3&&(!window.TEST||!!window.BIOTEST):window.TEST&&!window.BIOTEST||kvot()&&!upptaget("kent");
- return{vald,kent,slut,fortsatt,morgon,taxi,wc,tick,ljud,scen,spela,kan,valj,manus,bilder,ctx,variant,notera,visare,provSpela,provIn,provUt,styr,panel,bokat,skuldGar,LAGE,lagen:vL,get prov(){return prov}}})();
+ return{vald,kent,lugnt,kvot,ledig,slut,fortsatt,morgon,taxi,wc,tick,ljud,scen,spela,kan,valj,manus,bilder,ctx,variant,notera,visare,provSpela,provIn,provUt,styr,panel,bokat,skuldGar,LAGE,lagen:vL,get prov(){return prov}}})();

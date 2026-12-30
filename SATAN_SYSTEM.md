@@ -123,3 +123,6 @@ Han går aldrig in på tomten. `SAT.stilla()` är falskt medan Roffe är där (`
 
 ## Om Gubben (session 14B)
 Fyra samtal till i `GUBBE.SATL` med `fri:1` (de hör inte till ordningen): `umgas`, `jacka`, `tvahundra`, `bevisa`. De kommer minst två dagar efteråt och bara om det har hänt. Moralhändelser med `npcId:"gubben"` ger ingen reaktion direkt.
+
+## Nervositeten (session 14C)
+Hur ofta han kommer, samtalen, de nya kontrakten och de sista scenerna styrs av `src/nervos.js`. Se `NERVOUS_SATAN_SYSTEM.md`. `D.ger`, `D.pris` och `D.intro` får vara funktioner, `villkor()` fryser det som gäller när papperet läggs fram och `film()` ersätter `kan()` i en filmscen.

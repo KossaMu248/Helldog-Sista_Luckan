@@ -1,5 +1,10 @@
 # Nästa steg
 
+## Efter session 14C (Han börjar bli nervös, klar)
+- Provspela: kommer Satan lagom ofta när man är snäll (`NERK.gang`, `NERK.tak`), och är blommorna lagom sällsynta (`NERK.samt`)?
+- Slut F är inte byggt. Önskemål från ägaren: en stor film, som en musikal, med egna låtar och figurer.
+- Lyssna på ljuden, och prova på en riktig telefon.
+
 ## Efter Kyrkbacken (klar)
 - Provspela: är det lagom att fyra till sju kvällar där räcker till slut B, och är väntan mellan gåvorna och försoningarna rimlig (`KYBK`)?
 - Fler predikningar än sex, och fler gäster i soppkön än sju.

@@ -39,3 +39,6 @@ Fem scener till ligger i samma `BIOS` men har `egen:1`: de handlar om minnesluck
 - Behöver hans scener en blackout, ett gripande eller en kvällsavslutning: lägg en funktion i `BIO.bokat`, så håller sig Satan borta.
 - Rummen går att använda igen: cellen, puben, sjukhuset, sovrummet och kyrkan.
 - Medkänslan får aldrig låsa ett slut. Det gör bara absolut ondska.
+
+## Session 14C
+Fem scener till i `BIOS` med `pool:"nervos"`: de väljs av `NERV.filmer()` och `NERV.nej()`, inte av `BIO.valj()`. En bild kan ha `blom`: `[X, Z, art, färg, storlek, född, borta efter]`. Se `NERVOUS_SATAN_SYSTEM.md`.

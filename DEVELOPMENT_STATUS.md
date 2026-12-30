@@ -461,3 +461,8 @@ Inte provat: riktig telefon.
 
 ## Rättat efter Kyrkbacken (30 december 2026)
 Knapparna från vagnen följde med till Kyrkbacken när luckan var öppen, och "Gå ut" flyttade Roffe hem. Han kommer nu fram bredvid hållplatsens skylt, inte bakom den. Det gick inte att gå in på kyrkogården eller förbi de första bänkarna i kyrkan, för att stans regel om husraden gällde även där. Den som hämtar sin cykel fastnar inte längre i en port. Känt: `tests/grupper.py` kan ibland säga att `k16` (Runes historia) inte startade, för att ingen satt och lyssnade.
+
+## Session 14C: Han börjar bli nervös (30 december 2026)
+Klart: Satans sju steg, 16 samtal, fem nya kontrakt och ett sista erbjudande, kyrktrappan, Gubbens tre ingripanden, blommorna och det lilla som händer, fem filmscener, testmenyn och `tests/nervos.py`. Se `NERVOUS_SATAN_SYSTEM.md`.
+Rättat på vägen: det Satan och Gubben sa från gatan syntes aldrig på telefon när Roffe stod i vagnen.
+Inte provat: riktig telefon, ljudet.

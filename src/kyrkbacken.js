@@ -15,6 +15,7 @@ const KYB={gr:8000,X:9000,x1:2520,/* gatan där ute: X från 9000, x1 bred */
  HR:{kyrka:[[0,-764,64,26],[222,-690,40,14],[-262,-600,36,58],[-150,-660,18,18],[140,-640,24,22],[292,-300,8,60]],hem:[[70,-366,190,18],[-170,-190,116,40],[190,-190,116,40],[-346,-250,16,70],[330,-330,30,60]],sjuk:[[-270,-120,90,22],[-60,-370,34,70],[110,-370,34,70],[280,-370,34,70],[330,-120,46,40],[-400,-330,20,60]]}};
 for(const[x,z]of KYB.sten)KYB.H.push([x,z,17,7]);for(const[x,z]of KYB.tom)KYB.H.push([x,z,10,5]);KYB.H.push([KYB.lund[0],KYB.lund[1],26,12],[KYB.bankG[0],KYB.bankG[1]-6,34,8]);
 for(const z of KYB.bank)for(const s of[-1,1])KYB.HR.kyrka.push([s*130,z,96,15]);
+/* kyrkans trappa: tre låga steg framför vapenhuset [mitt, halva bredden, stegens framkanter] */KYB.trappa=[770,82,[-184,-196,-208]];const trappH=(x,Z)=>Z>-222.5&&Math.abs(x-770)<82?Z<-208?18:Z<-196?12:Z<-184?6:0:0;
 /* är Roffe där, och i vilket rum */
 const iKBx=X=>X>KYB.gr,iKB=()=>!P.in&&iKBx(P.x-WX),rumX=X=>{for(const k in KYB.rum)if(Math.abs(X-KYB.rum[k].X)<KYB.rum[k].b/2+60)return k;return null},iKBin=()=>iKB()?rumX(P.x-WX):null;
 /* var man får gå */

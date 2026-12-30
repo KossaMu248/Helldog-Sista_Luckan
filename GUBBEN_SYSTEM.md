@@ -66,3 +66,6 @@ Testmenyn, gruppen "Gubben": mötena, figuren, konstigheterna, de andra, ställ 
 
 ## Stugan (session 14A.5)
 Tre nya möten, alla i stan: `stuga2` (skogen, efter "Sov du gott?"), `gava` (tian, om Roffe lagt något i grytan) och `rad` (det Roffe skrev i gästboken, ett svar per rad i `HOSG`). Högst två av dem per spel, minst tre dagar mellan allt som rör stugan, aldrig efter absolut ondska. Han säger aldrig hur han vet, nämner aldrig grytan eller boken och ger ingen moral.
+
+## Ingripandena (session 14C)
+`vaxeln` och `ledig` är vanliga möten som läggs till i `nervos.js`. "Nej, Roffe" är en film och trappan spelas på Kyrkbacken: det är den enda gången han och Satan är på samma plats. Se `NERVOUS_SATAN_SYSTEM.md`.

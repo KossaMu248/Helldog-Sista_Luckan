@@ -48,3 +48,6 @@ Räknat i `tests/kyrkan.py` med en spelare som gör allt snällt i 14 dagar: 138
 
 ## Inte provat
 Riktig telefon, ljudet (harmoniet, klockorna) och hur det känns över en hel kampanj.
+
+## Trappan (session 14C)
+Kyrkan har tre låga steg (`KYB.trappa`, höjden i `trappH()`). En kväll sitter Gubben där (`NERV.trappa()`).

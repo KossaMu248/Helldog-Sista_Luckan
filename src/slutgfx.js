@@ -233,7 +233,8 @@ function SLUTG(K_){const{angT,angA,sc,mk,ms,mat,tm,tmN,tex,speck,G3,smT,strT,eld
  let bilFl=0;
  /* allt som kan behöva byggas innan en bild visas, så att inget stannar */
  function forbered(k,ids){if(!pol)poolB();if(!himB)himmelB();if(k==="A"){BBx.bygg();if(!vrak)vrakB();for(const H of husen())if(H.id&&ids.includes(H.id)&&!H.g)ruin(H)}else{if(!blB)blomB();vagnB()}}
- return{rita(dt,fs){rita(dt,fs);const y=SLUT.syn();BBx.rita(G.final&&G.final.paus?0:dt*(G.final&&G.final.frys>0?.18:1),y&&fs?Object.assign({},y,{hel:fs.hel??y.hel}):y,fs)},bom,mynning(a,p){const m=live.get(a);if(m)BBx.mynning(m,.075,p)},fig,forbered,HUS:husen,PYNT,hemT,tidning,antal:()=>({bet:betN})}}
+ /* blommorna före sluten (nervos.js) */const forr=(dt,fs)=>{if(G.final)return;const L=NERV.blommor(fs);if(L||blB){const k=fs&&fs.kam?[fs.kam[0][3],fs.kam[0][5]]:[P.x-WX,Z0(P.y)];blomRita(L,k[0],k[1],fs?0:dt)}};
+ return{blomB(){if(!blB)blomB()},rita(dt,fs){rita(dt,fs);forr(dt,fs);const y=SLUT.syn();BBx.rita(G.final&&G.final.paus?0:dt*(G.final&&G.final.frys>0?.18:1),y&&fs?Object.assign({},y,{hel:fs.hel??y.hel}):y,fs)},bom,mynning(a,p){const m=live.get(a);if(m)BBx.mynning(m,.075,p)},fig,forbered,HUS:husen,PYNT,hemT,tidning,antal:()=>({bet:betN})}}
 /* ===== RUMMEN ===== */
 function SLUTRUM(V){const{RUM,G,bx,rb,cy,pl,plL,lys,slitT,vagg4,rad,mk,ms,mat,tm,tex,speck,steel,G3,bil,svep,matT,tmN}=V,tmN_=tmN||(o=>mat(o));
  const golv=(g,t,w=260,d=260)=>{const o=mk(G3.PL,mat({map:t,shininess:50,specular:0x55584f}),g,0,0,20,w,d,1);o.rotation.x=-Math.PI/2;return o},ta=(g,c,w=260,d=260,y=150)=>{const o=mk(G3.PL,mat({color:c}),g,0,y,20,w,d,1);o.rotation.x=Math.PI/2;return o};
