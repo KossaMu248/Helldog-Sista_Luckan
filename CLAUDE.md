@@ -84,7 +84,7 @@ Filerna slås ihop i en gemensam scope, i den här ordningen:
 - `slutB.js`: Kärlek med bröd, det man spelar i B (`SLB`): gästerna, lyckan, blommorna, pyntet, vagnen. Beskrivs i `HEAVENDOG_ENDING.md`
 - `elden.js`: elden i slut A (`ELDG()`): lågorna, glöden, skenet och husen som faller i block
 - `slutgfx.js`: hur sluten ser ut: Gamla Bettan, husen i steg, rasmassor, tröjan, ögonen, vingarna, pyntet (`PYNT`), blommorna, himlen (`SLUTG()`) och rummen (`SLUTRUM()`)
-- `testmeny.js`: testmenyn (bara tangenten '). Lägg nya händelser i `TEST()`, i den flik där de hör hemma (`[namn, knappar]`, en ensam sträng är en rubrik). Flikarna är stängda från början
+- `testmeny.js`: testmenyn (tangenten ', se nedan). `TEST()` är listan: en ensam sträng är en huvudmeny, `[namn, knappar]` är en flik i huvudmenyn närmast ovanför. Lägg nya knappar i den flik där de hör hemma, och en ny flik under rätt huvudmeny. Fliknamnen ska vara unika. Prefix som "Fyllan: " visas inte (`tkn()`). Verktyg som bara visar något ligger sist. Allt är stängt från början
 - `boot.js`: start. `KO` är kön som bygger figurerna: varje figur är ett uppdrag med läge, ett försök till och sedan reserv. `window.REDO` när de första kunderna är klara, `window.ALLA` när alla uppdrag är slut
 
 ## Bra att veta
