@@ -59,3 +59,6 @@ Testmenyn, gruppen "Styggens stuga": platserna, gränsen (med det som växer), g
 ## Kvar
 - Ljudet och en riktig telefon är inte provade.
 - Slut F finns inte. Raden efter slutet är förberedd för det.
+
+## Filten i stan (session 14B)
+`filt` i `HOS.gub`: Roffe frågar om det var han som la på honom filten. Kräver att han vaknat där och att "Sov du gott?" har sagts. Ger ingenting. Inget i stugan är ändrat.

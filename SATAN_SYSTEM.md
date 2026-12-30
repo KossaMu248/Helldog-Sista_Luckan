@@ -120,3 +120,6 @@ Han går aldrig in på tomten. `SAT.stilla()` är falskt medan Roffe är där (`
 - Mötet vid gärsgården (`scen()` i `stugminne.js`): en gång per spel, bara om han är presenterad och Roffe varit där en tidigare dag. Inget avtal, ingen moral.
 - Rader från L. i gästboken (`HOSL`): bara om det har hänt, högst fyra per spel. Hur de kom dit förklaras aldrig.
 - Frågan om boken (`HOS.fraga()`): i ett vanligt möte en senare dag, en gång, om Roffe har läst en rad och mötet vid gärsgården har hänt.
+
+## Om Gubben (session 14B)
+Fyra samtal till i `GUBBE.SATL` med `fri:1` (de hör inte till ordningen): `umgas`, `jacka`, `tvahundra`, `bevisa`. De kommer minst två dagar efteråt och bara om det har hänt. Moralhändelser med `npcId:"gubben"` ger ingen reaktion direkt.

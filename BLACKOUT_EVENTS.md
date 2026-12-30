@@ -34,8 +34,8 @@ Bara rundan kostar. Inga pengar försvinner i scenerna. `blackout` i moralen är
 ## Satan
 Står det en sko någonstans och han är presenterad skickar han två rader. Annars bara `RAD.full` och reaktioner när någon mår illa eller Roffe dricker.
 
-## Reserverat: Gubben (session 14B)
-`GUBBEN_BLACKOUT_ALLEY` är bara en krok: `S.rus.gub` sparar dag, tid, nivå och plats. Ingen scen än. Figuren och resten av Gubben finns sedan 14A, se `GUBBEN_SYSTEM.md`.
+## Gränden (session 14B)
+`GUBBEN_BLACKOUT_ALLEY`, vikt 4, en gång per spel. Puben, svart, bakgränden 04.37, sex svar. Valet väntar hur länge som helst, och "Hoppa över" stannar där. Ett svar man inte har råd med, eller inte har något att ge till, syns men går inte att välja, med skälet under. Följden görs av `INGEN.lucka()`. Kvällen räknas av en enda gång, som i de andra scenerna. Dagen efter säger Roffe en rad som passar (`MORG` i `ingen.js`). Se `NOBODY_SEES_SYSTEM.md`.
 
 ## Flaggor
 `S.fylN` antal kvällar, `S.rus.utf` historiken (högst 20), `S.rus.bak`, `S.rus.sko`, `S.rus.pase`, `S.rus.van`, `S.rus.sms`, `S.bio.sedda` och `alcoholBlackoutCount` i moralens flaggor.

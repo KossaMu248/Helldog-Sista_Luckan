@@ -73,6 +73,7 @@ turist:{sp:{n:"Turisten",w:1,skin:"#f0c3a8",coat:"#c4553d",kind:"zip",leg:"#b9a9
 {q:"Hello! Is this the Vasa Museum?",o:[["Yes. It sank.","sark","Oh no! Recently?"],["No. But I have korv.","snall","I will have one korv museum."],["Ja.","sark","Amazing. It is smaller than I thought."]],t:"So quiet. So Nordic."}]},
 };
 const CHAT={
+ /* burkarna (ingen.js): var och en säger sin egen rad */gubbBurk1:["vänta hjälper han nån"],gubbBurk2:["KLIPP DET DÄR"],gubbBurk3:["Han är nog ganska snäll egentligen."],gubbBurk4:["han kommer förneka det imorgon"],gubbSand:["lol","alltså nej","varför filmar du honom","han ser trött ut ju","detta är inte kul"],
  gubben:["Vem är gubben där bakom?","Ge honom en korv för fan.","Han verkar rätt skön ändå."],gubben2:["Han sitter där ibland ju.","Han verkar rätt skön ändå.","Ge honom en korv för fan."],gubbenKam:["Är det bara jag som såg honom i kameran?","Han stod ju precis där?"],gubbenMod:["Låt honom vara."],
 full:["ROFFE ÄR JU PACKAD","Han har stått och vänt samma korv i tre minuter.","Är det där senap eller öl?","Mod_Pelle: Ska vi stänga för idag kanske?","Han glömde ju precis vad han sålde.","Det här kommer inte sluta bra."],
 ligger:["Vem fan ligger bakom vagnen?","Kan någon hjälpa den där killen?","ring nån då","han andas. bra."],

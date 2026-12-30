@@ -20,7 +20,7 @@ const GRO=(()=>{
   const L=[],lg=(n,f,x,z,r,v=0)=>{const d=Math.hypot(X-x,Z-z);if(d<r)L.push([d-v,{n,f}])};
   lg("Gå ut",gaUt,723,-272,34,6);lg(korg.length?`Betala ${sum()} kr`:"Prata med Grossen",betala_,776,-325,40,6);if(korg.length)lg("Ställ tillbaka allt",lagg,650,-275,38);
   for(const[v,x,z]of HYLLA)lg(`Ta ${namn(v)}, ${pris(v)} kr (${har(v)})`,()=>ta(v),x,z,44);const e=NEM.kop().find(e=>!korg.includes(e.k));lg(e?`Ta ny ${e.n}, ${e.p} kr (den gamla är stulen)`:"Titta på pallen",()=>e?ta(e.k):toast("Reservdelar. Du behöver inget. Än."),722,-372,30,-6);
-  L.sort((a,b)=>a[0]-b[0]);return L.length?L[0][1]:null}
+  if(!INGEN.jacka()&&!korg.length)lg(`Köp en arbetsjacka, ${INGK.jacka} kr`,()=>{if(!betala(INGK.jacka))return;INGEN.nyJacka();toast("Du har en jacka igen.");sag(["Den är varm. Den är ful. Tack.","Samma som förra. Tappa inte bort den."]);save()},776,-325,40,12);L.sort((a,b)=>a[0]-b[0]);return L.length?L[0][1]:null}
  /* --- Benny på Kebabkompaniet. S.keb: rel hur han tycker om dig, spion/skylt/fred vilken kväll det gjordes, svar kvällen han slår tillbaka --- */
  const K_=()=>S.keb=S.keb||{rel:0,spion:0,skylt:0,fred:0,svar:0};let B=null;
  const drag=()=>{const k=K_(),n=S.night;return(k.spion===n?.08:0)+(k.skylt===n?.2:0)-(k.svar===n?.14:0)};

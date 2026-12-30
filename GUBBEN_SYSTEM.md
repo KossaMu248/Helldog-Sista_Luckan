@@ -31,12 +31,12 @@ Uträkning, 400 spel på 14 kvällar per rad:
 
 | Spelare | Syns | Möten | Varav stora (`m:1`) |
 |---|---|---|---|
-| Nykter | 5,6 | 4,5 | 2,4 |
-| Mycket medkänsla | 5,6 | 4,5 | 2,4 |
-| Mycket ondska | 5,9 | 4,9 | 3,0 (varningen kommer alltid) |
-| Ofta på puben | 4,7 | 4,1 | 2,3 |
-| Sovit hos Styggen | 5,6 | 4,5 | 2,6 (frågan kommer i två av tre spel) |
-| Absolut ondska från kväll 8 | 3,0 | 2,5 | 1,1 (inget efter kväll 7) |
+| Nykter | 5,5 | 4,5 | 3,2 |
+| Mycket medkänsla | 5,5 | 4,5 | 3,1 |
+| Mycket ondska | 5,9 | 4,9 | 3,6 (varningen kommer alltid) |
+| Ofta på puben | 4,7 | 4,1 | 2,8 |
+| Sovit hos Styggen | 5,5 | 4,5 | 3,2 (frågan kommer i sju av tio spel) |
+| Absolut ondska från kväll 8 | 2,9 | 2,4 | 1,3 (inget efter kväll 7) |
 
 ## Minnet, `S.gubben`
 `sedd`, `talat` (dag för första gången), `nS`/`nT`/`nM` (sedd, pratat, möten), `plats`, `sistDag`, `sagt` (möten som hänt), `hist`, `hj`/`ign`/`illa`, `vittne`, `kyrka`, `varnat`, `sov`, `stuga`, `kaffe`, `tidn` (id i `S.moral.history`, aldrig egna texter), `av` (konstigheter som synts), `satan`, `rune`, `svar`, `hund`, `fick`, `bok`, `plan`. `gubbFlytta()` läser gamla och trasiga sparningar utan att hitta på något.
@@ -51,15 +51,14 @@ Högst en sak per besök, var sak en gång, aldrig första gången: regnet når 
 - Helldog stannar framför honom en gång per spel (`hund()`): `G.gubH` fryser hundens tid medan det pågår.
 - Kyrkan: `SATAN_CHURCH_ENCOUNTER` kommer efter stängning när Satan är presenterad, Gubben är träffad minst två gånger och det är minst kapitel 2.
 
-## Bokat till session 14B
-`GUBBE.BOK`: GUBBEN_BLACKOUT_ALLEY, _HUNGRY_STRANGER, _SPILLED_CANS, _COLD_NIGHT, _LOST_WALLET, _STOLEN_JACKET, _PUBLIC_HUMILIATION, _LAST_CONVERSATION. De har villkor, plats och vilka moralhändelser de ska använda, men kan inte starta. `GUBBE.bokning(id)` visar läget.
+## Mötena från session 14B
+Åtta möten med val ligger i `src/ingen.js`, se `NOBODY_SEES_SYSTEM.md`. De är vanliga poster i `ENC` med `stor:1`, och kan ha egna `liv` (hela förloppet), `sjalv` (när han själv börjar), `nara` (E) och `tick`. `GUBBE.H_` är verktygen de använder, och `spel(D,id,f)` kör ett samtal med val. `GUBBE.bokning(id)` visar läget. Två småprat om tidningen (`skriver`, `gammal`) och två sysslor i bakgrunden (`sover`, `automat`) kom samtidigt.
 
 ## Kända brister
-- `hj` (hjälpt) och `illa` (elak) sätts av inget i spelet än, så de två hälsningarna syns bara via testmenyn tills 14B. `ign` och det snälla minnet fungerar.
 - Det finns inga fotspår, ingen buss och ingen klocka på gatan. Därför saknas fotspåren och klockan som stannar, och det tomma sätet sker utan buss.
 - Ljuden är inte avlyssnade och figuren är inte provad på en riktig telefon.
 
-## Till session 14A.5 och 14B
+## Nya möten
 Lägg ett nytt möte i `ENC` (plats, villkor, vikt) och `GREP` (repliker: `["g"|"r", text]`, tal är paus, ord är rörelser i `rep()`). Lägg det också i `GUBN` i `testmeny.js` och i testet. Tidningen är tänkt att avslöja vad han antecknat: `tidn` pekar redan på de riktiga händelserna.
 
 ## Pröva

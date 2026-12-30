@@ -122,7 +122,10 @@ Satan och kontrakten finns, se `SATAN_SYSTEM.md`. Den hemlöse, drömmarna och s
 Att se en scen ändrar aldrig moralen. Bara två saker räknas: ett undertecknat `skjuts` (+10) eller `skuld` (+30). Sovrumsscenen kräver medkänsla 275 och att ondskan inte är låst. Den låser ingenting.
 
 ## Gubben (session 14A)
-Han ändrar aldrig moralen. Han läser den: varningen vid ondska 250 till 299, och vid absolut ondska kommer han inte mer. `S.gubben.tidn` sparar id på händelser i historiken. Moralhändelserna med honom hör till 14B.
+Han ändrar aldrig moralen. Han läser den: varningen vid ondska 250 till 299, och vid absolut ondska kommer han inte mer. `S.gubben.tidn` sparar id på händelser i historiken. Moralhändelserna med honom kom i 14B, se nedan.
 
 ## Gåvan hos Styggen (session 14A.5)
 `styggenGava`: den första gåvan i järngrytan ger 2 (en tia) eller 4 (en tjugolapp) i medkänsla, en gång per spel. Värdet skickas i `o.vk`. Resten av gåvorna ger bara tålamod. Inget syns. Satan kommenterar den inte, och en gåva från en äldre sparning ger aldrig poäng i efterhand.
+
+## Ingen ser dig (session 14B)
+Varje möte ger en enda moralhändelse, med värden ur `INGK.god` och `INGK.ond` (`o.vk`, `o.v`) och id `<möte>|<val>`. Nya typer: `forodmjukat` och `undantrangt`. `gettHemlos`, `gettJackan`, `planboken`, `forsvarat`, `avstattVinst`, `hjalptUtsatt`, `fornedratHemlos` och `utnyttjatUtsatt` används nu på riktigt. Att gå förbi, säga nej vänligt eller ta betalt är neutralt. Att lämna tillbaka stulna pengar tar aldrig bort ondskan.

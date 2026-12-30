@@ -7,7 +7,7 @@
 const BIOK={
  perKvall:1,/* så många stora scener per kväll, högst */vila:1,/* kvällar emellan */
  /* vikten för varje utfall. "vanligt" är att ingen scen alls visas */
- gripen:{vanligt:2,SATAN_POLICE_CAR:5,SATAN_DRUNK_CELL:7},fyllan:{vanligt:3,SATAN_PUB_BLACKOUT:4},slut:{vanligt:4,SATAN_FINANCIAL_DISASTER:7,SATAN_BUS_STOP:3,SATAN_CHURCH_ENCOUNTER:6},
+ gripen:{vanligt:2,SATAN_POLICE_CAR:5,SATAN_DRUNK_CELL:7},fyllan:{vanligt:3,SATAN_PUB_BLACKOUT:4,GUBBEN_BLACKOUT_ALLEY:4},slut:{vanligt:4,SATAN_FINANCIAL_DISASTER:7,SATAN_BUS_STOP:3,SATAN_CHURCH_ENCOUNTER:6},
  igen:.35,/* vikten för en scen man redan sett, om den har en variant */igenPaus:4,/* så många kvällar innan den kan komma tillbaka */
  taxi:{pris:79,full:.42,chans:.75},wc:{full:.62,chans:.7},morgon:{chans:.8},sovrum:{god:275,nekat:3,chans:.6},vanlig:{tomt:24,chans:.5,max:2},kvitto:{dagar:2,chans:.7,sen:24.75*60},forlust:400,buss:{sen:25*60,brak:3},cell:.3};
 /* sparas i S.bio */
@@ -144,7 +144,7 @@ const BIO=(()=>{
  /* kvällens slut (endNight). Ger false om det vanliga slutet ska visas */
  function slut(typ,R,sen){if(!ledig()||R.klart)return false;const pool=typ==="gripen"?"gripen":typ==="fyllan"?"fyllan":"slut",c={full:full(),vinst:R.res,tid:R.tid,brak:R.konflikter};if(b_().sist===R.n&&pool!=="fyllan")return false;const id=valj(pool,c);if(!id)return false;b_().pagar={id,c,v:variant(id)};save();spela(id,()=>{save();sen()},c);return true}
  /* laddade man om mitt i kvällens sista scen börjar den om */
- function fortsatt(sen){const p=b_().pagar;if(!p||!R3||window.TEST&&!window.BIOTEST)return sen();if(R3.kino)spela(p.id,()=>{save();sen()},{...p.c,v:p.v});else sen()}
+ function fortsatt(sen){const p=b_().pagar;if(!p||!R3||window.TEST&&!window.BIOTEST)return sen();/* valet i gränden är redan gjort: det görs aldrig om */if(p.id==="GUBBEN_BLACKOUT_ALLEY"&&INGEN.klar(p.id)){notera(p.id,0);save();return sen()}if(R3.kino)spela(p.id,()=>{save();sen()},{...p.c,v:p.v});else sen()}
  /* en ny dag börjar */
  function morgon(){const c={};return ledig()&&kvot()&&!upptaget("morgonstart")&&kan("SATAN_DESPERATION_BEDROOM",c)&&slump(BIOK.sovrum.chans)?"SATAN_DESPERATION_BEDROOM":null}
  const lugnt=()=>mode==="spel"&&!last()&&!G.lag&&!G.pvag&&!G.strid&&!G.slakt&&!G.combo&&!G.kok&&!G.kl&&!G.vild&&!(P.beast>0)&&!(G.hell>0)&&!G.ask&&!G.gral&&!G.over&&!G.slutar&&!G.supt&&!G.borjeEv&&!G.bscen&&!P.lock&&!HOS.inne()&&!(P.fall>0)&&!(P.dans>0)&&$("sheet").hidden&&!SAT.prat();
@@ -174,7 +174,7 @@ const BIO=(()=>{
  function provIn(L){if(prov)return;prov={S,G:grund(G),P:grund(P),mode};S=JSON.parse(JSON.stringify(S));S.satan=satanFlytta(S.satan,S);S.moral=moralFlytta(S.moral,S);S.satan.presented=true;S.kommun.kent.met=1;for(const k of L)try{LAGE[k][1]()}catch(e){console.error("läget "+k,e)}}
  function provUt(){if(!prov)return;const p=prov;S=p.S;lagg(G,p.G);lagg(P,p.P);prov=null;$("bioP").hidden=true;hud();renderCook()}
  let vL=new Set(),vV=0;
- function provSpela(id,o={}){const L=[...vL];provIn(L);const c=ctx(id,{full:.8,res(v){logg("Följd: "+v)}}),v=o.v??vV%(BIOS[id].varianter||1);c.res=q=>logg("Följd (bara i provet): "+q);film(manus(id,c,v),()=>{provUt();if(!o.tyst)visare(id)},1,{id,v,prov:1});panel()}
+ function provSpela(id,o={}){const L=[...vL];provIn(L);const c=ctx(id,{full:.8,res(v){logg("Följd: "+v)}}),v=o.v??vV%(BIOS[id].varianter||1);c.res=q=>logg("Följd (bara i provet): "+q);o.fore&&o.fore();film(manus(id,c,v),()=>{provUt();if(!o.tyst)visare(id)},1,{id,v,prov:1});panel()}
  const logg=t=>{const e=$("bioL");if(e)e.textContent=t};
  function panel(){const e=$("bioP");e.hidden=false;const kn={bak:"◀ Bild",paus:"Paus",fram:"Bild ▶",rep:"Nästa replik",om:"Börja om",hopp:"Prova hoppa över",ut:"Avsluta"};e.innerHTML=`<b id="bioN"></b><div>${Object.entries(kn).map(([k,t])=>`<button data-bp="${k}">${t}</button>`).join("")}</div><span id="bioL"></span>`;e.onpointerdown=q=>{q.stopPropagation();const k=q.target.dataset.bp;if(k)styr(k)}}
  function styr(k){const F=FILM;if(!F||!prov)return;if(k==="paus"){F.still=!F.still;$("bioP").querySelector('[data-bp="paus"]').textContent=F.still?"Fortsätt":"Paus"}else if(k==="fram")filmNext();else if(k==="bak"){F.i=Math.max(0,F.i-2);filmNext()}else if(k==="rep"){let j=F.i+1;while(j<F.L.length-1&&!F.L[j].t&&!F.L[j].val)j++;F.i=j-1;filmNext()}else if(k==="om"){const id=F.bio.id,v=F.bio.v;FILM=null;filmStang();mode=prov.mode;provUt();provSpela(id,{v})}else if(k==="hopp")filmHoppa();else if(k==="ut")filmSlut();if(FILM&&prov){const s=FILM.L[FILM.i];$("bioN").textContent=`${BIOS[FILM.bio.id].n}, bild ${FILM.i} av ${FILM.L.length-1}${s&&s.rum?" · "+s.rum:s&&s.gata?" · gatan":""}`}}

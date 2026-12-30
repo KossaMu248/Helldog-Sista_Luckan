@@ -32,7 +32,7 @@ const HOSG=[
  [["g","Satt du en stund?"],["r","När då?"],1.2,["g","När det behövdes."],1.6],
  [["g","Du tackade."],["r","För vad?"],1.4,["g","Det är inte så många som gör det."],1.2],
  [["g","Det blev ingen uteservering."],["r","Var då?"],1.4,["g","Nej. Det var nog bäst."],1]];
-function hosNy_(){return{v:1,dagar:[],gav:null,rad:null,val:[],sat:[],okand:null,filt:0,grans:0,gransN:0,gransH:0,fragat:0,gub:{gava:0,stuga2:0,rad:0},ep:0}}
+function hosNy_(){return{v:1,dagar:[],gav:null,rad:null,val:[],sat:[],okand:null,filt:0,grans:0,gransN:0,gransH:0,fragat:0,gub:{gava:0,stuga2:0,rad:0,filt:0},ep:0}}
 /* äldre sparningar: S.gryt och S.gast säger vad Roffe själv har gjort. Det blir minne, aldrig poäng i efterhand */
 function hosFlytta(h,s){const N=hosNy_(),tal=v=>Number.isFinite(v)?Math.max(0,v|0):0,dag=Math.max(0,(s.night|0)-1);
  if(h&&typeof h==="object"&&!Array.isArray(h)){N.dagar=(Array.isArray(h.dagar)?h.dagar:[]).filter(Number.isFinite).slice(-60);for(const k of["filt","grans","gransN","gransH","fragat","ep"])N[k]=tal(h[k]);for(const k in N.gub)N.gub[k]=tal(h.gub&&h.gub[k]);
@@ -97,8 +97,8 @@ const HOS=(()=>{
  function*fraga(a){if(!fragaKan())return false;h_().fragat=S.night;yield*r_("Du.");if(a.gone)return true;yield say(a,"Ja?")+.2;yield*r_("Du sa ju att du inte gick in där.");if(a.gone)return true;yield say(a,"Det stämmer.")+.3;yield*r_("Hur fan skrev du i gästboken då?");if(a.gone)return true;yield 2.2;yield say(a,"Har du läst mitt avtal?")+.2;yield*r_("Vad har det med saken att göra?");if(a.gone)return true;SAT.gest(a,"klocka",2.4);yield 1.7;yield say(a,"Jag måste vidare.")+.2;return true}
  /* ===== GUBBEN, I STAN: det som rör stugan kommer aldrig tätt ===== */
  const sist=()=>Math.max(S.gubben.stuga||0,...Object.values(h_().gub)),luft=()=>!sist()||S.night-sist()>=HOSK.gubPaus,antal=()=>Object.values(h_().gub).filter(Boolean).length,far=k=>!h_().gub[k]&&luft()&&antal()<HOSK.gubTak&&!MORAL.last();
- const gub={gava:()=>far("gava")&&!!h_().gav&&h_().gav.dag<S.night,rad:()=>far("rad")&&!!h_().rad&&h_().rad.dag<S.night&&!!HOSG[h_().rad.i],stuga2:()=>far("stuga2")&&S.gubben.stuga>0&&!!h_().filt};
- const gubL=k=>k==="rad"?HOSG[h_().rad.i]:k==="gava"?GREP[h_().gav.kr===20?"gava20":"gava"]:GREP.stuga2;
+ const gub={gava:()=>far("gava")&&!!h_().gav&&h_().gav.dag<S.night,rad:()=>far("rad")&&!!h_().rad&&h_().rad.dag<S.night&&!!HOSG[h_().rad.i],stuga2:()=>far("stuga2")&&S.gubben.stuga>0&&!!h_().filt,/* frågan om filten */filt:()=>far("filt")&&S.gubben.stuga>0&&!!h_().filt};
+ const gubL=k=>k==="rad"?HOSG[h_().rad.i]:k==="gava"?GREP[h_().gav.kr===20?"gava20":"gava"]:GREP[k];
  /* ===== VARJE BILDRUTA ===== */
  let var_=0,kT=70,pT=0;
  function reset(){if(K_)slut(K_);K_=null;var_=0;epN=0;kT=rnd(...HOSK.knak)}

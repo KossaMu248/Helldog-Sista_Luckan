@@ -446,3 +446,7 @@ Klart: figuren, tolv samtal och två händelser, kvällens plan, minnet, konstig
 ## Session 14A.5: Styggens stuga (29 december 2026)
 Klart: första gåvan, raderna i gästboken, filten, Satan vid gärsgården, frågan om boken, Gubbens tre samtal, tomten som fredad plats för andra system, Heavendogs stopp vid gränsen, raden efter slut E, testmenyn och `tests/stugan.py`. Stugan, möblerna, bilderna, boken och musiken är inte ändrade. Ändrat efter önskemål: ljuset på bordet slocknar aldrig, Roffe är oftast tyst när han sitter.
 Inte provat: riktig telefon, ljudet.
+
+## Session 14B: Ingen ser dig (30 december 2026)
+Klart: gränden 04.37 med sex svar, sju möten på gatan, jackan (ny, syns på Roffe och Gubben), plånboken, Gubbens eget minne, raderna i tidningen (bara i testmenyn), morgonen efter, Satans fyra samtal, frågan om filten, testmenyn och `tests/ingen.py`. Se `NOBODY_SEES_SYSTEM.md`.
+Inte provat: riktig telefon, ljudet.

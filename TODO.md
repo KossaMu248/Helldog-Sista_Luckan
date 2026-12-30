@@ -1,7 +1,6 @@
 # Nästa steg
 
 ## Efter session 14A (Gubben, klar)
-- **14A.5 och 14B:** se sist i `GUBBEN_SYSTEM.md`. De åtta bokade händelserna, tidningen, och det som gör att han kan hjälpas eller behandlas illa.
 - Provspela: syns han lagom ofta (`GUBK.chans`), och märker man honom utan hjälp?
 - Lyssna på ljuden, och prova på en riktig telefon.
 
@@ -21,7 +20,6 @@
 - **SESSION 10: EN JÄVLA KVÄLL.** Sällskap, svensexor och möhippor, julbord, kontorsfester, fotbollssupportrar, konflikter som växer, slagsmål på puben, vakter och händelser som hänger ihop. Börja i `FOLK` (`foljs`, `led`) för sällskap, `NL.brak()` för gräl och `RUSLIV` för taken. Personlighetsdragen (`PROFIL`) gör ingen aggressiv: aggression måste byggas som något eget.
 - Provspela: är det lagom många konstigheter vid luckan (`RUSKT`), händelser (`RUSLIV.max`) och illamående (`RUSK.spyNatt`)?
 - Lyssna på ljuden och prova på en riktig telefon.
-- `GUBBEN_BLACKOUT_ALLEY` är bara en krok och hör till session 14B.
 
 ## Efter session 8 (folket på gatan, klar)
 - **SESSION 9: SISTEN UT ÄR NYKTER.** Bind ihop gatans folk (`FOLK`) med pubens gäster och berusningen (`PUB.folk`, `NL`). Se sist i `STREET_LIFE_SYSTEM.md`.
@@ -120,4 +118,9 @@
 ## Efter session 14A.5
 - Lyssna på väggen som knakar i stugan på riktig enhet.
 - Kontrollera handstilarna i gästboken på telefon, särskilt sidan med fem rader att välja på.
-- Session 14B, "Ingen ser dig": inte påbörjad. Bokningarna finns i `GUBBE.BOK`. `S.hos.gav` och `S.hos.rad` går att läsa därifrån.
+
+## Efter session 14B (Ingen ser dig, klar)
+- Provspela: kommer de stora mötena lagom ofta (`INGK.vikt`, `INGK.paus`), och är hjälpen med burkarna för dyr eller för billig?
+- Lyssna på gränden: fläkten, stupröret och Roffes nynnande är inte provade med öronen.
+- Prova på en riktig telefon: gränden, de sex svaren och jackan i regn.
+- Session 14C är inte påbörjad. Det som går att läsa därifrån står sist i `NOBODY_SEES_SYSTEM.md`.

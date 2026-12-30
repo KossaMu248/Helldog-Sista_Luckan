@@ -379,3 +379,6 @@ En barrstig går in genom stängslet vid X -690, förbi dasset, och ut vid timme
 
 ## Hos Styggen
 Stugan, tomten, böckerna och det som minns: se `STYGGENS_STUGA.md`. Kod: `skogstig.js`, `styggen.js`, `styggbok.js`, `sagan.js`, `stugminne.js`. Minnet ligger i `S.hos`.
+
+## Ingen ser dig (session 14B)
+Åtta möten med Gubben där valet spelar roll, `INGEN` i `src/ingen.js`. Se `NOBODY_SEES_SYSTEM.md`.

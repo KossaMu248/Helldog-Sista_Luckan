@@ -64,3 +64,6 @@ Egna fält där: `kam` på filmen med namngivna kameror som bilderna väljer med
 
 ## Satan vid gärsgården
 Spelas i den vanliga världen, inte i filmvisaren: `scen()` i `stugminne.js`. Kameran går närmare medan de pratar vid öppningen (`HOS.nara()`), och Roffe står still tills Satan har sagt hej då.
+
+## Svar som inte går att välja (session 14B)
+`val:[[text, steg, säg det, skäl]]`: finns ett skäl är knappen släckt och skälet står under. Fler än fyra svar läggs i spalter (`#fiV.manga`). `regnf` i `s` är regnets styrka i en gatubild, `flim` får ljuset (`foll`) att blinka. `jacka` på Roffe tar på honom jackan. `SAK.gubblager` är där Gubben sover.

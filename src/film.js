@@ -25,10 +25,10 @@ function sagaPapper(){const c=$("fiK"),w=c.clientWidth,h=c.clientHeight;if(!w||c
 function filmStang(){valVisa(null);document.body.classList.remove("film","svart","klof","oga","bio","saga");$("film").hidden=true}
 function filmSlut(){const F=FILM;if(!F)return;if(F.avt&&$("avJ"))$("cl")&&unsheet();FILM=null;mode=F.m;filmStang();F.done&&F.done()}
 /* --- BIO: val, papper och att hoppa över. Se bio.js --- */
-function valVisa(s){const e=$("fiV");e.hidden=!s;e.innerHTML=s?(s.fraga?`<p>${s.fraga}</p>`:"")+s.val.map((v,i)=>`<button data-fv="${i}"><kbd>${i+1}</kbd>${v[0]}</button>`).join(""):"";document.body.classList.toggle("fival",!!s)}
+function valVisa(s){const e=$("fiV");e.hidden=!s;e.classList.toggle("manga",!!s&&s.val.length>4);e.innerHTML=s?(s.fraga?`<p>${s.fraga}</p>`:"")+s.val.map((v,i)=>`<button data-fv="${i}"${v[3]?" disabled":""}><kbd>${i+1}</kbd>${v[0]}${v[3]?`<small>${v[3]}</small>`:""}</button>`).join(""):"";document.body.classList.toggle("fival",!!s)}
 /* byter ut det som är kvar av scenen mot svarets steg */
 function filmGren(s,steg){const F=FILM;F.L.splice(F.i+1,1e9,...BIO.bilder(s.scen,steg||[],s.lage))}
-function filmVal(n){const F=FILM,s=F&&F.L[F.i];if(!s||!s.val||!s.val[n]||F.t<.35)return;const v=s.val[n];BIO.vald(s.scen,n,v[0]);filmGren(s,[...(v[2]?[{v:"roffe",t:v[0],fore:.2}]:[]),...v[1]()]);filmNext()}
+function filmVal(n){const F=FILM,s=F&&F.L[F.i];if(!s||!s.val||!s.val[n]||s.val[n][3]||F.t<.35)return;const v=s.val[n];BIO.vald(s.scen,n,v[0]);filmGren(s,[...(v[2]?[{v:"roffe",t:v[0],fore:.2}]:[]),...v[1]()]);filmNext()}
 /* det riktiga avtalspapperet, samma som när han står vid luckan */
 function filmAvtal(s){const F=FILM,typ=s.avtal,gar=()=>typ==="skuld"?BIO.skuldGar():typ==="skjuts"?!tjanstKvar():KON[typ].kan();if(!gar()){F.avt={v:()=>"nej"};return}const k=kErbjud(typ,typ==="sjal"?{kr:SATK.sjal.pris}:undefined);if(window.SATSVAR){const q=window.SATSVAR(k);F.avt={k,gar,v:()=>q};return}document.body.classList.remove("film");$("film").hidden=true;F.avt={k,gar,v:avtalVisa(k)}}
 function avtalKlar(){const F=FILM,s=F.L[F.i],A=F.avt;F.avt=null;document.body.classList.add("film");$("film").hidden=false;let ja=0;if(A.k){const v=A.v();if(v==="ja"&&A.gar())ja=kJa(A.k,null);else if(v==="nej")kNej(A.k,null);if(A.k.state==="OFFERED")kLage(A.k,"EXPIRED")}filmGren(s,((ja?s.ja:s.nej)||(()=>[]))());filmNext()}
