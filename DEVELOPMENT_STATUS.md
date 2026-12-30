@@ -466,3 +466,9 @@ Knapparna från vagnen följde med till Kyrkbacken när luckan var öppen, och "
 Klart: Satans sju steg, 16 samtal, fem nya kontrakt och ett sista erbjudande, kyrktrappan, Gubbens tre ingripanden, blommorna och det lilla som händer, fem filmscener, testmenyn och `tests/nervos.py`. Se `NERVOUS_SATAN_SYSTEM.md`.
 Rättat på vägen: det Satan och Gubben sa från gatan syntes aldrig på telefon när Roffe stod i vagnen.
 Inte provat: riktig telefon, ljudet.
+
+## Himlen och platserna (30 december 2026)
+- Alla filmscener utomhus har en riktig himmel (`himmel.js`): natt, dag, kväll, moln efter vädret, rök i slut A och en ljus himmel i Heavendog. Förut var det en enda färg.
+- Scener som inte kräver en särskild plats händer där Roffe är (`scenplats.js`): Gubbens ingripande, första blomman, sista erbjudandet, konkursen, tomma vagnen, närbilderna och gripandet.
+- Finns det ingen plats för figurer och kamera, till exempel i en trång gränd, väntar scenen tills han står friare.
+- Ej provat på riktig telefon.

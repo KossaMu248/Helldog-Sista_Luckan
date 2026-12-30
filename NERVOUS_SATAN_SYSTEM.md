@@ -41,13 +41,13 @@ Själen kostar och ger samma som förut (75, 500 eller 600 kr). Från steg 4 fö
 | ID | När | En gång |
 |---|---|---|
 | `SATAN_GUBBEN_CHURCH` | Kyrkbackens kyrktrappa, från kapitel 2, efter 21.30, godhet 150, minst två möten med Gubben. Spelas på plats, inte som film | ja |
-| `GUBBEN_INTERVENTION_HELLDOG` | det kokar över vid vagnen i stan, Roffe har varit hund förut och pratat med Gubben minst två gånger | ja |
+| `GUBBEN_INTERVENTION_HELLDOG` | det kokar över i stan, i vagnen eller där Roffe står om det finns plats, Roffe har varit hund förut och pratat med Gubben minst två gånger | ja |
 | `GUBBEN_INTERVENTION_CHANGE` | mötet `vaxeln`: under 400 kr i kassan, godhet 50, har offrat något. Högst 100 kr med maten inräknad | ja |
 | `GUBBEN_INTERVENTION_BENCH` | mötet `ledig`: fyra förlorade kunder, strid, gripen eller 150 kr back dagen innan | ja |
-| `HEAVENDOG_FIRST_FLOWER` | går över gatan i stan, godhet 220, minst en blomma har vuxit | ja |
+| `HEAVENDOG_FIRST_FLOWER` | går ute i stan eller på gården (inte intill vagnen), godhet 220, minst en blomma har vuxit | ja |
 | `SATAN_FLOWER_DISCOVERY` | tomt vid luckan efter 21.30, godhet 200, en blomma har vuxit. Stan och gården | ja |
 | `SATAN_PRIVATE_PHONE` | går förbi gränden på natten, steg 4, har gett bort mat | ja |
-| `SATAN_LAST_OFFER` | kapitel 4, efter midnatt, tomt vid luckan, godhet 285, minst fyra möten | ja |
+| `SATAN_LAST_OFFER` | kapitel 4, efter midnatt, i vagnen med tomt vid luckan eller där Roffe står ute, i stan eller på gården, godhet 285, minst fyra möten | ja |
 
 Satans filmer och trappan delar på en stor scen per kväll (`BIO.kvot()`). Hoppa över stannar vid valet och skriver aldrig under.
 

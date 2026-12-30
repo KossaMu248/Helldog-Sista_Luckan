@@ -51,6 +51,13 @@ Rummen har en egen scen med fast antal lampor: himmel, en riktad och två punktl
 
 En ny plats: skriv `RUM.namn` i `biogfx.js` som ger `{g, ljus, rita}`, och en rad i `BIOA`. En ny sak utomhus: `SAK.namn`, och nämn den i `s:{sak:[...],lagen:{...}}`.
 
+## Platsen och himlen
+En scen utan särskild plats händer där Roffe är. `D.har` i `BIOS` säger var i manuset han står (`o`), vilka ställen som måste gå att stå på (`s`), kamerans mitt i sidled (`m`) och hur långt den når (`d`). `HAR.plats()` prövar fjorton håll och ger det friaste, eller null: då väntar scenen. `HAR.flytta()` vrider kameror, figurer, ljus och blommor dit och lägger till markens höjd. Närbilder (`KL`) får bakgrunden från platsen med `HAR.narbilder()`.
+
+Egen plats har: kyrktrappan, telefonen i gränden, busshållplatsen, kyrkan, sjukhuset, toaletten, puben, taxin, gästerna i slut A och B, och när Satan upptäcker blommorna (vid vagnen).
+
+Himlen (`himmel.js`) finns i alla scener utomhus och följer vädret, dagsljuset och sluten.
+
 ## Filmvisaren
 Ligger i testmenyn under Filmscener. Den räknar på en kopia av spelet: ingen sparning, och `S`, `G` och `P` läggs tillbaka. Där väljer man läge (ondska, medkänsla, såld själ, skuld, tidigare gripen, Kent, berusad) och variant. Under filmen finns bild framåt och bakåt, paus, nästa replik, börja om, prova hoppa över och avsluta.
 

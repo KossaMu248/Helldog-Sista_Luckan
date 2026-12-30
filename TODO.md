@@ -1,5 +1,8 @@
 # Nästa steg
 
+## Efter himlen och platserna (klar)
+- Provspela på telefon: flyter filmerna lika bra med himlen, och står kameran fritt där scenerna råkar hända?
+
 ## Efter session 14C (Han börjar bli nervös, klar)
 - Provspela: kommer Satan lagom ofta när man är snäll (`NERK.gang`, `NERK.tak`), och är blommorna lagom sällsynta (`NERK.samt`)?
 - Slut F är inte byggt. Önskemål från ägaren: en stor film, som en musikal, med egna låtar och figurer.

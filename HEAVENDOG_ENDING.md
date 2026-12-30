@@ -37,3 +37,5 @@ Bara vid 100 och bara vid vagnen i stan. Vingarna fälls ut, en jättelik korv l
 Med minskade rörelser gungar inte husen, färgerna står stilla och ögonen snurrar inte. Inget blinkar i något läge.
 
 Inställningar: `SLK.B`.
+
+Himlen i filmerna ligger i `himmel.js`: blå och rosa med strålar, tuschade moln och regnbåge. Den följer `VU.fin.y`, och stadens mörka utkant göms när den är över 0,4.
