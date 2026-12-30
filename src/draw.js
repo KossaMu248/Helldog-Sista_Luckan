@@ -21,32 +21,34 @@ const GRAND=[[330,470],[1290,1450],[2310,2450],[3640,3780],/* torget: räknas so
 /* trottoaren: kantstenen går vid Z -148, stenen är TRO hög och bryts av gränderna. markH är markens höjd, med ett mjukt steg vid kanten */
 /* ===== SISTA UTVÄGEN: mått för puben, uteserveringen, bakgården och passagen. Allt i världsmått (X, Z) =====
    NORR är hur långt upp man kan gå. PB är huset: x0-x1, bakvägg z0, fasad z1, dörrens mitt dX, bakdörrens Z bZ, golvets höjd. PUBR är ytorna norr om bakgatan där man får gå */
-const NORR=-1290,PB={x0:370,x1:804,z0:-1290,z1:-965,dX:700,dB:28,bZ:-1236,bX:804,golv:4,rum:158},
+/* PUBD är hur mycket djupare lokalen är sedan den byggdes ut norrut (hela rutor, 6 x 29). Baren, hyllorna och Maggan står mot bakväggen och följer med. Dörrarna till toaletten och bakgården står kvar, mitt på väggarna.
+   DGOLV är dansgolvet [x0, x1, z0, z1], JUKE jukeboxen */
+const PUBD=174,NORR=-1290-PUBD,DGOLV=[556,744,-1330,-1206],JUKE=[752,-1290-PUBD+15],PB={x0:370,x1:804,z0:-1290-PUBD,z1:-965,dX:700,dB:28,bZ:-1236,bX:804,golv:4,rum:158},
  /* nischerna i gränden: 48 djupa urtag i husen på var sida */NISCH=[[62,160,-407,-341],[220,318,-509,-443]],
- PUBR=[[370,804,-962,-740],[376,796,-1284,-977],/* toaletten */[204,366,-1288,-1032],[812,1018,-1284,-840],[868,952,-890,-740],[985,1360,-1135,-1042],[1284,1360,-1135,-740]],
+ PUBR=[[370,804,-962,-740],[376,796,-1284-PUBD,-977],/* toaletten */[204,366,-1288,-1032],[812,1018,-1284,-840],[868,952,-890,-740],[985,1360,-1135,-1042],[1284,1360,-1135,-740]],
  DORRAR={fram:[672,728,-1015,-915],bak:[776,836,-1264,-1208],wc:[328,414,-1266,-1214],gro:[695+GDX,751+GDX,-287,-186]},
  iRuta=(q,X,Z,r=0)=>X>q[0]+r&&X<q[1]-r&&Z>q[2]+r&&Z<q[3]-r,norrFri=(X,Z,r)=>PUBR.some(q=>iRuta(q,X,Z,r)),
- iWc=(X,Z)=>X>198&&X<=PB.x0&&Z<-1026&&Z>PB.z0-9,iPub=(X,Z)=>!iSkog()&&(X>PB.x0&&X<PB.x1&&Z<PB.z1-3&&Z>PB.z0-9||iWc(X,Z)),
+ iWc=(X,Z)=>X>198&&X<=PB.x0&&Z<-1026&&Z>-1299,iPub=(X,Z)=>!iSkog()&&(X>PB.x0&&X<PB.x1&&Z<PB.z1-3&&Z>PB.z0-9||iWc(X,Z)),
  /* Grossens lokal i huset bakom skylten, och det som står där inne */GROR=[596+GDX,884+GDX,-524,-250],GROH=[[652,-508,40,14],[742,-508,40,14],[834,-508,40,14],[606,-432,9,24],[606,-374,9,24],[606,-316,9,24],[722,-405,30,17],[822,-318,12,56],[846,-367,30,5],[862,-450,18,34]].map(h=>[h[0]+GDX,h[1],h[2],h[3]]),iGro=(X,Z)=>!iSkog()&&iRuta(GROR,X,Z+0,-8)&&Z<-244,
  /* hinder: [X, Z, halva bredden, halva djupet] */
- PUBH=[[593,-1245,99,47],[482,-1277,12,14],[410,-1045,32,46],[410,-1145,32,46],[545,-1018,44,17],[560,-1109,44,31],[762,-1085,12,12],[655,-1003,3,27],/* toaletten: båsen, pissoarerna, handfaten, städhinken, skylten */[230,-1210,29,80],[213,-1087,11,40],[337,-1282,14,8],[297,-1282,14,8],[355,-1186,8,8],[338,-1148,8,6],[72,-396,8,8],[306,-502,12,7],[781,-996,9,10],[391,-1274,12,10],
+ PUBH=[[593,-1245-PUBD,99,47],[482,-1277-PUBD,12,14],[410,-1045,32,46],[410,-1145,32,46],[410,-1345,32,46],[768,-1345,12,12],[JUKE[0],JUKE[1],25,14],[545,-1018,44,17],[560,-1109,44,31],[762,-1085,12,12],[655,-1003,3,27],/* toaletten: båsen, pissoarerna, handfaten, städhinken, skylten */[230,-1210,29,80],[213,-1087,11,40],[337,-1282,14,8],[297,-1282,14,8],[355,-1186,8,8],[338,-1148,8,6],[72,-396,8,8],[306,-502,12,7],[781,-996,9,10],[389,-1444,12,10],
   [506,-808,136,3],[640,-938,3,23],[640,-831,3,24],[425,-932,42,14],[520,-935,42,14],[605,-944,24,13],[430,-842,42,14],[530,-845,44,14],[788,-828,10,10],[662,-818,11,8],
   [985,-912,32,50],[834,-1090,15,44],[985,-1232,27,32],[832,-945,14,30],[842,-837,29,5],[985,-837,34,5],[1290,-582,7,7],...GROH,[116,-272,7,24],[1134,-330,7,24],[-846,-330,7,24]];
 /* sluttningen ner mot sjön på gården. SJO är strandlinjen, skM markens höjd, skH även bryggans däck */
 const SJO=X=>812+46*Math.sin(X*.006+1)+24*Math.sin(X*.017),skM=(X,Z)=>{if(Z<455)return Z<-1500&&X<-1400?STIG.kulle(X,Z):0;const u=cl((Z-455)/150,0,1),s=Z-(SJO(X)-34);return-44*u*u*(3-2*u)-(s>0?s*.32:0)},skH=(X,Z)=>Z>764&&Math.abs(X-SYD.brygga.X)<34?-35:skM(X,Z);
 /* fälten på en figur som bara finns i sluten, se fig() i slutgfx.js */
-const SLFALT=["sikt","rek","pump","hoj","bet","oga","kind","flin","hem","ving","gloria","krita","tar","smuts","hop","hjart","amb","stor","blink","fjaril","pocka","gnist","lyft","av","hl","fal","ben","gles"],SLHIN=[];/* rasmassorna i slut A: [X, Z, halva bredden, halva djupet] */
+const SLFALT=["sikt","rek","pump","hoj","bet","oga","kind","flin","hem","ving","gloria","krita","tar","smuts","hop","hjart","amb","stor","blink","fjaril","pocka","gnist","lyft","av","hl","fal","ben","gles","B","dy","shake"],SLHIN=[];/* rasmassorna i slut A: [X, Z, halva bredden, halva djupet] */
 /* vad som syns utanför bilrutorna i film: 0 staden i natt, 1 landet i mörker, 2 landet i glädje, 3 staden i glädje. tand är hur många fönster som lyser */
 const VAGL={v:0,tand:1};
 const TRO=6.5,markH=(X,Z)=>iKBx(X)?trappH(X-KYB.X,Z):iSkog()?skH(X,Z):iPub(X,Z)?PB.golv:Z<=PB.z1+27&&Z>=PB.z1-3&&Math.abs(X-PB.dX)<34?PB.golv*.5:Z>-142||Z<-236||GRAND.some(g=>X+WX>g[0]&&X+WX<g[1])?0:TRO*Math.min(1,(-142-Z)/9);
 /* bilarna: halva längden och halva bredden. BILZ är polisbilens körfält. Roffes egen bil ligger i desoto.js */
 const BILM=[150,54],BILZ=92;
 /* husens portar mot gatan: fylls i när fasaderna målas (gfx.js), används av folket (folk.js). o är hur öppen den är */
-const PORTAR=[];
+const PORTAR=[];/* containrarna och bajamajan på trottoaren står mellan portarna, aldrig framför en. tests/dorrar.py går ut genom varje dörr */const KONT=[-1057,640],BAJA=[-1540,-66],KORG=778;
 /* torget i öster: ytan, statyn, träden, tidningskiosken, busskuren, kaffeautomaten och färjan vid kajen. H är hindren [X, Z, halva bredden, halva djupet]. Se torget.js */
-const TORG={x0:2800,x1:3280,staty:[3040,-392],trad:[[2872,-300],[3208,-300],[2872,-470],[3208,-470]],kiosk:[3222,-388],kur:[2405,-196],kaffe:[2327,-206],tavla:[2520,392+KAJ],farja:[2740,590+KAJ],klocka:[3330,-215],H:[[3040,-392,34,34],[2872,-300,9,9],[3208,-300,9,9],[2872,-470,9,9],[3208,-470,9,9],[3222,-388,44,30],[2405,-216,58,8],[2327,-216,17,12],[2520,398+KAJ,7,7]]},iTorg=(X,Z)=>!iSkog()&&X>TORG.x0&&X<TORG.x1&&Z>-556;
-/* bänkarna: X, Z, riktning. Två platser på varje, se PLA i folk.js */const BANKAR=[[-560,350+KAJ,0],[420,350+KAJ,0],[985,350+KAJ,0],[640,-207,0],[2960,-296,0],[3120,-296,0],[2000,350+KAJ,0],[2700,350+KAJ,0],[3180,350+KAJ,0]];
-const PLATSER={pant:{X:-1245,Z:-196},kikare:{X:-1190,Z:396+KAJ},brunn:{X:1370,Z:235},affisch:{X:1345,Z:-176}};/* de nya platserna, X och Z i världsmått */
-const LAMPS=[190,560,940,1480,1780,2010,-150,2480,2680,3130,3420,3800,4220,4640];
+const TORG={x0:2800,x1:3280,staty:[3040,-392],trad:[[2872,-300],[3208,-300],[2872,-470],[3208,-470]],kiosk:[3222,-388],kur:[2140,-196],kaffe:[2446,-206],tavla:[2520,392+KAJ],farja:[2740,590+KAJ],klocka:[3330,-215],H:[[3040,-392,34,34],[2872,-300,9,9],[3208,-300,9,9],[2872,-470,9,9],[3208,-470,9,9],[3222,-388,44,30],[2405,-216,58,8],[2327,-216,17,12],[2520,398+KAJ,7,7]]},iTorg=(X,Z)=>!iSkog()&&X>TORG.x0&&X<TORG.x1&&Z>-556;
+/* bänkarna: X, Z, riktning. Två platser på varje, se PLA i folk.js */const BANKAR=[[-560,350+KAJ,0],[420,350+KAJ,0],[985,350+KAJ,0],[895,-207,0],[2960,-296,0],[3120,-296,0],[2000,350+KAJ,0],[2700,350+KAJ,0],[3180,350+KAJ,0]];
+const PLATSER={pant:{X:-1245,Z:-196},kikare:{X:-1190,Z:396+KAJ},brunn:{X:1370,Z:235},affisch:{X:1432,Z:-176}};/* de nya platserna, X och Z i världsmått */
+const LAMPS=[168,585,940,1532,1780,2064,-172,2480,2680,3158,3420,3800,4220,4640];
 const SIGNS=[[60,190,"#6b2f2a","Sista rundan","#f3b657"],[690,170,"#24405c","Nätkafé","#a3c9b6"],[1500,190,"#7a5a1c","Kebabkompaniet","#efe9d6"],[1770+GDX,170,"#2e4a3c","Grossen","#efe9d6"],[2080+KDX,230,"#3c4652","Kommunens hus","#efe9d6"],[3340,180,"#2f5a6a","Tvättomaten","#e6efe9"],[3780,200,"#5a2030","Bio Mörkret","#f3b657"],[4460,180,"#33413a","Hotell Kajen","#efe9d6"]];
 function burger(c,x,y,s=1){c.save();c.translate(x,y);c.scale(s,s);c.lineWidth=2;c.strokeStyle=INK;const R=(yy,h,f,r,w=22)=>{c.fillStyle=f;c.beginPath();c.roundRect(-w/2,yy,w,h,r);c.fill();c.stroke()};R(2,6,"#c98a45",[1,1,5,5]);R(-1,4,"#5b2f1e",2,25);R(-3,2.5,"#7faa4a",1,24);R(-12,9,"#d99a50",[10,10,2,2]);c.fillStyle="#f6e3b8";for(const p of[[-5,-8],[0,-10],[5,-7]])c.fillRect(p[0],p[1],2,1.3);c.restore()}

@@ -36,9 +36,9 @@ const vagnHtml=()=>{const g=vagnT(),b=[["Grill",v=>v.slots+" platser"],["Varmhå
  return`<h3>Vagnhandeln</h3><p>Du säljer den gamla och köper nästa. ${VAGN[g].n} är värd ${VAGN[g].varde} kr i inbyte.</p><div class="vagnar">${VAGN.slice(1).map((v,i)=>{const k=i+1,p=vagnPris(k),rad=S.cash>=p;return`<div class="vg${k===g?" min":""}"><canvas data-vb="${k}" width="300" height="190"></canvas><b>${v.n}</b><p>${v.t}</p><dl>${b.map(x=>`<dt>${x[0]}</dt><dd>${x[1](v)}</dd>`).join("")}</dl><button data-vk="${k}" ${k===g||!rad?"disabled":""}>${k===g?"Din vagn":p>0?`Byt upp dig, ${p} kr`:`Byt ner dig, få ${-p} kr`}</button></div>`}).join("")}</div>`};
 /* --- affischer: sitter tre kvällar och drar kunder. X och Z i världsmått, v hur mycket de drar --- */
 const AFF=[{id:"pelare",X:PLATSER.affisch.X,Z:PLATSER.affisch.Z,r:75,p:40,v:.14,n:"stor affisch"},
- ...[[560,-1],[1780,2],[2480,3]].map(([x,i])=>({id:"stolpe"+x,X:x-WX,Z:-160,r:44,p:15,v:.07,n:"affisch",st:1})),
+ ...[[585,-1,560],[1780,2,1780],[2480,3,2480]].map(([x,i,k])=>({id:"stolpe"+k,X:x-WX,Z:-160,r:44,p:15,v:.07,n:"affisch",st:1})),
  /* i gränderna sitter de på plank som lutar mot väggen (gr), på bakgatan på husväggen (vg). Aldrig intill vagnen: där har alla redan hittat fram */...[["grand1",-846,-330],["grand2",116,-272],["grand3",1134,-330]].map(([id,X,Z])=>({id,X,Z,r:44,p:15,v:.09,n:"affisch",gr:1})),{id:"bakgata",X:170,Z:-818,r:44,p:15,v:.07,n:"affisch",vg:1},
- {id:"container2",X:792,Z:-114,r:84,p:15,v:.07,n:"affisch",yt:[792,34,-83]}];
+ {id:"container2",X:KONT[1],Z:-114,r:84,p:15,v:.07,n:"affisch",yt:[KONT[1],34,-83]}];
 /* lyktorna står på andra platser på gården: affischen ska sitta på en riktig stolpe även där */const AFFG={600:[470,-178],1300:[1570,-160]},affP=a=>a.st&&iSkog()&&AFFG[a.X]||[a.X,a.Z];
 const affUppe=a=>((S.aff||{})[a.id]||0)>=S.night,affN=()=>AFF.filter(affUppe).length;
 function affischera(a){if(affUppe(a)){const n=S.aff[a.id]-S.night;return toast(n?`Den sitter ${n===1?"en kväll":n+" kvällar"} till.`:"Den sitter kvällen ut.")}if(!betala(a.p))return;(S.aff=S.aff||{})[a.id]=S.night+2;noise(.5,2600,.2);viral(a.id==="pelare"?4:2,"reklam");S.rep++;S.xp+=a.id==="pelare"?15:5;G.spawnT=Math.min(G.spawnT,4);chat("snall",1);

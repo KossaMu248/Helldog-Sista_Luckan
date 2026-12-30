@@ -477,3 +477,11 @@ Inte provat: riktig telefon, ljudet.
 - Djupare kaj, Grossen och Kommunens hus utspridda, garaget med DeSoton, riktiga dörröppningar på puben och hos Grossen, klick på folk och längre räckvidd. Se `CITY_WORLD.md`.
 - Uppmätt: tiden då två personer på gatan står i varandra gick från 28 till 3 sekunder på drygt sex minuter.
 - Ej provat på riktig telefon.
+
+## Festen på Sista Utvägen (30 december 2026)
+Ägarens önskemål efter provspelning: bruset i puben, toaletten, prat vid borden, större lokal, annan musik när man dansar, fler danser, viktiga scener när man däckar, gäster som bjuder, svar på meddelanden och en tydlig ikon, och fria dörrar.
+- Bruset var en slinga som skulle låta som sorl. Den är borta, och sorlet är nu små röster. Fläkten på bakgården och regnet hörs inte inne.
+- Nytt: `publjud.js`, `pubwc.js`, `bordsprat.js`, `danser.js`, `fest.js`, `meddelanden.js`. Tester: `festen.py`, `dorrar.py`.
+- Rundan när kvällen tar slut är billigare: 20 procent av kassan i stället för 45.
+- Stadsbilden bakom husen (`plan(T2,...)`) flyttades bakåt, annars skymde den pubens nya bakvägg.
+- Inte testat på en riktig telefon. Musiken är kontrollerad med mätning (nivå och frekvens), inte lyssnad på.

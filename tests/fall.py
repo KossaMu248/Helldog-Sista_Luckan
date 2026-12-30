@@ -7,7 +7,7 @@ JS=r"""()=>{const F=[],ok=(v,t)=>{if(!v&&!F.includes(t))F.push(t)},Z=()=>(P.y-41
  const satt=(x,z)=>{P.x=WX+x;P.y=412+z/KZ;P.fall=0;P.kx=0};
  /* var kroppen hamnar: från fötterna till huvudet */
  const punkter=f=>{const L=f.typ==="sitt"?52:112,U=[];for(let s=18;s<=L;s+=8)for(const b of f.typ==="sitt"||s<35||s>95?[0]:[-20,0,20])U.push([f.X+Math.sin(f.D)*s+Math.cos(f.D)*b,f.Z+Math.cos(f.D)*s-Math.sin(f.D)*b]);return U};
- const typer={},stallen=[[0,60],[0,34],[-150,20],[300,-190],[-330,-60],[792,-60],[-790,310],[200,-150],[985,-140],[560,-1130],[-560,60],[100,380],[-1000,-190]];let trang=0,n=0,rad=0,mest=0,fore="";
+ const typer={},stallen=[[0,60],[0,34],[-150,20],[300,-190],[KONT[0],-60],[KONT[1],-60],[-790,310],[200,-150],[985,-140],[560,-1130],[-560,60],[100,380],[-1000,-190]];let trang=0,n=0,rad=0,mest=0,fore="";
  for(const[x,z]of stallen){if(!NEM.fri(x,z))continue;for(let i=0;i<60;i++){const ry=Math.random()*6.28,v=i%3?200:0,f=NEM.fallplan(x,z,ry,Math.sin(ry)*v,Math.cos(ry)*v,P);n++;typer[f.typ]=(typer[f.typ]||0)+1;rad=f.typ===fore?rad+1:1;fore=f.typ;if(x===0&&z===60)mest=Math.max(mest,rad);
    const i_=punkter(f).filter(p=>!NEM.fri(p[0],p[1],4)).length;if(i_)f.typ==="sitt"?trang++:ok(false,"ligger i något vid "+x+","+z+" "+f.typ)}}
  for(const t of["rygg","mage","sida","sitt"])ok(typer[t]>n*.06,"för få: "+t+" "+typer[t]+"/"+n);ok(trang<n*.03,"sitter i något "+trang+"/"+n);ok(mest<9,"samma fall "+mest+" gånger i rad");

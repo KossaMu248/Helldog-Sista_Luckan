@@ -1,5 +1,10 @@
 # Nästa steg
 
+## Efter festen på Sista Utvägen (klar)
+- Provspela: frågar gästerna lagom ofta (`FESTK`), och är det roligt att dansa mer än en gång (`DANK`)?
+- Lyssna på de tre danslåtarna och på rösterna i sorlet (`publjud.js`).
+- Fler samtal vid borden för de vanliga gästerna, och fler händelser i `FESTD`.
+
 ## Efter mer plats (klar)
 - Provspela: är det lagom långt till Grossen när en sås tar slut mitt i kön?
 

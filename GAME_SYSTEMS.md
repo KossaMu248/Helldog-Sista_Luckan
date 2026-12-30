@@ -238,7 +238,7 @@ Inget sikte visas. Varje kast går mot där Roffe är när saken lämnar handen.
 |---|---|---|
 | A Vagnen | X 0, Z −60 | oförändrad |
 | B Gränden | X 110 till 270, Z −225 till −556 | skylt mot puben syns från vagnen |
-| C Puben | X 370 till 804, Z −965 till −1290 | dörr vid X 700, bakdörr vid Z −1236 |
+| C Puben | X 370 till 804, Z −965 till −1464 | dörr vid X 700, bakdörr vid Z −1236, dansgolvet mitt i rummet |
 | D Uteserveringen | X 376 till 640, Z −808 till −956 | öppning mot dörren |
 | E Bakgården | X 812 till 1018, Z −840 till −1284 | passage österut till taxiplatsen |
 | F Taxiplatsen | X 1290 till 1560, Z −565 till −700 | taxi kör in från höger |
@@ -257,11 +257,19 @@ Vägar mellan puben och vagnen: gränden vid vagnen, gränden vid X 1200, gränd
 
 **Händelser** (`BUSS`): PUB_OPENED, PUB_LAST_CALL, PUB_CLOSING, PUB_CLOSED, NPC_ENTERED_PUB, NPC_EXITED_PUB, NPC_ENTERED_ALLEY, NPC_REACHED_CART, NPC_REACHED_TAXI_AREA (`id, a`), PLAYER_ENTERED_PUB, PLAYER_EXITED_PUB (`tid`), PUB_TALK (`id`).
 
-**Ljudet.** En egen slinga med två låtar, sorl, glas och skratt går genom ett filter. Styrka och klang följer avståndet till dörren, om den är öppen och om man är inne (`styrka()`). Spelets egen basgång tystnar medan pubens musik hörs tydligt.
+**Ljudet** (`src/publjud.js`). Två lugna låtar, röster, glas och skratt går genom ett filter. Inget brus. Dansar någon, eller lägger man tio kronor i jukeboxen, byter musiken till en av tre danslåtar i 123 slag per minut, och tillbaka när dansen är slut. Styrka och klang följer avståndet till dörren, om den är öppen och om man är inne (`styrka()`). Spelets egen basgång tystnar medan pubens musik hörs tydligt.
 
 **Berusning.** Varje person i `folk` har `fyll` (0–1) och `grupp`. Resten finns under Nattlivet.
 
 Tillagt efteråt: två nischer i gränden (`NISCH`) där gäster ringer, pratar eller tar luft (platserna `nis1` till `nis3`), en toalett man kan gå in på (`iWc()`, dörren `wc`), och öl i baren.
+
+**Dansen** (`DANSA`, `src/danser.js`). E på dansgolvet, efter en öl. Varje rörelse är åtta slag. Tre kort visar vad som kan komma sedan (1, 2, 3 eller tryck). Väljer man inget är dansen slut. Kortet med frågetecken är en dans han inte kan: väljer man det lär han sig den. Publiken går från 0 till 100: nytt och i takt höjer, upprepning sänker. Över 42 kommer gäster ut på golvet, över 72 bjuder någon. Sexton danser, tre från början.
+
+**Bordet** (`BORD`, `src/bordsprat.js`). Sitter man pratar E med den som sitter mitt emot. Uffe, Lena, Ronny och Bettan har egna samtal i ordning, Rune har sitt eget, andra delar på tio. Är stolen tom kommer någon efter en stund. Följder: tålamod, relation, en öl, en ny dans, ut på golvet eller hela kvällen.
+
+**Toaletten** (`PUBWC`, `src/pubwc.js`). Båset, pissoarerna och handfaten går att använda på riktigt, med dörr, spolning och rörelser. Mår han illa hjälper det att gå dit i tid.
+
+**Någon bjuder** (`FEST`, `src/fest.js`). Första besöket frågar alltid någon, sedan ungefär varannan gång, högst två gånger per kväll. Sex av tio gånger är det gratis, annars 120 kr. Ett ja spelar en film med två av sex händelser och dansgolvet, och slutar i en minneslucka (`BLACKOUT_EVENTS.md`).
 
 ## Nattlivet (`NL` i `src/nattliv.js`)
 

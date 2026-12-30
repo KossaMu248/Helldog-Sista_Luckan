@@ -10,6 +10,9 @@ Folket på gatan är ett eget system (`STREET_LIFE_SYSTEM.md`). Så här möts d
 
 Kvar till session 9: gatans folk blir inte berusade, och pubens gäster (`PUB.folk`) har ingen plats i gatans lista.
 
+## Festen (30 december 2026)
+Lokalen är 174 enheter djupare, med dansgolv, jukebox, ett tredje bås och ett högbord till. Gäster går ut på dansgolvet (`PUB_DANCE`) när dansmusiken går och tillbaka till stolen när den är slut. En gäst som dansar byter också musiken, men inte oftare än varannan minut. Dansen, bordspratet, toaletten och inbjudningarna beskrivs under Sista Utvägen i `GAME_SYSTEMS.md`.
+
 ## Session 9
 `f.fyll` finns kvar men är nu en väg in till `f.rus.v`. Att kräkas gör ingen nykter. Maggan slutar servera gäster vid `RUSK.nekar` (.76). Roffes egen gräns är `FYLT.nekar` (.86). Dans, sömn, vänner, stöd och magen ligger i `rus.js`, och `nattliv.js` styr stängningen, grälen och Mickes jobb. Hela beskrivningen: `INTOXICATION_SYSTEM.md`.
 
