@@ -66,6 +66,7 @@ const FOBILD={
  polis:{s:{w:"polis",z:46,cx:28,dy:-1,bg:"bil",ry:.15},r:[["polisbil",520,175,1.25]]},
  sallskap:{s:{w:"roffe",z:44,cx:27,dy:-2,bg:"gata",mood:"irr"},r:[["brev",560,170,1.25],["sedel",470,235,.9]]},
  brakar:{s:{w:"micke",z:44,cx:27,dy:-2,bg:"gata",mood:"irr"},r:[["utrop",545,150,1.3]]},
+ folkprat:{s:{w:"bengt",z:44,cx:27,dy:-2,bg:"gata",ry:.2},r:[["bubbla",520,110,1.15,"Kväll."],["pil",440,215,.9],["bubbla",560,190,1.15,"Tja."]]},
  kol:{s:{w:"roffe",z:44,cx:27,dy:-2,bg:"gata",mood:"irr"},r:[["kol",485,205,1.2],["kvast",630,140,1.15]]},
  strid:{s:{w:"roffe",z:66,cx:38,dy:-10,bg:"ilska",mood:"arg",arm:"block",arm2:"block"},r:[["fart",575,105,1.4],["flaska",470,112,1,"#c22a1c",0,-1.1],["pil",455,235,.75,Math.PI],["pil",590,235,.75]]},
  drag:{s:{w:"pant",z:62,cx:37,dy:-8,bg:"gata",mood:"arg",arm:"fists",arm2:"fists"},r:[["flaska",400,150,1.2,"#c22a1c",0,1.3],["mat",560,120,1,.52,"#87a963","BALANS"],document.body.classList.contains("touch")?["tang",560,220,1,"TRYCK"]:["tang",560,220,1,"MELLANSLAG"]]},

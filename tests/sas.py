@@ -10,7 +10,7 @@ T='''()=>{const fel=[],ok=(v,t)=>{if(!v)fel.push(t)},ut={};window.TEST=1;
  /* följer med till nästa kväll, även genom sparning */
  save();S=load();S.dag=null;S.night++;start();ok(Object.keys(SAS).every(sasSlut),"fylldes på av sig själv");
  /* Grossen */
- S.cash=100;const k0=S.cash;P.in=false;P.x=WX+640;P.y=412-374/KZ;GRO.reset();update(.05);ok(near()&&/senap/.test(near().n),"senapshyllan "+(near()&&near().n));near().f();ok(S.cash===k0&&GRO.korg.length===1,"betalt i förtid");GRO.gaUt();ok(!P.dorr,"gick utan att betala");GRO.betala();ok(S.sas.senap[0]===8&&S.cash===k0-SAS.senap.p&&!GRO.korg.length,"köp av senap");GRO.ta("senap");GRO.betala();ok(S.sas.senap[1]===1,"reserv");
+ S.cash=100;const k0=S.cash;P.in=false;P.x=WX+640+GDX;P.y=412-374/KZ;GRO.reset();update(.05);ok(near()&&/senap/.test(near().n),"senapshyllan "+(near()&&near().n));near().f();ok(S.cash===k0&&GRO.korg.length===1,"betalt i förtid");GRO.gaUt();ok(!P.dorr,"gick utan att betala");GRO.betala();ok(S.sas.senap[0]===8&&S.cash===k0-SAS.senap.p&&!GRO.korg.length,"köp av senap");GRO.ta("senap");GRO.betala();ok(S.sas.senap[1]===1,"reserv");
  S.cash=0;GRO.ta("stark");GRO.betala();ok(GRO.korg.length===1&&S.cash===0,"köp utan pengar");GRO.lagg();ok(!GRO.korg.length&&!P.item,"ställa tillbaka");S.cash=500;const st0=S.stock.korv;GRO.ta("korv");GRO.betala();ok(S.stock.korv===st0+5&&S.cash===440,"korv");P.in=true;
  /* industriketchup och gamla sparningar */
  dag({up:{flaska:1}});S.sas.ketchup=[0,1];sasByt("ketchup");ok(G.ket===16,"stor flaska");const g=JSON.parse(JSON.stringify(S0()));delete g.sas;const m=flytta(Object.assign(S0(),g),g);ok(m.sas.senap[0]===8,"gammal sparning");g.sas={senap:"x"};ok(flytta(Object.assign(S0(),g),g).sas.senap[0]===8,"trasig sparning");

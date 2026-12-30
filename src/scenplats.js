@@ -4,7 +4,7 @@
    HAR.kam() ger bakgrunden till närbilder (KL i film.js): den riktiga miljön runt honom, inne på puben, i gränden eller på gården. Vid vagnen används de fasta kamerorna i KAM */
 const HAR=(()=>{
  const X_=()=>P.x-WX,Z_=()=>Z0(P.y),vagn=()=>P.in||!iKB()&&Math.abs(X_())<300&&Z_()>-150&&Z_()<340;
- /* öppet för kameran: gångbar mark, eller vattnet utanför kajen och sluttningen ner mot sjön */const oppet=(X,Z)=>NEM.fri(X,Z,10)||!iKBx(X)&&(iSkog()?Z>SJO(X)+20:Z>352);
+ /* öppet för kameran: gångbar mark, eller vattnet utanför kajen och sluttningen ner mot sjön */const oppet=(X,Z)=>NEM.fri(X,Z,10)||!iKBx(X)&&(iSkog()?Z>SJO(X)+20:Z>352+KAJ);
  function plats(H){const X=X_(),Z=Z_(),[ox,oz]=H.o;let b=null,bp=1e9;for(const v of[0,.4,-.4,.8,-.8,1.2,-1.2,1.57,-1.57,2,-2,2.5,-2.5,3.14]){const c=Math.cos(v),s=Math.sin(v),W=(x,z)=>[X+(x-ox)*c+(z-oz)*s,Z-(x-ox)*s+(z-oz)*c];if(!H.s.every(([x,z])=>NEM.fri(...W(x,z),13)))continue;let p=Math.abs(v)*.5;/* det som står mitt framför kameran är värst. Tätt mellan proven, annars missas en smal trädstam */for(const k of[-1,-.5,0,.5,1])for(let d=40;d<=(H.d||320);d+=18)if(!oppet(...W(ox+(H.m||0)+k*Math.min(80,d*.3),oz+d)))p+=k===0?1.6:Math.abs(k)<1?1.2:.6;/* på en slänt får kameran inte hamna i backen */const Hc=markH(...W(ox,oz+(H.d||320)*.9));if(Hc-markH(X,Z)>30)p+=9;if(p<bp){bp=p;b={X,Z,ox,oz,v}}}return bp<=(H.tak||6)?b:null}
  /* en färdig bild flyttas och vrids. Rörelserna i manuset är funktioner av tiden: de räknas om när de läses */
  function flytta(o,q){const c=Math.cos(q.v),s=Math.sin(q.v),W=(x,z)=>[q.X+(x-q.ox)*c+(z-q.oz)*s,q.Z-(x-q.ox)*s+(z-q.oz)*c],V=(f,t)=>typeof f==="function"?f(t):f||0,b0=(X,Z)=>markH(X,Z),y0=b0(q.X,q.Z);

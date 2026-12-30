@@ -300,7 +300,7 @@ const SAT=(()=>{
   /* vid vagnen börjar han själv prata, ute väntar han på att man kommer fram */if(q.o.vagn&&P.in&&q.t>1.6&&stilla()&&G.open)return void borja(a,mote(a,q.vill));if(d<120&&!P.in&&!q.hej&&!(a.sayT>0)){q.hej=1;say(a,pick(["God kväll.","Där är du.","Fin kväll för dåliga beslut.","Sätt dig inte. Eller gör det."]))}
   if(q.t>q.stanna&&!(d<140&&!P.in)){if(!a.met){a.met=1;const s=s_();s.totalEncounters++;s.lastEncounterLocation=q.o.id}ut(a)}
   /* i sändningen syns han inte. Det märker chatten */if(LIVE.sands()&&d<420&&(chT-=dt)<0){chT=rnd(22,34);chat("satan",2)}}
- function nara(){if(P.in)return;const t=G.satTing;if(t&&Math.hypot(t.X-px(),t.Z-pz())<44)return{n:"Ta upp kortet",f(){toast(t.t);G.satTing=null;s_().specialEncounterHistory.push(["kort",S.night]);tone(110,.5,"sine",.06,70)}};const a=fig();if(!a||a.gone||!a.sat||a.sat.st!=="dar"||prat()||langt(a)>74||!stilla())return;return{n:"Prata med "+(s_().presented?"Satan":"mannen i kostym"),f(){borja(a,mote(a,a.sat.vill))}}}
+ function nara(){if(P.in)return;const t=G.satTing;if(t&&Math.hypot(t.X-px(),t.Z-pz())<44)return{n:"Ta upp kortet",f(){toast(t.t);G.satTing=null;s_().specialEncounterHistory.push(["kort",S.night]);tone(110,.5,"sine",.06,70)}};const a=fig();if(!a||a.gone||!a.sat||a.sat.st!=="dar"||prat()||langt(a)>90||!stilla())return;return{n:"Prata med "+(s_().presented?"Satan":"mannen i kostym"),f(){borja(a,mote(a,a.sat.vill))}}}
  /* --- det andra system frågar efter --- */
  const tal=n=>{if(n>=0)return n;if(kAktiv("talamod"))return 0;return prat()?Math.max(n,Math.min(0,6-G.pat)):n},/* medan han pratar kokar det inte över */
   vila=v=>v>0&&s_().tiredDay===S.night&&G.time<SATK.talamod.till?v*SATK.talamod.vila:v,

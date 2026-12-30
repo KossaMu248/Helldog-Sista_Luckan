@@ -13,6 +13,8 @@ const TUNNA={X:514,Z:-206};/* vattentunnan, där Roffe kan kyla ner sig */
 /* gatans ändar i spelmått (x). Husen fortsätter en bit utanför */
 /* OST är hur mycket längre österut stan är sedan den byggdes ut (torget, bion, hotellet). oX(a,b): en punkt som från början låg vid x = b, vid gatans gamla ände. Är Roffe långt österut följer den med, a framför honom, så att folk och bilar alltid kommer in utanför bild och aldrig mitt framför honom. vX är samma sak åt väster */
 const OST=1570,oX=(a,b)=>iSkog()?b:Math.min(b+OST,Math.max(b,P.x-WX+a)),vX=b=>iSkog()?b:Math.max(b,P.x-WX-2400);
+/* KAJ är hur mycket djupare gatan är sedan kajen flyttades ut: allt som står vid vattnet ligger på Z + KAJ. GDX är hur långt österut Grossen har flyttat, KDX hur långt västerut Kommunens hus har flyttat. GARAGE är det öppna garaget där bilen står till salu */
+const KAJ=150,GDX=850,KDX=-2500,ANSL=-1615,/* anslagstavlan vid Kommunens hus */GARAGE={X:1000,x0:918,x1:1082,h:122,Z:-388};
 const GA0=-560,GA1=3060+OST,/* gården är längre västerut än gatan */GS0=-1140/* gårdens ände, oberoende av gatans */,gA0=()=>iSkog()?GS0:GA0;
 /* gränderna (x från, till) leder upp från gatan till bakgatan. BAK är bakgatans djup i Z, HUSF husens framkant */
 const GRAND=[[330,470],[1290,1450],[2310,2450],[3640,3780],/* torget: räknas som en bred gränd */[3980,4460]],BAK=[-800,-556],HUSF=-225;
@@ -22,10 +24,10 @@ const GRAND=[[330,470],[1290,1450],[2310,2450],[3640,3780],/* torget: räknas so
 const NORR=-1290,PB={x0:370,x1:804,z0:-1290,z1:-965,dX:700,dB:28,bZ:-1236,bX:804,golv:4,rum:158},
  /* nischerna i gränden: 48 djupa urtag i husen på var sida */NISCH=[[62,160,-407,-341],[220,318,-509,-443]],
  PUBR=[[370,804,-962,-740],[376,796,-1284,-977],/* toaletten */[204,366,-1288,-1032],[812,1018,-1284,-840],[868,952,-890,-740],[985,1360,-1135,-1042],[1284,1360,-1135,-740]],
- DORRAR={fram:[672,728,-1015,-915],bak:[776,836,-1264,-1208],wc:[328,414,-1266,-1214],gro:[695,751,-287,-186]},
+ DORRAR={fram:[672,728,-1015,-915],bak:[776,836,-1264,-1208],wc:[328,414,-1266,-1214],gro:[695+GDX,751+GDX,-287,-186]},
  iRuta=(q,X,Z,r=0)=>X>q[0]+r&&X<q[1]-r&&Z>q[2]+r&&Z<q[3]-r,norrFri=(X,Z,r)=>PUBR.some(q=>iRuta(q,X,Z,r)),
  iWc=(X,Z)=>X>198&&X<=PB.x0&&Z<-1026&&Z>PB.z0-9,iPub=(X,Z)=>!iSkog()&&(X>PB.x0&&X<PB.x1&&Z<PB.z1-3&&Z>PB.z0-9||iWc(X,Z)),
- /* Grossens lokal i huset bakom skylten, och det som står där inne */GROR=[596,884,-524,-250],GROH=[[652,-508,40,14],[742,-508,40,14],[834,-508,40,14],[606,-432,9,24],[606,-374,9,24],[606,-316,9,24],[722,-405,30,17],[822,-318,12,56],[846,-367,30,5],[862,-450,18,34]],iGro=(X,Z)=>!iSkog()&&iRuta(GROR,X,Z+0,-8)&&Z<-244,
+ /* Grossens lokal i huset bakom skylten, och det som står där inne */GROR=[596+GDX,884+GDX,-524,-250],GROH=[[652,-508,40,14],[742,-508,40,14],[834,-508,40,14],[606,-432,9,24],[606,-374,9,24],[606,-316,9,24],[722,-405,30,17],[822,-318,12,56],[846,-367,30,5],[862,-450,18,34]].map(h=>[h[0]+GDX,h[1],h[2],h[3]]),iGro=(X,Z)=>!iSkog()&&iRuta(GROR,X,Z+0,-8)&&Z<-244,
  /* hinder: [X, Z, halva bredden, halva djupet] */
  PUBH=[[593,-1245,99,47],[482,-1277,12,14],[410,-1045,32,46],[410,-1145,32,46],[545,-1018,44,17],[560,-1109,44,31],[762,-1085,12,12],[655,-1003,3,27],/* toaletten: båsen, pissoarerna, handfaten, städhinken, skylten */[230,-1210,29,80],[213,-1087,11,40],[337,-1282,14,8],[297,-1282,14,8],[355,-1186,8,8],[338,-1148,8,6],[72,-396,8,8],[306,-502,12,7],[781,-996,9,10],[391,-1274,12,10],
   [506,-808,136,3],[640,-938,3,23],[640,-831,3,24],[425,-932,42,14],[520,-935,42,14],[605,-944,24,13],[430,-842,42,14],[530,-845,44,14],[788,-828,10,10],[662,-818,11,8],
@@ -42,9 +44,9 @@ const BILM=[150,54],BILZ=92;
 /* husens portar mot gatan: fylls i när fasaderna målas (gfx.js), används av folket (folk.js). o är hur öppen den är */
 const PORTAR=[];
 /* torget i öster: ytan, statyn, träden, tidningskiosken, busskuren, kaffeautomaten och färjan vid kajen. H är hindren [X, Z, halva bredden, halva djupet]. Se torget.js */
-const TORG={x0:2800,x1:3280,staty:[3040,-392],trad:[[2872,-300],[3208,-300],[2872,-470],[3208,-470]],kiosk:[3222,-388],kur:[2405,-196],kaffe:[2327,-206],tavla:[2520,392],farja:[2740,590],klocka:[3330,-215],H:[[3040,-392,34,34],[2872,-300,9,9],[3208,-300,9,9],[2872,-470,9,9],[3208,-470,9,9],[3222,-388,44,30],[2405,-216,58,8],[2327,-216,17,12],[2520,398,7,7]]},iTorg=(X,Z)=>!iSkog()&&X>TORG.x0&&X<TORG.x1&&Z>-556;
-/* bänkarna: X, Z, riktning. Två platser på varje, se PLA i folk.js */const BANKAR=[[-560,350,0],[420,350,0],[985,350,0],[1085,-207,0],[2960,-296,0],[3120,-296,0],[2000,350,0],[2700,350,0],[3180,350,0]];
-const PLATSER={pant:{X:-1245,Z:-196},kikare:{X:-1190,Z:396},brunn:{X:1370,Z:235},affisch:{X:1345,Z:-176}};/* de nya platserna, X och Z i världsmått */
-const LAMPS=[190,560,940,1480,1780,2120,-150,2480,2750,3130,3420,3800,4220,4640];
-const SIGNS=[[60,190,"#6b2f2a","Sista rundan","#f3b657"],[690,170,"#24405c","Nätkafé","#a3c9b6"],[1500,190,"#7a5a1c","Kebabkompaniet","#efe9d6"],[1770,170,"#2e4a3c","Grossen","#efe9d6"],[2080,230,"#3c4652","Kommunens hus","#efe9d6"],[3340,180,"#2f5a6a","Tvättomaten","#e6efe9"],[3780,200,"#5a2030","Bio Mörkret","#f3b657"],[4460,180,"#33413a","Hotell Kajen","#efe9d6"]];
+const TORG={x0:2800,x1:3280,staty:[3040,-392],trad:[[2872,-300],[3208,-300],[2872,-470],[3208,-470]],kiosk:[3222,-388],kur:[2405,-196],kaffe:[2327,-206],tavla:[2520,392+KAJ],farja:[2740,590+KAJ],klocka:[3330,-215],H:[[3040,-392,34,34],[2872,-300,9,9],[3208,-300,9,9],[2872,-470,9,9],[3208,-470,9,9],[3222,-388,44,30],[2405,-216,58,8],[2327,-216,17,12],[2520,398+KAJ,7,7]]},iTorg=(X,Z)=>!iSkog()&&X>TORG.x0&&X<TORG.x1&&Z>-556;
+/* bänkarna: X, Z, riktning. Två platser på varje, se PLA i folk.js */const BANKAR=[[-560,350+KAJ,0],[420,350+KAJ,0],[985,350+KAJ,0],[640,-207,0],[2960,-296,0],[3120,-296,0],[2000,350+KAJ,0],[2700,350+KAJ,0],[3180,350+KAJ,0]];
+const PLATSER={pant:{X:-1245,Z:-196},kikare:{X:-1190,Z:396+KAJ},brunn:{X:1370,Z:235},affisch:{X:1345,Z:-176}};/* de nya platserna, X och Z i världsmått */
+const LAMPS=[190,560,940,1480,1780,2010,-150,2480,2680,3130,3420,3800,4220,4640];
+const SIGNS=[[60,190,"#6b2f2a","Sista rundan","#f3b657"],[690,170,"#24405c","Nätkafé","#a3c9b6"],[1500,190,"#7a5a1c","Kebabkompaniet","#efe9d6"],[1770+GDX,170,"#2e4a3c","Grossen","#efe9d6"],[2080+KDX,230,"#3c4652","Kommunens hus","#efe9d6"],[3340,180,"#2f5a6a","Tvättomaten","#e6efe9"],[3780,200,"#5a2030","Bio Mörkret","#f3b657"],[4460,180,"#33413a","Hotell Kajen","#efe9d6"]];
 function burger(c,x,y,s=1){c.save();c.translate(x,y);c.scale(s,s);c.lineWidth=2;c.strokeStyle=INK;const R=(yy,h,f,r,w=22)=>{c.fillStyle=f;c.beginPath();c.roundRect(-w/2,yy,w,h,r);c.fill();c.stroke()};R(2,6,"#c98a45",[1,1,5,5]);R(-1,4,"#5b2f1e",2,25);R(-3,2.5,"#7faa4a",1,24);R(-12,9,"#d99a50",[10,10,2,2]);c.fillStyle="#f6e3b8";for(const p of[[-5,-8],[0,-10],[5,-7]])c.fillRect(p[0],p[1],2,1.3);c.restore()}

@@ -472,3 +472,8 @@ Inte provat: riktig telefon, ljudet.
 - Scener som inte kräver en särskild plats händer där Roffe är (`scenplats.js`): Gubbens ingripande, första blomman, sista erbjudandet, konkursen, tomma vagnen, närbilderna och gripandet.
 - Finns det ingen plats för figurer och kamera, till exempel i en trång gränd, väntar scenen tills han står friare.
 - Ej provat på riktig telefon.
+
+## Mer plats och prat (30 december 2026)
+- Djupare kaj, Grossen och Kommunens hus utspridda, garaget med DeSoton, riktiga dörröppningar på puben och hos Grossen, klick på folk och längre räckvidd. Se `CITY_WORLD.md`.
+- Uppmätt: tiden då två personer på gatan står i varandra gick från 28 till 3 sekunder på drygt sex minuter.
+- Ej provat på riktig telefon.
