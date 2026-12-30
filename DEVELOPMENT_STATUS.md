@@ -454,3 +454,7 @@ Inte provat: riktig telefon, ljudet.
 ## Kyrkbacken (30 december 2026)
 Klart: nytt område med kyrka, kyrkogård, sjukhus och soppkök, nattbussen dit, mässan, bönen, bikten med tretton synder, botgöringen, Gösta, de tomma gravarna, Rosas enda chans, gåvobordet, blodet, Satans besök på sjukhuset, vakan hos Evert, testmenyn och `tests/kyrkan.py`. Slut B går nu att nå i vanligt spel. Se `CHURCH_HILL.md`.
 Inte provat: riktig telefon, ljudet.
+
+## Klippning och placering (30 december 2026)
+Klart: geväret hålls med båda händerna i alla lägen, papper och pärmar hålls i kanterna, ingen står i grillen i filmerna, Satan sitter på takkanten på alla fyra vagnarna, folk springer runt Roffe, mötena städas från lösa delar, Rosas och Mickes scener har fri sikt, sjukhussängen, toalettdörren, kyrkans tidning och hållplatsens tavla. Alla filmer är genomsedda bild för bild i stående format.
+Inte provat: riktig telefon.

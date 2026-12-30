@@ -62,7 +62,7 @@ const SLUT=(()=>{
  const scen=(id,sen)=>{const L=BIO.manus(id,{},0);film(L,sen,1,{id,v:0})};
  function filmer(ids,sen){const F=G.final;if(F){F.lage="film";F.skjut=0;P.mov=false;for(const q in K)K[q]=false}const L=(F&&(F.film_=null),ids).flatMap(id=>BIO.bilder(id,SLUTS[id].bild())),q=L.filter(s=>!s.svart);film([{bio:1,svart:1,ladda:q,varma:q.length?[{...q[0],forb:()=>{R3.slut.forbered(E.endingRoute,ids.map(i=>SLA.HUSF[i]).filter(Boolean));if(ids.includes("AB"))R3.extra(SP.roffe,4)}}]:null,d:.35,efter:0,scen:ids[0]},...L],()=>{if(E)for(const i of ids)ny(E.completedCinematics,i);if(F)F.tystF=0;sen()},1,{id:ids[0],v:0})}
  /* ett möte mitt i världen. Varje möte händer en gång */
- function mote(id,sen){const F=G.final;if(!F||F.lage==="film"||E.completedCinematics.includes(id))return false;filmer([id],()=>{if(id[1]==="M"||id[1]==="S")ny(E.completedCharacterEncounters,id);F.lage="varld";F.moT=2.5;cp();sen&&sen()});return true}
+ function mote(id,sen){const F=G.final;if(!F||F.lage==="film"||E.completedCinematics.includes(id))return false;if(E.currentEndingMap==="stad")for(const f of Object.values(SLUTS[id].folk||{}))if(Number.isFinite(f.x)&&Number.isFinite(f.z)){BB.stada(f.x,f.z,78);BB.stada(f.x+70,f.z,78)}filmer([id],()=>{if(id[1]==="M"||id[1]==="S")ny(E.completedCharacterEncounters,id);F.lage="varld";F.moT=2.5;cp();sen&&sen()});return true}
  /* ---- vägen genom ett slut ---- */
  const DEL={C:[["f","C1"]],D:[["f","D1"]],E:[["borje"],["f","E1"],["kort"]]};
  function tom(){if(P.sp!==SP.roffe){P.sp=SP.roffe;P.beast=0}G.open=false;P.in=true;G.actors=[];G.queue=[];G.nem=null;G.ask=null;G.order=null;$("talk").hidden=true}
