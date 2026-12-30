@@ -129,3 +129,6 @@ Han ändrar aldrig moralen. Han läser den: varningen vid ondska 250 till 299, o
 
 ## Ingen ser dig (session 14B)
 Varje möte ger en enda moralhändelse, med värden ur `INGK.god` och `INGK.ond` (`o.vk`, `o.v`) och id `<möte>|<val>`. Nya typer: `forodmjukat` och `undantrangt`. `gettHemlos`, `gettJackan`, `planboken`, `forsvarat`, `avstattVinst`, `hjalptUtsatt`, `fornedratHemlos` och `utnyttjatUtsatt` används nu på riktigt. Att gå förbi, säga nej vänligt eller ta betalt är neutralt. Att lämna tillbaka stulna pengar tar aldrig bort ondskan.
+
+## Kyrkbacken
+Handlingarna där står i `CHURCH_HILL.md`. De flesta har `max` eller `avtar`, så att ingen kan samla omtanke genom att upprepa samma sak. `forlatit` räknar högst fem personer, `gettUtrustning` två saker. Kvar utan innehåll: `sabotage` och `mottHemlos`.

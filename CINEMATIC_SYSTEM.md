@@ -40,7 +40,7 @@ Ett steg ändrar bara det som skiljer sig från steget innan. `f:{roffe:{mood:"i
 | taxi, wc | `PUB.nara()` via `BIO.taxi()` och `BIO.wc()` |
 | morgon, kvitto, tomt | `BIO.tick()` |
 | kent | `motSatan()` i `kommun.js` |
-| sjukhus | `BUSS.ut("HOSPITAL_ADMITTED",{klar})`. Ingen skickar den i dag |
+| sjukhus | `BUSS.ut("HOSPITAL_ADMITTED",{klar})`. Skickas av `kyrkliv.js` när Roffe svimmar vid blodgivningen |
 | kyrka | `GUBBE.kyrkaKan()`: Satan presenterad, Gubben träffad två gånger, minst kapitel 2, inte absolut ondska |
 
 ## Sparat i `S.bio`

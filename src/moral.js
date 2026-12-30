@@ -34,11 +34,15 @@ const MOR={
  hjalptUtsatt:{k:10,kat:"hjalp",per:"mote",avtar:.9,golv:.4},
  gettHemlos:{k:10,kat:"offer",per:"mote",avtar:.8,golv:.3,fl:{"!":["hasMetHomelessMan","helpedHomelessMan"]}},
  avstattVinst:{k:12,kat:"offer",per:"mote",avtar:.9,golv:.4},
- forlatit:{k:15,kat:"forlatelse",per:"npc",kommer:1},
- forlatitRosa:{k:15,kat:"forlatelse",per:"kampanj",kommer:1,fl:{"!":["rosaPanternForgiven"]}},
- gettUtrustning:{k:20,kat:"offer",per:"mote",avtar:.9,golv:.4,oater:1,kommer:1},
+ forlatit:{k:15,kat:"forlatelse",per:"npc",avtar:.8,golv:0,max:5},
+ forlatitRosa:{k:15,kat:"forlatelse",per:"kampanj",fl:{"!":["rosaPanternForgiven"]}},
+ gettUtrustning:{k:20,kat:"offer",per:"mote",avtar:.9,golv:.4,oater:1},
  gettJackan:{k:20,kat:"offer",per:"kampanj",oater:1,fl:{"!":["gaveAwayJacket","hasMetHomelessMan","helpedHomelessMan"]}},
- storUppoffring:{k:30,kat:"offer",per:"mote",oater:1,kommer:1},
+ storUppoffring:{k:30,kat:"offer",per:"mote",oater:1},
+ /* kyrkbacken (kyrkliv.js). Allt räknas en gång per person, sak eller dag, och det finns ett tak för allt */
+ massa:{k:4,kat:"tro",max:5},bon:{k:2,kat:"tro",per:"npc",max:9},bikt:{k:3,kat:"tro",per:"npc",avtar:.9,golv:.3},bot:{k:4,kat:"tro",avtar:.85,golv:0,max:4},tantLjus:{k:2,kat:"tro",per:"npc",avtar:.85,golv:0,max:7},
+ soppGava:{k:3,kat:"offer",per:"dag",avtar:.85,golv:.25},soppPass:{k:5,kat:"hjalp",per:"dag",avtar:.75,golv:0,max:5},gettBlod:{k:5,kat:"offer",avtar:.8,golv:0,max:3},besoktSjuk:{k:5,kat:"hjalp",per:"npc",avtar:.85,golv:0,max:4},
+ skrytBikt:{c:3,kat:"grymhet",per:"npc"},mankottSoppa:{c:8,kat:"grymhet",per:"dag",avtar:.8,golv:.4},
  /* den första gåvan i grytan hos Styggen: o.vk är värdet, 2 eller 4 (stugminne.js) */styggenGava:{k:4,kat:"offer",per:"kampanj"},
  /* session 14B (ingen.js). Värdena skickas i o.v och o.vk, så att de står på ett ställe: INGK */forodmjukat:{c:2,kat:"grymhet"},undantrangt:{c:5,kat:"grymhet"},
  /* utan värde: skrivs upp för att de säger något om vem Roffe är */
@@ -72,7 +76,7 @@ const SLUTEN=[
  {id:"E",n:"En vanlig jävla korvgubbe",om:()=>true}];
 const MORAL=(()=>{
  const steg=v=>MORK.steg.filter(g=>v>=g).length,M=()=>S.moral;
- const plats=()=>P.in?"vagnen":PUB.inne(P)?"Sista Utvägen":GRO.inne(P)?"Grossen":iSkog()?"gården":iSkugga(P)?"gränden":"gatan";
+ const plats=()=>P.in?"vagnen":iKB()?{kyrka:"kyrkan",hem:"soppköket",sjuk:"sjukhuset"}[iKBin()]||"kyrkbacken":PUB.inne(P)?"Sista Utvägen":GRO.inne(P)?"Grossen":iSkog()?"gården":iSkugga(P)?"gränden":"gatan";
  /* ett besök: samma figur från att den kommer tills den går. Numret sparas, så det blir aldrig samma igen */
  const mote=c=>c?c.mid||(c.mid=++M().nr):null;
  /* ändrar ett värde och ropar när en gräns passeras. Värdena går bara uppåt, utom i provläget */

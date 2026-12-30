@@ -255,7 +255,7 @@ const SAT=(()=>{
   const L=Object.keys(KON).filter(kFar),chans=.5+iver()*.09;if(L.includes("chans"))return"chans";if(!L.length||Math.random()>chans)return"prat";const s=s_().lastContractType,w=L.map(k=>KON[k].vikt()*(k===s?.3:1));let r=Math.random()*w.reduce((a,b)=>a+b,0);for(let i=0;i<L.length;i++)if((r-=w[i])<=0)return L[i];return"prat"}
  /* var han dyker upp: vid vagnen om Roffe står där, annars nära men inte framför näsan */
  function valjPlats(){const L=OR.filter(gar);if(P.in){const v=L.filter(o=>o.vagn&&o.id!=="behind_cart");return v.length?pick(v):null}const N=L.map(o=>{const[X,Z]=pos(o);return[Math.hypot(X-px(),Z-pz()),o]}).filter(([d,o])=>d>150&&d<900&&(!o.inne||PUB.inne(P))).sort((a,b)=>a[0]-b[0]).slice(0,3);return N.length?pick(N)[1]:null}
- const stilla=()=>mode==="spel"&&!HOS.inne()&&G.iz>=1&&!last()&&!FILM&&!incident()&&!G.ask&&!(G.hell>0)&&!G.bscen&&!G.borjeEv&&!NEM.skydd()&&!G.closing&&!G.over&&!G.slutar&&!G.supt&&!G.hold&&!G.ring&&!P.lock&&!P.gor&&!P.dorr&&!P.gomd&&!(P.fall>0)&&!(P.beast>0)&&!(P.dans>0)&&!G.dopp&&!G.vild&&!(G.vaknat&&G.time<21.3*60),
+ const stilla=()=>mode==="spel"&&!HOS.inne()&&!iKB()&&G.iz>=1&&!last()&&!FILM&&!incident()&&!G.ask&&!(G.hell>0)&&!G.bscen&&!G.borjeEv&&!NEM.skydd()&&!G.closing&&!G.over&&!G.slutar&&!G.supt&&!G.hold&&!G.ring&&!P.lock&&!P.gor&&!P.dorr&&!P.gomd&&!(P.fall>0)&&!(P.beast>0)&&!(P.dans>0)&&!G.dopp&&!G.vild&&!(G.vaknat&&G.time<21.3*60),
   lugntNu=()=>stilla()&&!G.evB&&!andrum();
  function kom(o,vad,nu){if(fig()||!o)return null;const a=fram(o,nu);a.sat.vill=vad||arende();fT=T;return a}
  /* en gång i sekunden: är det dags för något? Högst en sak åt gången */

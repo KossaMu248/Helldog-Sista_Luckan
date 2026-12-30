@@ -42,7 +42,7 @@ const FYL=(()=>{
  const glom=u=>{gl=u?gl:0;document.body.classList.toggle("glomt",!!u)};
  /* tempot: ojämnt, aldrig omvänt */const takt=()=>{const v=k()*(P.in?.7:1);return(1-.24*v)*(1+.26*v*brus(T*.8,3))*(MIN.bak()>0?1-(1-MINK.tempo)*MIN.bak():1)*(S.rus&&S.rus.sko&&!P.in?.94:1)};
  /* ===== MAGEN ===== en gång per kväll, och bara om han druckit för fort. Toaletten hjälper */
- function magTick(dt){const q=P.mag;if(!q){if(G.magN||P.in||PUB.inne(P)||HOS.inne()||R.ill<RUSK.lagen[2]||G.lag||G.vild||P.fall>0||P.lock||P.gor||P.sitt||G.ask||P.dans>0||G.supt)return;G.magN=1;P.mag={t:0,g:0};roffe("Vänta lite...");for(const n in K)K[n]=false;return}
+ function magTick(dt){const q=P.mag;if(!q){if(G.magN||P.in||PUB.inne(P)||HOS.inne()||iKB()||R.ill<RUSK.lagen[2]||G.lag||G.vild||P.fall>0||P.lock||P.gor||P.sitt||G.ask||P.dans>0||G.supt)return;G.magN=1;P.mag={t:0,g:0};roffe("Vänta lite...");for(const n in K)K[n]=false;return}
   q.t+=dt;P.mov=false;if(P.in||P.beast>0||G.slakt||P.fall>0){P.mag=null;return}const u=q.t-1.6;if(u>0&&q.g<3&&u>q.g*1.1+.4){q.g++;RUS.ulk(.8);const ry=P.ry||0;if(q.g===1)q.f=RUS.flack(P.x-WX+Math.sin(ry)*36,Z0(P.y)+Math.cos(ry)*32,{npc:"roffe"});else q.f.s=Math.min(.6,q.f.s+.1);chat("full",2)}if(u>.4&&u<3.2&&(q.d=(q.d||0)-dt)<0){q.d=.06;RUS.stank({a:P},P.ry||0)}
   if(q.t>6.4){P.mag=null;R.ill=.1;R.ig=RUSK.ater;roffe(pick(["Så. Nu är det ute.","Det där var inte jag."]))}}
  const magPose=()=>{const q=P.mag;if(!q)return null;const t=q.t;return{arm:t<1.2?"mun":"kna_",arm2:t<1?"belly":"kna_",lean:.5*cl(t/1.4,0,1)*(1-cl((t-5.4)/1,0,1)),hdx:.18}};

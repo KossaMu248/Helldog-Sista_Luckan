@@ -1,5 +1,10 @@
 # Nästa steg
 
+## Efter Kyrkbacken (klar)
+- Provspela: är det lagom att fyra till sju kvällar där räcker till slut B, och är väntan mellan gåvorna och försoningarna rimlig (`KYBK`)?
+- Fler predikningar än sex, och fler gäster i soppkön än sju.
+- Lyssna på harmoniet och klockorna, och prova på en riktig telefon.
+
 ## Efter session 14A (Gubben, klar)
 - Provspela: syns han lagom ofta (`GUBK.chans`), och märker man honom utan hjälp?
 - Lyssna på ljuden, och prova på en riktig telefon.
@@ -14,7 +19,6 @@
 - Provspela båda som människa: är det lagom mycket att göra (`SLK.A.minnen`, `SLK.B.gast`, `SLK.B.plats`), och är det roligt att skjuta och att bjuda?
 - Lyssna på musiken och ljuden i båda. De är inte avlyssnade.
 - Prova på en riktig telefon.
-- Slut B kräver mer omtanke än vad som finns att göra i vanligt spel (se nedan). Tills session 14 nås det mest via testmenyn.
 
 ## Efter session 9 (Sisten ut är nykter, klar)
 - **SESSION 10: EN JÄVLA KVÄLL.** Sällskap, svensexor och möhippor, julbord, kontorsfester, fotbollssupportrar, konflikter som växer, slagsmål på puben, vakter och händelser som hänger ihop. Börja i `FOLK` (`foljs`, `led`) för sällskap, `NL.brak()` för gräl och `RUSLIV` för taken. Personlighetsdragen (`PROFIL`) gör ingen aggressiv: aggression måste byggas som något eget.
@@ -39,7 +43,6 @@
 - **SESSION 14 (14A klar): GUBBEN, THE MYSTERIOUS STRANGER, COMPASSION AND THE OPPOSING SUPERNATURAL FORCE.** Börja med sista avsnittet i `SATAN_CINEMATICS.md`.
 - Provspela hur ofta scenerna kommer (vikterna i `BIOK`).
 - Prova scenerna på en riktig telefon, särskilt stående.
-- Ett sjukhus i spelet, så att SATAN_HOSPITAL_VISIT kan komma.
 
 ## Efter session 13A.5 (Kommun-Kent och ekonomin, klar)
 - Provspela: är 26 kr per kväll lagom, och kommer Kent lagom ofta (`KOMK.besok`)?

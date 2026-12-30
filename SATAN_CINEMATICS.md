@@ -1,6 +1,6 @@
 # Satans filmscener
 
-Tekniken beskrivs i `CINEMATIC_SYSTEM.md`. Alla utom sjukhuset och kyrkan kommer av sig själva i spelet. Alla kräver att Satan har presenterats.
+Tekniken beskrivs i `CINEMATIC_SYSTEM.md`. Alla kommer av sig själva i spelet. Alla kräver att Satan har presenterats.
 
 | Scen | När | Följd | Gånger |
 |---|---|---|---|
@@ -16,7 +16,7 @@ Tekniken beskrivs i `CINEMATIC_SYSTEM.md`. Alla utom sjukhuset och kyrkan kommer
 | SATAN_SOUL_RECEIPT | nära stängning, två dagar efter att själen såldes | kvittot i telefonens inkorg | en gång |
 | SATAN_BUS_STOP | sen, dålig kväll utan egen bil | ingen | en gång |
 | SATAN_EMPTY_CART | öppen lucka utan kunder i 24 sekunder | en vanlig försäljning | två gånger |
-| SATAN_HOSPITAL_VISIT | väntar på ett sjukhus i spelet | ingen | en gång |
+| SATAN_HOSPITAL_VISIT | Roffe svimmar när han lämnar blod på Kyrkbacken | ingen | en gång |
 | SATAN_CHURCH_ENCOUNTER | väntar på session 14 | ingen | en gång |
 
 ## Regler

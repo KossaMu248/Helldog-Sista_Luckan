@@ -450,3 +450,7 @@ Inte provat: riktig telefon, ljudet.
 ## Session 14B: Ingen ser dig (30 december 2026)
 Klart: gränden 04.37 med sex svar, sju möten på gatan, jackan (ny, syns på Roffe och Gubben), plånboken, Gubbens eget minne, raderna i tidningen (bara i testmenyn), morgonen efter, Satans fyra samtal, frågan om filten, testmenyn och `tests/ingen.py`. Se `NOBODY_SEES_SYSTEM.md`.
 Inte provat: riktig telefon, ljudet.
+
+## Kyrkbacken (30 december 2026)
+Klart: nytt område med kyrka, kyrkogård, sjukhus och soppkök, nattbussen dit, mässan, bönen, bikten med tretton synder, botgöringen, Gösta, de tomma gravarna, Rosas enda chans, gåvobordet, blodet, Satans besök på sjukhuset, vakan hos Evert, testmenyn och `tests/kyrkan.py`. Slut B går nu att nå i vanligt spel. Se `CHURCH_HILL.md`.
+Inte provat: riktig telefon, ljudet.
