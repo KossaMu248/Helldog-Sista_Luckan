@@ -193,7 +193,7 @@ let hist=[];try{hist=JSON.parse(las(D))||[]}catch(e){}if(!Array.isArray(hist))hi
 /* en start som varken blev lämnad eller gömd avbröts av webbläsaren, oftast för att minnet tog slut */
 let kraschar=0;for(let i=hist.length-1;i>=0;i--){const h=hist[i];if(h.ut||Date.now()-h.t>6e5)break;kraschar++}
 const rec={id:Math.random().toString(36).slice(2,8),t:Date.now(),steg:"start",g:namn,ut:0,klar:0,fel:""};hist.push(rec);hist=hist.slice(-5);const spara=()=>skriv(D,JSON.stringify(hist));spara();
-const t0=performance.now(),DG=window.DG={v:"38c3cf70",id:rec.id,kraschar,boot:0,tider:[],fel:[],nfel:0,forlorad:0,omstart:0,trad:0,klara:0,alla:0,sist:"",nu:"",misslyckade:[],bild:0,fps:0,kv:[],
+const t0=performance.now(),DG=window.DG={v:"349854b5",id:rec.id,kraschar,boot:0,tider:[],fel:[],nfel:0,forlorad:0,omstart:0,trad:0,klara:0,alla:0,sist:"",nu:"",misslyckade:[],bild:0,fps:0,kv:[],
  /* när bildens storlek ändras under spelet, och varför */kval(t){DG.kv.push(Math.round((performance.now()-t0)/1000)+" s: "+t);if(DG.kv.length>8)DG.kv.shift()},
  steg(n){const t=performance.now()-t0;DG.tider.push([n,Math.round(t)]);if(DG.tider.length>40)DG.tider.shift();rec.steg=n;spara()},
  klar(){rec.klar=1;spara()},
@@ -219,7 +219,7 @@ addEventListener("pagehide",()=>{rec.ut=1;spara()});addEventListener("pageshow",
 DG.hindra=kraschar>=2&&GP.id!=="saker"&&!window.TEST;
 })();
 </script>
-<script src="three.min.js?v=38c3cf70" onerror="DG.felet('three.js','filen three.min.js gick inte att hämta')"></script>
+<script src="three.min.js?v=349854b5" onerror="DG.felet('three.js','filen three.min.js gick inte att hämta')"></script>
 <script>
 "use strict";
 /* ===== FIGURER ===== */
@@ -876,7 +876,7 @@ const GARD={traktor:{X:632,Z:-292,L:126,B:50},stubbar:[[-1150,330,17],[278,396,1
  hinder:[[1400,-655,48,34],[1330,-340,46,15],[1196,-520,5,5],[975,-690,146,5],[1120,-647,5,43],[830,-608,5,82],[862,-566,24,13],[985,-872,164,15],[1086,-716,15,11],[1425,-486,25,20],[1486,-484,25,20],/* stolpen mitt i porten */[960,-520,5,6],/* nedanför vägen */[-505,742,66,46],[430,540,92,30],[430,672,20,14],[334,694,22,40],[522,702,22,38],[606,586,46,26],[678,602,14,14],[960,592,80,56],[922,660,28,8],[-905,612,8,8],[-672,560,34,20],[-697,626,20,28],[130,365,48,24],[-696,214,46,8],[-430,-196,40,16],/* inne */[830,-434,19,56],[1080,-314,16,32],[1082,-362,10,10],[1082,-472,22,34]],
  /* marknadsstånden: [X, sort, skylt, markisens färger, Z]. Ett står längs stängslet, fyra på gräset på andra sidan vägen. Glest: minst 400 enheter mellan stånden och till vagnen, och inget framför den */
  stand:[[-440,"potatis","ARNES ROT OCH FRUKT",["#3f6a45","#ded6bc"],262],[450,"ull","SIVS ULL OCH KAFFE",["#8d2f26","#ded6bc"],262],[905,"honung","HONUNG. LÄGG I BURKEN",["#c9962e","#ded6bc"],262],[-900,"loppis","LOPPIS. ALLT FUNKAR NÄSTAN",["#3f5f7a","#ded6bc"],262],[-1500,"svamp","SVAMP. TROLIGEN ÄTLIG",["#6d4a34","#ded6bc"]]],SZ:-190,/* lyktor som bara finns här, väster om gatans */vast:[-1720,-2120],
- /* två lyktor står på andra platser här: en vid tunnan, en i hagens hörn och en under takfoten på fårhuset [X, Y, Z] */lamp:{600:[470,186,-178],830:[866,124,-256],1300:[1552,186,-500],1500:[1570,186,-160]},
+ /* två lyktor står på andra platser här: en vid tunnan, en i hagens hörn och en under takfoten på fårhuset [X, Y, Z] */lamp:{600:[470,186,-178],884:[866,124,-256],1300:[1552,186,-500],1500:[1570,186,-160]},
  balar:[[-120,372],[-690,346]],
  /* det trasiga stängslet och gläntan där bakom */glanta:[[1186,1306,-1144,-1014],[1070,1430,-1326,-1109]],lucka:{X:1250,Z:-1274}};
 GARD.hinder.push(...GARD.trad.map(([x,z,s])=>s==="t"?[x,z,16,14]:[x,z,10,9]));
@@ -3423,7 +3423,7 @@ const PUB=(()=>{
   s("bas1","PUB_TABLE",412,-1079,0,[MIT,VA,[458,-1079]],{inne:1,stam:"uffe"}),s("bas2","PUB_TABLE",412,-1011,Math.PI,[MIT,VA,[458,-1011]],{inne:1,stam:"lena"}),
   s("bas3","PUB_TABLE",412,-1179,0,[MIT,VA,[458,-1179]],{inne:1,stam:"lasse"}),s("bas4","PUB_TABLE",412,-1111,Math.PI,[MIT,VA,[458,-1111]],{inne:1}),
   s("bas5","PUB_TABLE",412,-1379,0,[MIT,NO,[500,-1300],[458,-1379]],{inne:1}),s("bas6","PUB_TABLE",412,-1311,Math.PI,[MIT,NO,[500,-1290],[458,-1311]],{inne:1}),
-  /* dansgolvet: bara när det spelas dansmusik */st("dans1","PUB_DANCE",DG[0]-46,DG[1]+16,.5,[MIT,NO],{inne:1,kort:[14,26]}),st("dans2","PUB_DANCE",DG[0]+48,DG[1]+14,.1,[MIT,NO],{inne:1,kort:[14,26]}),st("dans3","PUB_DANCE",DG[0]+4,DG[1]-36,.4,[MIT,NO],{inne:1,kort:[14,26]}),
+  /* dansgolvet: bara när det spelas dansmusik. Bredvid och bakom Roffe, aldrig mellan honom och kameran */st("dans1","PUB_DANCE",DG[0]-60,DG[1]+34,.5,[MIT,NO],{inne:1,kort:[14,26]}),st("dans2","PUB_DANCE",DG[0]+66,DG[1]-34,.1,[MIT,NO],{inne:1,kort:[14,26]}),st("dans3","PUB_DANCE",DG[0]-34,DG[1]-44,.4,[MIT,NO],{inne:1,kort:[14,26]}),
   s("fon1","PUB_TABLE",515,-1018,HALV,[MIT,[512,-1050]],{inne:1}),s("fon2","PUB_TABLE",575,-1018,-HALV,[MIT,[578,-1050]],{inne:1}),
   s("mit1","PUB_TABLE",530,-1100,HALV,[MIT,[524,-1072]],{inne:1}),s("mit2","PUB_TABLE",590,-1100,-HALV,[MIT,[600,-1074]],{inne:1}),
   st("bar1","PUB_BAR",512,-1188-PUBD,Math.PI,[MIT,BA],{inne:1,stam:"ronny"}),st("bar2","PUB_BAR",575,-1188-PUBD,Math.PI,[MIT,BA],{inne:1}),st("bar3","PUB_BAR",638,-1188-PUBD,Math.PI,[MIT,BA],{inne:1}),
@@ -3718,7 +3718,7 @@ const DANSA=(()=>{
  function valj(i){if(!D||D.slut||D.val!=null||!D.kort[i])return false;const b=PUBL.takt(),d=Math.abs(b-Math.round(b));D.val=D.kort[i];const itakt=d<DANK.fel;if(itakt){publik(DANK.takt);D.it=(D.it||0)+1;tone(880,.06,"triangle",.05);tone(1320,.12,"triangle",.04,undefined,.05)}else tone(420,.05,"square",.03);D.glans=itakt?1:0;rita();return true}
  /* gästerna kommer ut på golvet när det är värt att resa sig */
  function golvet(){for(const f of PUB.folk){if(D.ute>=(PUB.mob()?1:3))break;if(!f.a||!f.plats||!f.plats.inne||f.vag.length||f.res||f.mal!=="plats"||/TOILET|DANCE/.test(f.plats.kat)||f.nl&&(f.nl.led||f.nl.ner>0||f.nl.dans)||f.rus&&f.rus.v>.85||f.id==="lasse")continue;if(!PUB.gr.byt(f,"PUB_DANCE"))break;D.ute=(D.ute||0)+1;say(f.a,pick(["Håll min öl.","Jag har väntat på den här låten.","Då måste jag visa hur man gör."]),{d:2})}}
- function tick(dt){if(!D)return;if(!(P.dans>0)||P.in||mode!=="spel"){if(mode!=="spel"&&P.dans>0)return;return stang()}D.t+=dt;P.dans=Math.max(P.dans,1);PUBL.starta(22);publik(DANK.tid*dt);const b=PUBL.takt()-D.b0;if(b<-1)D.b0=PUBL.takt();
+ function tick(dt){if(!D)return;if(!(P.dans>0)||P.in||mode!=="spel"){if(mode!=="spel"&&P.dans>0)return;return stang()}D.t+=dt;P.dans=Math.max(P.dans,1);if(D.t<1.2){/* in mot mitten, så att det finns plats runt om */const x=(DGOLV[0]+DGOLV[1])/2+10-(P.x-WX),z=(DGOLV[2]+DGOLV[3])/2+10-Z0(P.y),l=Math.hypot(x,z);if(l>3&&l<170){const v=Math.min(l,150*dt)/l;P.x+=x*v;P.y+=z*v/KZ}}PUBL.starta(22);publik(DANK.tid*dt);const b=PUBL.takt()-D.b0;if(b<-1)D.b0=PUBL.takt();
   if(D.t>.5&&(K.left||K.right||K.up||K.down||K.ax||K.ay))return klar();if(FYL.supNu())return klar(1);
   if(D.p>DANK.golv&&!(D.gT>T)){D.gT=T+4;if((D.ute||0)<3)golvet();FYL.jubel(3,["Ja! Korvgubben!","Han kan ju!","Filma, filma!","Det där är inte ens lagligt!","En gång till!"])}else if(D.p>28&&!(D.kT>T)){D.kT=T+7;FYL.jubel(1,["Han försöker i alla fall.","Se på fan.","Knäna, Roffe!"])}
   if(D.p<6&&D.n>3&&!D.bu){D.bu=1;const f=PUB.folk.find(f=>f.a&&PUB.inne(f.a)&&!f.vag.length);if(f)say(f.a,"Du har gjort den där redan.",{d:2.2})}

@@ -18,7 +18,7 @@ const PUB=(()=>{
   s("bas1","PUB_TABLE",412,-1079,0,[MIT,VA,[458,-1079]],{inne:1,stam:"uffe"}),s("bas2","PUB_TABLE",412,-1011,Math.PI,[MIT,VA,[458,-1011]],{inne:1,stam:"lena"}),
   s("bas3","PUB_TABLE",412,-1179,0,[MIT,VA,[458,-1179]],{inne:1,stam:"lasse"}),s("bas4","PUB_TABLE",412,-1111,Math.PI,[MIT,VA,[458,-1111]],{inne:1}),
   s("bas5","PUB_TABLE",412,-1379,0,[MIT,NO,[500,-1300],[458,-1379]],{inne:1}),s("bas6","PUB_TABLE",412,-1311,Math.PI,[MIT,NO,[500,-1290],[458,-1311]],{inne:1}),
-  /* dansgolvet: bara när det spelas dansmusik */st("dans1","PUB_DANCE",DG[0]-46,DG[1]+16,.5,[MIT,NO],{inne:1,kort:[14,26]}),st("dans2","PUB_DANCE",DG[0]+48,DG[1]+14,.1,[MIT,NO],{inne:1,kort:[14,26]}),st("dans3","PUB_DANCE",DG[0]+4,DG[1]-36,.4,[MIT,NO],{inne:1,kort:[14,26]}),
+  /* dansgolvet: bara när det spelas dansmusik. Bredvid och bakom Roffe, aldrig mellan honom och kameran */st("dans1","PUB_DANCE",DG[0]-60,DG[1]+34,.5,[MIT,NO],{inne:1,kort:[14,26]}),st("dans2","PUB_DANCE",DG[0]+66,DG[1]-34,.1,[MIT,NO],{inne:1,kort:[14,26]}),st("dans3","PUB_DANCE",DG[0]-34,DG[1]-44,.4,[MIT,NO],{inne:1,kort:[14,26]}),
   s("fon1","PUB_TABLE",515,-1018,HALV,[MIT,[512,-1050]],{inne:1}),s("fon2","PUB_TABLE",575,-1018,-HALV,[MIT,[578,-1050]],{inne:1}),
   s("mit1","PUB_TABLE",530,-1100,HALV,[MIT,[524,-1072]],{inne:1}),s("mit2","PUB_TABLE",590,-1100,-HALV,[MIT,[600,-1074]],{inne:1}),
   st("bar1","PUB_BAR",512,-1188-PUBD,Math.PI,[MIT,BA],{inne:1,stam:"ronny"}),st("bar2","PUB_BAR",575,-1188-PUBD,Math.PI,[MIT,BA],{inne:1}),st("bar3","PUB_BAR",638,-1188-PUBD,Math.PI,[MIT,BA],{inne:1}),
