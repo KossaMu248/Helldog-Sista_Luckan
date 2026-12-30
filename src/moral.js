@@ -76,7 +76,7 @@ const SLUTEN=[
  {id:"E",n:"En vanlig jävla korvgubbe",om:()=>true}];
 const MORAL=(()=>{
  const steg=v=>MORK.steg.filter(g=>v>=g).length,M=()=>S.moral;
- const plats=()=>P.in?"vagnen":iKB()?{kyrka:"kyrkan",hem:"soppköket",sjuk:"sjukhuset"}[iKBin()]||"kyrkbacken":PUB.inne(P)?"Sista Utvägen":GRO.inne(P)?"Grossen":iSkog()?"gården":iSkugga(P)?"gränden":"gatan";
+ const plats=()=>P.in?"vagnen":iKB()?{kyrka:"kyrkan",hem:"soppköket",sjuk:"sjukhuset",tak:"taket",loft:"taket",klock:"tornet",verk:"tornet"}[iKBin()]||"kyrkbacken":PUB.inne(P)?"Sista Utvägen":GRO.inne(P)?"Grossen":iSkog()?"gården":iSkugga(P)?"gränden":"gatan";
  /* ett besök: samma figur från att den kommer tills den går. Numret sparas, så det blir aldrig samma igen */
  const mote=c=>c?c.mid||(c.mid=++M().nr):null;
  /* ändrar ett värde och ropar när en gräns passeras. Värdena går bara uppåt, utom i provläget */

@@ -4,7 +4,7 @@
    Alfa 0 är tecknet till pm att det är himmel: ingen tusch, inget dis. Spelets egen kamera ser alltid nedåt, där är den släckt */
 function HIMG(K){const{sc,VU}=K,U={him:VU.him,dag:VU.dag,vrm:VU.vrm,fin:VU.fin,blx:VU.blx,mln:{value:.9},tid:{value:0},land:{value:0}};
  const m=new THREE.ShaderMaterial({uniforms:U,depthTest:true,depthWrite:false,fog:false,blending:THREE.NoBlending,
-  vertexShader:`varying vec3 v;void main(){vec2 p=position.xy*2.;vec3 e=vec3(p.x/projectionMatrix[0][0],p.y/projectionMatrix[1][1],-1.);v=e*mat3(viewMatrix);gl_Position=vec4(p,.99999,1.);}`,
+  vertexShader:`varying vec3 v;void main(){vec2 p=position.xy*2.;/* spelets kamera har inget djup: då räknas himlen som genom ett vanligt objektiv, annars strålar den ut från mitten */bool ort=projectionMatrix[3][3]>.5;float asp_=projectionMatrix[1][1]/projectionMatrix[0][0];vec3 e=ort?vec3(p.x*.40*asp_,p.y*.40,-1.):vec3(p.x/projectionMatrix[0][0],p.y/projectionMatrix[1][1],-1.);v=e*mat3(viewMatrix);gl_Position=vec4(p,.99999,1.);}`,
   fragmentShader:`varying vec3 v;uniform vec3 him,fin;uniform float dag,vrm,blx,mln,tid,land;
   float H(vec2 p){p=fract(p*vec2(.1031,.1130));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x*7.13);}
   float N(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(H(i),H(i+vec2(1.,0.)),f.x),mix(H(i+vec2(0.,1.)),H(i+vec2(1.,1.)),f.x),f.y);}

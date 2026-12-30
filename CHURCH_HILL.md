@@ -51,3 +51,18 @@ Riktig telefon, ljudet (harmoniet, klockorna) och hur det känns över en hel ka
 
 ## Trappan (session 14C)
 Kyrkan har tre låga steg (`KYB.trappa`, höjden i `trappH()`). En kväll sitter Gubben där (`NERV.trappa()`).
+
+## Taket ovanpå kyrkan
+Ett hus på kyrkans tak, efter ägarens två bilder: grästak, faluröd och grå flagnad panel, gräddvitt räcke med svarvade pinnar, pump, snirklig lyktstolpe, gul brevlåda, tvättlina, byst, holk, gul sprucken skorsten, och ett grönt frukostbord med en grammofon på skorstenen bredvid. Koden: `src/taket.js` (`TAK`), `src/takgfx.js` (ute), `src/takinne.js` (inne). Test: `tests/taket.py`.
+
+**Vägen dit.** Man kan inte gå dit själv första gången. Roffe hamnar där efter en minneslucka (`VAGEN_UPP`): någon drar upp honom med klockrepet. Nästa kväll börjar i sängen (`TAK.vakna()` från `start()`). Då låses dörren till tornet i kyrkan upp för gott (`S.tak.upp`). Innan dess är den låst, men det luktar nybakat bröd genom nyckelhålet.
+
+**Vägen ner.** Huset (`loft`) → taket (`tak`) → luckan i tornet → klockrummet (`klock`) → urverket (`verk`) → en liten dörr vid västra väggen i kyrkan → nattbussen, som är gratis hem. Första gången sitter Gubben i urverket. Han säger att Roffe sov länge, frågar om han åt, och svarar inte på vem som bor där uppe. När Roffe kommer ut i kyrkan säger prästen att tornet har varit låst sedan 1974.
+
+**Vem som bor där** får man aldrig veta. Det finns lappar på tre platser: tunnan vid sängen, frukostbordet och brevlådan (flaggan är uppe när det ligger en). En ny per plats och kväll, valda efter vad som hänt: om han åt, lämnade hälften, ställde mat i korgen eller skrev i brevlådan. Svaret på det han skrev kommer nästa kväll.
+
+**Att göra:** äta (en gång per kväll, tar baksmällan om det är kvällen han vaknade), pumpa vatten, sätta på och av grammofonen (två egna låtar), titta ut över stan, ställa mat i korgen, lägga sig en stund, sitta vid elden, vända på en tavla per kväll, titta på hyllan med ensamma skor, ringa i klockan. Inget ger pengar eller moral, bara tålamod och lite nykterhet. Klockan går som på resten av Kyrkbacken, och sista bussen gäller.
+
+**Det som ändras mellan besöken** (`TAK.har()`, besök nummer `S.tak.ggr`): 2 luvan på bysten, Roffes tröja på tvättlinan, en sko till på hyllan, en servett från vagnen om han ätit. 3 en tallrik och en låda till, tofflor vid sängen, en fågel i holken om han lämnat mat. 4 en krok med hans namn. 5 en kudde på stolen.
+
+**Tekniken.** Ingenting byggs vid starten: `R3.tak()` kör `TAKG` och `TAKI` bakom svart första gången. Taket räknas som ute (`iKBtak()` är falskt), så regn, väder och dagsljus syns där. Bygden långt där nere är en målad karta 470 enheter under taket, i en fjärdedels skala, med dimma emellan och nattbussens två ljus som kör på vägen. Stadens silhuett syns bara i filmbilden.

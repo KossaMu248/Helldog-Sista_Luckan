@@ -39,3 +39,6 @@ Med minskade rörelser gungar inte husen, färgerna står stilla och ögonen snu
 Inställningar: `SLK.B`.
 
 Himlen i filmerna ligger i `himmel.js`: blå och rosa med strålar, tuschade moln och regnbåge. Den följer `VU.fin.y`, och stadens mörka utkant göms när den är över 0,4.
+
+## När korgen är tom
+Ljuset som visar vägen går till vagnen, inte till nästa gäst, tills korgen är fylld. Den fylls av sig själv när man står vid vagnen.

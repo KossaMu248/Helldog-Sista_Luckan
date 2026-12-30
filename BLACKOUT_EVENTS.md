@@ -9,7 +9,7 @@ Roffe når `FYLT.slut` (.97) genom att dricka fort, dansa för mycket, eller gen
 1. `sup()` bokför rundan (`fylla`), en gång.
 2. `MIN.borja()` sätter baksmällan för nästa dag, väljer högst två saker som hände och lägger meddelanden i telefonen.
 3. `endNight("fyllan")` räknar av kvällen en gång.
-4. `BIO.valj("fyllan")` väljer scen. Har han aldrig sett någon av de stora (`BIOK.stora`: gränden och Sista rundan) kommer en av dem. Sedan väljs bland det han inte har sett, efter vikt. När allt är sett kan också "vanligt" komma, den gamla filmen, och då vaknar han på en plats i `VAKNA`.
+4. `BIO.valj("fyllan")` väljer scen. Så länge någon av de stora (`BIOK.stora`: gränden, Sista rundan och vägen upp till taket) är osedd kommer en av dem. Sedan väljs bland det andra han inte har sett, efter vikt. När allt är sett kan också "vanligt" komma, den gamla filmen, och då vaknar han på en plats i `VAKNA`.
 5. Scenens följd (`MIN.folj()`) ligger i den sista bildens `gor`, så den blir av även om man hoppar över.
 
 ## Utfallen
@@ -22,6 +22,7 @@ Roffe når `FYLT.slut` (.97) genom att dricka fort, dansa för mycket, eller gen
 | `SAKNAD_SKO` | En sko borta | han går i strumpan tills skon hittas på en av platserna i `SKOPL` |
 | `OVANTAD_VAN` | Vän med någon han var osams med | relationen upp, avstängningen hävd |
 | `SATAN_PUB_BLACKOUT` | Sista rundan (session 13B) | som förut |
+| `VAGEN_UPP` | Någon drar honom uppför en torntrappa med klockrepet runt magen. Han räknar stegen. Ingen svarar | nästa dag börjar i en säng på kyrkans tak (`S.tak.vak`, `TAK.vakna()`) |
 
 De fem nya har `egen:1`: de kräver inte att Satan är presenterad och räknas inte mot hans kvot. De spelas bara i stan. Scener som redan är sedda blir ovanligare.
 

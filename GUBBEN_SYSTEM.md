@@ -69,3 +69,6 @@ Tre nya möten, alla i stan: `stuga2` (skogen, efter "Sov du gott?"), `gava` (ti
 
 ## Ingripandena (session 14C)
 `vaxeln` och `ledig` är vanliga möten som läggs till i `nervos.js`. "Nej, Roffe" är en film och trappan spelas på Kyrkbacken: det är den enda gången han och Satan är på samma plats. Se `NERVOUS_SATAN_SYSTEM.md`.
+
+## Tornet
+Han sitter vid kyrkans urverk första gången Roffe går ner från taket (`TAK.forsta()`), och ungefär varannan senare kväll (`TAKK.gubbe`) med ett kort samtal i taget (`TAKG_`). Det räknas inte som ett av hans möten: bara en rad i `S.gubben.hist`. Har de aldrig träffats heter han fortfarande "Äldre man". Han är aldrig där vid absolut ondska. Han svarar aldrig på vem som bor där uppe, och spelet säger aldrig om det är han.

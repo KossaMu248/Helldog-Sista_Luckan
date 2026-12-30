@@ -1,5 +1,13 @@
 # Nästa steg
 
+## Sparat till telefonen (ägaren jobbar på datorn just nu, 30 december)
+- Kör `python3 tests/start.py 10` på den senaste versionen. Den hoppades över när taket pushades.
+- Prova på telefonen: tar det tid när taket byggs bakom den svarta skärmen, och flyter det sedan?
+
+## Efter taket ovanpå kyrkan (klar)
+- Lapparna tar slut efter ungefär åtta besök. Fler rader läggs sist i `TAKL`.
+- Tänkbart: att det syns lite rök från kyrktaket nere på backen, för den som tittar.
+
 ## Efter festen på Sista Utvägen (klar)
 - Provspela: frågar gästerna lagom ofta (`FESTK`), och är det roligt att dansa mer än en gång (`DANK`)?
 - Lyssna på de tre danslåtarna och på rösterna i sorlet (`publjud.js`).

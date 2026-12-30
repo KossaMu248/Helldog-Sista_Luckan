@@ -217,7 +217,7 @@ const KYBL=(()=>{
   PK("sjuk",330,-120,28,36,42,"Lämna blod",blod),PK("sjuk",-60,-370,34,70,44,"Gå fram till sängen",offer,()=>F.offer&&!s_().sjukB[F.offer.vem]),PK("sjuk",280,-370,34,70,46,"Gå fram till den gamle mannen",vaka,()=>F.evert&&evertKan())];
  function nara(){if(M||FILM||P.fall>0||P.sitt)return null;const v=var_();if(!v)return null;const X=px()-ax(v,0),Z=pz();let b=null,bd=1e9;for(const p of PLK){if(p.k!==v||p.kan&&!p.kan())continue;const d=avL(p.b,X,Z);if(d<p.r&&d/p.r<bd){bd=d/p.r;b=p}}return b?{n:typeof b.n==="function"?b.n():b.n,f:b.f}:null}
  /* ===== VARJE BILDRUTA, bara när Roffe är där ===== */
- function tick(dt){if(B){B.t+=dt;B.X+=dt*(B.t<1.5?0:Math.min(260,(B.t-1.5)*120));if(B.X>KYB.X+2700)B=null}const s=s_();if((P.sitt||M)&&P.sitt)P.sitt.u=1;G.pat=Math.max(G.pat,12);
+ function tick(dt){if(B){B.t+=dt;B.X+=dt*(B.t<1.5?0:Math.min(260,(B.t-1.5)*120));if(B.X>KYB.X+2700)B=null}const s=s_();if((P.sitt||M)&&P.sitt)P.sitt.u=1;G.pat=Math.max(G.pat,12);TAK.tick(dt);
   /* klockan slår när mässan börjar */if(!M&&(klT-=dt)<0){klT=.5;const m=massan();if(m&&m.nu&&biT!==m.t+S.night*1e4){biT=m.t+S.night*1e4;klocka(4)}
    if(!sagt&&iKBin()==="kyrka"&&F.prast&&s.massa+s.biktN===0&&Math.hypot(F.prast.x-P.x,(F.prast.y-P.y)*KZ)<260){sagt=1;say(F.prast,"Välkommen. Du får sitta var du vill. Det brukar gå bra.",{d:4})}
    if(!sagt&&iKBin()==="sjuk"&&F.offer&&Math.hypot(F.offer.x-P.x,(F.offer.y-P.y)*KZ)<240){sagt=1;say(F.offer,"Det är han. Det är han!",{lv:3})}

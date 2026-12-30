@@ -485,3 +485,13 @@ Inte provat: riktig telefon, ljudet.
 - Rundan när kvällen tar slut är billigare: 20 procent av kassan i stället för 45.
 - Stadsbilden bakom husen (`plan(T2,...)`) flyttades bakåt, annars skymde den pubens nya bakvägg.
 - Inte testat på en riktig telefon. Musiken är kontrollerad med mätning (nivå och frekvens), inte lyssnad på.
+
+## Taket ovanpå kyrkan (2026-12-30)
+- En ny plats efter ägarens två bilder: huset på kyrkans tak, frukostbordet med grammofonen, rummet med sängen, klockrummet och urverket. Man vaknar där efter en kväll man inte minns, och går ner genom tornet där Gubben sitter. Sedan är dörren i kyrkan öppen. Beskrivs i `CHURCH_HILL.md`.
+- Någon bor där. Man ser aldrig vem. 18 lappar, 6 saker att skriva och få svar på, och 9 saker som ändras mellan besöken.
+- Ny stor minneslucka: `VAGEN_UPP`. De osedda stora kommer nu alltid före de små.
+- Himlen i filmbilder med spelets kamera strålade ut från mitten. Rättat för alla sådana bilder.
+- Inne i rum på Kyrkbacken var regnet redan dovt. Taket är undantaget: där hörs och syns det.
+- Inte provat: bildfrekvens och minne på riktig telefon med taket byggt, och hur grammofonen låter i en telefonhögtalare.
+- Rättat i slut B: när korgen är tom visar ljuset nu vägen till vagnen. Förut stod det kvar på någon som väntade på en korv, och då kunde man fastna där (`uppdrag()` i `slutB.js`).
+- Hela testsviten godkänd utom `start.py`, som mest gäller telefonen och är sparad till senare.
