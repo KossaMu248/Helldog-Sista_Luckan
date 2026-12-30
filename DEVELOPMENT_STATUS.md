@@ -458,3 +458,6 @@ Inte provat: riktig telefon, ljudet.
 ## Klippning och placering (30 december 2026)
 Klart: geväret hålls med båda händerna i alla lägen, papper och pärmar hålls i kanterna, ingen står i grillen i filmerna, Satan sitter på takkanten på alla fyra vagnarna, folk springer runt Roffe, mötena städas från lösa delar, Rosas och Mickes scener har fri sikt, sjukhussängen, toalettdörren, kyrkans tidning och hållplatsens tavla. Alla filmer är genomsedda bild för bild i stående format.
 Inte provat: riktig telefon.
+
+## Rättat efter Kyrkbacken (30 december 2026)
+Knapparna från vagnen följde med till Kyrkbacken när luckan var öppen, och "Gå ut" flyttade Roffe hem. Han kommer nu fram bredvid hållplatsens skylt, inte bakom den. Den som hämtar sin cykel fastnar inte längre i en port. Känt: `tests/grupper.py` kan ibland säga att `k16` (Runes historia) inte startade, för att ingen satt och lyssnade.

@@ -186,7 +186,7 @@ let hist=[];try{hist=JSON.parse(las(D))||[]}catch(e){}if(!Array.isArray(hist))hi
 /* en start som varken blev lämnad eller gömd avbröts av webbläsaren, oftast för att minnet tog slut */
 let kraschar=0;for(let i=hist.length-1;i>=0;i--){const h=hist[i];if(h.ut||Date.now()-h.t>6e5)break;kraschar++}
 const rec={id:Math.random().toString(36).slice(2,8),t:Date.now(),steg:"start",g:namn,ut:0,klar:0,fel:""};hist.push(rec);hist=hist.slice(-5);const spara=()=>skriv(D,JSON.stringify(hist));spara();
-const t0=performance.now(),DG=window.DG={v:"f7cf2ffc",id:rec.id,kraschar,boot:0,tider:[],fel:[],nfel:0,forlorad:0,omstart:0,trad:0,klara:0,alla:0,sist:"",nu:"",misslyckade:[],bild:0,fps:0,kv:[],
+const t0=performance.now(),DG=window.DG={v:"9e4c107a",id:rec.id,kraschar,boot:0,tider:[],fel:[],nfel:0,forlorad:0,omstart:0,trad:0,klara:0,alla:0,sist:"",nu:"",misslyckade:[],bild:0,fps:0,kv:[],
  /* när bildens storlek ändras under spelet, och varför */kval(t){DG.kv.push(Math.round((performance.now()-t0)/1000)+" s: "+t);if(DG.kv.length>8)DG.kv.shift()},
  steg(n){const t=performance.now()-t0;DG.tider.push([n,Math.round(t)]);if(DG.tider.length>40)DG.tider.shift();rec.steg=n;spara()},
  klar(){rec.klar=1;spara()},
@@ -212,7 +212,7 @@ addEventListener("pagehide",()=>{rec.ut=1;spara()});addEventListener("pageshow",
 DG.hindra=kraschar>=2&&GP.id!=="saker"&&!window.TEST;
 })();
 </script>
-<script src="three.min.js?v=f7cf2ffc" onerror="DG.felet('three.js','filen three.min.js gick inte att hämta')"></script>
+<script src="three.min.js?v=9e4c107a" onerror="DG.felet('three.js','filen three.min.js gick inte att hämta')"></script>
 <script>
 "use strict";
 /* ===== FIGURER ===== */
@@ -4039,7 +4039,7 @@ const FOLK=(()=>{
   if(p.atT!=null)atTick(p,dt);
   if(p.st==="in")inTick(p,dt);else if(p.st==="pubin")pubTick(p,dt);else if(p.st==="inne"){p.inne.t-=dt;if(p.inne.t<=0){if(p.inne.hem)return bortB(p);p.inne.pub?urPub(p):utPort(p)}}else if(p.st==="folj")foljTick(p,dt);else if(p.st==="ga")gaTick(p,dt);else{const n=p.nu;if(!n)return nasta(p);n.t-=dt;if(n.sitt){sittTick(p,dt)}else if(n.steg)n.steg(p,dt,n);if(n.t<=0){if(p.a&&n.sitt)p.a.sitt=0;n.slut?n.slut(p):nasta(p)}}
   if(!L.includes(p))return;if(p.hund)hundTick_(p,dt);if(p.cyk&&p.cyk.st==="rid")cykTick(p,dt);
-  if(p.aterC&&p.st!=="inne"&&p.st!=="in"&&p.cyk&&!p.han){p.aterC=0;const c=p.cyk;stall(p,"låser upp cykeln",{X:c.X,Z:-118,ry:HV_,t:2.4,pose:{arm:"hold",arm2:"hold",lean:.5},slut(p){c.st="rid";c.X=p.X;c.Z=p.Z;hem(p)}})}
+  /* först när han har klivit ut ur porten, annars fastnar han i väggen */if(p.aterC&&p.st!=="inne"&&p.st!=="in"&&!(p.nu&&p.nu.k==="ut")&&p.cyk&&!p.han){p.aterC=0;const c=p.cyk;stall(p,"låser upp cykeln",{X:c.X,Z:-118,ry:HV_,t:2.4,pose:{arm:"hold",arm2:"hold",lean:.5},slut(p){c.st="rid";c.X=p.X;c.Z=p.Z;hem(p)}})}
   /* taxin tar den som står framme (taxiTick i pub.js) */if(p.vantar&&!p.a)return bort(p);if(p.nu&&p.nu.k==="taxi"&&p.st==="gor"&&!p.vantar)p.vantar=1}
  /* --- vem kommer? --- */
  const ANDEL=()=>{const t=tid(),d=iDag(),r=roller(),h=helg(),vk={gast:10,par:3.2,hund:t<24.5||d?1.5:.2,burk:1.1,turist:d||t<24?1.6:.3,bud:t<25.2||d?1:.1,cykel:W()>.6?.3:.9,polis:h?.35:.16,stad:!d&&t>25.15?6:0,morgon:!d&&t>25.3?4+(t>27?8:0):0,musik:(d||t<24.6)&&t>21.4&&W()<.3?.45:0},tak={par:mob()?2:8,hund:mob()?1:2,burk:t>24?2:1,turist:3,bud:2,cykel:1,polis:1,stad:mob()?1:2,morgon:6,musik:1};if(t>28)vk.gast=4;for(const k in tak)if((r[k]||0)>=tak[k])vk[k]=0;if(polN>=2||G.lag||G.pvag||G.bil)vk.polis=0;return vk};let polN=0;
@@ -7985,7 +7985,7 @@ function lapp(O,t){const v=(i,k,n="")=>`<span class="v ${k}">${i}${n}</span>`,ut
  return(O?`<b>${ordPris(O)} kr</b>`:"")+ut.join("")+(O?'<div class="tid"><i id="ot"></i></div>':"")}
 /* vad som ska göras står på köttbiten: ord på dator, ett litet tecken på pekskärm. Tecknet tar inga tryck, klickMat() tar närmaste bit */
 function grillKn(w,h){const pk=document.body.classList.contains("touch"),n=G.slots.length;[...$("slots").children].forEach((b,i)=>{if(!G.slots[i]||!b.firstChild)return;const p=R3.slotPos(i,n);if(pk)b.style.transform=`translate(${(p[0]*w).toFixed(1)}px,${(p[1]*h-9).toFixed(1)}px)`;else{b.style.left=p[0]*100+"%";b.style.top=p[1]*100+"%"}})}
-function leave(){if(G.hell>0||G.combo||P.lock||G.lag)return;P.in=false;/* kliver ut vid gaveln, så nära att han kan gå in igen */P.x=WX+LA.x1+34;P.y=412+30/KZ;renderCook();hud()}
+function leave(){if(G.hell>0||G.combo||P.lock||G.lag)return;/* bara den som är i vagnen kan kliva ur den */if(!P.in)return renderCook();P.in=false;/* kliver ut vid gaveln, så nära att han kan gå in igen */P.x=WX+LA.x1+34;P.y=412+30/KZ;renderCook();hud()}
 function pact(n,t,i){P.act=n;P.actT=P.act0=t;P.actI=i}
 let uT=0,misOld="",misT=0,keyOld="";
 const MS=[["Gå till","Öppna korvvagnen"],["Ta hand","Servera kön"],["Lägg på","Laga beställningen"],["Byt ketchup","Byt ketchupflaska"],["Klockan är","Stäng för kvällen"],["Stäng luckan","Stäng luckan nu"]];
@@ -9152,11 +9152,11 @@ const KYBL=(()=>{
  const kanAka=()=>P.in||iSkog()?"Inte härifrån.":S.night<KYBK.fran&&!test?"Bussen gick förbi. Föraren vinkade. Kanske i morgon.":G.queue.length||G.order?"Ta hand om kön först.":G.time>EKO.stanger-90?"Det är för sent. Sista bussen har gått.":G.closing||G.slutar||G.over||incident()||P.boja||P.beast>0||G.hold>0||G.evB||G.ask||SAT.prat()||P.item?"Inte just nu.":S.cash<KYBK.biljett?"Du har inte råd med biljetten.":"";
  function bygg(){if(byggd||!R3)return;byggd=1;R3.kyrka();for(const sp of[SP.prast,SP.skot])if(!R3.har(sp))R3.extra(sp,1)}
  const korRum=(v)=>{folkIn(v);for(const k in F)lagg(F[k]);sagt=0};
- function framme(){bygg();const s=s_();s.besok++;stall(KYB.X+250,190,Math.PI);P.in=false;B={X:KYB.X+90,Z:110,t:0};mis_=G.mis;G.mis="Titta dig omkring. Bussen hem går från muren.";korRum("ute");tid(KYBK.resa);nyKlipp();save()}
+ function framme(){bygg();const s=s_();s.besok++;stall(KYB.X+150,188,Math.PI);P.in=false;renderCook();/* annars ligger knapparna från vagnen kvar */B={X:KYB.X+90,Z:110,t:0};mis_=G.mis;G.mis="Titta dig omkring. Bussen hem går från muren.";korRum("ute");tid(KYBK.resa);nyKlipp();save()}
  const nyKlipp=()=>{if(R3)R3.klipp()};
- function ak(){const h=kanAka();if(h){toast(h);return false}if(G.open){P.in=true;hatch();P.in=false}bokfor("ovrigt",-KYBK.biljett);kassa();for(const k in K)K[k]=false;P.goal=null;NEM.natt();
+ function ak(){const h=kanAka();if(h){toast(h);return false}if(G.open){P.in=true;hatch();P.in=false;renderCook()}bokfor("ovrigt",-KYBK.biljett);kassa();for(const k in K)K[k]=false;P.goal=null;NEM.natt();
   noise(2.4,170,.12);tone(52,2.2,"sawtooth",.07,80);const t="Föraren säger ingenting. Det är det bästa med honom.";
-  film([{svart:1,r:"Nattbuss 0",r2:t,d:.7},{svart:1,r:"Nattbuss 0",r2:t,d:2,gor(){try{bygg();stall(KYB.X+250,190,Math.PI);korRum("ute");nyKlipp()}catch(e){DG.felet("kyrkbacken",e)}}},{sc:{at:[KYB.X+820,170,-190],vh:620,el:.4,bred:760},bg:"gata",r:"Kyrkbacken",r2:"Här väntar man också. Fast lugnare.",liten:1,d:4.2,gor(){tone(196,3.4,"sine",.09);tone(294,3,"sine",.04);tone(392,2.6,"sine",.02)}}],framme,1);return true}
+  film([{svart:1,r:"Nattbuss 0",r2:t,d:.7},{svart:1,r:"Nattbuss 0",r2:t,d:2,gor(){try{bygg();stall(KYB.X+150,188,Math.PI);korRum("ute");nyKlipp()}catch(e){DG.felet("kyrkbacken",e)}}},{sc:{at:[KYB.X+820,170,-190],vh:620,el:.4,bred:760},bg:"gata",r:"Kyrkbacken",r2:"Här väntar man också. Fast lugnare.",liten:1,d:4.2,gor(){tone(196,3.4,"sine",.09);tone(294,3,"sine",.04);tone(392,2.6,"sine",.02)}}],framme,1);return true}
  function hem(tvang){if(M)return false;rensa();noise(2,170,.12);const klar=()=>{stall(TORG.kur[0]-20,-160,0);B=null;if(mis_)G.mis=mis_;tid(KYBK.resa);G.spawnT=Math.max(G.spawnT,5);nyKlipp();sparaDag();if(tvang)toast("Sista bussen. Vagnen måste stängas i kväll också.")};film([{svart:1,r:"Nattbuss 0",r2:tvang?"Sista turen. Föraren hade redan startat motorn.":"Samma säte. Samma fläck. Lite lättare.",d:2.2}],klar,1);return true}
  function dorr(k,ut){for(const q in K)K[q]=false;noise(.4,220,.25);tone(90,.5,"sine",.06);const v=ut?"ute":k,[x,z]=ut?KYB.dorr[k]:[0,-40];stall(ax(v,x),ut?z+34:z,ut?0:Math.PI);korRum(v);nyKlipp();if(k==="kyrka"&&!ut&&!M){const m=massan();if(m)toast(m.nu?"Mässan har börjat. Det finns plats i tredje bänkraden.":`Nästa mässa börjar ${kl(visTid(m.t),".")}. Det finns plats i tredje bänkraden.`)}}
  /* ===== MÄSSAN ===== */
@@ -9802,9 +9802,9 @@ const SLB=(()=>{
 /* en gäst från puben ställs bredvid Roffe på bakgatan, på väg hem */
 function natGast(gor){beredd();P.beast=0;P.in=false;P.x=WX+720;P.y=412-745/KZ;renderCook();const f=PUB.folk.find(f=>f.a&&!f.nl.ner&&f.mal==="plats"&&!f.vag.length);if(!f)return toast("Puben är tom just nu.");f.fyll=.8;const a=f.a;PUB.v.stall(a);a.sitt=0;a.pos3=null;f.sit=0;f.res=0;PUB.v.hemUte(f);a.x=WX+760;a.y=412-780/KZ;f.nl.led=null;gor(f)}
 /* --- kyrkbacken (kyrkliv.js): allt provas utan att något sparas (RUSPROV) --- */
-const kybUt=(v,x,z)=>{beredd();RUSPROV=1;P.beast=0;$("sheet").hidden=true;if(G.open){P.in=true;hatch()}P.in=false;if(!iKB()){KYBL.test=1;KYBL.framme()}if(v!==KYBL.var_()){v==="ute"?KYBL.folkIn("ute"):KYBL.dorr(v)}P.x=WX+KYBL.ax(v,x);P.y=412+z/KZ;KYBL.folkIn(v)};
+const kybUt=(v,x,z)=>{beredd();RUSPROV=1;P.beast=0;$("sheet").hidden=true;if(G.open){P.in=true;hatch()}P.in=false;renderCook();if(!iKB()){KYBL.test=1;KYBL.framme()}if(v!==KYBL.var_()){v==="ute"?KYBL.folkIn("ute"):KYBL.dorr(v)}P.x=WX+KYBL.ax(v,x);P.y=412+z/KZ;KYBL.folkIn(v)};
 const KYRT=()=>[
- ["Åka och titta",[["Åk till Kyrkbacken",()=>kybUt("ute",250,190)],["Resan med buss och film",()=>{beredd();if(!iKB()){P.in=false;KYBL.test=1;G.queue=[];G.time=Math.min(G.time,23*60);S.cash=Math.max(S.cash,200);KYBL.ak()}}],["Åk hem",()=>iKB()&&KYBL.hem()],["Kyrkan",()=>kybUt("kyrka",0,-120)],["Församlingshemmet",()=>kybUt("hem",0,-60)],["Sjukhuset",()=>kybUt("sjuk",0,-60)],["Kyrkogården",()=>kybUt("ute",1330,-300)],["Börja om med allt på Kyrkbacken",()=>{S.kb=kbNy_();toast("Allt är ogjort igen.")}]]],
+ ["Åka och titta",[["Åk till Kyrkbacken",()=>kybUt("ute",150,188)],["Resan med buss och film",()=>{beredd();if(!iKB()){P.in=false;KYBL.test=1;G.queue=[];G.time=Math.min(G.time,23*60);S.cash=Math.max(S.cash,200);KYBL.ak()}}],["Åk hem",()=>iKB()&&KYBL.hem()],["Kyrkan",()=>kybUt("kyrka",0,-120)],["Församlingshemmet",()=>kybUt("hem",0,-60)],["Sjukhuset",()=>kybUt("sjuk",0,-60)],["Kyrkogården",()=>kybUt("ute",1330,-300)],["Börja om med allt på Kyrkbacken",()=>{S.kb=kbNy_();toast("Allt är ogjort igen.")}]]],
  ["I kyrkan",[...PREDIK.map((D,i)=>[`Mässa ${i+1}: ${["tålamod","bröden","sin nästa","döden","sonen","förlåtelse"][i]}`,()=>{kybUt("kyrka",0,-300);S.kb.massa=i;S.kb.massT="";G.time=22*60;KYBL.massa()}]),["Mässa med en ovän i bänken",()=>{kybUt("kyrka",0,-300);relat("simon",-40);delete S.kb.forl.simon;S.kb.massT="";G.time=22*60;KYBL.massa()}],["Be en bön",()=>{kybUt("kyrka",0,-600);S.kb.bonD=[0,0];KYBL.bonVal()}],["Tänd ett ljus",()=>{kybUt("kyrka",222,-650);KYBL.ljus()}],["Prata med prästen",()=>{kybUt("kyrka",60,-650);KYBL.prast()}]]],
  ["Bikten",[["Det som har hänt på riktigt",()=>{kybUt("kyrka",-180,-540);KYBL.bikt_()}],...BIKT.map(b=>[b.t,()=>{kybUt("kyrka",-180,-540);KYBL.bikt_(b.id)}])]],
  ["Kyrkogården och Rosa",[["Gösta: nästa besök",()=>{kybUt("ute",KYB.gosta[0],KYB.gosta[1]+42);S.kb.gostaD=0;if(S.kb.gosta<0||S.kb.gosta>2)S.kb.gosta=0;KYBL.gosta()}],["Rosa vid graven",()=>{S.kb.rosa=0;S.kap=4;NEM.minne().mot=Math.max(5,NEM.minne().mot);kybUt("ute",KYB.bankG[0]-40,KYB.bankG[1]+30);KYBL.rosa()}],["En tom grav",()=>{if(!KYBL.tomma().length)MORAL.handla("atit",{npc:"stefan",namn:"Stängnings-Stefan"});kybUt("ute",KYB.tom[0][0],KYB.tom[0][1]+40);KYBL.tomGrav(0)}]]],
