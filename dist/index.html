@@ -186,7 +186,7 @@ let hist=[];try{hist=JSON.parse(las(D))||[]}catch(e){}if(!Array.isArray(hist))hi
 /* en start som varken blev lämnad eller gömd avbröts av webbläsaren, oftast för att minnet tog slut */
 let kraschar=0;for(let i=hist.length-1;i>=0;i--){const h=hist[i];if(h.ut||Date.now()-h.t>6e5)break;kraschar++}
 const rec={id:Math.random().toString(36).slice(2,8),t:Date.now(),steg:"start",g:namn,ut:0,klar:0,fel:""};hist.push(rec);hist=hist.slice(-5);const spara=()=>skriv(D,JSON.stringify(hist));spara();
-const t0=performance.now(),DG=window.DG={v:"9e4c107a",id:rec.id,kraschar,boot:0,tider:[],fel:[],nfel:0,forlorad:0,omstart:0,trad:0,klara:0,alla:0,sist:"",nu:"",misslyckade:[],bild:0,fps:0,kv:[],
+const t0=performance.now(),DG=window.DG={v:"c2d71ee9",id:rec.id,kraschar,boot:0,tider:[],fel:[],nfel:0,forlorad:0,omstart:0,trad:0,klara:0,alla:0,sist:"",nu:"",misslyckade:[],bild:0,fps:0,kv:[],
  /* när bildens storlek ändras under spelet, och varför */kval(t){DG.kv.push(Math.round((performance.now()-t0)/1000)+" s: "+t);if(DG.kv.length>8)DG.kv.shift()},
  steg(n){const t=performance.now()-t0;DG.tider.push([n,Math.round(t)]);if(DG.tider.length>40)DG.tider.shift();rec.steg=n;spara()},
  klar(){rec.klar=1;spara()},
@@ -212,7 +212,7 @@ addEventListener("pagehide",()=>{rec.ut=1;spara()});addEventListener("pageshow",
 DG.hindra=kraschar>=2&&GP.id!=="saker"&&!window.TEST;
 })();
 </script>
-<script src="three.min.js?v=9e4c107a" onerror="DG.felet('three.js','filen three.min.js gick inte att hämta')"></script>
+<script src="three.min.js?v=c2d71ee9" onerror="DG.felet('three.js','filen three.min.js gick inte att hämta')"></script>
 <script>
 "use strict";
 /* ===== FIGURER ===== */
@@ -3328,7 +3328,7 @@ const pil=()=>{const L=[],n=G.nem;if(n&&n.sak&&!n.a.dold&&!G.kl)L.push({x:n.a.x,
 const kop=()=>Object.keys(SAK).filter(k=>SAK[k].p&&sk(k).st==="DROPPED").map(k=>({k,n:SAK[k].n,p:SAK[k].p}));
 const verktyg=k=>finns(k==="korv"?"tang":"spade");
 /* spelarens steg: glider längs väggar, stannar vid stolar om man går */
-const ga2=(X,Z,nx,nz)=>{if(!fri(X,Z))return[nx,Math.max(nz,Z)>26?nz:Z+2];const st_=(a,b)=>!fri(a,b)||!iSkog()&&b<-200&&b<Z&&b>-250&&!GR.some(g=>a>g[0]-WX+15&&a<g[1]-WX-15)||P.vf<170&&G.los.some(l=>{const d=Math.hypot(l.X-a,l.Z-b);return d<17&&d<Math.hypot(l.X-X,l.Z-Z)});if(st_(nx,Z))nx=X;if(st_(nx,nz))nz=Z;return[nx,nz]};
+const ga2=(X,Z,nx,nz)=>{if(!fri(X,Z))return[nx,Math.max(nz,Z)>26?nz:Z+2];const st_=(a,b)=>!fri(a,b)||/* husraden i stan: bara genom gränderna. Gäller inte på gården eller Kyrkbacken */!iSkog()&&!iKBx(a)&&b<-200&&b<Z&&b>-250&&!GR.some(g=>a>g[0]-WX+15&&a<g[1]-WX-15)||P.vf<170&&G.los.some(l=>{const d=Math.hypot(l.X-a,l.Z-b);return d<17&&d<Math.hypot(l.X-X,l.Z-Z)});if(st_(nx,Z))nx=X;if(st_(nx,nz))nz=Z;return[nx,nz]};
 /* nästa punkt på vägen för andra som jagar, till exempel polisen */
 const vag=(a,b)=>{const p={X:a.x-WX,Z:(a.y-412)*2.2},m={X:b.x-WX,Z:(b.y-412)*2.2},w=hitta(p,m),v=w.find(q=>pick2(q,p)>14)||m;return{x:v.X+WX,y:y0(v.Z)}};
 return{sikt,nyLos,/* sluten: nya rasmassor, och var den körbara vagnen står */nyHin(){RUT=HG_=null},vagnLage(X,Z){HINDER[0][0]=X;HINDER[0][1]=Z;RUT=HG_=null},/* sk är köskylten och gas gasolflaskan, om de är köpta */vagnMatt(x,b,s,sk,gas){HINDER[0][0]=x;HINDER[0][2]=b;HINDER[1][0]=s;HINDER[2]=sk==null?[x,-60,1,1]:[sk,-26,7,7];HINDER[3]=gas==null?[x,-60,1,1]:[gas,-22,10,10];RUT=HG_=null},SAK,LOS,LOSS,ga2,vag,sk,finns,status,minne,mod,fri,hitta,tick:tick_,reset:reset_,natt,nara:nara_,tangent,mus,fart,kropp,pil,kop,ersatt,kanByta,justera,verktyg,kalla,ta,ryck,knuffa,plocka,slapp,stjal,slutKl,pulsNu,uteSaker,valt,ramla,rum,fallplan,fallpos,fallslut,PN,ZB,akt:()=>!!(G.nem&&(G.nem.sak||G.kl||/ESCAP|CONFR|GRAPP|STEAL|THROW/.test(G.nem.st))),valj:valjN,skydd,kanAnf,regi,

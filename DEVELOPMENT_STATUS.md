@@ -460,4 +460,4 @@ Klart: geväret hålls med båda händerna i alla lägen, papper och pärmar hå
 Inte provat: riktig telefon.
 
 ## Rättat efter Kyrkbacken (30 december 2026)
-Knapparna från vagnen följde med till Kyrkbacken när luckan var öppen, och "Gå ut" flyttade Roffe hem. Han kommer nu fram bredvid hållplatsens skylt, inte bakom den. Den som hämtar sin cykel fastnar inte längre i en port. Känt: `tests/grupper.py` kan ibland säga att `k16` (Runes historia) inte startade, för att ingen satt och lyssnade.
+Knapparna från vagnen följde med till Kyrkbacken när luckan var öppen, och "Gå ut" flyttade Roffe hem. Han kommer nu fram bredvid hållplatsens skylt, inte bakom den. Det gick inte att gå in på kyrkogården eller förbi de första bänkarna i kyrkan, för att stans regel om husraden gällde även där. Den som hämtar sin cykel fastnar inte längre i en port. Känt: `tests/grupper.py` kan ibland säga att `k16` (Runes historia) inte startade, för att ingen satt och lyssnade.
