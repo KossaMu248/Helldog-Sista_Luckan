@@ -103,7 +103,7 @@ const HOS=(()=>{
  let var_=0,kT=70,pT=0;
  function reset(){if(K_)slut(K_);K_=null;var_=0;epN=0;kT=rnd(...HOSK.knak)}
  function tick(dt){if(!S||!S.hos||mode!=="spel")return;if(G.final){var_=0;return}const i=inne()?stuga()?2:1:0;
-  if(i&&!var_&&G.viskT>0){G.viskT=0;$("visk").hidden=true}if(i===2&&var_!==2)besok();var_=i;
+  if(i&&!var_)VSK.bort();if(i===2&&var_!==2)besok();var_=i;
   /* det Satan hade tänkt sig får vänta. Glest, så att inte allt kommer på en gång när man går */if(i&&(pT-=dt)<0){pT=1;const E=S.satan.evening;if(E&&E.day===S.night)for(const k of["F","K","V"])E[k]=E[k].map((x,n)=>Math.max(x,G.time+6+n*38))}
   if(i===2){if((kT-=dt)<0){/* väggen knakar */kT=rnd(...HOSK.knak);tone(rnd(92,118),.42,"sawtooth",.012,rnd(70,84));noise(.3,rnd(240,420),.035)}if(epN&&$("sheet").hidden){epN=0;P.glad=3;run((function*(){yield .9;roffe("Jävla gubbe.")})()).amb=1}}
   if(K_&&(K_.a.gone||!G.actors.includes(K_.a)))slut(K_);

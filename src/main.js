@@ -18,7 +18,8 @@ let AC,MG,LJF,rainG,sizG,NB,slinga;
 function ljudVag(){try{if(navigator.audioSession){navigator.audioSession.type="playback";return}}catch(e){}if(!document.body.classList.contains("touch")||ljudVag.a)return;/* äldre: ett tyst ljudklipp ger samma sak */const n=800,b=new Uint8Array(44+n).fill(128),d=new DataView(b.buffer),s=(o,t)=>{for(let i=0;i<4;i++)b[o+i]=t.charCodeAt(i)};s(0,"RIFF");d.setUint32(4,36+n,true);s(8,"WAVE");s(12,"fmt ");d.setUint32(16,16,true);d.setUint16(20,1,true);d.setUint16(22,1,true);d.setUint32(24,8000,true);d.setUint32(28,8000,true);d.setUint16(32,1,true);d.setUint16(34,8,true);s(36,"data");d.setUint32(40,n,true);const a=ljudVag.a=new Audio(URL.createObjectURL(new Blob([b],{type:"audio/wav"})));a.loop=true;a.play().catch(()=>{ljudVag.a=null})}
 for(const t of["touchend","pointerup","click","keydown"])addEventListener(t,()=>{if(AC&&AC.state!=="running")AC.resume().catch(()=>{});if(AC&&S&&S.vol>0)ljudVag()},{capture:true,passive:true});
 document.addEventListener("visibilitychange",()=>{if(!AC||!document.body.classList.contains("touch"))return;const a=ljudVag.a;if(document.hidden){AC.suspend();a&&a.pause()}else{AC.resume().catch(()=>{});a&&a.play().catch(()=>{ljudVag.a=null})}});
-function audio(){ljudVag();if(AC){AC.resume();return}try{AC=new(window.AudioContext||webkitAudioContext)();AC.resume();MG=AC.createGain();const cp=AC.createDynamicsCompressor();LJF=AC.createBiquadFilter();LJF.type="lowpass";LJF.frequency.value=20000;LJF.Q.value=.3;MG.connect(LJF).connect(cp).connect(AC.destination);MG.gain.value=S.vol;
+/* mellan allt ljud och utgången: sänks medan han viskar (viskning.js) */let DUCK=null;
+function audio(){ljudVag();if(AC){AC.resume();return}try{AC=new(window.AudioContext||webkitAudioContext)();AC.resume();MG=AC.createGain();const cp=AC.createDynamicsCompressor();LJF=AC.createBiquadFilter();LJF.type="lowpass";LJF.frequency.value=20000;LJF.Q.value=.3;DUCK=AC.createGain();MG.connect(DUCK).connect(LJF).connect(cp).connect(AC.destination);MG.gain.value=S.vol;
  NB=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate);const d=NB.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
  const loop=slinga=(f,q,ty)=>{const s=AC.createBufferSource();s.buffer=NB;s.loop=true;const fl=AC.createBiquadFilter();fl.type=ty;fl.frequency.value=f;fl.Q.value=q;const g=AC.createGain();g.gain.value=0;s.connect(fl).connect(g).connect(MG);s.start();g.fl=fl;return g};
  rainG=loop(850,.2,"lowpass");sizG=loop(5200,.7,"highpass")}catch(e){AC=null}}
@@ -35,7 +36,7 @@ const dist=(a,b)=>Math.abs(a-b);
 const run=g=>{const t={g,w:0};G.tasks.push(t);return t};
 function tick(dt){for(const t of[...G.tasks]){if(typeof t.w==="number"){t.w-=dt;if(t.w>0)continue}else if(!t.w())continue;const r=t.g.next();if(r.done)G.tasks.splice(G.tasks.indexOf(t),1);else t.w=r.value??0}}
 function ach(k){if(S.ach[k])return;S.ach[k]=1;toast("Prestation: "+ACH[k][0]);tone(660,.12,"triangle",.1);tone(880,.12,"triangle",.1,undefined,.1);tone(1320,.3,"triangle",.1,undefined,.2)}
-let toT;function toast(s){$("toast").textContent=s;$("toast").hidden=false;clearTimeout(toT);toT=setTimeout(()=>$("toast").hidden=true,3200)}
+let toT;function toast(s){VSK.vik();$("toast").textContent=s;$("toast").hidden=false;clearTimeout(toT);toT=setTimeout(()=>$("toast").hidden=true,3200)}
 function pat(n){G.pat=cl(G.pat+SAT.tal(n),0,100)}
 function head(s){if(!G.heads.includes(s))G.heads.push(s)}
 function rev(n,s){if(G.revs.length<9)G.revs.push([n,s])}
@@ -50,7 +51,7 @@ const kill=a=>{kst(a,"REMOVED");a.gone=true;/* annars väntar samtal och bestäl
 const roffe=s=>say(P,s);
 /* Frågor vid luckan kräver att Roffe är där: i vagnen, eller intill den som frågar. Är han borta väntar kunden med frågan (högst BORTA sekunder, sedan räknas det som tystnad), och går han mitt i stängs rutan */
 const BORTA=30,VAR_=/^(Polisen|Telefonen|Benny|Rosa Pantern|Roffe)/,vidLuckan=(who,c)=>{if(P.in||VAR_.test(who)||G.bscen||G.slutar||P.lock)return true;const a=c||G.actors.find(a=>!a.gone&&(a.sp.n===who||a.sp.n.endsWith("-"+who)));return!!a&&Math.hypot(a.x-P.x,(a.y-P.y)*KZ)<130};
-function*ask(who,q,opts,d=9,c){let kvar=d;const t0=T;for(;;){const fri=()=>!G.ask&&!G.combo&&!G.kok&&!G.slakt&&(!G.lag||who==="Polisen");yield()=>fri()&&(vidLuckan(who,c)||T-t0>BORTA);if(c&&c.gone)return-1;/* kunden hann fly eller brinna upp */if(!vidLuckan(who,c))return-1;
+function*ask(who,q,opts,d=9,c){let kvar=d;const t0=T;for(;;){const fri=()=>!G.ask&&(who==="Polisen"||!VSK.har())&&!G.combo&&!G.kok&&!G.slakt&&(!G.lag||who==="Polisen");yield()=>fri()&&(vidLuckan(who,c)||T-t0>BORTA);if(c&&c.gone)return-1;/* kunden hann fly eller brinna upp */if(!vidLuckan(who,c))return-1;
  const A=G.ask={who,q,opts,d,t:kvar,res:null,sp:c&&(c.folk||c.kb||c.bord)&&c.sp};drawAsk();yield()=>A.res!==null||!vidLuckan(who,c);if(G.ask===A)G.ask=null;drawAsk();if(A.res!==null)return A.res;kvar=Math.max(4,A.t)}}
 /* ===== KUNDER ===== */
 const enter=(id,o)=>nyPsy(act(id,WX-75+(Math.random()<.75?-1:1)*760,rnd(450,490),o));
@@ -279,7 +280,7 @@ function traySvg(t){if(!t)return`<svg viewBox="0 0 120 44" aria-label="Tom brick
 function colr(v,k){const st=k==="korv"?[[205,120,95],[150,62,34],[28,20,18]]:[[196,110,104],[104,58,36],[24,19,18]];const a=v<1?v:1,b=cl((v-1.2)/.8,0,1);return st[0].map((c,i)=>(c+(st[1][i]-c)*a)*(1-b)+st[2][i]*b|0).join()}
 /* ===== UPPDATERING ===== */
 const K={};
-function update(dt){if(forstaTick())return;
+function update(dt){if(forstaTick())return;VSK.tick(dt);
  T+=dt;if(mode==="spel")pipTick(dt);if(!(G.hell>0))tick(dt);const A=G.ask;if(A&&A.res===null){A.t-=dt;$("tt").style.width=cl(A.t/A.d*100,0,100)+"%";if(A.t<=0)A.res=-1}const sp=G.combo?.25:1;
  for(const a of G.actors){const dx=a.tx-a.x,dy=a.ty-a.y,l=Math.hypot(dx,dy);a.mov=l>2;if(a.mov){/* farten mäts i världens mått: ett steg i djupled är KZ gånger längre än det ser ut i y */const lv=Math.hypot(dx,dy*KZ),v=Math.min(lv,a.sd*dt*sp),x0=a.x,y0_=a.y;a.x+=dx/lv*v;a.y+=dy/lv*v;undvik(a,dx/l,dy/l,v,l);if(a.folk)FOLK.utanfor(a,x0,y0_);if(Math.abs(dx)>3)a.dir=dx>0?1:-1;a.ph+=dt*sp*a.sd*.105}else if(G.queue.includes(a))a.dir=1;if(a.sayT>0)a.sayT-=dt;if(a.jump>0)a.jump-=dt}
  if(P.sayT>0)P.sayT-=dt;for(const k of["fuck","glad","sad","fuckCd"])if(P[k]>0)P[k]-=dt;if(K.fing)P.fuck=Math.max(P.fuck,.3);if(P.drink>0)P.drink-=dt;if(P.actT>0)P.actT-=dt;LIVE.tick(dt);

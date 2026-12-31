@@ -21,7 +21,7 @@ Han vill inte alltid något. Ofta småpratar han, och ibland är han bara tyst. 
 
 ## Tre lager
 1. **Han själv** (`SAT.kom(plats, ärende)`): vid vagnen, bakom den, tvärs över gatan, lyktan, gränden, kebaben, trottoaren, puben (ute, inne, rökplatsen, dörren), bakgården, taxin och två platser på gården. Är platsen upptagen eller stängd väljs en annan, annars inget möte alls. Syns platsen i bild går han dit till fots. Det finns aldrig två av honom.
-2. **Viskningar** (`viska()`): text utan avsändare. Tar inga tryck, stoppar inget, försvinner själv.
+2. **Viskningar** (`viska()`): text utan avsändare. Tar inga tryck och försvinner själv. Handskrift i benvitt med mörkröd kant på en riven bläckremsa, i nedre tredjedelen av bilden (`viskning.js`). Den stannar ungefär 3 sekunder, längre för långa rader. En i taget: den väntar på meddelanden och frågor i högst 6 sekunder och faller sedan bort, och en ny fråga väntar tills han är klar. Bildens kanter mörknar lite och det andra ljudet sänks medan den syns.
 3. **Situationer** (`SIT`): en riktig kund hamnar i ett läge där spelaren väljer. Kunden som inte räknar växeln, den som säger sig ha halkat, Rosas plånbok, chatten som vill ha blod, kusinen till någon som brann. Ondska ges bara av det spelaren väljer.
 
 ## Regissören

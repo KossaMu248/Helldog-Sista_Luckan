@@ -538,3 +538,9 @@ Inte provat: riktig telefon, ljudet.
 - Bilen går att köpa direkt i garaget så fort pengarna räcker, i alla kapitel. Bladet har riktiga uppgifter om modellen och säljarens handskrivna rader längst ner.
 - Filten hos Styggen syns nu: om Roffes axlar i filmens sista bild av honom och när han vaknar. När han reser sig är den borta.
 - Grossens skyltfönster är ett riktigt fönster med karm, glas, varor på hyllor och lokalen bakom.
+
+## Viskningarna går att läsa (31 december 2026)
+- Ny stil, fast plats, egen tid och egen kö (`src/viskning.js`). Vad han säger, hur ofta och moralen är oförändrat.
+- `tests/satan.py` prövar tiden, kön, meddelanden och frågor. `tests/rutor.py` prövar platsen på dator och på telefon i stående och liggande format. `tests/stugan.py` prövar att han är tyst där.
+- I liggande telefon med full kö kan remsan täcka kundernas fötter: det finns ingen helt fri plats där.
+- Ej provat på en riktig telefon.
