@@ -544,3 +544,7 @@ Inte provat: riktig telefon, ljudet.
 - `tests/satan.py` prövar tiden, kön, meddelanden och frågor. `tests/rutor.py` prövar platsen på dator och på telefon i stående och liggande format. `tests/stugan.py` prövar att han är tyst där.
 - I liggande telefon med full kö kan remsan täcka kundernas fötter: det finns ingen helt fri plats där.
 - Ej provat på en riktig telefon.
+
+## Pubens musik (31 december 2026)
+- Från två till sju låtar under kvällen och från tre till sex danslåtar: irländskt, åttiotal och bas. Alla är egna melodier. Ordningen är ny varje kväll.
+- `tests/pubmusik.py` mäter toner mot ackord, nivå, bas, vasshet, hål och ordningen.

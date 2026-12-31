@@ -62,7 +62,7 @@ const PUB=(()=>{
  function bort(f){const a=f.a;slapp(f);kill(a)}
  /* --- en person per bildruta --- */
  function steg(f,dt){const a=f.a;if(!a)return;if(!G.actors.includes(a)||a.gone||a.dold||G.slakt&&G.slakt.c===a)return slapp(f);if(NL.steg(f,dt))return;const p=f.plats;
-  if(f.res){/* reser sig */f.sit-=dt/.75;sittPos(f,f.gp||p,Math.max(0,f.sit));if(f.sit<=0){f.res=f.sit=0;stall(a)}return}
+  if(f.res&&!f.gp&&!p){/* skickades hem mitt i rörelsen: stolen är redan någon annans */f.res=f.sit=0;stall(a);return}if(f.res){/* reser sig */f.sit-=dt/.75;sittPos(f,f.gp||p,Math.max(0,f.sit));if(f.sit<=0){f.res=f.sit=0;stall(a)}return}
   if(f.vag.length){const w=f.vag[0];if(w.d){const d=D[w.d===1?"fram":w.d];d.oppen=Math.max(d.oppen,1.1);if(d.o<.7){a.tx=a.x;a.ty=a.y;return}}if(a.ry3!=null&&!a.sitt)stall(a);a.tx=WX+w.X;a.ty=412+w.Z/KZ;const d=Math.hypot(a.x-a.tx,(a.y-a.ty)*KZ);if(d<(w.d?9:14)){f.fast=0;f.vag.shift();if(w.h)BUSS.ut(w.h,{id:f.id,a});if(!f.vag.length){a.tx=a.x;a.ty=a.y;if(f.mal==="plats"){f.t=rnd(...(p.kort||PUBT.stanna));if(p.sitt)f.gp=p;else framme(f)}else if(f.mal==="hem")bort(f);else if(f.mal==="grut")return gr_.klar(f);else if(f.mal==="taxi")f.vantar=1}}
    else{/* fast bakom någon: gå rakt fram en bit */if(d>(f.dd||1e9)-.5)f.fast=(f.fast||0)+dt;else f.fast=Math.max(0,(f.fast||0)-dt*2);f.dd=d;if(f.fast>1.6){const l=Math.min(d,70*dt)/d;a.x+=(a.tx-a.x)*l;a.y+=(a.ty-a.y)*l}}return}
   if(f.mal!=="plats"||!p)return;
