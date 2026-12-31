@@ -120,7 +120,7 @@ const BIO=(()=>{
  const BD=id=>BIOS[id]||SLUTS[id];/* slutens scener ligger i sluten.js */
  function bilder(id,steg,L0,pl){const D=BD(id),om0=BIOS[id]&&!D.stad&&iSkog()?"skog":"stad",L=L0||{pl,f:{},ord:[],s:{},rum:null,gata:0,kam:null,fov:32,kd:7},ut=[];
   for(const q of steg){if(q.rum){L.rum=q.rum;L.gata=0}if(q.gata){L.gata=1;L.rum=null}if(q.k)L.kam=typeof q.k==="string"?D.kam[q.k]:q.k;if(q.fov)L.fov=q.fov;if(q.k)L.kd=q.kd||7;if(q.s)L.s={...L.s,...q.s};if(q.f){const L2={...L.f};for(const k in q.f){if(q.f[k]===0){delete L2[k];continue}L2[k]={...(L2[k]||D.folk[k]),...q.f[k],id:k}}L.f=L2}
-   if(q.rum&&q.f&&!Object.keys(q.f).length)L.f={};const o={bio:1,d:q.d,t:q.t,vem:q.v,fore:q.fore??(q.t?.35:0),efter:q.efter??.45,lv:q.lv,ljud:q.ljud,gor:q.gor,val:q.val,fraga:q.fraga,avtal:q.avtal,stopp:q.stopp,liten:q.liten,ja:q.ja,nej:q.nej,scen:id};
+   if(q.rum&&q.f&&!Object.keys(q.f).length)L.f={};const o={bio:1,d:q.d,t:q.t,vem:q.v,fore:q.fore??(q.t?.35:0),efter:q.efter??.45,lv:q.lv,ljud:q.ljud,stot:q.stot,gor:q.gor,val:q.val,fraga:q.fraga,avtal:q.avtal,stopp:q.stopp,liten:q.liten,ja:q.ja,nej:q.nej,scen:id};
    if(q.r_)[o.r,o.r2]=q.r_;if(q.svart)o.svart=1;else Object.assign(o,L.s,{rum:L.rum||undefined,gata:L.gata,omr:L.gata?L.s.omr||om0:undefined,kam:L.kam,fov:L.fov,kd:L.kd,fig:Object.values(L.f)});if(L.pl&&o.gata)HAR.flytta(o,L.pl);
    if(q.v){const F=L.f[q.v]||D.folk[q.v]||{};const w=F.w||q.v;o.sp=SP[w]||(TY[w]||{}).sp;/* en röst utan kropp har ingen figur */o.namn=q.namn??F.namn??(o.sp||{}).n}o.lage={...L,f:L.f,s:L.s};ut.push(o)}return ut}
  /* ctx: det scenen behöver veta. res(vad) är det spelaren faktiskt får eller betalar */

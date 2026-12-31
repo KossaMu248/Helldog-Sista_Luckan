@@ -62,3 +62,7 @@ Inställningar: `SLK.A`. Möjliga ändringar: hur mycket som krävs (`kvarStad`,
 **Vägvisaren.** Det som är kvar att göra lyser i världen: en ring och en ljuspelare, och en lysande ruta på husens fasad (`malRita()` i `slutgfx.js`, listan från `malen()`). Det närmaste lyser starkast. Är det utanför bild visar en liten lapp i kanten åt vilket håll (`kantR()` i `sluten.js`). Inga pilar på marken och ingen text mitt i bilden: ägaren tyckte att det låg över allt. Samma i slut B.
 
 **Slutet på filmen.** Efter "Blev det bättre nu, Roffe?" försvinner Bettan ur händerna, han sätter sig vid vagnen medan stan brinner ut, och bilden slocknar långsamt innan sjukhuset.
+
+## Siktet och avrättningarna
+Musen styr siktet (`sikte.js`): rött på den som går att träffa, blått på någon Roffe känner (då blir det ett möte), matt om det är för långt. Huvud, mage, armar och ben är olika träffar (`BB.traffa`, `prick()`). Utan mus väljer spelet själv den han är vänd mot.
+En avrättning är en lista med skott (`avratt.js`). Varje skott är en bild med ljud, och kameran räknar själv ut att båda får plats.

@@ -1,5 +1,5 @@
 /* ===== BOKEN I SLUT A: samma bok om samma stuga, men den handlar om Roffe =====
-   HUV.pa() är sant i slut A. Då är sidorna ROFFEBOK i stället för STYGGBOK (samma åtta kapitel, samma sorts meningar, bilderna i roffebilder.js) och gästboken bara hans egna anteckningar (roffeGast()).
+   HUV.pa() är sant i slut A. Då är sidorna ROFFEBOK i stället för STYGGBOK (samma åtta kapitel, samma sorts meningar, bilderna i roffebilder.js, och ett nionde som bara finns här: den första kvällen i luckan) och gästboken bara hans egna anteckningar (roffeGast()).
    Så här hänger det ihop: gården är något Roffe har i huvudet. Han har aldrig varit där. Det sägs aldrig rakt ut varför, och aldrig någon diagnos. Före slut A får inget i spelet säga det, bara antyda (spegeln i källarboden).
    HUV.last() är det han säger när han har slagit igen boken */
 const ROFFEBILD=(k,t)=>`<figure><img src="${ROFFEPL[k]}" alt="">${t?`<figcaption>${t}</figcaption>`:""}</figure>`;
@@ -11,7 +11,8 @@ const ROFFEBOK=[
  `<h3>Hunden</h3>${ROFFEBILD("hund","Mannen och magen")}<p>Han hade en hund. Den fick bo under rocken, så att ingen skulle se den.</p><p>Kunderna undrade ofta varför han morrade. Han svarade att det var magen.</p>`,
  `<h3>Grytan</h3>${ROFFEBILD("gryta","Ingen har bett honom sitta där")}<p>På bordet står en järngryta. Folk har lagt saker i den i alla år: ett tack, en ursäkt, en jacka, två hamburgare.</p><p>Han har aldrig lyft på locket när någon såg på.</p>`,
  `<h3>Elden</h3>${ROFFEBILD("elden","Den slocknar inte. Han har provat")}<p>Allt brann ner en gång. Han stod kvar.</p><p>Sedan byggde han upp det igen, stock för stock, på samma ställe och mot samma sten. Fem får. En sjö. Ett ljus på bordet som aldrig tar slut.</p><p>Det finns ingen väg hit. Därför hittar han alltid.</p>`,
- `<h3>För den som hälsar på</h3>${ROFFEBILD("dorr","")}<ol><li>Stäng dörren efter dig.</li><li>Elda försiktigt.</li><li>Skriv i gästboken.</li><li>Ta ingenting med dig. Du hade det med dig hit.</li></ol><p class="pen">Du får gå hem när du vill.<br>Dörren går inåt.</p>`];
+ `<h3>För den som hälsar på</h3>${ROFFEBILD("dorr","")}<ol><li>Stäng dörren efter dig.</li><li>Elda försiktigt.</li><li>Skriv i gästboken.</li><li>Ta ingenting med dig. Du hade det med dig hit.</li></ol><p class="pen">Du får gå hem när du vill.<br>Dörren går inåt.</p>`,
+ `<h3>Luckan</h3>${ROFFEBILD("lucka","Första kvällen. Den i kostym stod först")}<p>Det var en bra kväll. Lampan lyste, korven var varm och folk sa tack och menade det. Han skrattade två gånger. Det finns vittnen.</p><p>Den som stod först i kön hade kostym. Han tog en med allt. När det var dags att betala sa han att det inte var någon brådska.</p><p class="pen">Han sa att vi kunde göra upp sen.</p>`];
 const HUV=(()=>{
  const pa=()=>!!(G&&G.final&&G.final.k==="A"),bok=()=>pa()?ROFFEBOK:STYGGBOK;
  /* pärmen. Undertiteln är densamma */const parm=()=>pa()?`<b>ROFFES<br>STUGA</b><img src="${ROFFEPL.man}" alt=""><span>En liten bok om en svår man</span>`:`<b>STYGGENS<br>STUGA</b><img src="${STYGGPL.stuga}" alt=""><span>En liten bok om en svår man</span>`;

@@ -590,3 +590,11 @@ Inte provat: riktig telefon, ljudet.
 - Mushjulet zoomar (0,68 till 2,4 gånger), även + och -, 0 ställer tillbaka.
 - Gasmasken kom åtta till nio gånger om dagen för den som serverade rätt, 2 400 kr. Nu högst en gång, högst 600 kr. Mätt med en bot som aldrig gör fel: en gång första dagen, ingen gång de två följande.
 - Tålamod noll gjorde ingenting ute, i en tom vagn eller om kunden inte stod exakt rätt. Nu kokar det alltid över. Test: `tests/noll.py`.
+
+## Bettan, siktet och avrättningarna (31 december)
+- Ny modell av geväret och nytt grepp i tre lägen. Kolven når axeln, högerhanden sitter på ett pistolgrepp.
+- Musen har ett sikte i slut A. Man träffar den man pekar på, och den kroppsdel man pekar på.
+- Avrättningarna är omskrivna: flera skott, ljud och mynningseld i varje, båda i bild. Magen kan öppnas och det sprutar där något har gått av.
+- DeSoton har stora genomskinliga rutor, inredning och folk i.
+- Den gamla luckan: kopian står inne i den, Roffe är arg hela vägen, musiken fortsätter. Ny sista sida i boken och Satan på tre av bilderna.
+- Test: `tests/sikte.py`. Kollat i simulerad webbläsare, inte på riktig dator eller telefon.
