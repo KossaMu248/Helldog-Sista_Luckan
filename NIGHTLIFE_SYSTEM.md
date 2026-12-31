@@ -18,3 +18,6 @@ Lokalen är 174 enheter djupare, med dansgolv, jukebox, ett tredje bås och ett 
 
 ## Session 10
 Sällskap från gatan sitter på puben som gäster (`PUB.gr`, `f.gr`). Nattlivets gräl och Mickes ingripanden är oförändrade; tvister med orsak ligger i `akut.js` och använder samma Micke. Rune har en egen stol och räknas alltid som nykter.
+
+## Dansen, andra omgången, och det publiken bjuder på
+Sexton danser går att lära sig från början. Dubbelfingret dyker upp när han kan sex av dem, elva till när han kan nästan alla, och "Allt på en gång" sist. Medan han dansar räknas rörelser och publik (`DANK.vinst`): 4 rörelser och 56 av 100 ger en öl, 8 och 66 ger tre öl på rad, 12 och 74 tar fram flaskan. Märkena bredvid dansens namn tänds när han har nått dem, och han får det när han slutar. Säger han ja till flaskan spelas `PUB_FLASKAN` och kvällen är slut.

@@ -74,3 +74,6 @@ Spelas i den vanliga världen, inte i filmvisaren: `scen()` i `stugminne.js`. Ka
 
 ## Svar som inte går att välja (session 14B)
 `val:[[text, steg, säg det, skäl]]`: finns ett skäl är knappen släckt och skälet står under. Fler än fyra svar läggs i spalter (`#fiV.manga`). `regnf` i `s` är regnets styrka i en gatubild, `flim` får ljuset (`foll`) att blinka. `jacka` på Roffe tar på honom jackan. `SAK.gubblager` är där Gubben sover.
+
+## Rummen
+`RUM.sovrum` och `RUM.sjukhus` ligger i `biogfx.js`, `RUM.kok` och `RUM.avdelning` i `slutgfx.js`. Fönster, utsikt, gardiner, lister, element och allt smått kommer ur `ruminre.js` (`RI.rum(g,namn)`), puben ur `pubinre.js`. Utsikten är tre plan bakom hålet i väggen, så att den rör sig när kameran åker. `PUB_FLASKAN` spelas i den riktiga puben med taket på (`pubb:1`) och startas av `FLASKAN()` i `fest.js`.

@@ -618,3 +618,11 @@ Inte provat: riktig telefon, ljudet.
 - Kontakta Kent är ett samtal med följder.
 - Svarta skärmen "NEJ ROFFE, DU SKA HEM NU!" är borta, och alla i filmen på puben har sina egna namn.
 - Test: `tests/folket.py`. Kollat i simulerad webbläsare, inte på riktig dator eller telefon.
+
+## Puben och rummen (31 december, sen kväll)
+- Puben är en tredjedel djupare, dansgolvet dubbelt så stort. Biljardbord, två bås till, ny barhylla, tavlor och neon.
+- Filmscenerna på puben har tak med bjälkar, ölstop, vimplar, en cykel och en gädda. Väggarna mot öster och söder finns där också.
+- Tolv nya danser efter de första, med Dubbelfingret efter sex. Publiken bjuder på en öl, tre öl eller flaskan. Ny film: Roffe tömmer flaskan, snurrar och somnar på golvet.
+- Gästerna på dansgolvet skakar inte längre.
+- Roffes sovrum, köket, sjukhusrummet och avdelning 7B: riktiga fönster med utsikt på djupet, och mycket mer i rummen.
+- Test: `tests/dansgolv.py`. Kollat i simulerad webbläsare, inte på riktig dator eller telefon.
