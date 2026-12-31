@@ -14,8 +14,8 @@ function BYNG(K_,V_){const{mk,tex,tmN,tm,gmat,G3,FN,BW,touch,VU,GU,gard}=K_,S9=B
   fl(-3080,430,60,120,b_);fl(-3180,672,90,34,b_);fl(-2750,520,110,60,b_);fl(BY.appel[0],BY.appel[1]+12,70,34,b_);fl(-2620,760,70,40,b_);fl(BY.brunn[0],BY.brunn[1]+34,40,20,b_);
   for(let i=0;i<7;i++){c.strokeStyle="#000024";c.lineWidth=150-i*12;c.beginPath();for(let z=-1700;z<1500;z+=30)c.lineTo(BY.back(z),z);c.stroke()}});
  maskT.wrapS=maskT.wrapT=THREE.ClampToEdgeWrapping;
- const M=gmat(gard.grT),f0=M.onBeforeCompile,GX={tG:{value:gard.guT},tM:{value:maskT},tS:{value:gard.stiT}};M.color.set("#b3b0a0");M.customProgramCacheKey=()=>"bymark";M.onBeforeCompile=s=>{f0(s);Object.assign(s.uniforms,GX);s.fragmentShader=s.fragmentShader.replace("float pud,wet,snk;","float pud,wet,snk;uniform sampler2D tG,tM,tS;").replace("#include <map_fragment>",`#include <map_fragment>
-   vec2 l_=vG.xz-vec2(${X0}.,0.);if(abs(l_.x-${KYB.oppen[0]}.)<29.&&abs(l_.y+${-KYB.oppen[1]}.)<55.)discard;vec3 mk_=texture2D(tM,vec2((l_.x+${-MX}.)/${MW}.,1.-(l_.y+${-MZ}.)/${MH}.)).rgb;float n1_=(vn(vec3(l_*.045,4.))-.5)*.62+(vn(vec3(l_*.19,8.))-.5)*.34;float gk=mk_.r+n1_,gr_=smoothstep(.485,.515,gk),jk=mk_.b+n1_*.8,jo_=smoothstep(.485,.515,jk);
+ const M=gmat(gard.grT),f0=M.onBeforeCompile,GX={tG:{value:gard.guT},tM:{value:maskT},tS:{value:gard.stiT},uFl:{value:new THREE.Vector2(0,0)}};M.color.set("#b3b0a0");M.customProgramCacheKey=()=>"bymark";M.onBeforeCompile=s=>{f0(s);Object.assign(s.uniforms,GX);s.fragmentShader=s.fragmentShader.replace("float pud,wet,snk;","float pud,wet,snk;uniform sampler2D tG,tM,tS;uniform vec2 uFl;").replace("#include <map_fragment>",`#include <map_fragment>
+   vec2 l_=vG.xz-uFl-vec2(${X0}.,0.);if(abs(l_.x-${KYB.oppen[0]}.)<29.&&abs(l_.y+${-KYB.oppen[1]}.)<55.)discard;vec3 mk_=texture2D(tM,vec2((l_.x+${-MX}.)/${MW}.,1.-(l_.y+${-MZ}.)/${MH}.)).rgb;float n1_=(vn(vec3(l_*.045,4.))-.5)*.62+(vn(vec3(l_*.19,8.))-.5)*.34;float gk=mk_.r+n1_,gr_=smoothstep(.485,.515,gk),jk=mk_.b+n1_*.8,jo_=smoothstep(.485,.515,jk);
    vec3 gu_=texture2D(tG,l_/520.).rgb*1.3;float y_=vn(vec3(l_*.006,31.)),v_=vn(vec3(l_*.022,11.));
    /* gräset: friskt, slitet och halvtorrt i stora sjok. Åkern med hässjorna är nyslagen och gulare, i rader */
    diffuseColor.rgb*=mix(vec3(.8,.94,.62),vec3(1.16,1.1,.72),smoothstep(.35,.65,y_*.6+v_*.4));
@@ -153,4 +153,4 @@ function BYNG(K_,V_){const{mk,tex,tmN,tm,gmat,G3,FN,BW,touch,VU,GU,gard}=K_,S9=B
  /* ===== VARJE BILDRUTA, bara när Roffe är ute på Kyrkbacken eller i byn ===== */
  const GRO_=BYGRONT(K_,{A,S9,q,H,klar,lada}),FAS=FASADG(K_,{A,S9,H,lampa,ROR});
  function rita(dt,px,pz){const dag=iDag();GRO_.rita(px,pz);TONA.uH.value=px<BY.xo?1:0;TONA.uR.value.set(X0+px,72+H(px,pz),pz);for(const m of S9.LYSM)m.emissiveIntensity=m.lyk_*(dag?.12:1);for(const f of ROR)f(dt,{px,pz,dag});djuren(dt,px,pz);for(const o of NARA)o.o.visible=Math.abs(o.x-px)<o.r&&Math.abs(o.z-pz)<o.r}
- return{A,S9,mark,vatten,rita,FAS,lampa,ROR,NARA,LAKAN,BR,HI,KLO,FLA,hog,SKR,kanna,tunna,lada,kruka,klar,HO,q,H,skylt}}
+ return{A,S9,mark,vatten,rita,FAS,flytt:GX.uFl,lampa,ROR,NARA,LAKAN,BR,HI,KLO,FLA,hog,SKR,kanna,tunna,lada,kruka,klar,HO,q,H,skylt}}
