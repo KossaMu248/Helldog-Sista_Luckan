@@ -577,3 +577,11 @@ Inte provat: riktig telefon, ljudet.
 - Bussen till kyrkan avslöjar inte byn längre. Vägen mellan dem öppnas från byns håll.
 - Äldre sparfiler: stigen är okänd igen, resten i byn är kvar.
 - Test: `tests/byn.py` går hela stigen, lagar stegen och prövar båda sidorna av granarna.
+
+## Gården är Roffes huvud (31 december)
+- Snö låg på golvet hos Styggen och i fårhuset, och föll i filmer inomhus. Nu inte.
+- Källarboden: sten i tre tag, mörkret, ögonen och en spegel (`kallarbod.js`). Spegeln är borta nästa gång.
+- Svampen på rejvet (`svampen.js`): dansen som inte går att sluta, fyra nya danser, filmen, fårhuset morgonen efter, meddelanden, sko i skogen.
+- Slut A: boken och gästboken handlar om Roffe (`roffebok.js`), han skjuter på sig själv i den gamla luckan (`AL4`), gården säger mer (`PLR`, `PLR2`), och gläntan hänger inramad på avdelningen.
+- Gästboken har riktiga handstilar, inbakade i spelet (`handstil.js`), två rader per sida, och någon står bakom gärsgården på fotot.
+- Test: `tests/huvudet.py`. Inte prövat: riktig telefon, riktigt grafikkort, ljudet med öronen.

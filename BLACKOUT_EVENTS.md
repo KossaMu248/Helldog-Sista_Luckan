@@ -40,3 +40,6 @@ Står det en sko någonstans och han är presenterad skickar han två rader. Ann
 
 ## Flaggor
 `S.fylN` antal kvällar, `S.rus.utf` historiken (högst 20), `S.rus.bak`, `S.rus.sko`, `S.rus.pase`, `S.rus.van`, `S.rus.sms`, `S.bio.sedda` och `alcoholBlackoutCount` i moralens flaggor.
+
+## Svampen (31 december)
+Natten på rejvet slutar med `endNight("svamp")` och `S.sov = 2`: nästa dag börjar alltid på gården, i fårhuset. `MIN.borja(1)` ger samma baksmälla och meddelanden som efter fyllan, plus två från dem som var där (`svkada`, `svsiv`, `svarne`, `svgran`), och ibland ligger skon i skogen (`SKOPL` med `omr:"skog"`). Första gången visas hela filmen, sedan tre scener åt gången, de osedda först.

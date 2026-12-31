@@ -49,6 +49,9 @@ Det han säger hämtas ur det som verkligen hänt (`slMinne()`). Hittar spelaren
 
 Sedan sitter en man på en kartong och äter korv. "Blev det bättre nu, Roffe?" Han får inte namnges.
 
+## Gården i slut A
+Gården är något Roffe har i huvudet. I den gamla luckan (`AL4`) ser han sig själv servera. Den andre säger "Och du?". Roffe skjuter tre gånger, den andre svarar "Du missar alltid dig själv", och sedan är luckan tom. Han skakar av sig det, vet att den har varit tom i trettio år och kan inte säga hur han vet det. Raderna på gården (`PLR`) byts mot `PLR2` efteråt. Boken och gästboken hos Styggen: `STYGGENS_STUGA.md`. På avdelningen hänger ett inramat tryck av gläntan. Ingen kommenterar det.
+
 ## Avdelning 7B
 Rakt klipp, ingen musik. Roffe håller en hoprullad tidning som han höll geväret. Mannen i kostym står i dörren och är borta när någon går förbi.
 

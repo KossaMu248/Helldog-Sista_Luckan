@@ -62,3 +62,7 @@ Testmenyn, gruppen "Styggens stuga": platserna, gränsen (med det som växer), g
 
 ## Filten i stan (session 14B)
 `filt` i `HOS.gub`: Roffe frågar om det var han som la på honom filten. Kräver att han vaknat där och att "Sov du gott?" har sagts. Ger ingenting. Inget i stugan är ändrat.
+
+## Källarboden och slut A (31 december)
+Boden mot stenblocket har en sten framför dörren. Tre tag, sedan rullar den undan och dörren går upp. Första gången han tittar in är det en film: mörker, två ögon, ett ansikte. Det är hans eget, i en spegel. Han går, och den i spegeln står kvar och nickar. Nästa gång är spegeln borta. Inget förklaras.
+I slut A är allt på bordet hans: "Roffes stuga", samma åtta kapitel med honom på bilderna, gästboken i en enda handstil, brevet undertecknat R. Har han läst båda säger han att det inte finns någon stuga. Fotot: Roffe ensam, någon i fönstret. I vanliga spelet står samma någon bland träden bakom gärsgården.
