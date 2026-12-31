@@ -157,3 +157,6 @@
 - Lyssna på gränden: fläkten, stupröret och Roffes nynnande är inte provade med öronen.
 - Prova på en riktig telefon: gränden, de sex svaren och jackan i regn.
 - Session 14C är inte påbörjad. Det som går att läsa därifrån står sist i `NOBODY_SEES_SYSTEM.md`.
+
+## Rosas flykt (31 december)
+- `tests/nemesis.py` faller ibland på "ingen vid sväng" och "flykten tar aldrig slut", även på versionen före den här dagen (637ede0). Titta på `fly_()` och `vandning()`.
