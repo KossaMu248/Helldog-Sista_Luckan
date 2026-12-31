@@ -514,3 +514,9 @@ Inte provat: riktig telefon, ljudet.
 - Slingan på åtta sekunder är borta. Nu en lugn jazzlåt på drygt fyra minuter per varv med små variationer, som ändrar färg med natt, dag, regn och snö. Gatumusikanten spelar i samma tonart, och låten viker undan för honom.
 - Pubens, kyrkans, skogens, gårdens och stugans musik är orörd.
 - Kontrollerad med mätning, inte lyssnad på. Ej provad på telefon.
+
+## Rutor som låg på varandra på dator (31 december 2026)
+- Laddtexten "Folk på väg till vagnen" låg på statusrutan medan figurerna byggdes. I spelet ligger den nu ovanför kartan, och i film visas den inte alls (mätaren stack fram ovanför "Hoppa över").
+- Knapptipsen täckte svaren i frågerutan i fönster som är 1024 punkter breda eller smalare. De lägger sig nu ovanför rutan, hur hög den än blir (`tipsH()` i `ui.js`).
+- Nytt test: `tests/rutor.py`, fem fönsterstorlekar i elva lägen.
+- Telefonens upplägg är orört, utom att laddtexten är borta även där i film. Ej provat på telefon.
