@@ -264,7 +264,7 @@ Vägar mellan puben och vagnen: gränden vid vagnen, gränden vid X 1200, gränd
 
 **Händelser** (`BUSS`): PUB_OPENED, PUB_LAST_CALL, PUB_CLOSING, PUB_CLOSED, NPC_ENTERED_PUB, NPC_EXITED_PUB, NPC_ENTERED_ALLEY, NPC_REACHED_CART, NPC_REACHED_TAXI_AREA (`id, a`), PLAYER_ENTERED_PUB, PLAYER_EXITED_PUB (`tid`), PUB_TALK (`id`).
 
-**Ljudet** (`src/publjud.js`). Sju låtar går i blandad ordning under kvällen: en jigg, en reel, en irländsk vals, en synthballad från åttiotalet, dub med djup bas och de två första. Aldrig samma eller två irländska i rad. Musik, röster, glas och skratt går genom ett filter. Inget brus. Dansar någon, eller lägger man tio kronor i jukeboxen, byter musiken till en av sex danslåtar (eurodans, dansband, disco, irländsk stamp, synthpop, funk med slapbas) i 123 slag per minut, och tillbaka när dansen är slut. Styrka och klang följer avståndet till dörren, om den är öppen och om man är inne (`styrka()`). Spelets egen basgång tystnar medan pubens musik hörs tydligt.
+**Ljudet** (`src/publjud.js`). Sju låtar går i blandad ordning under kvällen: en jigg, en reel, en irländsk vals, en synthballad från åttiotalet, dub med djup bas och de två första. Aldrig samma eller två irländska i rad. Musik, röster, glas och skratt går genom ett filter. Inget brus. Dansar någon, eller lägger man tio kronor i jukeboxen, byter musiken till en av sex danslåtar (rock and roll, dansband, disco, irländsk stamp, synthpop, funk med slapbas) i 123 slag per minut, och tillbaka när dansen är slut. Styrka och klang följer avståndet till dörren, om den är öppen och om man är inne (`styrka()`). Spelets egen basgång tystnar medan pubens musik hörs tydligt.
 
 **Berusning.** Varje person i `folk` har `fyll` (0–1) och `grupp`. Resten finns under Nattlivet.
 

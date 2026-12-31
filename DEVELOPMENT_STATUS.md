@@ -548,3 +548,10 @@ Inte provat: riktig telefon, ljudet.
 ## Pubens musik (31 december 2026)
 - Från två till sju låtar under kvällen och från tre till sex danslåtar: irländskt, åttiotal och bas. Alla är egna melodier. Ordningen är ny varje kväll.
 - `tests/pubmusik.py` mäter toner mot ackord, nivå, bas, vasshet, hål och ordningen.
+
+## Stadens musik på dagen (31 december 2026)
+- Dagen går i 116 slag i minuten i stället för 86, med eget riff, studsande bas och lätta trummor av toner.
+- En regnig dag har ett eget arrangemang i moll. Bytet mellan sol och regn kommer vid nästa takt, även från testmenyn. Natten låter som förut.
+
+## Rejvets musik (31 december 2026)
+- Fem skivor i blandad ordning, en minut var: den ursprungliga, eurodansen som förut låg i pubens jukebox, syra, trance och breakbeat. Puben fick en rock and roll-låt i stället. De delar ingen låt.
