@@ -160,3 +160,7 @@
 
 ## Rosas flykt (31 december)
 - `tests/nemesis.py` faller ibland på "ingen vid sväng" och "flykten tar aldrig slut", även på versionen före den här dagen (637ede0). Titta på `fly_()` och `vandning()`.
+
+## Ostadiga tester
+- `tests/grupper.py` faller ungefär varannan gång av slump, även på äldre versioner: `k08` startar inte (puben), ibland hittar sällskapet ingen beställare eller den försvunna. Ta reda på om det är testet eller om det händer i spelet.
+- `tests/skogstig.py`: en burk kan hamna bredvid bären, så att E tar burken först.
