@@ -52,7 +52,7 @@ Lägen: AVAILABLE, OFFERED, ACCEPTED, ACTIVE, AWAITING_PAYMENT, FULFILLED, REJEC
 | Kontrakt | Ondska | Ger | Kostar | Krav |
 |---|---|---|---|---|
 | Girighet | 10 | +30 % på såld mat resten av kvällen | råvaror +20 % nästa kväll | i vagnen |
-| Vrede | 10 | dubbel kaxighet i 60 min | kunder blir lättare stötta, mest de hetsiga | i vagnen |
+| Vrede | 10 | dubbel popularitet i 60 min | kunder blir lättare stötta, mest de hetsiga | i vagnen |
 | Berömmelse | 15 | upp till dubbel publik i 70 min | fler som kommer för att bråka | sändning pågår |
 | Hämnd | 25 | Rosa stör inte en kväll | en senare kväll är han värre | Rosa har nyss stulit eller förstört, kapitlet kräver honom inte |
 | Odödligt tålamod | 15 | inget tar på tålamodet i 120 min | nästa kväll börjar på 20 och vila hjälper dåligt till 22 | i vagnen |

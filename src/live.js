@@ -67,7 +67,7 @@ function kop(){if(S.live.ag||KOM.sparrat()||S.cash<SAND.pris)return false;bokfor
 /* --- av och på --- */
 const kan=()=>mode==="spel"&&P.in&&NEM.finns("strom")&&!G.closing&&!G.slutar&&!G.over&&!G.strid&&!G.lag&&!G.slakt&&!P.lock;
 function starta(){if(status()!=="OWNED_OFFLINE")return false;if(!kan()){toast(P.in?"Det går inte att starta sändningen just nu.":"Mobilen sitter på vagnen. Gå in först.");return false}
- G.live=ny();byt("STARTING");chQ=[];recent.length=0;$("log").replaceChildren();tone(520,.08,"triangle",.07);if(!G.ask&&!(P.sayT>0))roffe(S.live.ganger?pick(["Då kör vi. Tyvärr.","Är den på? Den är på.","Hej igen, ni som inte har något bättre för er."]):"Är den på? Lampan lyser. Hallå?");return true}
+ G.live=ny();byt("STARTING");chQ=[];recent.length=0;CHATT.ny();$("log").replaceChildren();tone(520,.08,"triangle",.07);if(!G.ask&&!(P.sayT>0))roffe(S.live.ganger?pick(["Då kör vi. Tyvärr.","Är den på? Den är på.","Hej igen, ni som inte har något bättre för er."]):"Är den på? Lampan lyser. Hallå?");return true}
 function igang(){const l=L(),D=dag();byt("LIVE");l.gt=G.time;l.tid=0;D.pa=1;S.live.ganger++;tone(660,.1,"triangle",.08);tone(990,.18,"triangle",.08,undefined,.1);toast("Sändning startad. 0 tittare.");BUSS.ut("STREAM_STARTED",{n:S.night})}
 /* typ: normal (Roffe trycker av eller dagen tar slut), tidigt, konflikt eller avbrott (stöld, polis, tekniskt). allv 0–1 gäller konflikt */
 function sluta(typ,allv=0){const l=L(),D=dag();if(l.st==="STARTING"){byt("OWNED_OFFLINE");return}if(!pa()||l.st==="ENDING")return;const O={typ,folj:0,rykte:0,bonus:0};
@@ -93,12 +93,12 @@ function donera(v,k){const l=L(),D=dag(),d=SAND.don;if(l.dcd>T||l.pub<2||Math.ra
  const m=nyRep("don_"+(DON[k]?k:"alla"),DON[k]&&Math.random()<.75?DON[k]:DON.alla);chQ.push({u:`${kr} kr – ${vem()}`,m:`”${m}”`,t:T+.7,d:1});tone(1180,.07,"square",.03,undefined,.7)}
 /* --- chatten --- */
 /* namn som hör ihop med någon syns först när tittarna har sett honom */
-const vem=k=>{const f=u=>/Börje|Väst/.test(u)?S.met.borje||/borje|offer|vol|spring/.test(k):u==="PinkAlert"?S.ach.rosa||minneRosa()||/rosa|kapad|jakt/.test(k):true,l=L();let u=VEM[k]&&Math.random()<.45&&f(VEM[k])?VEM[k]:pick(USERS.filter(u=>f(u)&&u!==l.sist));l.sist=u;return u},minneRosa=()=>S.nem&&S.nem.mot>0;
-function skriv(k,n=1,u){const l=L();if(!pa()||l.pub<1||l.st==="ENDING"&&!/forrad|betalat|tidigt|natt/.test(k)||l.cd[k]>T)return;l.cd[k]=T+7;const P_=CHAT[k]||[k];n=Math.min(n,4,l.st==="ENDING"?4:1+(l.pub/7|0));let t=T+rnd(.5,1.5);
- for(let i=0;i<n&&chQ.length<9;i++){const V=P_.filter(m=>!recent.includes(m));if(!V.length)return;const m=pick(V);recent.push(m);if(recent.length>45)recent.shift();chQ.push({u:u||vem(k),m,t});t+=rnd(.35,1.1)}}
+const kand_=k=>u=>/Börje|Väst/.test(u)?S.met.borje||/borje|offer|vol|spring/.test(k):u==="PinkAlert"?S.ach.rosa||minneRosa()||/rosa|kapad|jakt/.test(k):true,vem=(k="")=>CHATT.vem(k,kand_(k)),minneRosa=()=>S.nem&&S.nem.mot>0;
+function skriv(k,n=1,u){const l=L();if(!pa()||l.pub<1||l.st==="ENDING"&&!/forrad|betalat|tidigt|natt/.test(k)||l.cd[k]>T)return;l.cd[k]=T+7;const P_=CHAT[k]||[k];n=l.st==="ENDING"?Math.min(n,4):Math.min(Math.round(n*(1+Math.min(1,l.pub/150))),8,1+(l.pub/7|0));let t=T+rnd(.5,1.5);/* först något om just det här, sedan det vanliga */const E_=u?[]:CHATT.egna(k),TK=CHATT.EGNA[k]&&!CHAT[k];
+ for(let i=0;i<n&&chQ.length<(l.pub>60?14:9);i++){const V1=E_.filter(m=>!recent.includes(m)),V=V1.length&&(TK||Math.random()<CHATK.egna/(i+1))?V1:TK?[]:P_.filter(m=>!recent.includes(m));if(!V.length)return;const m=pick(V);CHATT.minns(m);chQ.push({u:u||vem(k),m,t});t+=rnd(.35,1.1)}}
 /* småprat efter det som faktiskt syns i bild */
-function smaprat(){const l=L(),V=[["vanl",2]],K_=G.slots.filter(Boolean),z=s=>q1(s.f?s.b:s.a);if(K_.some(s=>z(s)===2))V.push(["brand2",6]);else if(K_.some(s=>z(s)===1))V.push(["klar",4]);if(G.queue.length>2)V.push(["ko2",2]);if(!G.queue.length&&G.open)V.push(["tom",4]);if(G.time>24*60)V.push(["sent",1]);if(G.ket<=0&&NEM.finns("ketchup"))V.push(["slutk",3]);
- if(l.st==="INTERRUPTED")return skriv("svart",1);let r=Math.random()*V.reduce((a,b)=>a+b[1],0);for(const[k,w]of V)if((r-=w)<=0)return skriv(k,1)}
+function smaprat(){const l=L(),V=[["vanl",2]];if(l.st==="INTERRUPTED")return skriv("svart",1);if(Math.random()<.88&&CHATT.prata(kand_("")))return;if(G.ket<=0&&NEM.finns("ketchup"))V.push(["slutk",3]);
+ let r=Math.random()*V.reduce((a,b)=>a+b[1],0);for(const[k,w]of V)if((r-=w)<=0)return skriv(k,1)}
 function tick(dt){const l=L();if(!S.live.ag||l.st==="OWNED_OFFLINE")return;l.t+=dt;const D=dag();if(!D)return;
  if(l.st==="STARTING"){if(l.t>SAND.start)igang();return}
  if(l.st==="ENDING"){l.pub*=Math.exp(-dt*.9);if(l.t>SAND.slut&&!chQ.length||l.t>8){byt("OWNED_OFFLINE");l.pub=0}}
@@ -110,9 +110,9 @@ function tick(dt){const l=L();if(!S.live.ag||l.st==="OWNED_OFFLINE")return;l.t+=
   const mal=l.st==="INTERRUPTED"?l.pub*.2:((SAND.bas+S.live.folj*SAND.andel)*(1+S.live.rykte/200)*(.5+l.en/100*SAND.topp)+l.en*SAND.het)*Math.min(1,l.tid/SAND.ramp)*(l.st==="DEVICE_STOLEN"?1.6:1)*SAT.pub();
   l.pub+=(mal-l.pub)*dt*(mal>l.pub?SAND.upp:SAND.ner);D.max=Math.max(D.max,l.pub|0);S.live.rekord=Math.max(S.live.rekord,l.pub/SAT.pub()|0);
   if(l.pub>=1&&!l.forst){l.forst=1;skriv("forst",1,"KorvKungen92")}
-  l.amb-=dt;if(l.amb<0){l.amb=cl(15-l.pub*.12,5,15)*rnd(.7,1.3);if(!G.hush&&!G.ask)smaprat()}}
+  l.amb-=dt;if(l.amb<0){l.amb=CHATT.paus(l.pub)*rnd(.7,1.3);if(!G.hush&&!G.slutscen&&chQ.length<7)smaprat()}}
  /* svar som blivit gamla visas inte. Donationer visas alltid */
- chT-=dt;if(chT<0&&chQ.length){chQ=chQ.filter(q=>q.d||T-q.t<9);const i=chQ.findIndex(q=>q.t<=T);if(i>=0){const q=chQ.splice(i,1)[0];chT=l.pub>150?.35:l.pub>30?.6:1;line(q.u,q.m,q.d)}}}
+ chT-=dt;if(chT<0&&chQ.length){chQ=chQ.filter(q=>(q.d||T-q.t<9)&&!(q.sant&&q.t<=T&&!q.sant()));const i=chQ.findIndex(q=>q.t<=T);if(i>=0){const q=chQ.splice(i,1)[0];chT=l.pub>150?.35:l.pub>30?.6:1;line(q.u,q.m,q.d)}}}
 /* dagen är slut: körs av endNight() före avräkningen */
 function natt(gripen){if(pa())sluta(gripen?"avbrott":"normal");const D=S.dag&&S.dag.live;if(D)D.pa=0;G.live=ny();chQ=[]}
 const rapport=()=>{const D=S.dag&&S.dag.live;return D&&D.min>=1?{max:D.max,nya:D.nya,tapp:D.tapp,don:D.don,min:Math.round(D.min),hojd:D.hojd,slut:D.slut,folj:S.live.folj,niva:niva()}:null};
@@ -130,11 +130,11 @@ const KAND={
 function*fan(c){const cit=S.live.citat,typ=cit.length&&Math.random()<.35?"citat":Math.random()<.55?"kanner":"provo",i0=c.item,a0=c.arm;if(typ==="provo"&&!c.item){c.arm="phone";c.item="phone"}
  let r;if(typ==="citat"){const q=pick(cit);r=yield*banter(c,`”${q}” Det var du, va?`,[["Det låter som någon klok.","sark","Jag har den på en tröja."],["Ja. Nu beställer vi.","snall","Kan du säga den igen? Nej? Okej."],["Jag tar betalt per citat.","sark","Rimligt. Jag swishar."]],"Han förnekar det inte.")}else{const A=nyRep("kand_"+typ,KAND[typ]);r=yield*banter(c,A[0],A[1],A[2])}
  if(typ==="provo"&&!c.gone){c.item=i0;c.arm=a0}return r}
-const citera=s=>{const C=S.live.citat;if(!sands()||C.includes(s)||s.length>60)return;C.push(s);if(C.length>8)C.shift()};
+const citera=s=>{if(sands())CHATT.eko(s);const C=S.live.citat;if(!sands()||C.includes(s)||s.length>60)return;C.push(s);if(C.length>8)C.shift()};
 /* --- det andra system berättar --- */
-BUSS.on("CONFLICT_STARTED",()=>{chat("gral",2);viral(2,"gral")});BUSS.on("CONFLICT_RESOLVED",d=>{if(d.ut==="lugn"||d.ut==="lugnar"){chat("lugn",2);viral(3,"lost")}});
+BUSS.on("CONFLICT_STARTED",d=>{CHATT.om("gral",d,2);viral(2,"gral")});BUSS.on("CONFLICT_RESOLVED",d=>{if(d.ut==="lugn"||d.ut==="lugnar"){CHATT.om("lugn",d,2);viral(3,"lost")}});
 BUSS.on("CUSTOMER_SERVED",()=>viral(1,"mat"));BUSS.on("WORKSTATION_CLEANED",()=>chat("stada",1));
-BUSS.on("OBJECT_THROWN",d=>{if(/stor|senap/.test(d.sak))chat("senap",2);else chat("kast",1)});BUSS.on("OBJECT_DODGED",()=>{chat("undvek",1);viral(1.5,"undvek")});
+BUSS.on("OBJECT_THROWN",d=>{if(/stor|senap/.test(d.sak))chat("senap",2);else CHATT.om("kast",d,1)});BUSS.on("OBJECT_DODGED",d=>{CHATT.om("undvek",d,1);viral(1.5,"undvek")});
 BUSS.on("PROPERTY_DAMAGED",d=>{if(d.sak==="grill")chat("grill",2)});
 BUSS.on("OBJECT_STOLEN",d=>{if(d.live){chat("kapad",4);viral(10,"kapad")}else if(NEM.SAK[d.sak])chat(`HAN HAR TAGIT ${NEM.SAK[d.sak].n.toUpperCase()}`,1)});
 BUSS.on("OBJECT_RETURNED",d=>{if(d.sak==="ketchup")chat("sakrad",2)});
@@ -144,5 +144,5 @@ return{status,pa,sands,kop,kan,starta,sluta,vaxla,hand,skriv,tick,natt,rapport,r
 function viral(n,k){LIVE.hand(n,k)}
 function chat(k,n=1,u){LIVE.skriv(k,n,u)}
 /* en rad direkt i chatten. d ger guldfärg */
-function line(u,m,d){if(!LIVE.pa())return;const e=document.createElement("div");if(d)e.className="d";const b=document.createElement("b");b.textContent=u+(d?" ":": ");if(!d)b.style.color=UC[(u.length*7+u.charCodeAt(0))%6];e.append(b,m);$("log").append(e);while($("log").children.length>5)$("log").firstChild.remove();setTimeout(()=>e.classList.add("bort"),11000);setTimeout(()=>e.remove(),12400)}
+function line(u,m,d){if(!LIVE.pa())return;if(!d)[u,m]=CHATT.form(u,m);const e=document.createElement("div");if(d)e.className="d";const b=document.createElement("b");b.textContent=u+(d?" ":": ");if(!d)b.style.color=UC[(u.length*7+u.charCodeAt(0))%6];e.append(b,m);$("log").append(e);chattPlats();setTimeout(()=>e.classList.add("bort"),11000);setTimeout(()=>e.remove(),12400)}
 $("bChat").onclick=()=>{const m=$("chat").classList.toggle("min");$("bChat").textContent=m?"+":"–"};$("bSlut").onclick=()=>mode==="spel"&&LIVE.vaxla();$("sand").onclick=()=>mode==="spel"&&LIVE.vaxla();

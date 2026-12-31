@@ -92,7 +92,7 @@ Rättat på vägen: nästa dag ärvde klockslaget från den förra, omladdning g
 Inte provat: `tests/*.py` (Playwright saknas på datorn), mobil, ljud, kapitel 3 och 4 från början till slut, och om priserna känns rätt för en människa.
 
 Kända brister:
-- Kaxighet dras av men påverkar inget. Ryktet påverkar kundflödet sedan vagnhandeln.
+- Popularitet dras av men påverkar inget. Ryktet påverkar kundflödet sedan vagnhandeln.
 - Bidraget från Börje betalas aldrig tillbaka.
 
 ## Kundernas psyke och konflikter (session 2 av 6, 2026-12-26)
@@ -175,7 +175,7 @@ Filmscenen visas i helskärm varje gång hettan når 100, med dansen först efte
 
 ## Vagnhandel och affischer (2026-12-26)
 
-Fyra vagnar i Helldog-stil, köp med inbyte på dagsavslutet, åtta affischplatser som drar kunder, och "Savage" heter nu "Kaxighet". Beskrivs i `GAME_SYSTEMS.md`.
+Fyra vagnar i Helldog-stil, köp med inbyte på dagsavslutet, åtta affischplatser som drar kunder, och "Savage" heter nu "Popularitet". Beskrivs i `GAME_SYSTEMS.md`.
 
 Provat i Brave: alla sju tidigare testerna och `tests/vagn.py` på var och en av de fyra vagnarna, utan fel. Strid på vagn 1 och gasmask på vagn 4 i bild. Bildfrekvens 57 i vagn 4, starttid som förut.
 
@@ -521,3 +521,14 @@ Inte provat: riktig telefon, ljudet.
 - Knapptipsen täckte svaren i frågerutan i fönster som är 1024 punkter breda eller smalare. De lägger sig nu ovanför rutan, hur hög den än blir (`tipsH()` i `ui.js`).
 - Nytt test: `tests/rutor.py`, fem fönsterstorlekar i elva lägen.
 - Telefonens upplägg är orört, utom att laddtexten är borta även där i film. Ej provat på telefon.
+
+## Chatten i sändningen (31 december 2026)
+- Chatten handlar om det som händer just nu: vem som står i luckan, vad som är beställt, fel sås på brickan, vad som bränns, vädret, gatan bakom kön och gårdagen. En rad som inte längre stämmer visas aldrig.
+- Antalet olika namn och takten följer tittarna, som följer hur känd Roffe är. Tidigare var det alltid samma 14 namn.
+- Tittarna pratar med varandra, ropar på svar och skriver av Roffes repliker. Moderatorns rader står under hans eget namn.
+- Test: `tests/live.py` och `tests/rutor.py`. Inte testat på en riktig telefon.
+
+## Puben till 06 och Rosas vägar (31 december 2026)
+- Puben har öppet till 06.00 alla nätter (förut 03.00, helg 04.00). Sista beställningen och rusningen är 05.30.
+- Rosa Pantern kom och försvann i gränden precis bakom vagnen. Nu går han till gatans eller bakgatans ändar, minst 900 enheter bort när han kommer, och försvinner aldrig framför Roffe. Jagas han till gatans ände svänger han runt över hela bredden och springer tillbaka förbi Roffe, högst tre gånger. Jagas han för länge släpper han det han bär.
+- Kaxighet heter nu Popularitet på skärmen, i dagsavslutet och i Satans kontrakt. Värdet (`S.xp`) är detsamma.

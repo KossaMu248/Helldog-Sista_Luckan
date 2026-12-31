@@ -95,7 +95,7 @@
 
 ## Efter session 1 (arbetsdag och ekonomi, klar)
 - Provspela balansen: priser i `EKO.pris`, drift i `EKO.drift`, avdrag i `EKO.straff`, mål i `KAPITEL`.
-- Låt kaxigheten påverka kunderna. Lyssna på händelserna i `BUSS`, se `GAME_SYSTEMS.md`.
+- Låt populariteten påverka kunderna. Lyssna på händelserna i `BUSS`, se `GAME_SYSTEMS.md`.
 - Provspela vagnarnas priser (`VAGN`), affischerna (`AFF`) och kundflödet (`EKO.takt`).
 - Kommande sessioner, inte påbörjat: arga kunder, kaststrid, mer Rosa Pantern.
 - Kör `tests/nights.py` och `tests/workday.py` på en dator med Playwright.

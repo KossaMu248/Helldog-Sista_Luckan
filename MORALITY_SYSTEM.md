@@ -5,7 +5,7 @@ Session 12, 28 december 2026. Koden ligger i `src/moral.js`. Uppdaterad i sessio
 ## Grundregler
 - Två värden, `corruption` och `compassion`, 0 till 300. De påverkar aldrig varandra och går aldrig ner.
 - Spelaren får aldrig se dem: ingen mätare, ingen siffra, ingen text, ingen färg på svaren.
-- Kaxigheten (`S.xp`) är något annat och räknas aldrig om till moral. Pengar räknas inte heller om.
+- Populariteten (`S.xp`) är något annat och räknas aldrig om till moral. Pengar räknas inte heller om.
 - Ironi, gräl, att neka servering, försvara vagnen, slå Rosa, bränna mat, stänga tidigt och dricka öl är neutralt.
 - Allt går genom `MORAL.handla(typ, o)`. Ändra aldrig `S.moral` direkt.
 

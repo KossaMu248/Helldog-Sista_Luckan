@@ -24,7 +24,7 @@ En arbetsdag är inte ett kapitel. `S.night` är dagens nummer (1 är en fredag)
 
 Håll F i vagnen i `EKO.hall` sekunder, eller välj ”Avsluta arbetsdagen” i pausmenyn. Ett kort tryck på F lugnar Roffe som förut. `slutTyp()` avgör avdraget (`EKO.straff`):
 
-| Typ | När | Rykte | Kaxighet | Färdig mat som slängs |
+| Typ | När | Rykte | Popularitet | Färdig mat som slängs |
 |---|---|---|---|---|
 | ordinarie | efter 06.00 | 0 | 0 | ingen |
 | tidigt | lugnt | −5 | −10 | hälften |
@@ -213,6 +213,13 @@ Han löser en konflikt en enda gång: `vasten()`, händelsen `borje1` i kapitel 
 
 **Chatt:** `chat(sak)` väljer ur `CHAT`, med fördröjning, väntan per sak och utan upprepning. Småpratet (`smaprat()`) utgår från det som syns.
 
+`src/chatt.js` bestämmer vad som sägs och av vem:
+- **Namnen:** `CHATT.antal(tittare)` olika personer är inne. Stamgästerna i `USERS` först, sedan hittas nya på, så att det aldrig finns ett tak. Fler tittare ger också fler rader i minuten (`CHATK.ambient`). Tittarna kommer av följare, internetrykte och stämning (`SAND`).
+- **Det som syns:** `fakta()` går igenom beställningen, brickan, grillen, kön, kunden, Roffes humör, vädret, platsen, vagnen, stulna saker, Rosa, gårdagen och hur känd han är. Varje rad har `sant()`, som prövas igen när den ska visas.
+- **Händelser:** `chat(sak)` tar först en rad ur `EGNA` som nämner just den kunden, saken eller vädret, sedan det vanliga ur `CHAT`.
+- **Frågor:** medan en kund väntar på svar ropar de på ett av alternativen. Det påverkar ingenting.
+- **Rutan:** högst åtta rader på dator, fem på pekskärm, färre om de skulle hamna på något annat (`chattPlats()`).
+
 **Slut på sändningen** (`sluta(typ)`):
 
 | Typ | När | Följd |
@@ -249,7 +256,7 @@ Vägar mellan puben och vagnen: gränden vid vagnen, gränden vid X 1200, gränd
 
 **In och ut.** E vid dörren startar `P.dorr`: dörren öppnas och Roffe går några steg själv. När han är inne fälls fasaden och insidan ritas (`PUB.inU()`). Han kan alltid gå ut, även efter stängning. Han släpps inte in medan det kokar, som hund, med polis efter sig eller med stöldgods i famnen (`hejda()`). Polisen väntar med att komma tills han är ute. Kök, kö, klocka och sändning går vidare som när han är ute på gatan.
 
-**Öppettider.** `PUBT.vardag` 18–01, `PUBT.helg` (fredag och lördag) 18–01.30, i minuter från midnatt på samma klocka som `G.time`. `lageVid(n, t)` ger läget: CLOSED, OPENING, OPEN, LAST_CALL, CLOSING, CLEARING_OUT, CLOSED_FOR_NIGHT. Arbetsdagen slutar 02, så stängningen hinner synas alla kvällar.
+**Öppettider.** `PUBT.vardag` och `PUBT.helg` (fredag och lördag) är båda 18–06, lika länge som arbetsnatten, i minuter från midnatt på samma klocka som `G.time`. `lageVid(n, t)` ger läget: CLOSED, OPENING, OPEN, LAST_CALL, CLOSING, CLEARING_OUT, CLOSED_FOR_NIGHT. Sista beställningen är 05.30: då kommer rusningen till vagnen (`NL.rusa()`) och några går ut i förväg.
 
 **Gästerna.** `folk` är en fast lista per kväll: fyra stammisar (Uffe, Lena, Ronny, Bettan) och fyra av de vanliga kunderna. På telefon två och tre. Samma figur kommer, sitter, går ut och går hem. När nästa kund ska komma till vagnen väljer `PUB.kund()` ibland någon som sitter på puben, och `cust()` låter just den figuren gå dit. Hur ofta styrs av `PUBT.tillVagn`.
 
@@ -332,7 +339,7 @@ Det man gör där ligger i `gardliv.js`. Klockan och kön går som vanligt under
 Bilen går att köpa från kapitel 2. Första gången vagnen kommer till gården låses vädret och dagspasset upp (`S.vad`), och en ruta förklarar det. Sparade spel som redan varit på gården eller jobbat dagpass har allt upplåst.
 
 ## Moral och historik (`src/moral.js`)
-Två dolda värden och en permanent historik i `S.moral`. Skild från kaxighet, rykte och pengar. Skickar `MORAL_EVENT_RECORDED`, `CORRUPTION_STAGE_CHANGED`, `CORRUPTION_THRESHOLD_REACHED`, `ABSOLUTE_CORRUPTION_REACHED` och samma tre för `COMPASSION`, samt `FINAL_EPISODE_STARTED`. Allt om den står i `MORALITY_SYSTEM.md`.
+Två dolda värden och en permanent historik i `S.moral`. Skild från popularitet, rykte och pengar. Skickar `MORAL_EVENT_RECORDED`, `CORRUPTION_STAGE_CHANGED`, `CORRUPTION_THRESHOLD_REACHED`, `ABSOLUTE_CORRUPTION_REACHED` och samma tre för `COMPASSION`, samt `FINAL_EPISODE_STARTED`. Allt om den står i `MORALITY_SYSTEM.md`.
 
 ## Satan (`src/satan.js`)
 Återkommande figur från kapitel 1 med tre lager: möten, viskningar och ordnade situationer. Läget ligger i `S.satan`, planen för kvällen i `S.satan.evening`. Andra system frågar honom på dessa ställen:

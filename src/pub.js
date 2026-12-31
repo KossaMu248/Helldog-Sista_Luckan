@@ -2,7 +2,7 @@
 /* Måtten ligger i draw.js (PB, PUBR, PUBH, DORRAR), bilden i pubgfx.js. Allt som rör sig drivs av PUB.tick().
    Folket är en fast lista (folk): samma person kommer, sitter, går till vagnen och hem. En figur finns bara medan personen är ute i världen.
    Nästa session: läs personens fält `fyll` (berusning 0-1, alltid 0 nu) och `grupp`, och lyssna på händelserna i BUSS. Se GAME_SYSTEMS.md */
-const PUBT={vardag:[18*60,27*60],helg:[18*60,28*60],/* minuter från midnatt, över 24*60 är natten efter. Arbetsdagen slutar 06, så båda stängningarna hinner synas */
+const PUBT={vardag:[18*60,30*60],helg:[18*60,30*60],/* minuter från midnatt, över 24*60 är natten efter. Öppet till 06, lika länge som arbetsnatten. Rusningen till korven kommer därför vid sista beställningen, 05.30 */
  forbered:15,sista:30,stanger:6,tomma:16,/* minuter: öppnar snart, sista beställningen, slutar släppa in, alla ut */
  gaster:{dator:[9,3],mobil:[4,1]},/* så många inne och ute när det är som mest */
  stanna:[50,150],kom:[5,14],/* sekunder: hur länge man sitter, hur ofta någon kommer */
@@ -141,9 +141,10 @@ const PUB=(()=>{
  function titel(){if(S.pub.sedd||P.in||pz(P)>-620||px(P)<250||px(P)>1000)return;S.pub.sedd=1;const e=$("ort");e.hidden=false;e.classList.add("pa");setTimeout(()=>{e.hidden=true;e.classList.remove("pa")},5200)}
  let varI=false;
  function tick(dt){if(iSkog()||iDag())return;if(!S.pub)S.pub={};if(forst)borja();const ny=G.over?lage:lageVid(S.night,G.time,jit);
-  if(ny!==lage){const g=lage;lage=ny;if(HAND[ny])BUSS.ut(HAND[ny],{fran:g});const M=F.maggan&&F.maggan.a;if(ny==="LAST_CALL"&&M&&inne(P)){say(M,"Sista beställningen!",{lv:2});for(let i=0;i<2;i++)tone(1560,.7,"sine",.06,undefined,i*.4)}if(ny==="CLOSING")NL.rusa();if(ny==="CLOSING"&&F.micke&&F.micke.a&&!P.in&&langt(F.micke.a)<600)say(F.micke.a,"Då stänger vi. Ut med er.",{lv:2})}
+  if(ny!==lage){const g=lage;lage=ny;if(HAND[ny])BUSS.ut(HAND[ny],{fran:g});const M=F.maggan&&F.maggan.a;if(ny==="LAST_CALL"&&M&&inne(P)){say(M,"Sista beställningen!",{lv:2});for(let i=0;i<2;i++)tone(1560,.7,"sine",.06,undefined,i*.4)}if(ny==="LAST_CALL")NL.rusa();if(ny==="CLOSING"&&F.micke&&F.micke.a&&!P.in&&langt(F.micke.a)<600)say(F.micke.a,"Då stänger vi. Ut med er.",{lv:2})}
   personal(dt);
   /* folk kommer medan det är öppet */if(oppet()&&!G.closing){komT-=dt*(lage==="LAST_CALL"?.25:1);if(komT<0){komT=rnd(...PUBT.kom);const l=folk.filter(f=>!f.a&&f.vila<T&&(!R3||!R3.har||R3.har(spF(f.id)))&&!G.actors.some(a=>a.id===f.id&&!a.gone));if(l.length&&antal(1)+antal(0)<PUBT.gaster[mob()?"mobil":"dator"].reduce((a,b)=>a+b))kom(pick(l))}}
+  /* sista beställningen: några dricker upp och går ut i förväg */if(lage==="LAST_CALL"&&!G.closing&&(nySt-=dt)<0){nySt=rnd(9,16);const l=folk.filter(f=>f.a&&f.mal==="plats"&&!f.res&&!f.gr&&!f.vag.length&&inne(f.a));if(l.length>2){const f=pick(l);f.gp=f.plats;NL.samlas(f)||hemat(f)}}
   /* stängning: en i taget reser sig och går */if(/CLOSING|CLEARING/.test(lage)){nySt-=dt;if(nySt<0){nySt=lage==="CLOSING"?rnd(1.6,3.4):rnd(.5,1.4);const l=folk.filter(f=>f.a&&f.mal==="plats"&&!f.res);if(l.length){const f=pick(l);if(!f.vag.length){f.gp=f.plats;if(f.gr)gr_.ut(f);else NL.samlas(f)||hemat(f)}else if(!inne(f.a)){if(f.gr){gr_.ut(f);return}lamna(f);f.plats=null;f.vag=HEM().map(w=>({...w}));f.mal="hem"}}}}
   if(lage==="CLOSED_FOR_NIGHT")for(const f of folk)if(f.a&&f.mal==="plats"&&!f.res){f.gp=f.plats;if(!f.vag.length||inne(f.a))hemat(f)}
   for(const f of folk)steg(f,dt);NL.tick(dt);PUBL.tick(dt);PUBWC.tick(dt);FEST.tick(dt);taxiTick(dt);dorrTick(dt);dorrGang(dt);sittTick(dt);

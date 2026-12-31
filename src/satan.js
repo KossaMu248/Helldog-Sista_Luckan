@@ -91,7 +91,7 @@ const KON={
   ger:"All mat som säljs ur vagnen resten av kvällen inbringar trettio procent mer.",pris:["Gäller endast korv, hamburgare och bröd som någon faktiskt äter.","Donationer, dricks, bidrag och återbetalningar omfattas ej.","Nästkommande arbetskväll kostar alla råvaror tjugo procent mer.","Grossen vet inte varför. Fråga honom inte."],
   kan:()=>P.in&&G.time<24.6*60,vikt:()=>S.cash<250?3:1.2,gynn(k){k.state="ACTIVE"}},
  vrede:{n:"Vrede",v:SATK.vrede.v,intro:[["s","Du har en talang, Roffe."],["r","För korv?"],["s","För personangrepp."]],nej:"Jag är redan trevlig nog.",vad:"Vad händer med kunderna?",hake:"De märker att du menar det.",
-  ger:"All kaxighet räknas dubbelt i en timme.",pris:["Kunder blir lättare stötta under samma timme.","Hur mycket beror på kunden. Somliga har ingen ryggrad att reta.","Undertecknad ansvarar själv för vad som sägs."],
+  ger:"All popularitet räknas dubbelt i en timme.",pris:["Kunder blir lättare stötta under samma timme.","Hur mycket beror på kunden. Somliga har ingen ryggrad att reta.","Undertecknad ansvarar själv för vad som sägs."],
   kan:()=>P.in&&G.time<25*60,vikt:()=>G.pat<60?2.2:1,gynn(k){k.state="ACTIVE";k.until=satNu()+SATK.vrede.min}},
  beromd:{n:"Berömmelse",v:SATK.beromd.v,intro:[["s","Jag kan göra dig känd."],["r","Jag är redan känd."],["s","Utanför Södermalm också."]],nej:"Jag har nog med folk som glor.",vad:"Vad är det för folk?",hake:"Sådana som reser långt för att bli sårade.",
   ger:"Upp till dubbel publik i sändningen en dryg timme.",pris:["Gäller den pågående sändningen och upphör med den.","Publiken är inlånad. Följare och donationer ingår ej.","Fler gäster kommer för att provocera. Det är de som tittar."],

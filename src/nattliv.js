@@ -42,9 +42,9 @@ const NL=(()=>{
  function hem(f,v){if(f.fyll<.42)return;const g=van(f);if(g&&fri(g)&&Math.random()<.85)g.nl.ga={t:T+1.5,v,f}}
  const vill=f=>{/* för full: toaletten eller hem i stället för en till */const n=n_(f);n.tT=0;return(f.fyll>.84||f.rus.nek)&&Math.random()<.7};
  /* --- stängningen: folk blir stående utanför, sedan korv, taxi eller hem --- */
- function rusa(){ru=1;BUSS.ut("NIGHTLIFE_RUSH",{});if(G.open&&P.in)toast("Puben stänger. Nu blir det folk.")}
+ function rusa(){ru=1;BUSS.ut("NIGHTLIFE_RUSH",{});if(G.open&&P.in)toast("Sista beställningen på puben. Nu blir det folk.")}
  function samlas(f){if(Math.random()>.7)return false;const L=SAML.filter(s=>!PUB.folk.some(g=>g.a&&g.nl.sp===s&&(g.mal==="samlas")));if(!L.length)return false;const n=n_(f),s=pick(L);n.sp=s;n.t=rnd(...NATK.samlas);n.taxi=Math.random()<.35;n.stannat=0;PUB.v.ga(f,[{X:690,Z:-775},{X:s[0],Z:s[1]}],"samlas");return true}
- const rusch=()=>ru&&/CLOSING|CLEARING|CLOSED_FOR/.test(PUB.lage)&&G.time<EKO.stanger-8?NATK.rusch:1;
+ const rusch=()=>ru&&/LAST_CALL|CLOSING|CLEARING|CLOSED_FOR/.test(PUB.lage)&&G.time<EKO.stanger-8?NATK.rusch:1;
  /* --- grälet utanför: två gäster, Micke går emellan om det drar ut på tiden --- */
  function brak(){const L=PUB.folk.filter(f=>fri(f)&&f.fyll>.28&&!f.nl.ga),a=pick(L),b=a&&pick(L.filter(f=>f.grupp!==a.grupp));if(!b)return false;br={a,b,t:0,i:0,rt:0,L:pick(GRAL),fas:"ut",s:0};for(const[f,X]of[[a,592],[b,646]]){f.gp=f.plats;PUB.v.ga(f,[{X:690,Z:-775},{X,Z:-768}],"brak")}return true}
  const micke=()=>{const M=PUB.F.micke;return M&&M.a&&!M.a.gone&&!M.hem?M:null};

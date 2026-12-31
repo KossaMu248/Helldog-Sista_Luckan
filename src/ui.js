@@ -68,7 +68,8 @@ function hud(){const m=G.time|0;dagKlocka(m);
 function whoSp(w){if(w==="Situationen")return SP.borje;if(w.startsWith("Roffe"))return P.sp;if(w==="Mannen i kostym")return SP.satan;return[...Object.values(SP),...Object.values(TY).map(t=>t.sp)].find(s=>s.n===w||s.n.endsWith("-"+w))}
 const SILU='<svg viewBox="0 0 16 16" fill="#3a4652"><path d="M5 2h6v7H5zM2 11h12v5H2zM6 9h4v2H6z"/></svg>';/* tills porträttet finns */
 /* knapptipsen lägger sig ovanför frågerutan när de annars skulle hamna på svaren, hur hög rutan än är */
-function tipsH(){const k=$("keys"),t=$("talk");k.style.bottom="";if(t.hidden)return;const a=t.getBoundingClientRect(),b=k.getBoundingClientRect();if(b.width&&a.width&&a.right>b.left-6&&a.top<b.bottom+6)k.style.bottom=Math.ceil($("stage").getBoundingClientRect().bottom-a.top+8)+"px"}
+function tipsH(){tipsL();chattPlats()}
+function tipsL(){const k=$("keys"),t=$("talk");k.style.bottom="";if(t.hidden)return;const a=t.getBoundingClientRect(),b=k.getBoundingClientRect();if(b.width&&a.width&&a.right>b.left-6&&a.top<b.bottom+6)k.style.bottom=Math.ceil($("stage").getBoundingClientRect().bottom-a.top+8)+"px"}
 function drawAsk(){const A=G.ask;$("talk").hidden=!A;document.body.classList.toggle("fraga",!!A);$("cook").hidden=!P.in||mode==="meny"||!!A;if(!A)return tipsH();const sp=A.sp||whoSp(A.who),im=sp&&R3&&R3.portrait(sp);$("ti").hidden=!im;$("tk").hidden=!!im;if(im)$("ti").src=im;else $("tk").innerHTML=sp?SILU:IC.tel;$("tn").textContent=A.who;$("tq").textContent="”"+A.q+"”";$("to").replaceChildren(...A.opts.map((o,i)=>{const b=document.createElement("button");b.innerHTML=`<kbd>${i+1}</kbd>`;if(o.vk)b.className="vk";b.append(String(o));b.onclick=()=>choose(i);return b}));hud();tipsH()}
 function choose(i){if(G.ask&&G.ask.res===null&&i<G.ask.opts.length&&G.ask.t<G.ask.d-.35){G.ask.res=i;tone(420,.05,"square",.04)}}
 /* ===== ÖVERLÄGG: regn, bubblor, karta ===== */

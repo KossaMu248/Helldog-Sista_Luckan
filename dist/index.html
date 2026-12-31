@@ -162,7 +162,7 @@ h1{font:400 clamp(50px,9.4vw,150px)/.86 "Bowlby One",Impact,sans-serif;margin:0 
 <div class="ui" id="ui"><div id="slots"></div>
 <div class="pan" id="mission"><span id="mi"></span><span class="hd"><i>Nytt mål</i><b id="mt"></b></span></div>
 <button class="pan" id="bStat" aria-label="Visa tålamod, kassa och tid"><span id="bsI"></span><b id="bsP"></b></button>
-<div class="pan" id="stat"><div data-r="p"><span id="i1"></span><span class="hd">Tålamod</span><b id="hP"></b></div><div data-r="x"><span id="i2"></span><span class="hd">Kaxighet</span><b id="hX"></b></div><div data-r="c"><span id="i3"></span><span class="hd">Kassa</span><b id="hC"></b></div><div data-r="h"><span id="i4"></span><span class="hd">Hetta</span><b id="hH"></b></div></div>
+<div class="pan" id="stat"><div data-r="p"><span id="i1"></span><span class="hd">Tålamod</span><b id="hP"></b></div><div data-r="x"><span id="i2"></span><span class="hd">Popularitet</span><b id="hX"></b></div><div data-r="c"><span id="i3"></span><span class="hd">Kassa</span><b id="hC"></b></div><div data-r="h"><span id="i4"></span><span class="hd">Hetta</span><b id="hH"></b></div></div>
 <div class="pan hd" id="hK" hidden></div>
 <button class="pan" id="sand" hidden><i></i>Sänd live <kbd>L</kbd></button>
 <aside id="chat" hidden><header><b class="hd" id="liv">Live</b><span id="vw"></span><button id="bSlut" aria-label="Avsluta sändningen">■</button><button id="bChat" aria-label="Minimera chatten">–</button></header><div id="log" aria-live="off"></div></aside>
@@ -194,7 +194,7 @@ let hist=[];try{hist=JSON.parse(las(D))||[]}catch(e){}if(!Array.isArray(hist))hi
 /* en start som varken blev lämnad eller gömd avbröts av webbläsaren, oftast för att minnet tog slut */
 let kraschar=0;for(let i=hist.length-1;i>=0;i--){const h=hist[i];if(h.ut||Date.now()-h.t>6e5)break;kraschar++}
 const rec={id:Math.random().toString(36).slice(2,8),t:Date.now(),steg:"start",g:namn,ut:0,klar:0,fel:""};hist.push(rec);hist=hist.slice(-5);const spara=()=>skriv(D,JSON.stringify(hist));spara();
-const t0=performance.now(),DG=window.DG={v:"81854a28",id:rec.id,kraschar,boot:0,tider:[],fel:[],nfel:0,forlorad:0,omstart:0,trad:0,klara:0,alla:0,sist:"",nu:"",misslyckade:[],bild:0,fps:0,kv:[],
+const t0=performance.now(),DG=window.DG={v:"d7551b7e",id:rec.id,kraschar,boot:0,tider:[],fel:[],nfel:0,forlorad:0,omstart:0,trad:0,klara:0,alla:0,sist:"",nu:"",misslyckade:[],bild:0,fps:0,kv:[],
  /* när bildens storlek ändras under spelet, och varför */kval(t){DG.kv.push(Math.round((performance.now()-t0)/1000)+" s: "+t);if(DG.kv.length>8)DG.kv.shift()},
  steg(n){const t=performance.now()-t0;DG.tider.push([n,Math.round(t)]);if(DG.tider.length>40)DG.tider.shift();rec.steg=n;spara()},
  klar(){rec.klar=1;spara()},
@@ -220,7 +220,7 @@ addEventListener("pagehide",()=>{rec.ut=1;spara()});addEventListener("pageshow",
 DG.hindra=kraschar>=2&&GP.id!=="saker"&&!window.TEST;
 })();
 </script>
-<script src="three.min.js?v=81854a28" onerror="DG.felet('three.js','filen three.min.js gick inte att hämta')"></script>
+<script src="three.min.js?v=d7551b7e" onerror="DG.felet('three.js','filen three.min.js gick inte att hämta')"></script>
 <script>
 "use strict";
 /* ===== FIGURER ===== */
@@ -2010,7 +2010,7 @@ function fNer(){if(!kanStanga())return G.strid?0:rage();if(G.hf)G.hf.ner=1;else 
 function fUpp(){const H=G.hf;if(!H)return;H.ner=0;if(H.t<.3&&!H.visa){G.hf=null;if(G.pat<=35&&!G.strid)rage()}}
 function visaStang(){if(kanStanga())G.hf={t:0,ner:0,visa:10};else toast("Det går inte att stänga just nu.")}
 function stangTick(dt){const H=G.hf;if(H){if(!kanStanga())G.hf=null;else if(H.ner){H.t+=dt;if(H.t>.3)H.visa=4;if(H.t>=EKO.hall){G.hf=null;stangDagen()}}else{H.t=Math.max(0,H.t-dt*3);H.visa-=dt;if(H.visa<=0)G.hf=null}}stangRita()}
-let stR="";function stangRita(){const H=G.hf,v=H&&H.visa>0,e=$("stang"),r=v?slutTyp():"";if(r!==stR){stR=r;e.hidden=!v;if(v){const s=EKO.straff[r];$("stH").textContent=G.strid?"Stäng luckan?":"Avsluta arbetsdagen?";$("stT").innerHTML=G.strid?"Arbetsdagen avslutas.<br>Väntande kunder försvinner.<br>Ekonomiska förluster tillkommer."+(LIVE.pa()?"<br>Livestreamen avbryts. Publiken blir förbannad.":""):r==="ordinarie"?"Kvällen är slut. Inga avdrag.":`Samtliga väntande kunder lämnar platsen.<br>Dagens återstående försäljning går förlorad.${LIVE.pa()?r==="konflikt"?"<br>Livestreamen avbryts. Du tappar följare.":"<br>Livestreamen avslutas.":""}<br><b>${r==="konflikt"?"Mitt i en konflikt: rykte":"Rykte"} ${s.rep}, Kaxighet ${s.sav}</b>`}}if(v)$("stF").style.width=cl(H.t/EKO.hall*100,0,100)+"%"}
+let stR="";function stangRita(){const H=G.hf,v=H&&H.visa>0,e=$("stang"),r=v?slutTyp():"";if(r!==stR){stR=r;e.hidden=!v;if(v){const s=EKO.straff[r];$("stH").textContent=G.strid?"Stäng luckan?":"Avsluta arbetsdagen?";$("stT").innerHTML=G.strid?"Arbetsdagen avslutas.<br>Väntande kunder försvinner.<br>Ekonomiska förluster tillkommer."+(LIVE.pa()?"<br>Livestreamen avbryts. Publiken blir förbannad.":""):r==="ordinarie"?"Kvällen är slut. Inga avdrag.":`Samtliga väntande kunder lämnar platsen.<br>Dagens återstående försäljning går förlorad.${LIVE.pa()?r==="konflikt"?"<br>Livestreamen avbryts. Du tappar följare.":"<br>Livestreamen avslutas.":""}<br><b>${r==="konflikt"?"Mitt i en konflikt: rykte":"Rykte"} ${s.rep}, Popularitet ${s.sav}</b>`}}if(v)$("stF").style.width=cl(H.t/EKO.hall*100,0,100)+"%"}
 const GAR=["Jaha. Tack för ingenting.","Men jag stod ju här!","Stänger du? Nu?","Jag går till kebaben.","Det här hamnar på nätet."];
 function stangDagen(){if(!kanStanga())return false;const typ=slutTyp(),O=G.order,under=G.strid?"strid":G.gral||G.meter||G.vittne?"gral":"";G.slutar=typ;
  /* allt som pågår avbryts. Bara folk på gatan går vidare som vanligt */
@@ -3377,14 +3377,17 @@ function justera(O){for(const k in SN)if((k!=="stark"&&!finns(k)||sasSlut(k))&&O
 function*tanten(){yield rnd(9,15);if(finns("ketchup")||G.actors.some(a=>a.id==="ketch")||G.hold||G.closing||G.lag)return;const k=act("ketch",WX+640,452,{sd:80});yield*go(k,WX+225,452);k.dir=-1;yield say(k,ny("tant",["Jag hör att ketchupen har sprungit iväg.","En vagn utan ketchup. Då är det bara en bil.","Min syster har alltid en i handväskan."]));yield say(k,"Jag väntar inte. Men jag berättar för alla.");S.rep--;yield*bye(k,1)}
 /* ===== HANS BETEENDE ===== */
 function satt(n,g){if(G.ask&&G.ask.who===PN){G.ask=null;drawAsk()}n.g=g;n.w=0;n.las=0;n.a.mood="lugn";if(!n.sak&&!(n.ner>0)){n.a.arm="down";n.a.arm2="down"}}
-const st=(n,s)=>{n.st=s},UT=[{get X(){return gA0()-WX+12},Z:90},{get X(){return oX(1000,1868)},Z:90},{X:GRX[0],Z:-286,g:1},{X:GRX[1],Z:-286,g:1}],/* gården har inga gränder: där finns bara vägens två ändar */UTA=()=>iSkog()?UT.slice(0,2):UT,PLATS=[{X:-250,Z:330},{X:230,Z:350},{X:560,Z:300},{X:GRX[1]+8,Z:-196},{X:-500,Z:240},{X:-410,Z:6},{X:420,Z:120}],GOMST=[{X:-1040,Z:40},{X:-790,Z:-196},{X:-850,Z:4},{X:560,Z:-190},{X:830,Z:10},{X:1090,Z:-60},{X:-480,Z:370},{X:430,Z:372},{X:980,Z:330},{X:-1350,Z:60},{X:1500,Z:40},{X:1290,Z:350}];
+const st=(n,s)=>{n.st=s},UT=[{get X(){return gA0()-WX+12},Z:90},{get X(){return oX(1000,1868)},Z:90},{X:-1395,Z:-680},{X:1540,Z:-735}],/* de två sista är bakgatans ändar: dit går han genom en gränd. Gården har inga gränder: där finns bara vägens två ändar. Han kommer och försvinner bara där, och aldrig så nära att Roffe ser det (SYN_) */SYN_=430,UTA=()=>iSkog()?UT.slice(0,2):UT,PLATS=[{X:-250,Z:330},{X:230,Z:350},{X:560,Z:300},{X:GRX[1]+8,Z:-196},{X:-500,Z:240},{X:-410,Z:6},{X:420,Z:120}],GOMST=[{X:-1040,Z:40},{X:-790,Z:-196},{X:-850,Z:4},{X:560,Z:-190},{X:830,Z:10},{X:1090,Z:-60},{X:-480,Z:370},{X:430,Z:372},{X:980,Z:330},{X:-1350,Z:60},{X:1500,Z:40},{X:1290,Z:350}];
 /* gå till en plats. Ger upp efter en stund så att inget kan låsa sig */
 function*ga(n,X,Z,v=85,tol=16){till(n,X,Z,v);const t0=T,lim=pick2(n,{X,Z})/Math.max(30,v)*2.2+5;yield()=>pick2(n,{X,Z})<tol||T-t0>lim||!n.mal;n.mal=null;return pick2(n,{X,Z})<tol*2.5}
 const nara=n=>!P.in&&av(n.a,PX(),PZ())<130,distr=()=>!!(G.ask||P.phone||G.combo||FYL.k()>.45||P.drink>0||P.actT>0||G.ring||P.in&&G.slots.some(s=>s&&(s.f?s.b:s.a)>.7)||!P.in&&!(G.nem&&nara(G.nem))),publik=()=>G.queue.length>2;
+const synlig=n=>!P.in&&av(n.a,PX(),PZ())<SYN_;
+/* gå ut ur bild. Står Roffe där han skulle försvinna vänder han och tar en annan väg */
+function*ut_(n,e,v,tol=26){for(let i=0;i<4;i++){yield*ga(n,e.X,e.Z,v,tol);if(!synlig(n))return;const p={X:PX(),Z:PZ()},f=e;e=UTA().filter(q=>pick2(q,f)>200).sort((a,b)=>pick2(b,p)-pick2(a,p))[0]||e;v=Math.max(v,120)}}
 const hem=(n)=>{const p=PX();return UTA().slice().sort((a,b)=>(pick2(n,a)-.5*Math.abs(a.X-p))-(pick2(n,b)-.5*Math.abs(b.X-p)))[0]};
 function bort_(n){n.klar=1;if(n.sak){const s=sk(n.sak);s.st="AVAILABLE"}kill(n.a);G.nem=null;G.nemCd=rnd(...[[70,110],[42,75],[42,75],[34,62]][Math.min(3,S.kap-1)])+(n.stal?50:0);if(!uteSaker().length&&!P.bar.length)malbort()}
-function*retratt(n,snabb){st(n,"RETREATING");n.titta=null;const e=hem(n);yield*ga(n,e.X,e.Z,snabb?150:88,26);if(!snabb&&Math.random()<.18&&S.kap>1&&!n.ater&&(G.stN||0)<2&&lugnt()){/* låtsas gå och kommer tillbaka */n.ater=1;st(n,"RETURNING");yield rnd(3,6);yield*stold(n);return}bort_(n)}
-function*forbi(n){st(n,"ROAMING");const h=n.X>0?UT[0]:UT[1],z=rnd(200,330);yield*ga(n,rnd(-160,160),z,70,30);if(Math.random()<.55){n.titta={X:0,Z:-40};yield rnd(.8,2.2);n.titta=null}yield*ga(n,h.X,h.Z,72,30);bort_(n)}
+function*retratt(n,snabb){st(n,"RETREATING");n.titta=null;const e=hem(n);yield*ut_(n,e,snabb?150:88);if(!snabb&&Math.random()<.18&&S.kap>1&&!n.ater&&(G.stN||0)<2&&lugnt()){/* låtsas gå och kommer tillbaka */n.ater=1;st(n,"RETURNING");yield rnd(3,6);yield*stold(n);return}bort_(n)}
+function*forbi(n){st(n,"ROAMING");const h=n.X>0?UT[0]:UT[1],z=rnd(200,330);yield*ga(n,rnd(-160,160),z,70,30);if(Math.random()<.55){n.titta={X:0,Z:-40};yield rnd(.8,2.2);n.titta=null}yield*ut_(n,h,72,30);bort_(n)}
 function*titta(n){st(n,"OBSERVING");const p=PLATS.slice().sort((a,b)=>Math.abs(pick2(a,n)-420)-Math.abs(pick2(b,n)-420))[Math.random()*4|0];yield*ga(n,p.X,p.Z,68);n.titta={X:0,Z:-40};ach("rosa");chat("rosa",2);if(Math.random()<.5)n.a.arm2=n.a.arm="hips";const d=rnd(7,15);
  for(let t=0;t<d;t+=.2){yield .2;n.titta=P.in?{X:0,Z:-40}:{X:PX(),Z:PZ()};if(t>1.5&&(nara(n)||P.in&&S.kap>1&&Math.random()<.006)){yield*duell(n);break}if(Math.random()<.004){n.a.arm="peka";yield 1.6;n.a.arm=n.a.arm2="down"}}
  if(Math.random()<.3&&!nara(n)){/* går bakom något och tittar fram igen */st(n,"HIDING");yield*ga(n,-404,-60,90);n.titta={X:0,Z:-40};yield rnd(3,6)}yield*retratt(n)}
@@ -3413,16 +3416,23 @@ function*stold(n,k){k=k||valj();if(!k)return yield*kom(n);n.stal=1;const s=sk(k)
  st(n,"SEARCHING_FOR_OBJECT");yield*ga(n,X,30,mo>.6?104:82,14);n.titta={X,Z:-50};n.a.arm="offer";yield rnd(.7,1.4);
  const sedd=P.in?Math.abs(CK[0]-X)<30&&!distr():nara(n);if(!finns(k)||upptagen(k)||k==="burgare"&&!G.warm.some(b=>b.k==="burgare")||sedd&&Math.random()>mo*.45||!lugnt()){if(finns(k))s.st="AVAILABLE";n.a.arm="down";m.miss++;st(n,"RETREATING");if(sedd){roffe("Vad fan står du och tittar på?");yield 1.8;yield say(n.a,"Ingenting.");roffe("Bra. Fortsätt med det någon annanstans.");S.xp+=10;chat("sark",1);if(kanAnf()&&Math.random()<.35)return yield*anfall(n,1)}else yield say(n.a,"Fel vagn.");return yield*retratt(n)}
  st(n,"STEALING");s.st="AVAILABLE";if(!stjal(n,k))return yield*retratt(n);yield .25;n.titta=null;yield*fly_(n)}
+/* den vida vändningen: vid gatans ände, med Roffe efter sig, svänger han runt över hela bredden och springer tillbaka förbi honom. Ger punkterna i bågen */
+const VAND={max:3,hall:420,rackvidd:950,bana:[-150,410]};
+function vandning(n,e){const s=Math.sign(n.X-e.X)||(e.X<0?1:-1),pz=PZ(),[a,b]=VAND.bana,bort=Math.abs(pz-a)>Math.abs(pz-b)?a:b,nar=bort===a?b:a,fria=(X,Z)=>{for(let k=0;k<9;k++){const z=Z+(130-Z)*k/9;if(fri(X,z,18))return{X,Z:z}}return null};
+ return[[300,nar],[95,nar+(bort-nar)*.3],[95,nar+(bort-nar)*.7],[300,bort],[760,bort]].map(([x,z])=>fria(e.X+s*x,z)).filter(Boolean)}
 /* flykten: egna vägar, trötthet och misstag. Rättvis: han är långsammare än ett ryck med Shift */
-function*fly_(n){const m=minne();st(n,"ESCAPING");n.t0=T;n.jag=0;const tung=n.sak&&SAK[n.sak].stor?16:0,val=()=>{const p={X:PX(),Z:PZ()};return UTA().filter(e=>pick2(n,e)>420||n.via).sort((a,b)=>pick2(p,b)-.55*pick2(n,b)-pick2(p,a)+.55*pick2(n,a)+rnd(-160,160))[0]||pick(UTA())};
- let e=val(),via=Math.random()<.65?{X:cl(n.X+(e.X>n.X?1:-1)*rnd(180,360),-900,900),Z:rnd(60,350)}:null,miss=rnd(3,5.5),rop=rnd(1,2.5);n.via=0;
+function*fly_(n){const m=minne();st(n,"ESCAPING");n.t0=T;n.jag=0;const tung=n.sak&&SAK[n.sak].stor?16:0,val=()=>{const p={X:PX(),Z:PZ()},/* bort från Roffe, inte rakt igenom honom *//* till bakgatan går man genom närmaste gränd */ax=e=>e.Z<-300&&n.Z>-230?GRAND.map(g=>(g[0]+g[1])/2-WX).sort((a,b)=>Math.abs(a-n.X)-Math.abs(b-n.X))[0]:e.X,mot=e=>!P.in&&pick2(n,p)<700&&(ax(e)-n.X)*(p.X-n.X)>0&&Math.abs(p.X-n.X)>30?1500:0;return UTA().filter(e=>pick2(n,e)>420||n.via).sort((a,b)=>pick2(p,b)-.55*pick2(n,b)-pick2(p,a)+.55*pick2(n,a)+mot(b)-mot(a)+rnd(-160,160))[0]||pick(UTA())};
+ let e=val(),via=Math.random()<.65&&Math.abs(n.X)<700?{X:cl(n.X+(e.X>n.X?1:-1)*rnd(180,360),-900,900),Z:rnd(60,350)}:null,miss=rnd(3,5.5),rop=rnd(1,2.5),bana=[],vn=0;n.via=0;
  while(1){yield .15;const t=T-n.t0,d=av(n.a,PX(),PZ()),B=G.bj?pick2(n,G.bj):1e9;if(!P.in&&d<520)n.jag=1;if(!n.sak)return yield*retratt(n,1);
-  n.max=(t<2.8?216:d>430&&B>400?128:184+mod()*16)-tung;const g=via||e;if(!(n.ner>0))till(n,g.X,g.Z);if(via&&pick2(n,via)<46){via=null;n.via=1}
+  n.max=(t<2.8?216:d>430&&B>400?128:184+mod()*16)-tung;
+  if(!bana.length&&!via&&n.jag&&vn<VAND.max&&d<VAND.rackvidd&&T-n.t0<75&&UT.slice(0,2).some(q=>Math.abs(n.X-q.X)<VAND.hall&&(q.X-n.X)*(PX()-n.X)<=0&&(e=q))){vn++;n.vandn=vn;bana=vandning(n,e);const x0=e.X;e=UTA().filter(q=>Math.abs(q.X-x0)>900).sort((a,b)=>Math.abs(b.X-x0)-Math.abs(a.X-x0)+rnd(-900,900))[0]||e;if(bana.length&&d<600)say(n.a,ny("van",["Hit men inte längre!","Runt, runt!","Du är för långsam i svängarna!","Tjoho!"]),{lv:2})}
+  while(bana.length&&pick2(n,bana[0])<75)bana.shift();if(bana.length&&!(n.ner>0))n.max=Math.max(n.max,206-tung);const g=bana[0]||via||e;if(!(n.ner>0))till(n,g.X,g.Z);if(via&&pick2(n,via)<46){via=null;n.via=1}
   rop-=.15;if(rop<0){rop=rnd(3,5.5);if(!P.in&&d<430){Math.random()<.6?roffe(ny("jag",JAG)):say(n.a,ny("ret",RET),{lv:2});chat("jakt",1)}}
-  if(!via&&pick2(n,e)<34){/* framme vid en utväg */
-   if(e.g&&n.jag&&d<620&&!n.gomd&&Math.random()<.5){/* in i gränden, ut genom en annan */n.gomd=1;st(n,"HIDING");n.a.dold=1;n.mal=null;toast("Han försvann i gränden. Den har en utgång till.");yield rnd(2.2,4);const u=UT.find(q=>q.g&&q!==e);n.X=u.X;n.Z=-270;n.vx=n.vz=0;n.a.dold=0;st(n,"ESCAPING");n.t0=T-3;e=UT[Math.random()*2|0];continue}
-   if(d<130&&n.jag||G.bj&&n.sak==="borje"&&t<17){n.via=1;e=val();continue}return undan(n)}
-  if(T-n.t0>48)return undan(n);
+  if(!via&&!bana.length&&pick2(n,e)<34){/* framme vid en utväg */
+   if(d<SYN_&&n.jag||G.bj&&n.sak==="borje"&&t<17){n.via=1;e=val();continue}return undan(n)}
+  /* i gränden, med Roffe en bit bakom: ibland in genom en dörr och ut i den andra gränden */
+  if(!iSkog()&&!n.gomd&&n.Z<-290&&n.Z>-430){n.gomd=1;if(n.jag&&d>150&&d<620&&Math.random()<.5){st(n,"HIDING");n.a.dold=1;n.mal=null;toast("Han försvann i gränden. Den har en utgång till.");yield rnd(2.2,4);n.X=Math.abs(n.X-GRX[0])>200?GRX[0]:GRX[1];n.Z=-270;n.vx=n.vz=0;n.a.dold=0;st(n,"ESCAPING");n.t0=T-3;e=UT[Math.random()*2|0];continue}}
+  /* han orkar inte längre. Är Roffe honom i hälarna släpper han det han bär */if(T-n.t0>90){if(n.jag&&d<SYN_&&n.sak){say(n.a,"Ta den då!",{lv:3});slapp(n);continue}return undan(n)}
   miss-=.15;if(miss<0){miss=rnd(3.2,6);const r=Math.random(),l=G.los.find(l=>!l.ne&&Math.hypot(l.X-n.X,l.Z-n.Z)<80);if(l){valt(l);n.vack=.4}
    if(r<(G.bj?.42:.24)&&(n.jag||G.bj)){ramla(n,1.5);say(n.a,"Aj.");if(n.sak&&Math.random()<.35)slapp(n)}else if(r<.5){n.max=60;n.mal=null;n.titta={X:PX(),Z:PZ()};yield .7;n.titta=null}else if(r<.72&&(n.sak==="ketchup"||n.sak==="senap")){hal(n.X,n.Z,n.sak);say(n.a,"Halt där bak!")}}
   if(n.jag&&d<56&&t>6&&!(n.ner>0)&&!G.kl&&!(P.fall>0)&&Math.random()<.05)yield*mothugg(n)}}
@@ -3445,7 +3455,7 @@ function*anfall(n,redan){const m=minne(),a=n.a;st(n,"CONFRONTING");if(!redan)yie
  const ut=yield*begarMote(MOTE.HARDCORE,a,{svar:cl(Math.round(2+mod()*2+(m.strid>2?1:0)),2,5)});
  G.hold=Math.max(0,G.hold-1);if(G.gral===a)G.gral=null;n.strid=0;n.las=0;G.testDrag=null;n.X=a.x-WX;n.Z=(a.y-412)*2.2;n.vx=n.vz=0;a.sd=0;a.tx=a.x;a.ty=a.y;a.ry3=null;a.lean=a.twist=a.hdx=a.look3=0;a.mood=undefined;
  if(n.sak){m.vinst=(m.vinst||0)+1;a.arm="hold";if(SAK[n.sak].stor)a.arm2="hold";return yield*fly_(n)}
- a.item=null;if(ut==="helldog"){m.slag++;a.brand=1;a.glod=1;a.arm=a.arm2="up";say(a,"MIN TRÖJA! DEN ÄR I BOMULL!",{lv:5});chat("small",2);const e=hem(n);st(n,"RETREATING");yield*ga(n,e.X,e.Z,250,26);return bort_(n)}
+ a.item=null;if(ut==="helldog"){m.slag++;a.brand=1;a.glod=1;a.arm=a.arm2="up";say(a,"MIN TRÖJA! DEN ÄR I BOMULL!",{lv:5});chat("small",2);const e=hem(n);st(n,"RETREATING");yield*ut_(n,e,250);return bort_(n)}
  if(ut==="perfekt")m.slag++;else m.strunt++;if(!G.closing&&!G.slutar&&!G.over&&Math.random()<.5)return yield*falsk(n);yield*retratt(n)}
 /* låtsas gå, väntar tills Roffe börjat laga igen och kommer tillbaka */
 function*falsk(n){st(n,"RETREATING");n.ater=1;yield say(n.a,ny("fal",["Okej. Du vann. Hej då.","Jag går hem nu. På riktigt.","Vi säger så. Oavgjort."]));const h=n.X>0?1:-1;yield*ga(n,h*rnd(470,560),rnd(140,240),88,30);st(n,"HIDING");n.titta={X:0,Z:-40};const t0=T;yield()=>T-t0>4&&P.in&&(P.actT>0||G.slots.some(Boolean)||G.ask)||T-t0>15;n.titta=null;if(!lugnt())return yield*retratt(n);st(n,"RETURNING");yield*stold(n)}
@@ -3488,7 +3498,7 @@ function knuffa(){const n=G.nem;if(P.in||G.kl||P.fall>0||P.knCd>0||P.gomd||G.lag
 /* ===== REGI: när han dyker upp och vad han gör ===== */
 const lugnt=()=>G.open&&!G.hold&&!G.closing&&!G.over&&!G.lag&&!G.slakt&&!(G.hell>0)&&!G.meter&&!G.vittne&&!G.pvag&&!skydd();
 const VAD={forbi,titta,kom,prata,hej,sabotage,stold,borjes,anfall,vagnsab,falsk};
-function kalla(typ,k){if(G.nem)bort_(G.nem);const p=PX(),e=[...UTA()].filter(e=>!e.g||Math.abs(e.X-p)>150).sort((a,b)=>Math.abs(b.X-p)-Math.abs(a.X-p)+rnd(-700,700))[0],a=act("pant",e.X+WX,y0(e.Z),{sd:0}),n=G.nem=Object.assign(lopare(a,e.X,e.Z),{st:"ROAMING",typ,sak:null,g:null,w:0});minne().mot++;S.met.pant=1;n.g=VAD[typ](n,k);const L=minne().log;L.push(typ);if(L.length>12)L.shift();return n}
+function kalla(typ,k){if(G.nem)bort_(G.nem);const p=PX(),L0=UTA(),L1=L0.filter(e=>Math.hypot(e.X-p,e.Z-PZ())>900),e=[...(L1.length?L1:L0)].sort((a,b)=>Math.abs(b.X-p)-Math.abs(a.X-p)+rnd(-700,700))[0],a=act("pant",e.X+WX,y0(e.Z),{sd:0}),n=G.nem=Object.assign(lopare(a,e.X,e.Z),{st:"ROAMING",typ,sak:null,g:null,w:0});minne().mot++;S.met.pant=1;n.g=VAD[typ](n,k);const L=minne().log;L.push(typ);if(L.length>12)L.shift();return n}
 function regi(){/* andra kvällen kommer han fram och säger vem han är, före allt annat */if(forstaHej())return kalla("hej");const m=minne(),n0=S.kap,L=m.log,W_={forbi:3,titta:3};if(n0>1){W_.kom=1.6;W_.prata=2.2*(1+.5*spand());W_.sabotage=G.los.some(l=>!l.ne)?2.2:0;const ute=uteSaker().length+P.bar.length;W_.stold=(G.stN||0)<(n0>3?3:2)&&!ute&&T-(G.stT||-999)>110?(n0>2?4.4:3.2)*(.6+mod())*(distr()?1.5:1)*(publik()?1.25:1)*(1+.4*spand()):0;if(NERV.lugn()){/* avtalet: färre sabotage, men det som måste hända i kapitlet händer */W_.sabotage*=NERK.lugn.sabotage;W_.stold*=NERK.lugn.sabotage}if(n0===2&&!(G.stN>0)&&G.time>22.4*60&&!ute)W_.stold=30;if(n0>3&&!G.anf&&P.in&&!ute)W_.anfall=(G.time>23*60?16:4)*(1+spand())}
  if(n0>2&&!G.sedd.borjes&&borjeKlar()&&!G.actors.some(a=>a.id==="borje")&&!uteSaker().length)W_.borjes=n0===4?4:1.4;
  /* förlåten på kyrkbacken: han vet inte riktigt vad han ska göra nu */if(S.kb.rosa===1)for(const k of["stold","sabotage","anfall"])if(W_[k])W_[k]*=KYBK.rosa.ilska;if(SAT.rosaArg())for(const k of["stold","sabotage","anfall","prata"])if(W_[k])W_[k]*=SATK.hamnd.ilska;
@@ -3541,7 +3551,7 @@ const verktyg=k=>finns(k==="korv"?"tang":"spade");
 const ga2=(X,Z,nx,nz)=>{if(!fri(X,Z))return[nx,Math.max(nz,Z)>26?nz:Z+2];const st_=(a,b)=>!fri(a,b)||/* husraden i stan: bara genom gränderna. Gäller inte på gården eller Kyrkbacken */!iSkog()&&!iKBx(a)&&b<-200&&b<Z&&b>-250&&!GR.some(g=>a>g[0]-WX+15&&a<g[1]-WX-15)||P.vf<170&&G.los.some(l=>{const d=Math.hypot(l.X-a,l.Z-b);return d<17&&d<Math.hypot(l.X-X,l.Z-Z)});if(st_(nx,Z))nx=X;if(st_(nx,nz))nz=Z;return[nx,nz]};
 /* nästa punkt på vägen för andra som jagar, till exempel polisen */
 const vag=(a,b)=>{const p={X:a.x-WX,Z:(a.y-412)*2.2},m={X:b.x-WX,Z:(b.y-412)*2.2},w=hitta(p,m),v=w.find(q=>pick2(q,p)>14)||m;return{x:v.X+WX,y:y0(v.Z)}};
-return{HINDER,sikt,nyLos,/* sluten: nya rasmassor, och var den körbara vagnen står */nyHin(){RUT=HG_=null},vagnLage(X,Z){HINDER[0][0]=X;HINDER[0][1]=Z;RUT=HG_=null},/* sk är köskylten och gas gasolflaskan, om de är köpta */vagnMatt(x,b,s,sk,gas){HINDER[0][0]=x;HINDER[0][2]=b;HINDER[1][0]=s;HINDER[2]=sk==null?[x,-60,1,1]:[sk,-26,7,7];HINDER[3]=gas==null?[x,-60,1,1]:[gas,-22,10,10];RUT=HG_=null},SAK,LOS,LOSS,ga2,vag,sk,finns,status,minne,mod,fri,hitta,tick:tick_,reset:reset_,natt,nara:nara_,tangent,mus,fart,kropp,pil,kop,ersatt,kanByta,justera,verktyg,kalla,ta,ryck,knuffa,plocka,slapp,stjal,slutKl,pulsNu,uteSaker,valt,ramla,rum,fallplan,fallpos,fallslut,PN,ZB,akt:()=>!!(G.nem&&(G.nem.sak||G.kl||/ESCAP|CONFR|GRAPP|STEAL|THROW/.test(G.nem.st))),valj:valjN,skydd,kanAnf,regi,
+return{HINDER,sikt,nyLos,/* sluten: nya rasmassor, och var den körbara vagnen står */nyHin(){RUT=HG_=null},vagnLage(X,Z){HINDER[0][0]=X;HINDER[0][1]=Z;RUT=HG_=null},/* sk är köskylten och gas gasolflaskan, om de är köpta */vagnMatt(x,b,s,sk,gas){HINDER[0][0]=x;HINDER[0][2]=b;HINDER[1][0]=s;HINDER[2]=sk==null?[x,-60,1,1]:[sk,-26,7,7];HINDER[3]=gas==null?[x,-60,1,1]:[gas,-22,10,10];RUT=HG_=null},SAK,LOS,LOSS,ga2,vag,sk,finns,status,minne,mod,fri,hitta,tick:tick_,reset:reset_,natt,nara:nara_,tangent,mus,fart,kropp,pil,kop,ersatt,kanByta,justera,verktyg,kalla,ta,ryck,knuffa,plocka,slapp,stjal,slutKl,pulsNu,uteSaker,valt,fly:fly_,UTA,ramla,rum,fallplan,fallpos,fallslut,PN,ZB,akt:()=>!!(G.nem&&(G.nem.sak||G.kl||/ESCAP|CONFR|GRAPP|STEAL|THROW/.test(G.nem.st))),valj:valjN,skydd,kanAnf,regi,
  /* läget som andra system ser: COOLDOWN när han inte är här, DROPPING_OBJECT just när han tappat något */
  lage:()=>!G.nem?"COOLDOWN":uteSaker().some(k=>T-sk(k).t<1&&!sk(k).gomt)?"DROPPING_OBJECT":G.nem.st}})();
 /* ===== KLICKA PÅ FOLK: tryck på någon så går Roffe dit och börjar prata =====
@@ -3571,7 +3581,7 @@ const KLICK=(()=>{const nog=62,/* så nära går han */lang=16;/* sekunder innan
 /* Måtten ligger i draw.js (PB, PUBR, PUBH, DORRAR), bilden i pubgfx.js. Allt som rör sig drivs av PUB.tick().
    Folket är en fast lista (folk): samma person kommer, sitter, går till vagnen och hem. En figur finns bara medan personen är ute i världen.
    Nästa session: läs personens fält `fyll` (berusning 0-1, alltid 0 nu) och `grupp`, och lyssna på händelserna i BUSS. Se GAME_SYSTEMS.md */
-const PUBT={vardag:[18*60,27*60],helg:[18*60,28*60],/* minuter från midnatt, över 24*60 är natten efter. Arbetsdagen slutar 06, så båda stängningarna hinner synas */
+const PUBT={vardag:[18*60,30*60],helg:[18*60,30*60],/* minuter från midnatt, över 24*60 är natten efter. Öppet till 06, lika länge som arbetsnatten. Rusningen till korven kommer därför vid sista beställningen, 05.30 */
  forbered:15,sista:30,stanger:6,tomma:16,/* minuter: öppnar snart, sista beställningen, slutar släppa in, alla ut */
  gaster:{dator:[9,3],mobil:[4,1]},/* så många inne och ute när det är som mest */
  stanna:[50,150],kom:[5,14],/* sekunder: hur länge man sitter, hur ofta någon kommer */
@@ -3710,9 +3720,10 @@ const PUB=(()=>{
  function titel(){if(S.pub.sedd||P.in||pz(P)>-620||px(P)<250||px(P)>1000)return;S.pub.sedd=1;const e=$("ort");e.hidden=false;e.classList.add("pa");setTimeout(()=>{e.hidden=true;e.classList.remove("pa")},5200)}
  let varI=false;
  function tick(dt){if(iSkog()||iDag())return;if(!S.pub)S.pub={};if(forst)borja();const ny=G.over?lage:lageVid(S.night,G.time,jit);
-  if(ny!==lage){const g=lage;lage=ny;if(HAND[ny])BUSS.ut(HAND[ny],{fran:g});const M=F.maggan&&F.maggan.a;if(ny==="LAST_CALL"&&M&&inne(P)){say(M,"Sista beställningen!",{lv:2});for(let i=0;i<2;i++)tone(1560,.7,"sine",.06,undefined,i*.4)}if(ny==="CLOSING")NL.rusa();if(ny==="CLOSING"&&F.micke&&F.micke.a&&!P.in&&langt(F.micke.a)<600)say(F.micke.a,"Då stänger vi. Ut med er.",{lv:2})}
+  if(ny!==lage){const g=lage;lage=ny;if(HAND[ny])BUSS.ut(HAND[ny],{fran:g});const M=F.maggan&&F.maggan.a;if(ny==="LAST_CALL"&&M&&inne(P)){say(M,"Sista beställningen!",{lv:2});for(let i=0;i<2;i++)tone(1560,.7,"sine",.06,undefined,i*.4)}if(ny==="LAST_CALL")NL.rusa();if(ny==="CLOSING"&&F.micke&&F.micke.a&&!P.in&&langt(F.micke.a)<600)say(F.micke.a,"Då stänger vi. Ut med er.",{lv:2})}
   personal(dt);
   /* folk kommer medan det är öppet */if(oppet()&&!G.closing){komT-=dt*(lage==="LAST_CALL"?.25:1);if(komT<0){komT=rnd(...PUBT.kom);const l=folk.filter(f=>!f.a&&f.vila<T&&(!R3||!R3.har||R3.har(spF(f.id)))&&!G.actors.some(a=>a.id===f.id&&!a.gone));if(l.length&&antal(1)+antal(0)<PUBT.gaster[mob()?"mobil":"dator"].reduce((a,b)=>a+b))kom(pick(l))}}
+  /* sista beställningen: några dricker upp och går ut i förväg */if(lage==="LAST_CALL"&&!G.closing&&(nySt-=dt)<0){nySt=rnd(9,16);const l=folk.filter(f=>f.a&&f.mal==="plats"&&!f.res&&!f.gr&&!f.vag.length&&inne(f.a));if(l.length>2){const f=pick(l);f.gp=f.plats;NL.samlas(f)||hemat(f)}}
   /* stängning: en i taget reser sig och går */if(/CLOSING|CLEARING/.test(lage)){nySt-=dt;if(nySt<0){nySt=lage==="CLOSING"?rnd(1.6,3.4):rnd(.5,1.4);const l=folk.filter(f=>f.a&&f.mal==="plats"&&!f.res);if(l.length){const f=pick(l);if(!f.vag.length){f.gp=f.plats;if(f.gr)gr_.ut(f);else NL.samlas(f)||hemat(f)}else if(!inne(f.a)){if(f.gr){gr_.ut(f);return}lamna(f);f.plats=null;f.vag=HEM().map(w=>({...w}));f.mal="hem"}}}}
   if(lage==="CLOSED_FOR_NIGHT")for(const f of folk)if(f.a&&f.mal==="plats"&&!f.res){f.gp=f.plats;if(!f.vag.length||inne(f.a))hemat(f)}
   for(const f of folk)steg(f,dt);NL.tick(dt);PUBL.tick(dt);PUBWC.tick(dt);FEST.tick(dt);taxiTick(dt);dorrTick(dt);dorrGang(dt);sittTick(dt);
@@ -4215,9 +4226,9 @@ const NL=(()=>{
  function hem(f,v){if(f.fyll<.42)return;const g=van(f);if(g&&fri(g)&&Math.random()<.85)g.nl.ga={t:T+1.5,v,f}}
  const vill=f=>{/* för full: toaletten eller hem i stället för en till */const n=n_(f);n.tT=0;return(f.fyll>.84||f.rus.nek)&&Math.random()<.7};
  /* --- stängningen: folk blir stående utanför, sedan korv, taxi eller hem --- */
- function rusa(){ru=1;BUSS.ut("NIGHTLIFE_RUSH",{});if(G.open&&P.in)toast("Puben stänger. Nu blir det folk.")}
+ function rusa(){ru=1;BUSS.ut("NIGHTLIFE_RUSH",{});if(G.open&&P.in)toast("Sista beställningen på puben. Nu blir det folk.")}
  function samlas(f){if(Math.random()>.7)return false;const L=SAML.filter(s=>!PUB.folk.some(g=>g.a&&g.nl.sp===s&&(g.mal==="samlas")));if(!L.length)return false;const n=n_(f),s=pick(L);n.sp=s;n.t=rnd(...NATK.samlas);n.taxi=Math.random()<.35;n.stannat=0;PUB.v.ga(f,[{X:690,Z:-775},{X:s[0],Z:s[1]}],"samlas");return true}
- const rusch=()=>ru&&/CLOSING|CLEARING|CLOSED_FOR/.test(PUB.lage)&&G.time<EKO.stanger-8?NATK.rusch:1;
+ const rusch=()=>ru&&/LAST_CALL|CLOSING|CLEARING|CLOSED_FOR/.test(PUB.lage)&&G.time<EKO.stanger-8?NATK.rusch:1;
  /* --- grälet utanför: två gäster, Micke går emellan om det drar ut på tiden --- */
  function brak(){const L=PUB.folk.filter(f=>fri(f)&&f.fyll>.28&&!f.nl.ga),a=pick(L),b=a&&pick(L.filter(f=>f.grupp!==a.grupp));if(!b)return false;br={a,b,t:0,i:0,rt:0,L:pick(GRAL),fas:"ut",s:0};for(const[f,X]of[[a,592],[b,646]]){f.gp=f.plats;PUB.v.ga(f,[{X:690,Z:-775},{X,Z:-768}],"brak")}return true}
  const micke=()=>{const M=PUB.F.micke;return M&&M.a&&!M.a.gone&&!M.hem?M:null};
@@ -4789,7 +4800,7 @@ const GATL=(()=>{
  function valj(){const l=Object.keys(HEND).filter(id=>kanId(id));const w=id=>HEND[id].v*(HEND[id].rus?RUSLIV.vikt():HEND[id].gr?GLIV.vikt(id):1);let r=Math.random()*l.reduce((s,id)=>s+w(id),0);for(const id of l)if((r-=w(id))<=0)return id;return null}
  function starta(id,o={}){if(C||iSkog())return false;const H=HEND[id];if(!H)return false;let q=o.p?[o.p.X,o.p.Z]:H.plats?H.plats():null;q=q||plats(H);if(!q)return false;C={id,H,X:q[0],Z:q[1],L:[],extra:[],t0:T,p:o.p};if(H.rus)RUSLIV.start();if(H.gr)GLIV.start(id);G.hand=C;antal++;sista=id;if(id!=="bild_gral")ikv.push(id);const h=FOLK.minne().h;h[id]=nr();const D=C;
   run((function*(){const g=H.f(D);let v=0;try{for(;;){if(typeof v==="function"){const t=T;while(!v()&&T-t<26){if(bryt(D))return;yield .1}}else{let t=v||.02;while(t>0){if(bryt(D))return;const s=Math.min(t,.25);yield s;t-=s}}if(bryt(D)||T-D.t0>(H.max||110))return;const r=g.next(typeof v==="function"?undefined:v);if(r.done)return;v=r.value}}catch(e){console.error("händelsen",id,e)}finally{stada(D)}})()).amb=1;
-  BUSS.ut("CITY_INCIDENT",{id});if(!o.tyst&&LIVE.sands()&&Math.hypot(D.X-px(),D.Z-pz())<520&&Math.random()<.6)LIVE.skriv(/taxi|ahmed/.test(id)?"taxi":"gatan",1);return true}
+  BUSS.ut("CITY_INCIDENT",{id});if(!o.tyst&&LIVE.sands()&&Math.hypot(D.X-px(),D.Z-pz())<520&&Math.random()<.6)CHATT.om(/taxi|ahmed/.test(id)?"taxi":"gatan",{gata:id});return true}
  const bryt=D=>D.bruten||iSkog()||G.over||mode!=="spel"&&mode!=="paus"&&mode!=="scen"||P.sp.dog||G.slakt||D.L.some(p=>!p.a&&p.st!=="inne"&&p.st!=="ga"||!FOLK.L.includes(p)||p.radd);
  function stada(D){for(const a of D.extra){const i=G.actors.indexOf(a);if(i>=0)G.actors.splice(i,1)}const L=[...D.L];if(D.H.slut)try{D.H.slut(D)}catch(e){console.error(e)}for(const p of L){if(p.han===D)p.han=null;if(p.a){p.a.sover=p.a.golv=p.a.hop=0;p.a.stodP=null}if(p.o&&p.st==="inne")p.o=null;if(!FOLK.L.includes(p)||p.radd||p.st==="inne")continue;if(p.hund)p.hund.t=Math.min(p.hund.t,8);if(p.a&&p.st!=="in"&&p.st!=="pubin"){FOLK.lamna(p);FOLK.nasta(p)}else if(!p.a){p.st="ga";p.v=[]; p.nu={k:"går",X:p.X,Z:p.Z,t:.1}}}for(const s of G.skr||[])if(s.src===-1||s.res===D)s.res=null;if(C===D){C=null;G.hand=null}nT=rnd(...FOLKT.hand)*(Math.random()<FOLKT.stilla?2:1)}
  function korven(p){if(!C&&!ikv.includes("korven")&&!FOLK.viktigt()&&nr()-(FOLK.minne().h.korven||-9)>1&&Math.random()<.3)return starta("korven",{p});return false}
@@ -5715,7 +5726,7 @@ function kop(){if(S.live.ag||KOM.sparrat()||S.cash<SAND.pris)return false;bokfor
 /* --- av och på --- */
 const kan=()=>mode==="spel"&&P.in&&NEM.finns("strom")&&!G.closing&&!G.slutar&&!G.over&&!G.strid&&!G.lag&&!G.slakt&&!P.lock;
 function starta(){if(status()!=="OWNED_OFFLINE")return false;if(!kan()){toast(P.in?"Det går inte att starta sändningen just nu.":"Mobilen sitter på vagnen. Gå in först.");return false}
- G.live=ny();byt("STARTING");chQ=[];recent.length=0;$("log").replaceChildren();tone(520,.08,"triangle",.07);if(!G.ask&&!(P.sayT>0))roffe(S.live.ganger?pick(["Då kör vi. Tyvärr.","Är den på? Den är på.","Hej igen, ni som inte har något bättre för er."]):"Är den på? Lampan lyser. Hallå?");return true}
+ G.live=ny();byt("STARTING");chQ=[];recent.length=0;CHATT.ny();$("log").replaceChildren();tone(520,.08,"triangle",.07);if(!G.ask&&!(P.sayT>0))roffe(S.live.ganger?pick(["Då kör vi. Tyvärr.","Är den på? Den är på.","Hej igen, ni som inte har något bättre för er."]):"Är den på? Lampan lyser. Hallå?");return true}
 function igang(){const l=L(),D=dag();byt("LIVE");l.gt=G.time;l.tid=0;D.pa=1;S.live.ganger++;tone(660,.1,"triangle",.08);tone(990,.18,"triangle",.08,undefined,.1);toast("Sändning startad. 0 tittare.");BUSS.ut("STREAM_STARTED",{n:S.night})}
 /* typ: normal (Roffe trycker av eller dagen tar slut), tidigt, konflikt eller avbrott (stöld, polis, tekniskt). allv 0–1 gäller konflikt */
 function sluta(typ,allv=0){const l=L(),D=dag();if(l.st==="STARTING"){byt("OWNED_OFFLINE");return}if(!pa()||l.st==="ENDING")return;const O={typ,folj:0,rykte:0,bonus:0};
@@ -5741,12 +5752,12 @@ function donera(v,k){const l=L(),D=dag(),d=SAND.don;if(l.dcd>T||l.pub<2||Math.ra
  const m=nyRep("don_"+(DON[k]?k:"alla"),DON[k]&&Math.random()<.75?DON[k]:DON.alla);chQ.push({u:`${kr} kr – ${vem()}`,m:`”${m}”`,t:T+.7,d:1});tone(1180,.07,"square",.03,undefined,.7)}
 /* --- chatten --- */
 /* namn som hör ihop med någon syns först när tittarna har sett honom */
-const vem=k=>{const f=u=>/Börje|Väst/.test(u)?S.met.borje||/borje|offer|vol|spring/.test(k):u==="PinkAlert"?S.ach.rosa||minneRosa()||/rosa|kapad|jakt/.test(k):true,l=L();let u=VEM[k]&&Math.random()<.45&&f(VEM[k])?VEM[k]:pick(USERS.filter(u=>f(u)&&u!==l.sist));l.sist=u;return u},minneRosa=()=>S.nem&&S.nem.mot>0;
-function skriv(k,n=1,u){const l=L();if(!pa()||l.pub<1||l.st==="ENDING"&&!/forrad|betalat|tidigt|natt/.test(k)||l.cd[k]>T)return;l.cd[k]=T+7;const P_=CHAT[k]||[k];n=Math.min(n,4,l.st==="ENDING"?4:1+(l.pub/7|0));let t=T+rnd(.5,1.5);
- for(let i=0;i<n&&chQ.length<9;i++){const V=P_.filter(m=>!recent.includes(m));if(!V.length)return;const m=pick(V);recent.push(m);if(recent.length>45)recent.shift();chQ.push({u:u||vem(k),m,t});t+=rnd(.35,1.1)}}
+const kand_=k=>u=>/Börje|Väst/.test(u)?S.met.borje||/borje|offer|vol|spring/.test(k):u==="PinkAlert"?S.ach.rosa||minneRosa()||/rosa|kapad|jakt/.test(k):true,vem=(k="")=>CHATT.vem(k,kand_(k)),minneRosa=()=>S.nem&&S.nem.mot>0;
+function skriv(k,n=1,u){const l=L();if(!pa()||l.pub<1||l.st==="ENDING"&&!/forrad|betalat|tidigt|natt/.test(k)||l.cd[k]>T)return;l.cd[k]=T+7;const P_=CHAT[k]||[k];n=l.st==="ENDING"?Math.min(n,4):Math.min(Math.round(n*(1+Math.min(1,l.pub/150))),8,1+(l.pub/7|0));let t=T+rnd(.5,1.5);/* först något om just det här, sedan det vanliga */const E_=u?[]:CHATT.egna(k),TK=CHATT.EGNA[k]&&!CHAT[k];
+ for(let i=0;i<n&&chQ.length<(l.pub>60?14:9);i++){const V1=E_.filter(m=>!recent.includes(m)),V=V1.length&&(TK||Math.random()<CHATK.egna/(i+1))?V1:TK?[]:P_.filter(m=>!recent.includes(m));if(!V.length)return;const m=pick(V);CHATT.minns(m);chQ.push({u:u||vem(k),m,t});t+=rnd(.35,1.1)}}
 /* småprat efter det som faktiskt syns i bild */
-function smaprat(){const l=L(),V=[["vanl",2]],K_=G.slots.filter(Boolean),z=s=>q1(s.f?s.b:s.a);if(K_.some(s=>z(s)===2))V.push(["brand2",6]);else if(K_.some(s=>z(s)===1))V.push(["klar",4]);if(G.queue.length>2)V.push(["ko2",2]);if(!G.queue.length&&G.open)V.push(["tom",4]);if(G.time>24*60)V.push(["sent",1]);if(G.ket<=0&&NEM.finns("ketchup"))V.push(["slutk",3]);
- if(l.st==="INTERRUPTED")return skriv("svart",1);let r=Math.random()*V.reduce((a,b)=>a+b[1],0);for(const[k,w]of V)if((r-=w)<=0)return skriv(k,1)}
+function smaprat(){const l=L(),V=[["vanl",2]];if(l.st==="INTERRUPTED")return skriv("svart",1);if(Math.random()<.88&&CHATT.prata(kand_("")))return;if(G.ket<=0&&NEM.finns("ketchup"))V.push(["slutk",3]);
+ let r=Math.random()*V.reduce((a,b)=>a+b[1],0);for(const[k,w]of V)if((r-=w)<=0)return skriv(k,1)}
 function tick(dt){const l=L();if(!S.live.ag||l.st==="OWNED_OFFLINE")return;l.t+=dt;const D=dag();if(!D)return;
  if(l.st==="STARTING"){if(l.t>SAND.start)igang();return}
  if(l.st==="ENDING"){l.pub*=Math.exp(-dt*.9);if(l.t>SAND.slut&&!chQ.length||l.t>8){byt("OWNED_OFFLINE");l.pub=0}}
@@ -5758,9 +5769,9 @@ function tick(dt){const l=L();if(!S.live.ag||l.st==="OWNED_OFFLINE")return;l.t+=
   const mal=l.st==="INTERRUPTED"?l.pub*.2:((SAND.bas+S.live.folj*SAND.andel)*(1+S.live.rykte/200)*(.5+l.en/100*SAND.topp)+l.en*SAND.het)*Math.min(1,l.tid/SAND.ramp)*(l.st==="DEVICE_STOLEN"?1.6:1)*SAT.pub();
   l.pub+=(mal-l.pub)*dt*(mal>l.pub?SAND.upp:SAND.ner);D.max=Math.max(D.max,l.pub|0);S.live.rekord=Math.max(S.live.rekord,l.pub/SAT.pub()|0);
   if(l.pub>=1&&!l.forst){l.forst=1;skriv("forst",1,"KorvKungen92")}
-  l.amb-=dt;if(l.amb<0){l.amb=cl(15-l.pub*.12,5,15)*rnd(.7,1.3);if(!G.hush&&!G.ask)smaprat()}}
+  l.amb-=dt;if(l.amb<0){l.amb=CHATT.paus(l.pub)*rnd(.7,1.3);if(!G.hush&&!G.slutscen&&chQ.length<7)smaprat()}}
  /* svar som blivit gamla visas inte. Donationer visas alltid */
- chT-=dt;if(chT<0&&chQ.length){chQ=chQ.filter(q=>q.d||T-q.t<9);const i=chQ.findIndex(q=>q.t<=T);if(i>=0){const q=chQ.splice(i,1)[0];chT=l.pub>150?.35:l.pub>30?.6:1;line(q.u,q.m,q.d)}}}
+ chT-=dt;if(chT<0&&chQ.length){chQ=chQ.filter(q=>(q.d||T-q.t<9)&&!(q.sant&&q.t<=T&&!q.sant()));const i=chQ.findIndex(q=>q.t<=T);if(i>=0){const q=chQ.splice(i,1)[0];chT=l.pub>150?.35:l.pub>30?.6:1;line(q.u,q.m,q.d)}}}
 /* dagen är slut: körs av endNight() före avräkningen */
 function natt(gripen){if(pa())sluta(gripen?"avbrott":"normal");const D=S.dag&&S.dag.live;if(D)D.pa=0;G.live=ny();chQ=[]}
 const rapport=()=>{const D=S.dag&&S.dag.live;return D&&D.min>=1?{max:D.max,nya:D.nya,tapp:D.tapp,don:D.don,min:Math.round(D.min),hojd:D.hojd,slut:D.slut,folj:S.live.folj,niva:niva()}:null};
@@ -5778,11 +5789,11 @@ const KAND={
 function*fan(c){const cit=S.live.citat,typ=cit.length&&Math.random()<.35?"citat":Math.random()<.55?"kanner":"provo",i0=c.item,a0=c.arm;if(typ==="provo"&&!c.item){c.arm="phone";c.item="phone"}
  let r;if(typ==="citat"){const q=pick(cit);r=yield*banter(c,`”${q}” Det var du, va?`,[["Det låter som någon klok.","sark","Jag har den på en tröja."],["Ja. Nu beställer vi.","snall","Kan du säga den igen? Nej? Okej."],["Jag tar betalt per citat.","sark","Rimligt. Jag swishar."]],"Han förnekar det inte.")}else{const A=nyRep("kand_"+typ,KAND[typ]);r=yield*banter(c,A[0],A[1],A[2])}
  if(typ==="provo"&&!c.gone){c.item=i0;c.arm=a0}return r}
-const citera=s=>{const C=S.live.citat;if(!sands()||C.includes(s)||s.length>60)return;C.push(s);if(C.length>8)C.shift()};
+const citera=s=>{if(sands())CHATT.eko(s);const C=S.live.citat;if(!sands()||C.includes(s)||s.length>60)return;C.push(s);if(C.length>8)C.shift()};
 /* --- det andra system berättar --- */
-BUSS.on("CONFLICT_STARTED",()=>{chat("gral",2);viral(2,"gral")});BUSS.on("CONFLICT_RESOLVED",d=>{if(d.ut==="lugn"||d.ut==="lugnar"){chat("lugn",2);viral(3,"lost")}});
+BUSS.on("CONFLICT_STARTED",d=>{CHATT.om("gral",d,2);viral(2,"gral")});BUSS.on("CONFLICT_RESOLVED",d=>{if(d.ut==="lugn"||d.ut==="lugnar"){CHATT.om("lugn",d,2);viral(3,"lost")}});
 BUSS.on("CUSTOMER_SERVED",()=>viral(1,"mat"));BUSS.on("WORKSTATION_CLEANED",()=>chat("stada",1));
-BUSS.on("OBJECT_THROWN",d=>{if(/stor|senap/.test(d.sak))chat("senap",2);else chat("kast",1)});BUSS.on("OBJECT_DODGED",()=>{chat("undvek",1);viral(1.5,"undvek")});
+BUSS.on("OBJECT_THROWN",d=>{if(/stor|senap/.test(d.sak))chat("senap",2);else CHATT.om("kast",d,1)});BUSS.on("OBJECT_DODGED",d=>{CHATT.om("undvek",d,1);viral(1.5,"undvek")});
 BUSS.on("PROPERTY_DAMAGED",d=>{if(d.sak==="grill")chat("grill",2)});
 BUSS.on("OBJECT_STOLEN",d=>{if(d.live){chat("kapad",4);viral(10,"kapad")}else if(NEM.SAK[d.sak])chat(`HAN HAR TAGIT ${NEM.SAK[d.sak].n.toUpperCase()}`,1)});
 BUSS.on("OBJECT_RETURNED",d=>{if(d.sak==="ketchup")chat("sakrad",2)});
@@ -5792,8 +5803,114 @@ return{status,pa,sands,kop,kan,starta,sluta,vaxla,hand,skriv,tick,natt,rapport,r
 function viral(n,k){LIVE.hand(n,k)}
 function chat(k,n=1,u){LIVE.skriv(k,n,u)}
 /* en rad direkt i chatten. d ger guldfärg */
-function line(u,m,d){if(!LIVE.pa())return;const e=document.createElement("div");if(d)e.className="d";const b=document.createElement("b");b.textContent=u+(d?" ":": ");if(!d)b.style.color=UC[(u.length*7+u.charCodeAt(0))%6];e.append(b,m);$("log").append(e);while($("log").children.length>5)$("log").firstChild.remove();setTimeout(()=>e.classList.add("bort"),11000);setTimeout(()=>e.remove(),12400)}
+function line(u,m,d){if(!LIVE.pa())return;if(!d)[u,m]=CHATT.form(u,m);const e=document.createElement("div");if(d)e.className="d";const b=document.createElement("b");b.textContent=u+(d?" ":": ");if(!d)b.style.color=UC[(u.length*7+u.charCodeAt(0))%6];e.append(b,m);$("log").append(e);chattPlats();setTimeout(()=>e.classList.add("bort"),11000);setTimeout(()=>e.remove(),12400)}
 $("bChat").onclick=()=>{const m=$("chat").classList.toggle("min");$("bChat").textContent=m?"+":"–"};$("bSlut").onclick=()=>mode==="spel"&&LIVE.vaxla();$("sand").onclick=()=>mode==="spel"&&LIVE.vaxla();
+/* ===== CHATTEN I SÄNDNINGEN (CHATT): vilka som skriver och vad de ser =====
+   rummet: de som är inne just nu. antal() säger hur många olika namn som skriver vid så många tittare, vem() väljer ett av dem. Man kommer och går, stamgästerna oftast först.
+   FAKTA: det som syns i bild just nu. Varje rad är [nyckel, vikt, texter, sant]. sant() prövas en gång till precis när raden ska visas: har läget ändrats visas den aldrig.
+   EGNA[sak]: rader om just den här händelsen (vem, vad, vilket väder) som går före de vanliga i CHAT när chat(sak) anropas. Kan ge tom lista.
+   TRAD: tittare som pratar med varandra. SVARA: de ropar på ett av svaren när en kund frågar något.
+   Regler: chatten ser bara det kameran vid vagnen ser, aldrig klockslag (det finns bara i telefonen), aldrig pengar i kassan, aldrig Satan, dolda värden eller hur sluten nås. Aldrig hån mot den som ligger eller mår dåligt */
+const CHATK={rum:.78,/* hur fort antalet namn växer med publiken */ambient:[10,1.8],/* sekunder mellan småprat: ensam tittare och fullt hus */byte:.05,egna:.7,/* chans att en händelse får en rad om just den */vila:26,rader:8};
+USERS.push("Mod_Pelle","KepsWatch","Bosse_i_Bromma","surkål88","NattbussNina","Lill-Conny","halvgräddad","grillolle","Ann-Margret58","fettisdag","TvåMedBröd","bostongurka_","Pendeltåg_Per","mosbricka","Räkan","kebabrulle_tony","Skärholmens_Stolthet","ingen_ketchup_tack","Hemkunskap4ever","DrKorv","sömnlös_i_solna","Kommunfullmäktige","Torsten","VegoVanja","fågelholk","servettviken","RoffesMamma","inte_roffe","Kjell_CAPS","hönan_agda","Dragkedjan","plastgaffel","Gösta_72","Nattugglan","västerbron_vera","lingonsylt","Farbror_Fritjof","korvspad","Tumba_Tommy","lurkern","jag_e_vaken","Sven-Erik","kaffe_utan_kopp","pantburken","Fru_Falukorv","regnjacka","xX_grillmästarn_Xx","Lasses_Kusin","Märta_från_Mora","tvättstugan","dubbelparkerad","Hisingen_Hans","kall_i_mitten","Moster_Maj","Isterband","åksjuk_igen","Bingo-Berit","gatukontoret","Ledig_tisdag","rostat_bröd","Tandläkare_T","vaktmästarn","snabbmatsfilosofen","P-boten","Ulla_i_Umeå","korvskinn","Gunnar_G","dåligt_wifi","SistaTåget","natt_i_nacka","mellanmjölk","Skruven","Ordningsvakt_O","filmar_från_soffan","gurkan","Hjördis","brun_utan_sol","tyst_kupé","Kalle_på_spåret","Arne_med_hund","trasig_fläkt","Småland_Stig","tre_i_kön","Kassakvittot","ÄntligenFredag","Berra","malmö_malin","ogrillad","Nisse_Nyknut","korvkiosken_i_kiruna","sur_som_senap","Siv","extra_lök","Onkel_Olle");
+/* några skriver på sitt eget sätt */
+const CHSTIL={"Gun-Britt":"fin","Ann-Margret58":"fin","Farbror_Fritjof":"fin","Märta_från_Mora":"fin","Moster_Maj":"fin","Hjördis":"fin","Kjell_CAPS":"vral","hönan_agda":"liten","lurkern":"liten","halvgräddad":"liten"};
+const CHATT=(()=>{
+ let rum=[],sist=[],d={};const TAL=["noll","en","två","tre","fyra","fem","sex","sju","åtta","nio","tio","elva","tolv"],tal=n=>TAL[n]||String(n),stor=s=>s[0].toUpperCase()+s.slice(1);
+ /* --- vilka som skriver --- */
+ const antal=p=>p<1?0:Math.round(p<=4?p:4+Math.pow(p-4,CHATK.rum));/* namnen i USERS är stamgästerna. När de inte räcker hittas nya på, så att antalet aldrig tar slut */const F1=["korv","senap","gurk","natt","buss","regn","lök","bröd","grill","pant","soffa","kaffe","tunnel","vinter","mos","räk","kajen","gatu","ketchup","fredags"],F2=["kungen","tjejen","killen","fantasten","älskaren","farbrorn","tanten","spanaren","experten","kritikern","räven","ugglan","doktorn","chefen","gänget"],ny_=()=>{const a=pick(F1),b=pick(F2),s=pick([a+b,stor(a)+stor(b),a+"_"+b]);return Math.random()<.6?s+(Math.random()*98+1|0):s};
+ function vem(k,f){const n=Math.max(2,antal(G.live?G.live.pub:0)),bort=i=>rum.splice(i,1);
+  if(rum.length&&!G.live)rum=[];for(let i=rum.length-1;i>=0;i--)if(!f(rum[i]))bort(i);while(rum.length>n)bort(Math.random()*rum.length|0);if(rum.length>=n&&Math.random()<CHATK.byte)bort(Math.random()*rum.length|0);
+  while(rum.length<n){const L=USERS.filter(u=>!rum.includes(u)&&f(u)&&!/^Mod_/.test(u));if(L.length<4){let u;do u=ny_();while(rum.includes(u));rum.push(u);continue}/* de gamla stamgästerna är oftast först inne */rum.push(Math.random()<.5?L[Math.random()*Math.min(5,L.length)|0]:pick(L))}
+  const V=VEM[k];let u=V&&Math.random()<.45&&f(V)?V:null;if(!u||u===sist[0]){const L=rum.filter(q=>!sist.includes(q));u=pick(L.length?L:rum)}sist.unshift(u);sist.length=Math.min(sist.length,Math.max(1,rum.length>>1),12);if(!rum.includes(u)&&!/^Mod_/.test(u))rum.push(u);return u}
+ /* "Mod_Pelle: …" i en text är moderatorn själv, inte någon som skriver hans namn */
+ function form(u,m){const q=/^(Mod_\w+): (.+)$/.exec(m);if(q)return[q[1],q[2]];const s=CHSTIL[u];if(s==="vral")m=m.toUpperCase();else if(s==="liten")m=m.toLowerCase();else if(s==="fin"){if(m===m.toUpperCase())m=m.toLowerCase();m=stor(m);if(!/[.!?…”]$/.test(m))m+="."}return[u,m]}
+ /* --- det som syns --- */
+ const KORT={meny:"han med menyn",simon:"Swish-Simon",bengt:"Bengt med bussremsan",sture:"stureplanskillen",viktor:"Viktor",isab:"Isabelle",trev:"den trevliga",radd:"den försiktiga",goran:"Göran",jurist:"juristen",fred:"han som letar taxi",turist:"turisten",borje:"Börje",borje1:"Börje",borje2:"Börje"};
+ const namn=c=>!c?"kunden":c.sp===SP.borje?"Börje":KORT[c.id]||"kunden",kund=()=>{const c=G.queue[0];return G.open&&c&&!c.gone&&at(c)?c:null},kid=id=>G.queue.find(c=>c.id===id)||G.actors.find(c=>c.id===id)||{id};
+ const SA={ketchup:"ketchup",senap:"senap",stark:"stark sås"},och=L=>L.length<2?L.join(""):L.slice(0,-1).join(", ")+" och "+L[L.length-1],best=O=>(O.left>1?tal(O.left)+(O.k==="korv"?" korvar":" hamburgare"):O.k==="korv"?"en korv":"en hamburgare")+(O.s.length?" med "+och(O.s.map(k=>SA[k]||k)):"")+(O.bread?"":" utan bröd");
+ const ord=()=>G.order&&!G.order.done&&!G.order.c.gone?G.order:null;
+ /* vad som är fel med det som ligger på brickan, jämfört med beställningen */
+ function fel(){const t=G.tray,O=ord();if(!P.in||!t||!O)return"";if(t.it&&t.it.k!==O.k)return"kott";const x=t.s.find(k=>!O.s.includes(k));if(x)return"x_"+x;if(t.bread&&!O.bread)return"xbrod";if(!t.it)return"";const m=O.s.find(k=>!t.s.includes(k));if(O.bread&&!t.bread)return"brod";return m?"m_"+m:"klar"}
+ const ute=a=>!!a&&!a.gone&&!a.dold&&Math.abs(a.x-WX)<560&&Math.abs(Z0(a.y))<330&&!PUB.inne(a),bit=s=>q1(s.f?s.b:s.a),kn=s=>s.k==="korv"?"korven":"burgaren",rosa=()=>!!G.nem&&ute(G.nem.a);
+ function fakta(){const L=[],O=ord(),c=kund(),N=namn(c||O&&O.c),K=G.slots.filter(Boolean),q=G.queue.length,n=VAD.nu,vk=VAD.k,D=S.dag||{},f=fel(),pl=(k,v,t,s)=>L.push([k,v,t,s]);
+  if(!P.in){pl("borta",q?7:3,q?[`${N} står och väntar på en tom vagn`,"vart gick han","hallå? det står folk här","öppet men obemannat. som posten"]:["tom vagn. bästa sändningen","han har gått. jag tittar ändå","vi vaktar grillen Roffe","kommer han tillbaka eller"],()=>!P.in);if(K.length)pl("bortagrill",8,["HAN GICK IFRÅN GRILLEN","det ligger mat på grillen??","vem passar grillen. vi?"],()=>!P.in&&G.slots.some(Boolean))}
+  else{
+   if(f){const T_={kott:O.k==="korv"?["det där är en burgare. det skulle vara korv",`FEL KÖTT. ${N} ville ha korv`]:["det där är en korv. det skulle vara burgare",`FEL KÖTT. ${N} ville ha burgare`],xbrod:["UTAN BRÖD stod det","inget bröd på den där","läs lappen. utan bröd"],brod:["brödet Roffe","glöm inte brödet","ska den ligga i handen eller"],klar:["den är klar. ge bort den",`ge den till ${N} då`,"ser rätt ut för en gångs skull"]}[f]||(f[0]==="x"?[`ingen bad om ${SA[f.slice(2)]}`,`${SA[f.slice(2)]}?? läs lappen`,`${N} sa inget om ${SA[f.slice(2)]}`]:[`${SA[f.slice(2)]} också`,`glöm inte ${SA[f.slice(2)]}`,`det ska vara ${SA[f.slice(2)]} på den`]);pl("bricka_"+f,f==="klar"||f==="brod"||f[0]==="m"?5:11,T_,()=>fel()===f)}
+   if(O&&!f){const b=best(O);pl("best",4,[`${b}. hur svårt kan det vara`,`${N} vill ha ${b}`,`${b}, bra val`,`jag hade också tagit ${b}`,`${b}. skriv upp det Roffe`],()=>ord()===O&&best(O)===b)}
+   if(O&&O.t<O.max*.4)pl("sen",7,[`${N} har väntat länge nu`,"maten till luckan nån gång idag",`${N} hinner bli vegetarian`,"tick tack Roffe"],()=>ord()===O);
+   if(O&&O.wrong>0)pl("felforut",3,[`${N} har redan fått fel en gång`,"tredje gången gillt kanske","läs lappen den här gången"],()=>ord()===O);
+   for(const s of K){const z=bit(s);if(z===2)pl("svart",10,[`${kn(s)} blir svart`,"DET RYKER",`ta upp ${kn(s)}`,"det där är kol snart"],()=>G.slots.includes(s)&&bit(s)===2);else if(z===1)pl(s.f?"upp":"vand",7,s.f?[`${kn(s)} är klar. ta upp den`,"ta av den NU",`rädda ${kn(s)}`]:[`vänd ${kn(s)}`,`VÄND ${kn(s).toUpperCase()}`,"nu ska den vändas"],()=>G.slots.includes(s)&&bit(s)===1)}
+   if(!K.length&&!G.warm.length&&q)pl("tomgrill",6,["tom grill och folk i kön. modigt","ska han lägga på nåt eller","grillen är tom Roffe"],()=>!G.slots.some(Boolean)&&!G.warm.length);
+   if(G.warm.length>3&&!q)pl("mycket",3,[`${tal(G.warm.length)} klara och ingen kund`,"vem ska äta allt det där"],()=>G.warm.length>3&&!G.queue.length);
+   if(c&&c.irr>60)pl("irr",6,[`${N} ser inte glad ut`,`akta dig för ${N}`,`${N} kommer explodera först`,"kolla in kundens blick"],()=>kund()===c&&c.irr>50);
+   if(c&&S.km[c.id]&&S.km[c.id].n>1&&KORT[c.id])pl("igen",3,[`är det inte ${N} igen`,`${N} är tillbaka. varför`,`${N} lär sig aldrig`],()=>kund()===c);
+   if(G.pat<38)pl("arg",7,["titta på ansiktet. det är inte långt kvar","nån borde ge honom kaffe","ådran i pannan är tillbaka","räkna till tio Roffe"],()=>G.pat<45);else if(G.pat>88&&!q)pl("nojd",2,["han ser nästan nöjd ut. obehagligt","han vilar ansiktet"],()=>G.pat>80);
+   if(G.heat>70&&S.film.mask&&!(G.hell>0))pl("het",5,["det börjar bli varmt där inne. ni vet vad det betyder","snart åker masken på","en korv till sen smäller det"],()=>G.heat>65&&!(G.hell>0))}
+  if(G.gral){const g=G.gral,M=namn(g);pl("gral",8,[`jag håller på ${M}`,"jag håller på Roffe",`${M} har en poäng ändå`,`${M} ger sig inte`,"ingen av dem har rätt"],()=>G.gral===g)}
+  if(q>2)pl("ko",4,[`${tal(q)} i kön nu`,`${tal(q)} pers och en grill`,"jag hade gått för länge sen","sist i kön ser ut att ha gett upp"],()=>G.queue.length>2);
+  if(!q&&G.open&&P.in)pl("tomt",4,["inte en kund","var är alla","jag tittar på en man som torkar en disk","ropa på nån då"],()=>!G.queue.length);
+  if(!G.open)pl("stangt",3,["ska han öppna luckan snart","vi tittar på en stängd lucka","luckan Roffe"],()=>!G.open);
+  if(rosa())pl("rosa",9,S.nem&&S.nem.mot>0?["ROSA I BAKGRUNDEN","han i rosa är tillbaka","håll i flaskorna Roffe"]:["vem är han i rosa","han i rosa står bara och glor"],rosa);
+  for(const k of["ketchup","senap"])if(!NEM.finns(k))pl("utan"+k,4,[`har han fortfarande ingen ${k}`,`vagnen utan ${k}. dag för historieböckerna`,`köp ny ${k} då`],()=>!NEM.finns(k));
+  const sm=smu();if(sm.fl.length>1)pl("smuts",4,["det sitter fortfarande mat på vagnen","ska ingen torka upp det där","är det senap på väggen eller konst"],()=>smu().fl.length>0);
+  if(n.aska)pl("v_aska",5,["ÅSKA och han står i en plåtlåda","räkna sekunderna efter blixten","dra ur sladden Roffe"],()=>VAD.nu.aska>0);else if(vk==="storm")pl("v_storm",5,["det är snöstorm och de köar ändå","jag ser bara vitt","åk hem människor"],()=>VAD.k==="storm");else if(vk==="sno")pl("v_sno",3,["det snöar på senapen","mysigt med snö. för oss","snö på korven kostar extra"],()=>VAD.k==="sno");else if(vk==="regn")pl("v_regn",2,["det bara öser ner","står folk i regnet för DET där","regnar det alltid där"],()=>VAD.k==="regn");else if(vk==="dimma")pl("v_dimma",3,["är det dimma eller grillen","jag ser inte ens kön","mystisk stämning ikväll"],()=>VAD.k==="dimma");else if(vk==="klart")pl("v_klart",1.5,["inget regn?? vad är det som händer","uppehåll. passa på"],()=>VAD.k==="klart");
+  if(iDag())pl("dag",2.5,["sänder han på DAGEN","jag sitter på jobbet och kollar på det här","man ser rynkorna bättre i dagsljus"],iDag);else if(G.time>24*60)pl("natt",2,["varför är jag vaken","vem äter korv nu. jag.","jag ska upp om några timmar"],()=>!iDag()&&G.time>24*60);
+  const vd=veckodag().toLowerCase();if(!iDag())pl("vd",1.5,{fredag:["fredag. nu kommer de","fredagsmys. typ"],lördag:["lördagskväll och jag är här","lördag = fulla gäster"],söndag:["söndag. ångest och korv","söndagsöppet, respekt"],måndag:["vem äter korv en måndag","måndag hela han"]}[vd]||[`en helt vanlig ${vd}`,`${vd}. mitt i veckan och full gas`],()=>1);
+  if(iSkog())pl("skog",5,["var ÄR han","är det en gård??","jag hörde ett får","korv i skogen. konceptet är klart"],iSkog);
+  pl("vagn",1.2,[,["håller den där vagnen ihop","är det tejp jag ser","snickrade han den själv","den lutar"],["är det en glassvagn","sälj glass också","mintgrönt och ilska"],["snygg vagn ändå","den röda vagnen är en klassiker"],["den svarta vagnen är för fin för honom","hur hade han råd med den vagnen"]][S.vagn]||["fin vagn"],()=>1);
+  if(D.nojda>4)pl("nojda",2,[`${D.nojda} mätta hittills. nöjda är ett starkt ord`,`${D.nojda} serverade och inget leende`],()=>1);if(D.forlorade>1)pl("gatt",2.5,[`${tal(D.forlorade)} har gått utan mat ikväll`,"kebabkillen tackar"],()=>1);
+  const h=S.hist[S.hist.length-1];if(h&&h.n===S.night-1){if(h.typ==="gripen")pl("igar",3,["släppte de ut honom??","satt inte han i en polisbil igår","välkommen tillbaka från häktet"],()=>1);else if(h.typ==="fyllan")pl("igar",3,["han ser sliten ut idag","hur mår huvudet Roffe"],()=>1)}
+  const vir=S.live.virala[S.live.virala.length-1];if(vir&&vir.n<S.night&&TITEL[vir.k])pl("klipp",2.5,[`är det här han från ”${TITEL[vir.k]}”`,"kom hit via klippet","klippet gjorde honom inte rättvisa. han är värre"],()=>1);
+  const pb=G.live?G.live.pub|0:0;/* hur känd han är märks på vad de säger */const gr=LIVE.grad();pl("kand",1.8,[["vem är det här","hur hamnade jag här","aldrig sett den här förut","är vi de enda som tittar"],["han står ju här i stan","jag har köpt korv av honom","tipsade en kompis om den här"],["argaste mannen i gamla stan, på riktigt","alla på jobbet kollar på honom"],["han är ju överallt nu","vi var här innan han blev stor"],["står det en tråd om honom igen","jag kom hit för tråden"],["jag visar det här för mina barn","kulturarv. säg vad ni vill"]][gr],()=>1);if(pb>9)pl("vi",1.5,[`${pb} pers som tittar på en grill`,"vi är fler här än i kön","har ni inget bättre för er. inte jag heller"],()=>1);return L}
+ /* --- händelser: rader om just den här --- */
+ const V=(...L)=>L,EGNA={
+  gral:()=>{const n=namn(kid(d.id));return n==="kunden"?[]:[`${n} VS ROFFE`,`nu är det ${n} igen`,`satsar en tia på ${n}`]},
+  lugn:()=>{const n=namn(kid(d.id));return n==="kunden"?[]:[`han lugnade ${n}. HUR`,`${n} backade`]},
+  kast:()=>d.sak&&KAST[d.sak]?[`${KAST[d.sak].n.toUpperCase()} FLYGER`,`han kastade ${KAST[d.sak].n}!!`]:[],undvek:()=>d.sak&&KAST[d.sak]?[`${KAST[d.sak].n} missade med en decimeter`,d.satt==="duck"?"HAN DUCKADE":"snyggt sidsteg"]:[],
+  neka:()=>{const n=namn(kund());return n==="kunden"?[]:[`hejdå ${n}`,`${n} PORTAD`]},
+  tyst:()=>{const n=namn(kund());return n==="kunden"?[]:[`${n} vet inte vart hen ska titta`,"säg nåt. nej säg inget"]},
+  lose:()=>{const n=namn(kund());return n==="kunden"?[]:[`${n} 1 Roffe 0`,`${n} tog den`]},
+  serv:()=>{const c=d.c,n=namn(c);return c&&c.dalig?[`${n} fick den där?? och betalade?`,"den var inte klar","halva priset för halva maten","jag hade skickat tillbaka den"]:[`${n} fick sin mat. mirakel`,`${n} ser nöjd ut`,"en nöjd. nästa","den såg faktiskt god ut","nu blev jag hungrig"]},
+  tappad:()=>{const n=namn(kid(d.id));return[n==="kunden"?"där gick en kund":`${n} GICK`,n==="kunden"?"en mindre i kön":`hejdå ${n}. kebab nästa`,"han tappade en kund","de orkar inte vänta Roffe"]},
+  ater_:()=>["GAV HAN TILLBAKA PENGARNA","en återbetalning. rama in det","är han sjuk eller"],
+  grill:()=>["det där lät dyrt"],
+  vader:()=>({regn:V("nu börjar det regna","där kom regnet. som alltid"),dugg:V("duggar det?","linsen blir blöt"),aska:V("DET BLIXTRADE","åskan är här"),dimma:V("vart tog gatan vägen","dimman kommer"),sno:V("DET SNÖAR","snö!!"),storm:V("vad är det för VÄDER","snöstorm. håll i vagnen"),klart:V("det slutade regna??","stjärnor. på riktigt"),mulet:V("grått igen")})[d.v]||[],
+  sallskap:()=>({svensexa:V("är det en svensexa","SVENSEXA. lycka till Roffe"),mohippa:V("MÖHIPPA PÅ VÄG","åh nej. möhippa"),julbord:V("det där är ett julbord som spårat ur","firmafest på ingång"),jobb:V("after work-gänget är här","skjortor på väg mot korven"),fotboll:V("fotbollsfolk på väg","vann de eller förlorade de"),fodelsedag:V("nån fyller år där borta","sjung för dem Roffe"),stureplan:V("stureplan är på besök","de där har aldrig köat förut"),stam:V("stamgästerna är här","där kommer de vanliga"),vanner:V("ett helt gäng på väg","hoppas de betalar var för sig. nej"),begravning:V("de är svartklädda. var snäll nu","Mod_Pelle: Lugna er. De kommer från en minnesstund.")})[d.typ]||[],
+  fall_:()=>["oj, nån ramlade","är det halt där","gick det bra med den där?"],
+  utryck:()=>d.typ==="polis"?V("BLÅLJUS","polisen svänger in","det är inte Roffe den här gången va"):V("det är en ambulans","hoppas det går bra","Mod_Pelle: Lugnt i chatten nu. Låt dem jobba."),
+  stanger:()=>["det väller ut folk från puben. NU kommer de","rusningen Roffe. lägg på korv","alla ska ha korv samtidigt nu"],
+  mil:()=>[`${stor(tal(S.dag.nojda))} serverade ikväll`,`korv nummer ${S.dag.nojda}. han är i zonen`],
+  gatan:()=>GATA[d.gata]||[]};
+ /* det som händer på gatan bakom kön (gatliv.js, rusliv.js, gruppliv.js) */
+ const GATA={varardu:["de där två ringer ju VARANDRA","vänd er om nån av er"],bussen:["SPRING BUSSEN VÄNTAR INTE","nån missar bussen där borta"],hunden:["hunden vägrar gå. jag är hunden","dra inte. hunden bestämmer"],dejten:["är det där en dejt","dejt vid korvvagnen. romantik"],bilden:["hur många gånger ska de ta om bilden","ställ er i ljuset då"],kortet:["kortet nekades va","jag känner igen den blicken. nekat kort"],betalade:["vem betalade egentligen","de bråkar om en nota"],korven:["NÅN TAPPADE KORVEN","fem sekunder gäller","en tyst minut för korven"],nycklar:["nån letar efter nycklar","kolla andra fickan"],vagen:["fråga inte Roffe om vägen","de har gått vilse"],romantik:["hångel i bakgrunden","zooma ut"],pant:["burken är en krona. jag säger bara det","pant är också pengar"],cykeln:["vad gör de med cykeln","cykeln vinner"],mobilen:["nån har tappat bort mobilen","ring den då"],tillsyn:["är det kommunen där borta"],kon:["ingen i kön säger ett ord","svensk kö. vackert"],bild_gral:["de bråkar om EN BILD","radera den då"],r_vagg:["går nån in i en osynlig vägg","kvällen är över för den där"],r_samtal:["nån har ett väldigt privat samtal väldigt högt"],r_bank:["den där bänken har sett mycket"],r_coach:["får nån livsråd där borta","gratis coachning"],r_selfie:["gruppbild. ingen tittar åt samma håll"],r_sopko:["köar nån till soporna"],r_hejda:["de har sagt hej då fem gånger nu","GÅ HEM NÅN GÅNG"],r_kebab:["pratar de om kebab framför Roffe","säg inte k-ordet"],k01:["vem är Kenneth"],k23:["KEBAB ELLER KORV","fel svar kan bli farligt nu"],k19:["alla ska med på bilden. alla."],k13:["nån håller föredrag på gatan"]};
+ const egna=k=>{const f=EGNA[k];try{return f?f().filter(Boolean):[]}catch(e){return[]}};
+ /* en händelse med sina uppgifter: sak i CHAT eller EGNA */
+ const om=(k,q={},n=1)=>{d=q;LIVE.skriv(k,n)};
+ /* --- tittarna pratar med varandra. a, b och c är tre olika personer --- */
+ const TRAD=[[["a","har han alltid så där kort lunta"],["b","du skulle sett honom förr"],["a","det HAR jag"]],[["a","är korven god på riktigt"],["b","jag har ätit där. ja"],["c","jag har ätit där. nej"]],[["a","ketchup eller senap"],["b","senap"],["c","båda. vi är inga djur"]],[["a","nån annan som inte kan sova"],["b","jag jobbar natt"],["c","jag har bebis"]],[["a","var ligger vagnen"],["b","mellan puben och vattnet"],["a","jag kommer förbi"],["b","säg inte att du kommer härifrån"]],[["a","min fru frågar vad jag tittar på"],["b","vad sa du"],["a","ingenting. som Roffe"]],[["a","är det skådespelare allihop"],["b","ingen spelar så trött"]],[["a","vad heter låten"],["b","det är fläkten"]],[["a","första gången här. vad är det här"],["b","en man och en grill"],["c","det blir värre"]],[["a","jag provade säga så till min chef"],["b","och?"],["a","har tid att titta mer nu"]],[["a","borde vi hjälpa honom"],["b","vi hjälper genom att titta"]],[["a","jag är vegetarian"],["b","varför är du här"],["a","för dramat"]],[["a","nån som klipper det här"],["b","KorvArkivet har allt sen dag ett"]],[["a","ljudet släpar"],["b","det är Roffe som släpar"]],[["a","han tittade in i kameran"],["b","han tittade in i MIG"]],[["a","hur länge har han stått där"],["b","sen nittiotalet känns det som"]]];
+ let tr=[];
+ /* fyra eller fler måste vara inne för att det ska bli ett samtal */
+ function trad(f){const l=G.live;/* ett samtal i taget, med vila emellan */if(antal(l.pub)<4||chQ.length>3||l.cd.trad>T)return false;l.cd.trad=T+45;let V_=TRAD.map((_,i)=>i).filter(i=>!tr.includes(i));if(!V_.length){tr=[];V_=TRAD.map((_,i)=>i)}const i=pick(V_),p={};tr.push(i);let t=T+.4;for(const[w,m]of TRAD[i]){if(!p[w]){let u,g=0;do u=vem("",f);while(Object.values(p).includes(u)&&g++<20);p[w]=u}chQ.push({u:p[w],m,t,tr:1});t+=rnd(1.6,2.8)}return true}
+ /* en kund frågar något och Roffe har inte svarat: de ropar på ett av svaren. Bara när det är den som står först */
+ const SVK=["ettan","tvåan","trean"];
+ function svara(){const A=G.ask,c=kund();if(!A||A.res!==null||!c||A.who!==c.sp.n||A.opts.length<2)return null;const i=Math.random()*Math.min(3,A.opts.length)|0,o=A.opts[i],kort=o.length<46;return[["svara_"+i,1,[`${SVK[i]}. ta ${SVK[i]}`,stor(SVK[i])+"!!",...(kort?[`säg ”${o}”`,`”${o}” SÄG DET`]:[])],()=>G.ask===A&&A.res===null]]}
+ /* Roffe sa något som satt: någon skriver av det */
+ function eko(s){const l=G.live;if(!l||s.length>64||l.pub<3||Math.random()>.6)return;const q=`”${s}”`;chQ.push({u:LIVE.vem("sark"),m:pick([q,q+" HAHA",q+" den ska jag använda",q+" godnatt"]),t:T+rnd(.9,2)})}
+ /* småpratet. Ger true om något skrevs */
+ /* publiken växer: de märker det själva när de passerar en gräns, en gång per gräns och sändning */
+ const GR=[10,25,50,100,250,500,1000,2500,5000];
+ function vaxer(){const l=G.live,g=GR.filter(x=>l.pub>=x).pop()||0;if(g<=(l.gr||0))return false;l.gr=g;const m=pick([`vi är över ${LIVE.tal(g)} nu`,`${LIVE.tal(g)} TITTARE`,g>99?"var kommer alla ifrån":"det börjar bli folk här",g>99?`hej till er som är nya. ja, han är alltid så`:"nya här? sätt er"]);chQ.push({u:LIVE.vem("vanl"),m,t:T+.3,sant:()=>!!G.live&&G.live.pub>=g*.9});return true}
+ function prata(f){if(vaxer())return true;const l=G.live,A=svara(),L=(A||fakta()).filter(e=>!(l.cd["f_"+e[0]]>T)&&e[2].some(m=>!recent.includes(m)));if(!A&&Math.random()<.16&&trad(f))return true;if(!L.length)return false;let r=Math.random()*L.reduce((s,e)=>s+e[1],0),e=L[0];for(const x of L)if((r-=x[1])<=0){e=x;break}
+  l.cd["f_"+e[0]]=T+(A?2:CHATK.vila*(l.pub>60?.5:1));const m=pick(e[2].filter(m=>!recent.includes(m)));minns(m);chQ.push({u:LIVE.vem(/^rosa/.test(e[0])?"rosa":/ketchup/.test(e[0])?"ket":""),m,t:T+rnd(.1,.8),sant:e[3]});return true}
+ const minns=m=>{recent.push(m);if(recent.length>70)recent.shift()},paus=p=>Math.max(CHATK.ambient[1],CHATK.ambient[0]/(1+p/22));
+ BUSS.on("CUSTOMER_SERVED",q=>{const c=G.order&&G.order.c.id===q.id?G.order.c:kid(q.id);if(S.dag&&S.dag.nojda%10===0)om("mil",{},1);else if(Math.random()<.65)om("serv",{c},1)});
+ BUSS.on("CUSTOMER_LOST",q=>om("tappad",q,2));BUSS.on("ORDER_REFUNDED",q=>om("ater_",q,1));BUSS.on("WEATHER_CHANGED",q=>om("vader",q,2));BUSS.on("GROUP_ARRIVED",q=>{const s=()=>setTimeout(()=>LIVE.sands()&&om("sallskap",q,2),2500);s()});
+ BUSS.on("NPC_FELL",q=>{if(ute(q.a))om("fall_",q,1)});BUSS.on("EMERGENCY_CALLED",q=>om("utryck",q,2));BUSS.on("NIGHTLIFE_RUSH",()=>om("stanger",{},2));
+ return{antal,vem,form,fakta,fel,egna,om,prata,eko,paus,minns,best,namn,GATA,EGNA,TRAD,KORT,get rum(){return rum},ny(){rum=[];sist=[];d={}},set d(v){d=v}}})();
+/* så många rader som får plats utan att hamna på något annat */
+function chattPlats(){const g=$("log"),c=$("chat");if(c.hidden||!g.children.length)return;const t=document.body.classList.contains("touch"),max=t?5:CHATK.rader;while(g.children.length>max)g.firstChild.remove();
+ const krock=()=>{const a=c.getBoundingClientRect();return["map","order","talk","cook","keys","act","klart","rad","tbt","spak"].some(id=>{const e=$(id);if(!e||e.hidden)return false;const b=e.getBoundingClientRect();return b.width>2&&b.height>2&&Math.min(a.right,b.right)-Math.max(a.left,b.left)>1&&Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>-3})};while(g.children.length>(t?5:2)&&krock())g.firstChild.remove()}
 /* ===== BÖRJE: SCENEN I KAPITEL 3, SISTA KUNDEN OCH SLUTET ===== */
 /* Börje löser en konflikt en enda gång i hela spelet: vasten(). Ingen annan händelse får låta honom bjuda på mat för att rädda ett läge.
    Flaggorna ligger i S.flagg och sparas */
@@ -5978,7 +6095,7 @@ const KON={
   ger:"All mat som säljs ur vagnen resten av kvällen inbringar trettio procent mer.",pris:["Gäller endast korv, hamburgare och bröd som någon faktiskt äter.","Donationer, dricks, bidrag och återbetalningar omfattas ej.","Nästkommande arbetskväll kostar alla råvaror tjugo procent mer.","Grossen vet inte varför. Fråga honom inte."],
   kan:()=>P.in&&G.time<24.6*60,vikt:()=>S.cash<250?3:1.2,gynn(k){k.state="ACTIVE"}},
  vrede:{n:"Vrede",v:SATK.vrede.v,intro:[["s","Du har en talang, Roffe."],["r","För korv?"],["s","För personangrepp."]],nej:"Jag är redan trevlig nog.",vad:"Vad händer med kunderna?",hake:"De märker att du menar det.",
-  ger:"All kaxighet räknas dubbelt i en timme.",pris:["Kunder blir lättare stötta under samma timme.","Hur mycket beror på kunden. Somliga har ingen ryggrad att reta.","Undertecknad ansvarar själv för vad som sägs."],
+  ger:"All popularitet räknas dubbelt i en timme.",pris:["Kunder blir lättare stötta under samma timme.","Hur mycket beror på kunden. Somliga har ingen ryggrad att reta.","Undertecknad ansvarar själv för vad som sägs."],
   kan:()=>P.in&&G.time<25*60,vikt:()=>G.pat<60?2.2:1,gynn(k){k.state="ACTIVE";k.until=satNu()+SATK.vrede.min}},
  beromd:{n:"Berömmelse",v:SATK.beromd.v,intro:[["s","Jag kan göra dig känd."],["r","Jag är redan känd."],["s","Utanför Södermalm också."]],nej:"Jag har nog med folk som glor.",vad:"Vad är det för folk?",hake:"Sådana som reser långt för att bli sårade.",
   ger:"Upp till dubbel publik i sändningen en dryg timme.",pris:["Gäller den pågående sändningen och upphör med den.","Publiken är inlånad. Följare och donationer ingår ej.","Fler gäster kommer för att provocera. Det är de som tittar."],
@@ -8729,7 +8846,8 @@ function hud(){const m=G.time|0;dagKlocka(m);
 function whoSp(w){if(w==="Situationen")return SP.borje;if(w.startsWith("Roffe"))return P.sp;if(w==="Mannen i kostym")return SP.satan;return[...Object.values(SP),...Object.values(TY).map(t=>t.sp)].find(s=>s.n===w||s.n.endsWith("-"+w))}
 const SILU='<svg viewBox="0 0 16 16" fill="#3a4652"><path d="M5 2h6v7H5zM2 11h12v5H2zM6 9h4v2H6z"/></svg>';/* tills porträttet finns */
 /* knapptipsen lägger sig ovanför frågerutan när de annars skulle hamna på svaren, hur hög rutan än är */
-function tipsH(){const k=$("keys"),t=$("talk");k.style.bottom="";if(t.hidden)return;const a=t.getBoundingClientRect(),b=k.getBoundingClientRect();if(b.width&&a.width&&a.right>b.left-6&&a.top<b.bottom+6)k.style.bottom=Math.ceil($("stage").getBoundingClientRect().bottom-a.top+8)+"px"}
+function tipsH(){tipsL();chattPlats()}
+function tipsL(){const k=$("keys"),t=$("talk");k.style.bottom="";if(t.hidden)return;const a=t.getBoundingClientRect(),b=k.getBoundingClientRect();if(b.width&&a.width&&a.right>b.left-6&&a.top<b.bottom+6)k.style.bottom=Math.ceil($("stage").getBoundingClientRect().bottom-a.top+8)+"px"}
 function drawAsk(){const A=G.ask;$("talk").hidden=!A;document.body.classList.toggle("fraga",!!A);$("cook").hidden=!P.in||mode==="meny"||!!A;if(!A)return tipsH();const sp=A.sp||whoSp(A.who),im=sp&&R3&&R3.portrait(sp);$("ti").hidden=!im;$("tk").hidden=!!im;if(im)$("ti").src=im;else $("tk").innerHTML=sp?SILU:IC.tel;$("tn").textContent=A.who;$("tq").textContent="”"+A.q+"”";$("to").replaceChildren(...A.opts.map((o,i)=>{const b=document.createElement("button");b.innerHTML=`<kbd>${i+1}</kbd>`;if(o.vk)b.className="vk";b.append(String(o));b.onclick=()=>choose(i);return b}));hud();tipsH()}
 function choose(i){if(G.ask&&G.ask.res===null&&i<G.ask.opts.length&&G.ask.t<G.ask.d-.35){G.ask.res=i;tone(420,.05,"square",.04)}}
 /* ===== ÖVERLÄGG: regn, bubblor, karta ===== */
