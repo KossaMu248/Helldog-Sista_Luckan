@@ -204,7 +204,7 @@ let hist=[];try{hist=JSON.parse(las(D))||[]}catch(e){}if(!Array.isArray(hist))hi
 /* en start som varken blev lämnad eller gömd avbröts av webbläsaren, oftast för att minnet tog slut */
 let kraschar=0;for(let i=hist.length-1;i>=0;i--){const h=hist[i];if(h.ut||Date.now()-h.t>6e5)break;kraschar++}
 const rec={id:Math.random().toString(36).slice(2,8),t:Date.now(),steg:"start",g:namn,ut:0,klar:0,fel:""};hist.push(rec);hist=hist.slice(-5);const spara=()=>skriv(D,JSON.stringify(hist));spara();
-const t0=performance.now(),DG=window.DG={v:"17e30662",id:rec.id,kraschar,boot:0,tider:[],fel:[],nfel:0,forlorad:0,omstart:0,trad:0,klara:0,alla:0,sist:"",nu:"",misslyckade:[],bild:0,fps:0,kv:[],
+const t0=performance.now(),DG=window.DG={v:"d1309a51",id:rec.id,kraschar,boot:0,tider:[],fel:[],nfel:0,forlorad:0,omstart:0,trad:0,klara:0,alla:0,sist:"",nu:"",misslyckade:[],bild:0,fps:0,kv:[],
  /* när bildens storlek ändras under spelet, och varför */kval(t){DG.kv.push(Math.round((performance.now()-t0)/1000)+" s: "+t);if(DG.kv.length>8)DG.kv.shift()},
  steg(n){const t=performance.now()-t0;DG.tider.push([n,Math.round(t)]);if(DG.tider.length>40)DG.tider.shift();rec.steg=n;spara()},
  klar(){rec.klar=1;spara()},
@@ -230,7 +230,7 @@ addEventListener("pagehide",()=>{rec.ut=1;spara()});addEventListener("pageshow",
 DG.hindra=kraschar>=2&&GP.id!=="saker"&&!window.TEST;
 })();
 </script>
-<script src="three.min.js?v=17e30662" onerror="DG.felet('three.js','filen three.min.js gick inte att hämta')"></script>
+<script src="three.min.js?v=d1309a51" onerror="DG.felet('three.js','filen three.min.js gick inte att hämta')"></script>
 <script>
 "use strict";
 /* ===== FIGURER ===== */
@@ -1250,7 +1250,7 @@ const GOR=(()=>{
    if(q.fas==="ga"){if(ga(a,dt)){fas("sitt");q.u=0;/* oftast säger han ingenting */q.nl=Math.random()<.4?rnd(5,14):1e9;noise(.3,240,.14)}return}
    if(q.fas==="res"){q.u-=dt/.5;if(q.u<=0)return slut(1)}else q.u=Math.min(1,q.u+dt/.8);const e=mj(q.u);satt(a[0]+(b[0]-a[0])*e,a[1]+(b[1]-a[1])*e);if(q.fas==="res"||q.u<1)return;
    pat(LIVT.eld*dt);P.glad=Math.max(P.glad||0,.3);if(q.t>q.nl){const r=q.sen||pick(STYGGPRAT[s.bord?"bord":"stol"]);q.sen=null;if(Array.isArray(r)){roffe(r[0]);q.sen=r[1];q.nl=q.t+5.5}else{roffe(r);q.nl=q.t+rnd(70,140)}}if(styr())fas("res")},
-  /* jakttornets stege, och risen över grinden (tornet.js) */torn(q,dt){const f=[STIG.torn[0],STIG.torn[1]+TORNK.fot];q.ut=[f[0],f[1]+18];if(q.fas==="ga"){if(ga(f,dt))fas("upp");return}TORNET.steg(q,dt,fas,()=>slut(1))},ris(q,dt){const f=[STIG.grindN[0],STIG.grindN[1]+36];q.ut=f;if(q.fas==="ga"){if(ga(f,dt))fas("dra");return}TORNET.risT(q,dt,fas,()=>slut(1))},
+  /* jakttornets stege, och risen över grinden (tornet.js) */torn(q,dt){const f=[STIG.torn[0],STIG.torn[1]+TORNK.fot];q.ut=[f[0],f[1]+18];if(q.fas==="ga"){/* står han vid sidan eller bakom går han runt benen, inte igenom */if(!q.vag){const s=X_()<f[0]?-1:1,x=f[0]+s*94;q.vag=Z_()<STIG.torn[1]+76?[...(Math.abs(X_()-f[0])<90?[[x,Z_()]]:[]),[x,f[1]+4],f]:[f]}if(ga(q.vag[0],dt)&&!(q.vag.shift(),q.vag.length))fas("upp");return}TORNET.steg(q,dt,fas,()=>slut(1))},ris(q,dt){const f=[STIG.grindN[0],STIG.grindN[1]+36];q.ut=f;if(q.fas==="ga"){if(ga(f,dt))fas("dra");return}TORNET.risT(q,dt,fas,()=>slut(1))},
   /* dansa på rejvet */rejv(q,dt){REJV.dans(q,dt);if(q.fas==="ga")fas("dans");else if(q.t>.4&&styr()||!REJV.pa()||q.trott)slut()},
   /* det han gör innan dagen börjar, i stan (dagstart.js) */start(q,dt){DAGS.tick(q,dt)},
   salj(q){if(q.fas==="ga")fas("ge");if(q.t>1.2)slut()}};
@@ -2228,8 +2228,8 @@ const TORNET=(()=>{
  function tangent(e){e.preventDefault();if(MAP[e.code])K[MAP[e.code]]=true;if(e.repeat)return;if(e.code==="Space"||e.code==="Enter")kisa();else if(e.code==="KeyE"||e.code==="Escape")ner()}
  {const id=n=>document.getElementById(n),e=id("torn");e.addEventListener("pointerdown",v=>{if(v.target.closest("button"))return;dr={id:v.pointerId,x:v.clientX,y:v.clientY,l:0};try{e.setPointerCapture(v.pointerId)}catch(_){}});e.addEventListener("pointermove",v=>{if(!dr||dr.id!==v.pointerId||fas!=="vy"||F)return;const k=.13*(1-.68*zo),dx=v.clientX-dr.x,dy=v.clientY-dr.y;dr.x=v.clientX;dr.y=v.clientY;dr.l+=Math.abs(dx)+Math.abs(dy);a-=dx*k;p+=dy*k;va=vp=0;rorT+=.02});const s=v=>{if(dr&&dr.id===v.pointerId)dr=null};e.addEventListener("pointerup",s);e.addEventListener("pointercancel",s);e.addEventListener("wheel",v=>{v.preventDefault();if((v.deltaY<0)!==!!zm)kisa()},{passive:false});id("toK").onclick=kisa;id("toU").onclick=ner}
  return{upp,steg,pose,oppna,stang,ner,kisa,tick,scen,tangent,grind,grindN,risT,risU,ga,nej,stigN,stigF,ankomst,visaByn,hitta,mal,get t(){return t},get fa(){return fa},get fas(){return fas},get lys(){return lys||(s_().stig>0?1:0)},get lyser(){return!!F&&!!F.L[F.i].lys},get nu(){return nu&&nu.id},get F(){return F},/* för testet */titta(v,h=-14,z=0){a=v;p=h;zo=zm=z;hall=0},get vy(){return{a,p,zo}},get txt(){return txt}}})();
-stigPL(STIG.torn[0],STIG.torn[1]+TORNK.fot+10,[STIG.torn[0]-22,STIG.torn[0]+22,STIG.torn[1]+TORNK.fot-4,STIG.torn[1]+TORNK.fot+4],42,"Klättra upp i jakttornet",()=>TORNET.upp());
-stigPL(STIG.grindN[0],STIG.grindN[1]+18,[STIG.grindN[0]-30,STIG.grindN[0]+30,STIG.grindN[1]+4,STIG.grindN[1]+10],46,()=>TORNET.grindN(),()=>TORNET.grind());
+/* hela tornet är målet, inte bara stegen: han går runt till den själv (torn i gardliv.js) */stigPL(STIG.torn[0],STIG.torn[1]+TORNK.fot+10,[STIG.torn[0]-72,STIG.torn[0]+72,STIG.torn[1]-60,STIG.torn[1]+TORNK.fot+6],62,"Klättra upp i jakttornet",()=>TORNET.upp());
+stigPL(STIG.grindN[0],STIG.grindN[1]+18,[STIG.grindN[0]-60,STIG.grindN[0]+60,STIG.grindN[1]+4,STIG.grindN[1]+14],58,()=>TORNET.grindN(),()=>TORNET.grind());
 /* rishögen syns inte på kartan förrän stigen är sedd uppifrån */GARDPL[GARDPL.length-1].hemlig=()=>!(S.by&&S.by.stig);
 /* ===== ARBETSDAG, KASSABOK OCH KAPITEL ===== */
 /* Alla belopp är kronor, alla tider minuter från midnatt samma arbetsdag (30*60 = 06.00 morgonen efter). Ändra balansen här */
