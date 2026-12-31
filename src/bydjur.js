@@ -31,7 +31,7 @@ const BYDJ=(()=>{
   if(a.st==="ga"){m(0,"bet");if(gaTill(a,a.mal,34,dt)||a.t<0){a.st="beta";a.t=9+Math.random()*16;a.v=0}else a.ph+=dt*a.v*.062;return}
   /* betar */m(1,"bet");if(a.t<0){if(d<200&&Math.random()<.5){a.st="titta";a.t=5}else{a.mal=[HAGE.x0+70+Math.random()*(HAGE.x1-HAGE.x0-140),HAGE.z0+46+Math.random()*(HAGE.z1-HAGE.z0-80)];a.st="ga";a.t=16}}}
  function honTick(a,dt){a.v=0;a.t-=dt;const d=av(a),s=a.k==="tupp",f=(v,k,h=9)=>{a[k]+=(v-a[k])*Math.min(1,dt*h)};if(a.fladd>0)a.fladd-=dt;if(a.gal>0)a.gal-=dt;
-  if(a===bur){const r=P.ry||0;a.x=px()+Math.sin(r)*23;a.z=pz()+Math.cos(r)*23;a.ry=r+1.4;a.lyft=72+Math.sin(T*2.2)*1.4;a.ligg=.6;a.pick=0;if(Math.random()<dt*.35){a.fladd=.5;kack(a,2)}return}a.lyft=Math.max(0,(a.lyft||0)-dt*190);
+  if(a===bur){const r=P.ry||0;a.x=px()+Math.sin(r)*30;a.z=pz()+Math.cos(r)*30;a.ry=r+1.4;a.lyft=50+Math.sin(T*2.2)*1.4;a.ligg=.6;a.pick=0;if(Math.random()<dt*.35){a.fladd=.5;kack(a,2)}return}a.lyft=Math.max(0,(a.lyft||0)-dt*190);
   if(a.st==="sov"){a.ligg=1;f(.2,"pick");if(d<44&&P.mov){a.st="spring";a.t=1.4;a.ligg=0;kack(a)}return}a.ligg=Math.max(0,(a.ligg||0)-dt*3);
   if(!s&&a.st!=="spring"&&!bur&&d<(P.vf>150?92:46)&&P.mov){a.st="spring";a.t=1.1+Math.random()*.8;a.fladd=.6;kack(a);a.kurs=Math.atan2(a.x-px(),a.z-pz())+(Math.random()-.5)*1.1}
   if(a.st==="spring"){a.ork-=dt;const trott=a.ork<0,v=trott?56:BYDK.hfart;a.fladd=trott?0:Math.max(a.fladd||0,.2);const k=[a.x+Math.sin(a.kurs)*70,a.z+Math.cos(a.kurs)*70];if(!ute(k[0],k[1],8))a.kurs+=dt*7;gaTill(a,k,v,dt,5);a.ph+=dt*(trott?11:25);a.radd=1;if(a.t<0){if(d<120&&!trott){a.t=.9;a.kurs=Math.atan2(a.x-px(),a.z-pz())+(Math.random()-.5)*1.4}else{a.st="pick";a.t=2;a.radd=0}}return}

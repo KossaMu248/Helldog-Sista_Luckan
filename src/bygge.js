@@ -63,7 +63,7 @@ function BYGGSATS(K_){const{tmN,tex,mk,touch,FN,BW}=K_,G=()=>new THREE.Group(),
  /* plåttak med stående falsar */
  function plat(b,x,y,z,ry,lu,L,S,F){const w=b.sub(x,y,z,ry,lu),n=Math.round(L/22);for(let i=0;i<n;i++){w.box(val(b,F),(i+.5)*L/n,1,-S/2,L/n,2,S);w.box(mulc(hx3(F[0]),.8),i*L/n,3,-S/2,1.8,3.4,S)}return w}
  /* spåntak, gråa stickor */
- function span(b,x,y,z,ry,lu,L,S,F=GRA,mossa=.2){const w=b.sub(x,y,z,ry,lu),q=b.u,n=Math.round(L/8.5),m=Math.round(S/13);for(let r=0;r<m;r++)for(let i=0;i<n;i++)w.box(q()<mossa*.7?val(b,MOS):val(b,F),(i+.5+(r%2)*.4)*L/n,1.6,-(r+.42)*S/m,L/n-.7,1.5,S/m*1.2,.09,0,(q()-.5)*.05);return w}
+ function span(b,x,y,z,ry,lu,L,S,F=GRA,mossa=.2){const w=b.sub(x,y,z,ry,lu),q=b.u,n=Math.round(L/8.5),m=Math.round(S/13);for(let r=0;r<m;r++)for(let i=0;i<n;i++)w.box(q()<mossa*.7?mixc(hx3(val(b,F)),hx3(val(b,MOS)),.6):val(b,F),(i+.5+(r%2)*.4)*L/n,1.6,-(r+.42)*S/m,L/n-.7,1.5,S/m*1.2,.09,0,(q()-.5)*.05);return w}
  /* hela taket på ett hus med nocken längs husets X. w bredd, d djup, h vägghöjd, t takhöjd, ut hur långt det skjuter ut */
  function sadel(b,w,d,h,t,{ut=13,gav=12,sort="tegel",mossa=.25,F,vit=VIT}={}){const lu=Math.atan2(t,d/2),S=Math.hypot(t,d/2)+ut,yf=h-ut*Math.sin(lu),zf=d/2+ut*Math.cos(lu),L=w+gav*2,f=sort==="plat"?plat:sort==="span"?span:tegel;
   for(const s of[1,-1]){f(b,-s*L/2,yf+3,s*zf,s>0?0:Math.PI,lu,L,S,...(sort==="tegel"?[mossa,F||TEG]:sort==="plat"?[F||["#4d6a58","#567462","#46614f"]]:[F||GRA,mossa]));
