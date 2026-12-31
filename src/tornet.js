@@ -17,7 +17,7 @@ const SIKT=[
  {id:"stuga",n:"Styggens",p:[STIG.stuga.X,STIG.stuga.Z],y:110,w:9,t:"Röken från Styggens. Den går rakt upp, hur det än blåser.",k:"Fönstret lyser. Stolen står kvar i det. Jag tittar inte mer."},
  {id:"sjo",n:"Sjön",p:[-760,1250],y:-50,w:9,t:"Sjön. Helt stilla. Den har inget att bevisa.",k:"En eka utan någon i. Klok eka."}];
 /* stigen sedd uppifrån: från tornets fot till byns södra grind. Den första delen är den man går på i skogen (STIG.bystig) */
-const TORNST=[...STIG.bystig,[-350,-2450],[-460,-2555],[-552,-2650],[-588,-2712],byP(-1690,950)];
+const TORNST=[...STIG.bystig,...STIG.bystig2.slice(1),[-460,-2555],[-552,-2650],[-588,-2712],byP(-1690,950)];
 const TORNET=(()=>{
  const s_=()=>S.by||(S.by=byNy_()),[TX,TZ]=STIG.torn,G_=Math.PI/180,mj=u=>{u=cl(u,0,1);return u*u*(3-2*u)},vink=d=>{d=(d+180)%360;return d<0?d+180:d-180};
  let fas="",t=0,a=180,p=-12,va=0,vp=0,zo=0,zm=0,fa=0,txt=null,ko=[],nu=null,hall=0,dr=null,F=null,sagt=new Set(),lys=0,rorT=0,slutT=0,fr=0/* 0-1: lutad ut över räcket */;const SC={gata:1,torn:1,omr:"skog",bg:"gata",djup:9000,foll:[0,-900,0,0],tj:1.15,ps:420,smal:1};

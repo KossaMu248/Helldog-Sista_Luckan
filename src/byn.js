@@ -93,7 +93,7 @@ const BY=(()=>{
  B.sma=(x,z,a,b,ry)=>{HI.push([x,z,a,b,ry]);B.nyttHinder()};
  return B})();
 /* är Roffe i byn, alltså väster om kyrkan */
-KYB.dorr.handel=BY.vid("handel",0,96);
+KYB.dorr.handel=BY.vid("handel",0,118);
 const iBy=()=>iKB()&&!iKBin()&&P.x-WX-KYB.X<BY.xo;
 /* kartan över hela området: byn, bäcken, kyrkan, kyrkogården och sjukhuset. Ritas av map3() i ui.js, i världens mått. ljus är gravarna som har ett ljus i kväll */
 function byKarta(c){const x=KYB.X,rad=(P_,w,k)=>{c.strokeStyle=k;c.lineWidth=w;c.lineCap=c.lineJoin="round";c.beginPath();P_.forEach(p=>c.lineTo(x+p[0],p[1]));c.stroke()},lada=(f,a,b,w,d,r=0,ram=1)=>{c.save();c.translate(x+a,b);c.rotate(-r);c.fillStyle=f;c.fillRect(-w/2,-d/2,w,d);if(ram){c.strokeStyle="#0c131b";c.lineWidth=5;c.strokeRect(-w/2,-d/2,w,d)}c.restore()},prick=(f,a,b,r)=>{c.fillStyle=f;c.beginPath();c.arc(x+a,b,r,0,7);c.fill()};
