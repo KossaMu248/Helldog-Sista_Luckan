@@ -59,7 +59,7 @@ Lägen: AVAILABLE, OFFERED, ACCEPTED, ACTIVE, AWAITING_PAYMENT, FULFILLED, REJEC
 | Sista chansen | 10 | fullt tålamod | en gentjänst | tålamod högst 25 |
 | Som nytt | 20 | lagar skadorna | en gentjänst | något är verkligen trasigt |
 | Släpp loss | 10 + 10 | hunden på gatan, spelaren styr | det han gör räknas som vanligt | har förvandlats förut |
-| Själen | 75 | 500 eller 600 kr | går aldrig att ångra | kapitel 2, fyra möten, ett erbjudande |
+| Själen | 300, låst | 4 000 eller 4 500 kr | går aldrig att ångra: bara slut A är kvar | kapitel 2, fyra möten, ett erbjudande |
 
 **Papperet** (`avtalVisa()`) visar alla villkor och pausar spelet. Att läsa kostar inget. Knapparna är avstängda i 0,9 sekunder och underskriften kräver två tryck, så ett tryck från samtalet kan inte skriva under. Papperet säger aldrig vad det gör med moralen.
 

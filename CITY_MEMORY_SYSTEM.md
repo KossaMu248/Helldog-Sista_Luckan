@@ -75,3 +75,11 @@ Testmenyn, gruppen "Stan minns": plantera ett rykte, låt dagar gå, se vem som 
 
 ## Gubben
 Han har ett eget minne (`S.gubben`) och är inte med i ryktena: ingen sprider något om honom.
+
+## Dagen efter (`src/efterspel.js`)
+Ägaren spelade nio kvällar utan att märka ett enda rykte. Minnena fanns och spreds, men det krävdes tur att möta rätt person. Nu gäller:
+- **Mer blir minnen:** fyllan (när fler än han själv ser den, eller när kvällen tar slut på puben), dansen, magen, fingret (tredje gången samma kväll), kön han lämnade, masken och den han portade.
+- **Morgonen efter:** det tyngsta från i går blir en rubrik i telefonen, och någon skriver (`EFTSMS`): Micke, Maggan, Benny, ett okänt nummer eller grannen två trappor upp. Alla går att svara.
+- **Vid luckan:** så länge något från de senaste fyra dagarna är osagt (`MINNS.osagt()`) frågar nästa kunder om det, två säkra gånger per kväll (`MINK_.sakert`). Roffe väljer: säga som det var, neka eller göra det värre.
+- **På gatan:** två som står nära Roffe pratar om det, eller en i telefon, högst två gånger per kväll.
+- Ingen vet något som ingen såg. Aldrig moral, pengar eller fler kunder.

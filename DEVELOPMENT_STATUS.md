@@ -598,3 +598,13 @@ Inte provat: riktig telefon, ljudet.
 - DeSoton har stora genomskinliga rutor, inredning och folk i.
 - Den gamla luckan: kopian står inne i den, Roffe är arg hela vägen, musiken fortsätter. Ny sista sida i boken och Satan på tre av bilderna.
 - Test: `tests/sikte.py`. Kollat i simulerad webbläsare, inte på riktig dator eller telefon.
+
+## Efter nio provspelade kvällar (31 december)
+- Kyrkogården: han halkade på snön och reste sig aldrig, för klockan som räknar ner fallet stod still på kyrkbacken. Samma fel gjorde att händerna fastnade framför ansiktet efter ett högerklick där. Rättat, och ett skyddsnät (`losT()`) släpper honom om något annat skulle hålla fast honom.
+- Man kan åka fast det står folk i kön. Utan mat åker man direkt.
+- Delad räkning går att betala hel. "Betala allt" i listan.
+- Själen: 4 000 kr, högsta ondskan, ingen väg tillbaka.
+- Kunderna: ingen kommer två gånger samma dag. Sexton nya namngivna, 34 nya frågor för vanligt folk och 26 för de gamla.
+- Vintern: mycket mindre halka, tre saker att hitta, kläder och fickor.
+- Dagen efter: rykten vid luckan, på gatan, i rubrikerna och i telefonen.
+- Test: `tests/speltest.py`. Kollat i simulerad webbläsare, inte på riktig dator eller telefon.

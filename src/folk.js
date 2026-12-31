@@ -49,7 +49,7 @@ const FOLK=(()=>{
   const namn=v(FNAMN[k]),gang=gam?v(["forsiktig","trott","lunk"]):v(["vanlig","vanlig","rask","kaxig","nervos","lunk"]),[sd,hk,fi]=FGANG[gang];
   /* ordningen betyder något: hårfärgen ska ligga på plats 1 (figur.js) */const pal=[[bas.coat,K[0]],[bas.hair,har],[bas.leg,K[1]]];if(bas.hc)pal.push([bas.hc,K[4]]);for(const a of ac)for(const[j,c]of a.slice(1,3).entries())if(/^#/.test(c)&&pal.length<6)pal.push([c,K[2+j]]);
   const sp=Object.assign({},bas,{n:namn,bas,pal,vila:v([[0,0],[0,0],["ficka","ficka"],["ficka",0],[0,"ficka"],["hips",0],[0,"hips"]]),phone:0,sway:0,smile:0,odd:0,v:(bas.v||170)*(.9+u()*.22),sc:(bas.sc||1)*(.95+u()*.09),hk:(bas.hk||0)*.5+hk,utanAc:ac.length&&!ac.some(a=>a[0]==="balte")&&u()<.4?1:0,mossa:!bas.hat&&u()<.3?K[4]:null});
-  const D={sp,ex:[0,1,2].map(j=>FFRAG[(i+j*2)%FFRAG.length])};if(!TY[id]){Object.defineProperty(TY,id,{value:D,configurable:true});Object.defineProperty(PSYK,id,{value:[v(["vanlig","vanlig","passiv","otalig","lattroad"])],configurable:true})}
+  const D={sp,ex:[0,1,2,3].map(j=>FFRAG[(i*5+j*11)%FFRAG.length])};if(!TY[id]){Object.defineProperty(TY,id,{value:D,configurable:true});Object.defineProperty(PSYK,id,{value:[v(["vanlig","vanlig","passiv","otalig","lattroad"])],configurable:true})}
   return R[i]={i,id,namn,sp,sp0:sp,roll:ROLL[i%20]||"gast",kon:k,gam,gang,sd,bsd:sd*(.92+u()*.16),ficka:fi,nyf:u(),mod:u(),pris:u(),paraply:u()<.5,sak0:u()<.34?v(["kasse","kasse","portfolj","matpase"]):null}}
  /* sex personer av varje sort har en egen roll, alla kvällar. Resten är vanligt folk */const ROLL=["turist","burk","bud","hund","stad","morgon","cykel","musik"],rollFor=t=>ROLL.includes(t)?p=>p.roll===t:p=>p.roll==="gast";
  const roller=()=>L.reduce((o,p)=>(o[p.typ]=(o[p.typ]||0)+1,o),{});

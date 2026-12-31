@@ -25,7 +25,7 @@ const MOR={
  /* kontrakten har var sitt värde: satan.js skickar det i o.v, det ersätter c */
  kontrakt:{c:10,kat:"kontrakt",oater:1,fl:{devilContractsAccepted:1,"!":["hasMetDevil"]}},
  viskning:{c:3,kat:"overnaturligt",per:"mote",avtar:.9,golv:.5},
- saltSjalen:{c:75,kat:"kontrakt",per:"kampanj",oater:1,fl:{devilContractsAccepted:1,"!":["hasMetDevil","hasSoldSoul"]}},
+ saltSjalen:{c:300,kat:"kontrakt",per:"kampanj",oater:1,fl:{devilContractsAccepted:1,"!":["hasMetDevil","hasSoldSoul"]}},
  aterlamnat:{k:3,kat:"hjalp",avtar:.8,golv:0},
  hjalptFull:{k:4,kat:"hjalp",per:"npcdag",avtar:.75,golv:0},
  friMat:{k:5,kat:"offer",per:"npcdag",avtar:.7,golv:0,over:"npc"},

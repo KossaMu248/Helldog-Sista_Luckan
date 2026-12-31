@@ -45,7 +45,7 @@ En post har `id, actionType, category, chapter, workingDay, gameTime, location, 
 | `sabotageGranne` | 3 ond | ställer sin skylt utanför Bennys dörr |
 | `fornedrat` | 2 ond | tre fingrar eller fler mot en oförarglig kund som inte gjort något |
 | `kontrakt` | 10 till 25 ond | skriver på ett av Satans papper. Värdet står i kontraktet (`o.v`) och ersätter grundvärdet |
-| `saltSjalen` | 75 ond | säljer själen, en gång |
+| `saltSjalen` | 300 ond | säljer själen, en gång. Ondskan låses |
 | `kontraktNekat` | 0 | nekar ett kontrakt |
 | `viskning` | 3 ond | väljer det fjärde svaret |
 | `utnyttjatFull` | 5 ond | tar för mycket av den som inte räknar |
@@ -78,7 +78,7 @@ Se `MORF()`. Namnen är specens. Läs med `MORAL.flagga(namn)`. `borjeEncounterC
 Annars läses `SLUTEN` uppifrån, första som stämmer gäller: F, D, A, C, B, E.
 - **F** det hemliga: självkontroll, nekat kontrakt, hjälpt den hemlöse, lämnat plånboken, aldrig bränt eller ätit någon. Går inte att nå än, eftersom innehållet saknas.
 - **D** blandat: båda minst 100 och det lägre minst hälften av det högre. Därför vinner aldrig ett högt värde under 300 bara för att det kontrolleras först.
-- **A** ondska minst 250. **C** såld själ eller tre kontrakt. **B** omtanke minst 250. **E** allt annat.
+- **A** ondska minst 250. **C** tre kontrakt (en såld själ ger ondska 300 och därmed A. I sparfiler från före 31 december kan själen vara såld utan det, då gäller C). **B** omtanke minst 250. **E** allt annat.
 
 `MORAL.preliminart()` är bara för utveckling. `MORAL.borjaSista()` avgör slutet en enda gång, bara i kapitel 5. `spelaSlut()` i `borje.js` anropar den efter sista kunden och kör `SLUT.spela(id)`. Uppfylls villkoren för F väljs nästa slut i listan, tills F är byggt (`SLUT.finns`).
 

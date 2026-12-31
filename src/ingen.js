@@ -13,7 +13,7 @@ function ingenFlytta(g){const N=ingenNy_();if(!g||typeof g!=="object"||Array.isA
  if(Array.isArray(g.jackor)){const S_=new Set();let r=0;N.jackor=g.jackor.filter(j=>j&&Number.isFinite(j.id)&&typeof j.var==="string"&&!S_.has(j.id)&&S_.add(j.id)&&(j.var!=="roffe"||!r++));N.jn=Math.max(N.jn,...N.jackor.map(j=>j.id),0)}
  if(g.plb&&typeof g.plb.st==="string"&&Number.isFinite(g.plb.kr))N.plb=g.plb;if(g.ord&&typeof g.ord==="object")N.ord=g.ord;if(typeof g.morgon==="string")N.morgon=g.morgon;return N}
 /* med Roffes jacka på. Samma form, andra färger: inget nytt byggs */
-const JACKF="#28323a";SP.gubbenJ=Object.assign({},SP.gubben,{bas:SP.gubben,pal:[[SP.gubben.coat,JACKF],[SP.gubben.lapp,JACKF]]});Object.defineProperty(SP.gubbenJ,"n",{enumerable:true,configurable:true,get:()=>SP.gubben.n});
+const JACKF="#4b3022";SP.gubbenJ=Object.assign({},SP.gubben,{bas:SP.gubben,pal:[[SP.gubben.coat,JACKF],[SP.gubben.lapp,JACKF]]});Object.defineProperty(SP.gubbenJ,"n",{enumerable:true,configurable:true,get:()=>SP.gubben.n});
 const INGEN=(()=>{
  const g_=()=>S.ingen,s_=()=>S.gubben,H=GUBBE.H_,E=GUBBE.ENC,px=()=>P.in?0:P.x-WX,pz=()=>P.in?-60:Z0(P.y),klar=id=>!!(g_()&&g_().m[id]),nr=()=>S.night,tal=()=>s_().talat>0,moten=()=>Object.values(g_().m).filter(e=>!/^(inget|kom_inte)$/.test(e.val)).length,luft=()=>!g_().sist||nr()-g_().sist>=INGK.paus;
  const jacka=()=>g_().jackor.find(j=>j.var==="roffe"),hans=()=>g_().jackor.find(j=>j.var==="gubben"),flytt=(j,v)=>{if(j)j.var=v};
@@ -165,11 +165,11 @@ const INGEN=(()=>{
  /* gå fram till den som har jackan */
  function nara(){if(P.in||P.sp.dog||G.ask||iSkog())return null;const w=plbNara();if(w)return w;if(tj&&tj.p.a&&tj.st===0&&tj.D.fragat&&Math.hypot(tj.p.X-px(),tj.p.Z-pz())<60)return{n:"Prata om jackan",f(){const t=run(tjuvVal());t.amb=1}};return null}
  /* ===== VÄDRET: jackan åker på ute när det är ruskigt. Utan den fryser han ===== */
- const ruskigt=(g=.9)=>{const v=VAD.nu;return v.regn>=g||v.sno>=.6||v.vind>=.55},paSig=()=>!!jacka()&&!P.in&&!P.sp.dog&&P.sp===SP.roffe&&!PUB.inne(P)&&!GRO.inne(P)&&!iStuga(px(),pz())&&ruskigt()&&!G.final;
+ const ruskigt=(g=.9)=>{const v=VAD.nu;return v.regn>=g||v.sno>=.6||v.vind>=.55},paSig=()=>!!jacka()&&!P.in&&!P.sp.dog&&P.sp===SP.roffe&&!PUB.inne(P)&&!GRO.inne(P)&&!iStuga(px(),pz())&&KLAD.jacka(ruskigt())&&!G.final;
  let fT=0,frN=0,plT=0,morT=0;
  function tick(dt){const g=g_();if(!g||mode!=="spel"||G.final)return;if((plT-=dt)<0){plT=1;if(!window.TEST||window.GUBBTEST)plbTick();if(tj&&(!FOLK.L.includes(tj.p)||!tj.p.a||tj.p.radd)){tj=null}if(tj&&GUBBE.nu!==tj.D&&!G.ask)slappTj()}
   const D=GUBBE.nu;if(D){const e=E[D.id];if(e&&e.tick)e.tick(D,dt);if(D.mat&&T>D.mat){D.mat=0;if(D.akt==="ater")H.gor(D.sitter?"las":"vantar")}}
-  if(!jacka()&&!P.in&&!P.sp.dog&&!PUB.inne(P)&&!GRO.inne(P)&&!iStuga(px(),pz())&&ruskigt()&&(!window.TEST||window.GUBBTEST)){if((fT+=dt)>1){fT=0;pat(-INGK.frys);if(!(frN-->0)&&!(P.sayT>0)&&!G.ask){frN=50;roffe(pick(["Fan vad kallt det är utan jacka.","Grossen har jackor. Grossen har allt."]))}}}
+  if(KLAD.utan()&&!P.in&&!P.sp.dog&&!PUB.inne(P)&&!GRO.inne(P)&&!iStuga(px(),pz())&&ruskigt()&&(!window.TEST||window.GUBBTEST)){if((fT+=dt)>1){fT=0;pat(-INGK.frys);if(!(frN-->0)&&!(P.sayT>0)&&!G.ask){frN=50;roffe(pick(jacka()?["Jackan är kvar i vagnen. Det var mitt eget val.","Fan vad kallt det är utan jacka. Jag tog av den själv."]:["Fan vad kallt det är utan jacka.","Grossen har jackor. Grossen har allt."]))}}}
   if(morT>0&&(morT-=dt)<=0&&g.morgon){const L=MORG[g.morgon]||[];g.morgon=null;save();run((function*(){for(const t of L){yield()=>!G.ask&&!(P.sayT>0);roffe(t);yield 3.6}})()).amb=1}}
  /* ===== MORGONEN EFTER ===== */
  const MORG={pengar:["Vart fan tog tvåhundringen vägen?"],jacka:["Var är min jacka?"],ursakt:["Jag pratade med nån jävla gubbe..."],pissat:["Fan vad jag drömde konstigt."],gick:["Aldrig mer.","På vardagar."],flytta:["Aldrig mer.","På vardagar."]};
@@ -185,7 +185,7 @@ const INGEN=(()=>{
   GUBBEN_LAST_CONVERSATION:{ja:()=>"Trivs.",nej:()=>"Trivs inte.",vetinte:()=>"Vet inte. Det är ett svar.",sent:()=>"Tror att det är för sent.",tyst_:()=>"Bad mig hålla käften. Han tänkte.",tyst:()=>"Sa ingenting. Satt kvar."}};
  const tidning=()=>Object.entries(g_().m).filter(([k,e])=>TIDN[k]&&TIDN[k][e.val]).sort((a,b)=>a[1].dag-b[1].dag).map(([k,e])=>{const t=k==="GUBBEN_BLACKOUT_ALLEY";return`${veckodag(e.dag+(t?1:0))}${t?", 04.37":""}. ${TIDN[k][e.val](e)}`});
  return{avgor,klar,sista,jacka,hans,ska,moten,goda,luft,gubSp,gerJacka,laggPlb,plbVal,nara,mer,tick,reset,paSig,ruskigt,tidning,MAT,MORG,TIDN,SISTA,tjuven,klagan,rulla,kallKlar,flytt,morgon(k){g_().morgon=k},get tj(){return tj},
-  /* köper en ny hos Grossen */nyJacka(){const g=g_();if(jacka())return null;const j={id:++g.jn,var:"roffe"};g.jackor.push(j);return j},
+  kallt:()=>ruskigt(),/* köper en ny hos Grossen */nyJacka(){const g=g_();if(jacka())return null;const j={id:++g.jn,var:"roffe"};g.jackor.push(j);return j},
   kanLucka:()=>!iSkog()&&!klar("GUBBEN_BLACKOUT_ALLEY")&&!MORAL.last()&&(!R3||R3.har(SP.gubben)),
   /* följden av valet i gränden. Kvällen är redan avräknad, så dagen är den som var */
   lucka(v,full){const id="GUBBEN_BLACKOUT_ALLEY";if(klar(id))return;const o={dag:Math.max(1,nr()-1),plats:"bakgränden",priv:1,full};let e=null;if(v==="pengar"){const rik=S.cash;if(S.cash<200)return;e=avgor(id,v,{...o,typ:"gettHemlos",k:INGK.god.tvahundra,kr:200});if(e&&rik<600)e.knappt=1}else if(v==="jacka"){if(!gerJacka(null,id,o))return}else if(v==="flytta")avgor(id,v,{...o,typ:"undantrangt",v:INGK.ond.flytta});else if(v==="pissat")avgor(id,v,{...o,typ:"fornedratHemlos",v:INGK.ond.pissat});else avgor(id,v,o);

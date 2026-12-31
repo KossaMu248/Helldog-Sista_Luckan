@@ -193,7 +193,7 @@ function*strid(d){const c=d.vem,[lo,hi]=STRID.kast[d.typ],p=d.psy;if(P.beast>0)y
  if(G.strid!==D)return"avbrutet";const mot=forlust(D);BUSS.ut("ENCOUNTER_COMPLETED",{id:c.id,typ:d.typ,ut,kast:D.kast,traff:D.traff,undvek:D.undvek,temp:Math.round(D.temp),smuts:D.smuts,skador:[...D.skador],mat:D.mat,sek:Math.round(D.t)});
  /* värmen sitter i */G.pat=Math.min(G.pat,Math.max(12,100-D.temp));const troff=D.traff;stridSlut();for(const o of G.queue)if(o.psy&&!o.gone)reta(o,"framat",ut==="perfekt"?1:.01);
  if(ut!=="stulen"&&!c.gone&&!N)run(bye(c));if(mot)toast(mot);if(N){head(ut==="stulen"?"Kaststrid var avledningsmanöver. Föremål saknas.":ut==="perfekt"?"Rosa man kastade allt. Träffade inget.":"Två män, en senap, inga vinnare.");return ut}yield .8;
- if(ut==="senap"){/* nästa kund kommer fram */if(!G.queue.length&&!G.closing&&G.time<EKO.stanger-10){run(cust(valjKund(Object.keys(TY).filter(k=>!G.actors.some(a=>a.id===k)))));const t0=T;yield()=>G.queue[0]||T-t0>3}
+ if(ut==="senap"){/* nästa kund kommer fram */if(!G.queue.length&&!G.closing&&G.time<EKO.stanger-10){run(cust(KVAL.valj()));const t0=T;yield()=>G.queue[0]||T-t0>3}
   const n=G.queue[0];if(n){const t0=T;yield()=>at(n)||n.gone||T-t0>14;if(!n.gone&&!G.over){say(n,"En grillad. Utan senap.");n.sett=1;yield 3.6;roffe("Det kan jag fan inte lova.");yield 2}}}
  else if(vagnFl().length>5)toast("Tryck C i vagnen för att torka rent.");
  head(pick(ut==="perfekt"?["Korvhandlare duckade för senap. Kunden gick hem."]:["Senapsincident vid korvvagn. En kavaj skadad.","Vittne: ”Flaskan roterade.”"]));if(troff)relat(c.id,-10);return ut}

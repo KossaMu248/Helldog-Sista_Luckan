@@ -231,9 +231,11 @@ function regi(){/* andra kvällen kommer han fram och säger vem han är, före 
  for(const k of L.slice(-2))if(W_[k]&&W_[k]<30)W_[k]*=.25;let s=0;for(const k in W_)s+=W_[k];let r=Math.random()*s;for(const k in W_){r-=W_[k];if(r<=0){if(k==="borjes")G.sedd.borjes=1;return kalla(k)}}}
 /* ===== VARJE BILDRUTA ===== */
 let gl_=null;
+/* det som räknar ner i Roffes egen kropp: ligger, håller upp händerna, hoppar, knuffas. Måste gå överallt där han kan ramla eller högerklicka, även på kyrkbacken där resten av NEM står still. Annars ligger han kvar för alltid */
+function kroppT(dt){for(const k of["knuff","knCd","vack","block","hopp"])if(P[k]>0)P[k]-=dt;if(P.fall>0){P.fall-=dt;P.mov=false}}
 function tick_(dt){const n=G.nem,q=G.kl;if(G.tystT>0){G.tystT-=dt;if(G.tystT<=0)G.hush=false}if(q&&(G.lag||G.over||G.slakt))slutKl("");
  for(const l of G.los)l.u+=((l.ne?1:0)-l.u)*Math.min(1,dt*(l.ne?9:6));for(const h of G.hal)h.t-=dt;if(G.hal.length&&G.hal[0].t<0)G.hal.shift();
- for(const k of["knuff","knCd","vack","block","hopp"])if(P[k]>0)P[k]-=dt;if(P.fall>0){P.fall-=dt;P.mov=false}
+ kroppT(dt);
  if(P.kx&&!P.in&&!q){const X=PX()+P.kx*dt;if(fri(X,PZ()))P.x=X+WX;P.kx*=Math.exp(-7*dt);if(Math.abs(P.kx)<8)P.kx=0}
  /* det som ligger omkull gör lite skada, inte mer */
  if(P.in&&P.bar.length)lamna();lamnad(dt);
@@ -277,6 +279,6 @@ const verktyg=k=>finns(k==="korv"?"tang":"spade");
 const ga2=(X,Z,nx,nz)=>{if(!fri(X,Z))return[nx,Math.max(nz,Z)>26?nz:Z+2];const st_=(a,b)=>!fri(a,b)||/* husraden i stan: bara genom gränderna. Gäller inte på gården eller Kyrkbacken */!iSkog()&&!iKBx(a)&&b<-200&&b<Z&&b>-250&&!GR.some(g=>a>g[0]-WX+15&&a<g[1]-WX-15)||P.vf<170&&G.los.some(l=>{const d=Math.hypot(l.X-a,l.Z-b);return d<17&&d<Math.hypot(l.X-X,l.Z-Z)});if(st_(nx,Z))nx=X;if(st_(nx,nz))nz=Z;return[nx,nz]};
 /* nästa punkt på vägen för andra som jagar, till exempel polisen */
 const vag=(a,b)=>{const p={X:a.x-WX,Z:(a.y-412)*2.2},m={X:b.x-WX,Z:(b.y-412)*2.2},w=hitta(p,m),v=w.find(q=>pick2(q,p)>14)||m;return{x:v.X+WX,y:y0(v.Z)}};
-return{HINDER,sikt,nyLos,/* sluten: nya rasmassor, och var den körbara vagnen står */nyHin(){RUT=HG_=null},vagnLage(X,Z){HINDER[0][0]=X;HINDER[0][1]=Z;RUT=HG_=null},/* sk är köskylten och gas gasolflaskan, om de är köpta */vagnMatt(x,b,s,sk,gas){HINDER[0][0]=x;HINDER[0][2]=b;HINDER[1][0]=s;HINDER[2]=sk==null?[x,-60,1,1]:[sk,-26,7,7];HINDER[3]=gas==null?[x,-60,1,1]:[gas,-22,10,10];RUT=HG_=null},SAK,LOS,LOSS,ga2,vag,sk,finns,status,minne,mod,fri,hitta,tick:tick_,reset:reset_,natt,nara:nara_,tangent,mus,fart,kropp,pil,kop,ersatt,kanByta,justera,verktyg,kalla,ta,ryck,knuffa,plocka,slapp,stjal,slutKl,pulsNu,uteSaker,valt,fly:fly_,UTA,ramla,rum,fallplan,fallpos,fallslut,PN,ZB,akt:()=>!!(G.nem&&(G.nem.sak||G.kl||/ESCAP|CONFR|GRAPP|STEAL|THROW/.test(G.nem.st))),valj:valjN,skydd,kanAnf,regi,
+return{HINDER,kroppT,sikt,nyLos,/* sluten: nya rasmassor, och var den körbara vagnen står */nyHin(){RUT=HG_=null},vagnLage(X,Z){HINDER[0][0]=X;HINDER[0][1]=Z;RUT=HG_=null},/* sk är köskylten och gas gasolflaskan, om de är köpta */vagnMatt(x,b,s,sk,gas){HINDER[0][0]=x;HINDER[0][2]=b;HINDER[1][0]=s;HINDER[2]=sk==null?[x,-60,1,1]:[sk,-26,7,7];HINDER[3]=gas==null?[x,-60,1,1]:[gas,-22,10,10];RUT=HG_=null},SAK,LOS,LOSS,ga2,vag,sk,finns,status,minne,mod,fri,hitta,tick:tick_,reset:reset_,natt,nara:nara_,tangent,mus,fart,kropp,pil,kop,ersatt,kanByta,justera,verktyg,kalla,ta,ryck,knuffa,plocka,slapp,stjal,slutKl,pulsNu,uteSaker,valt,fly:fly_,UTA,ramla,rum,fallplan,fallpos,fallslut,PN,ZB,akt:()=>!!(G.nem&&(G.nem.sak||G.kl||/ESCAP|CONFR|GRAPP|STEAL|THROW/.test(G.nem.st))),valj:valjN,skydd,kanAnf,regi,
  /* läget som andra system ser: COOLDOWN när han inte är här, DROPPING_OBJECT just när han tappat något */
  lage:()=>!G.nem?"COOLDOWN":uteSaker().some(k=>T-sk(k).t<1&&!sk(k).gomt)?"DROPPING_OBJECT":G.nem.st}})();

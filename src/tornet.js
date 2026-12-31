@@ -70,8 +70,8 @@ const TORNET=(()=>{
  function gaTick(){const s=S.by;if(!s||s.stig<2||!iSkog()||P.in||Z0(P.y)>-2300)return;const x=P.x-WX,z=Z0(P.y);if(TORNET.algSyns&&algD!==S.night&&Math.hypot(x-STIG.alg[0],z-STIG.alg[1])<210){algD=S.night;tone(110,.7,"sawtooth",.05,84);roffe(pick(["En älg. Stå still. Vi tar ingen beställning av varandra.","Den tittar. Jag tittar. Den vinner.","Den är större på nära håll. Det är inte korvarna."]))}}
  const risU=()=>{const q=P.gor;return s_().stig>1?1:q&&q.k==="ris"?q.u||0:0};
  /* ===== TILL FOTS ===== */
- const nej=()=>G.queue.length||G.order?"Ta hand om kön först.":G.time>EKO.stanger-TORNK.sent?"Det är för sent. Man hinner dit, men inte hem.":G.closing||G.slutar||G.over||incident()||P.boja||P.beast>0||G.hold>0||G.evB||G.ask||SAT.prat()||P.item?"Inte just nu.":"";
- function ga(){const h=nej();if(h)return toast(h);KYBL.fots()}
+ const nej=()=>koStopp()?koStopp():G.time>EKO.stanger-TORNK.sent?"Det är för sent. Man hinner dit, men inte hem.":G.closing||G.slutar||G.over||incident()||P.boja||P.beast>0||G.hold>0||G.evB||G.ask||SAT.prat()||P.item?"Inte just nu.":"";
+ function ga(){const h=nej();if(h)return toast(h);if(!lamnaKo_())return;KYBL.fots()}
  /* från byn: stigen söderut */
  const stigN=()=>skogS()?"Gå stigen hem till gården":"Titta in på skogsstigen";
  function stigF(){if(skogS())return KYBL.hemFots();if(vila("bystig",16,"Skog. Den är kvar."))return;roffe(pick(["Den går rakt in i skogen. Där borta sticker det upp ett jakttorn över topparna.","Stigen går till gården. Vagnen står i stan. Det blir en lång natt.","Någon har krattat den. I en skog."]))}

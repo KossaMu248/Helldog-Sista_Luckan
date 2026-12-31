@@ -25,7 +25,7 @@ const VAD=(()=>{const K_=["regn","sno","moln","dimma","vind","aska"],nu={regn:.7
  function byte(){const k=P_[i][1];muT=foV=T;BUSS.ut("WEATHER_CHANGED",{v:k});if(mode==="spel"&&!G.ask&&!G.lag&&!G.slakt&&!dov()&&!(P.sayT>0))roffe(pick(ORD[k+(iDag()?"D":"")]||ORD[k]))}
  function tick(dt){if(!P_.length)reset();const j=lage(G.time);if(j!==i){i=j;byte()}const v=VADER[P_[i][1]],h=Math.min(1,dt*.16);for(const x of K_)nu[x]+=((v[x]||0)-nu[x])*h;mark(dt*.4,nu);
   nu.blixt=Math.max(0,nu.blixt-dt*2.4);if(nu.aska>.6&&mode==="spel"){bT-=dt;if(bT<0){bT=rnd(11,26);const d=rnd(.25,2.4);if(!RM)nu.blixt=1;const g=dov()?.3:1;noise(1.9,120,.75*g*(1.25-d*.35),d);noise(2.8,62,.7*g,d+.12);if(d<.6)noise(.18,2400,.35*g,d);run((function*(){yield d;G.shake=Math.max(G.shake||0,d<.8?9:4);if(d<.8)for(const a of G.queue)a.jump=.5;if(iSkog())bra(.28)})()).amb=1}}
-  /* halt när snön ligger */if(nu.tacke>.38&&P.mov&&!P.in&&P.vf>170&&!(P.fall>0)&&!dov()&&!G.kl){halk+=dt*nu.tacke;if(halk>rnd(5,15)){halk=0;NEM.ramla(P,1.5);roffe(pick(["Halt.","Någon borde salta. Inte korven. Marken.","Jag tänkte ändå ligga ner en stund."]))}}}
+  /* halt när snön ligger */if(nu.tacke>.38&&P.mov&&!P.in&&P.vf>170&&!(P.fall>0)&&!dov()&&!G.kl){/* hur ofta, och skorna som hjälper: klader.js */if(KLAD.halka(dt)){NEM.ramla(P,1.5);KLAD.efterHalk();roffe(pick(["Halt.","Någon borde salta. Inte korven. Marken.","Jag tänkte ändå ligga ner en stund."]))}}}
  const v_=()=>VADER[(P_[i]||[0,"regn"])[1]],neutral=()=>window.TEST&&!window.VADERTEST;
  /* så här kommer det att bli: [klockslag, namn] för dag n */
  const prognos=(n,dag)=>plan(n).map(([t,k])=>[kl(visTid(EKO.oppnar+t,dag),":"),VADER[k].n,k]);
