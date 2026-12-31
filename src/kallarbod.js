@@ -5,8 +5,8 @@
 const KALK={x:-305,z:113,r:27,x1:-398,z1:128,fram:[-284,158],dit:[0,.1,.34,1],tid:1.15};
 const KAL=(()=>{
  const s=()=>S.kal&&typeof S.kal==="object"?S.kal:S.kal={v:1,steg:0,sett:0};let u=null,film_=0;
- /* var stenen är nu, 0 till 1. Den följer läget mjukt */const lage=()=>u??(S?KALK.dit[cl(s().steg|0,0,3)]:0),plats=()=>{const v=lage();return[KALK.x+(KALK.x1-KALK.x)*v,KALK.z+(KALK.z1-KALK.z)*v]};
- STIG.kalsten=(x,z,r)=>{if(typeof S==="undefined"||!S)return false;const[a,b]=plats();return Math.hypot(x-a,z-b)<KALK.r+r-3};
+ /* var stenen är nu, 0 till 1. Den följer läget mjukt */const lage=()=>u??(S?KALK.dit[cl(s().steg|0,0,3)]:0),plats=()=>{return var_(lage())},var_=v=>[KALK.x+(KALK.x1-KALK.x)*v,KALK.z+(KALK.z1-KALK.z)*v],/* hindret är alltid där stenen ska ligga, oberoende av bilden */mal=()=>KALK.dit[cl(s().steg|0,0,3)];
+ STIG.kalsten=(x,z,r)=>{if(typeof S==="undefined"||!S)return false;const[a,b]=var_(mal());return Math.hypot(x-a,z-b)<KALK.r+r-3};
  const skrap=v=>{noise(.5,190,.42*v);noise(.34,520,.16*v,.12);tone(58,.5,"sawtooth",.05*v,44)};
  function tag(){if(!GOR.start("sten"))return}
  /* ett tag i stenen. Körs av GOR (gardliv.js) */
@@ -36,9 +36,9 @@ const KAL=(()=>{
    bild([[-250,76,214],[-262,72,196]],[[-306,52,100]],40,{d:4.6,foll:lj(-296,110,190,1.5),t:"Det är jag. Det är en spegel.",vem:"r",fig:[spegel({mood:"radd",arm:"down",arm2:"down"})],gor(){KAL.vis=2;sag("Det är jag. Det är en spegel.")}}),
    bild([[-306,66,196],[-306,64,168]],[[-305,57,96]],38,{d:5.4,foll:lj(-296,110,190,1.3),t:"Vem ställer en spegel i en källare?",vem:"r",fig:[/* han har redan gått. Den i spegeln står kvar */spegel({mood:"glad",nick:t=>t>3.6?.18*Math.sin(Math.min(1,(t-3.6)/.8)*3.14):0,arm:"down",arm2:"down"})],gor(){KAL.vis=2;sag("Vem ställer en spegel i en källare?")}}),
    {svart:1,d:.5,gor(){KAL.vis=0}}]};
- function skram(){for(const k in K)K[k]=false;const p=STIG.ut(-300,176);film(lista(),()=>{KAL.vis=0;P.x=WX+p[0];P.y=412+p[1]/KZ;pat(-6);roffe("Jag såg ut som någon som behöver semester.");toast("Du känner dig iakttagen. Av dig.")},1)}
+ function skram(){for(const k in K)K[k]=false;const p=STIG.ut(-300,136);film(lista(),()=>{KAL.vis=0;P.x=WX+p[0];P.y=412+p[1]/KZ;pat(-6);roffe("Jag såg ut som någon som behöver semester.");toast("Du känner dig iakttagen. Av dig.")},1)}
  {const p=STIG.ut(KALK.x+4,138);stigPL(...p,punkt(...p,9),46,"Flytta på stenen",tag,()=>s().steg>2||P.gor);const d=STIG.ut(KALK.x+2,100);stigPL(...d,punkt(...d,9),46,"Titta in i källarboden",titta,()=>s().steg<3||!!P.gor)}
- return{s,lage,plats,tick,pose,titta,lista,vis:0,vT:0,ritat(dt){const m=S?KALK.dit[cl(s().steg|0,0,3)]:0;u=u==null||!dt?m:u+(m-u)*Math.min(1,dt*(m>.9?2.3:5));return u}}})();
+ return{s,lage,plats:()=>var_(mal()),bildplats:plats,tick,pose,titta,lista,vis:0,vT:0,ritat(dt){const m=S?KALK.dit[cl(s().steg|0,0,3)]:0;u=u==null||!dt?m:u+(m-u)*Math.min(1,dt*(m>.9?2.3:5));return u}}})();
 /* utseendet. o: grupp som inte slås ihop. Anropas från STYGGENG() */
 function KALG(o,h_){const{mk,tm,tmN,tex,G3,bx,q,stG,sM,stolpe}=h_,G=(p=o)=>{const g=new THREE.Group();p.add(g);return g},st=G(),d=G();
  mk(stG(11,.1),sM,st,0,0,0,KALK.r+3,KALK.r+1,KALK.r-2);for(const[x,y,z,r]of[[-12,20,8,8],[10,24,-4,7],[17,12,12,6]])mk(G3.SPH,"#7d8a5a",st,x,y,z,r,2.6,r*.8);
@@ -46,4 +46,4 @@ function KALG(o,h_){const{mk,tm,tmN,tex,G3,bx,q,stG,sM,stolpe}=h_,G=(p=o)=>{cons
  /* spegeln: en tung förgylld ram med rost i kanterna. Den som syns i den är en egen figur i filmen, strax bakom */const sp=G();sp.position.set(KALK.x,0,104);const gu="#8a6a34",g2="#5f4a28";for(const s of[-1,1]){bx(sp,gu,s*27,41,0,7,76,5);bx(sp,g2,s*31,41,-1,3,80,4);bx(sp,gu,0,41+s*36,0,60,7,5);bx(sp,g2,0,41+s*40.5,-1,64,3,4)}for(const[x,y]of[[-28,77],[28,77],[-28,5],[28,5]])mk(G3.SPH,"#a8854a",sp,x,y,1.6,5.4,5.4,3.4);mk(G3.SPH,"#a8854a",sp,0,82,1,11,6,3);
  const gl=mk(G3.PL,new THREE.MeshBasicMaterial({map:tex(52,68,4,c=>{c.clearRect(0,0,52,68);const e=c.createLinearGradient(0,0,52,68);e.addColorStop(0,"#cfe0e63a");e.addColorStop(.35,"#cfe0e60a");e.addColorStop(.5,"#cfe0e62e");e.addColorStop(.56,"#cfe0e606");e.addColorStop(1,"#1a242a44");c.fillStyle=e;c.fillRect(0,0,52,68);for(let i=0;i<60;i++){const k=q()*4|0,x=k<2?k*52+(q()-.5)*9:q()*52,y=k<2?q()*68:(k-2)*68+(q()-.5)*9;c.fillStyle="#1a120caa";c.beginPath();c.arc(x,y,.8+q()*2.6,0,7);c.fill()}c.strokeStyle="#e6f0f088";c.lineWidth=.5;c.beginPath();c.moveTo(37,0);c.lineTo(31,17);c.lineTo(39,29);c.lineTo(35,42);c.moveTo(31,17);c.lineTo(22,22);c.stroke()}),transparent:true,depthWrite:false}),sp,0,41,1,50,68,1);gl.castShadow=false;gl.layers.set(1);
  /* ögonen i mörkret */const og=G(),oM=new THREE.MeshBasicMaterial({color:"#ffe9b0"});og.position.set(KALK.x,62,90);for(const s of[-1,1]){const e=mk(G3.SPH,oM,og,s*4.4,0,0,1.9,1.5,1);e.castShadow=false;mk(G3.SPH,new THREE.MeshBasicMaterial({color:"#0b0705"}),og,s*4.4,0,.8,.75,.95,.6).castShadow=false}
- let dU=null;return{rita(dt){const v=KAL.ritat(FILM?0:dt),[x,z]=KAL.plats(),op=S&&KAL.s().steg>2&&v>.7?1:0;st.position.set(x,KALK.r*.72,z);st.rotation.set(0,.5,v*3.2);dU=dU==null||FILM?op:dU+(op-dU)*Math.min(1,dt*1.7);d.rotation.y=-1.75*dU;sp.visible=!!FILM&&KAL.vis===2;og.visible=!!FILM&&KAL.vis===1&&T-KAL.vT>1.5;if(og.visible){const b=(T-KAL.vT)%2.1;og.scale.y=b>1.9?.1:1;og.position.x=KALK.x+Math.sin(T*.7)*1.5}}}}
+ let dU=null;return{rita(dt){const v=KAL.ritat(FILM?0:dt),[x,z]=KAL.bildplats(),op=S&&KAL.s().steg>2&&v>.7?1:0;st.position.set(x,KALK.r*.72,z);st.rotation.set(0,.5,v*3.2);dU=dU==null||FILM?op:dU+(op-dU)*Math.min(1,dt*1.7);d.rotation.y=-1.75*dU;sp.visible=!!FILM&&KAL.vis===2;og.visible=!!FILM&&KAL.vis===1&&T-KAL.vT>1.5;if(og.visible){const b=(T-KAL.vT)%2.1;og.scale.y=b>1.9?.1:1;og.position.x=KALK.x+Math.sin(T*.7)*1.5}}}}

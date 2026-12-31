@@ -10,7 +10,7 @@ const EKO={startkassa:250,oppnar:21*60,stanger:30*60,
  nodkassa:60,/* har man mindre än så efter avslutet skjuter Börje till mellanskillnaden. Det betalas inte tillbaka */
  andrum:[50,45,45,45,35],/* lugna sekunder efter en strid, jakt eller polis, per kapitel, innan nästa får börja */
  hall:1.5,/* sekunder man håller F */
- straff:{ordinarie:{rep:0,sav:0,svinn:0},tidigt:{rep:-5,sav:-10,svinn:.5},konflikt:{rep:-15,sav:-25,svinn:1},gripen:{rep:0,sav:0,svinn:.5},fyllan:{rep:-6,sav:0,svinn:1},saga:{rep:0,sav:0,svinn:.5},vaka:{rep:0,sav:0,svinn:.5},inlagd:{rep:0,sav:0,svinn:.5}}};
+ straff:{ordinarie:{rep:0,sav:0,svinn:0},tidigt:{rep:-5,sav:-10,svinn:.5},konflikt:{rep:-15,sav:-25,svinn:1},gripen:{rep:0,sav:0,svinn:.5},fyllan:{rep:-6,sav:0,svinn:1},saga:{rep:0,sav:0,svinn:.5},svamp:{rep:-2,sav:0,svinn:1},vaka:{rep:0,sav:0,svinn:.5},inlagd:{rep:0,sav:0,svinn:.5}}};
 /* --- händelser som andra system kan lyssna på: BUSS.on("CUSTOMER_SERVED",d=>…) ---
    WORKDAY_STARTED WORKDAY_ENDED EARLY_CLOSURE CUSTOMER_SERVED CUSTOMER_LOST ORDER_REFUNDED PROPERTY_DAMAGED WORKSTATION_CLEANED HATCH_CLOSED EQUIPMENT_PURCHASED DAILY_SUMMARY_CREATED CHAPTER_STARTED */
 const BUSS={L:{},on(n,f){(this.L[n]=this.L[n]||[]).push(f);return()=>{this.L[n]=this.L[n].filter(g=>g!==f)}},ut(n,d={}){for(const f of this.L[n]||[])try{f(d)}catch(e){console.error(n,e)}}};
