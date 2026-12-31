@@ -19,7 +19,7 @@ const STYGGBOK=[
 const GASTRAD=["Lugnt här. Ingen kö. Fem av fem.","Jag har inte tagit något. ROFFE. Skriv upp det.","Sista luckan. Bästa korven. Enda korven.",
  /* tillagda senare: två av dem erbjuds per spel (HOS.valen). S.gast är platsen i listan, så ändra aldrig ordningen */"Fin stuga. Lite dåligt med kunder. Helt perfekt.","Kommunen har väl inte hittat hit än.","Första stället på länge där ingen vill mig någonting.","Skulle bara sätta mig en stund. Det behövdes tydligen.","Tack för att jag fick komma in.","Finns potential för uteservering. Ångrade mig direkt."];
 /* Roffes handstil: vanlig kulspets på raderna, varje ord lite snett. Aldrig stora feta versaler */const roffeHand=t=>t.split(" ").map((o,i)=>`<u style="transform:rotate(${[-1.6,.9,-.5,1.7,-1.1,.3][(i*5+o.length)%6]}deg) translateY(${[0,.05,-.04,.03][(i*3+o.length)%4]}em)">${o}</u>`).join(" ");
-const gastSidor=()=>{const L=[["h1","12 juni","Vi hittade hit till slut! Barnen ville inte gå in. Sedan ville de inte gå ut.","Familjen med blå tältet"],["h2","3 juli","Hustrun satte sig på vita stolen och sa att hon stannar. Jag väntar i bilen.","Göran"],["h3","4 juli","Han väntar fortfarande.","Hustrun"],
+const gastSidor=()=>{if(HUV.pa())return HUV.gast();const L=[["h1","12 juni","Vi hittade hit till slut! Barnen ville inte gå in. Sedan ville de inte gå ut.","Familjen med blå tältet"],["h2","3 juli","Hustrun satte sig på vita stolen och sa att hon stannar. Jag väntar i bilen.","Göran"],["h3","4 juli","Han väntar fortfarande.","Hustrun"],
   ["h2","19 juli","Tog en kotte med mig hem. Bilen dog i Grangärde. Kotten är tillbaka nu. FÖRLÅT.","Anonym"],["h1","8 augusti","Finaste dasset i skogen. Långt att gå bara.","Siv, som har marknadsstånd"],["h3","9 augusti","Köp en gärdsgårdsstör av mig i stället för att ta en här.","Arne"],
   ["h4","2 september","Skorsten: rostig. Brandsläckare: saknas. Ägaren: svarar inte. Jag har skrivit en anteckning. Jag lämnar kvar den.","En person från kommunen"],["h2","14 september","Älgjakt. Såg ingen älg. Hörde en rock som skällde.","Jaktlaget"],["h1","31 oktober","Vi sov över. Det gör vi inte om.","Två som ville visa att det inte var farligt"]];
  if(S.satan&&S.satan.presented)L.push(["h5","Någon gång","Envis man. Jag erbjöd honom mycket. Han bjöd på kaffe och bad mig gå.",""]);
@@ -28,19 +28,19 @@ const gastSidor=()=>{const L=[["h1","12 juni","Vi hittade hit till slut! Barnen 
  s.push(S.gast!=null?`<div class="h6"><small>I kväll</small>${roffeHand(GASTRAD[S.gast])}<i>${roffeHand("/ Roffe")}</i></div>${HOS.epRad()||`<p class="tom">Resten av sidan är tom.</p>`}`:`<p class="tom">Här är det tomt. En penna hänger i ett snöre. Vad skriver Roffe?</p><div class="gval">${HOS.valen().map(i=>`<button data-g="${i}">${GASTRAD[i]}</button>`).join("")}</div>`);return s};
 /* ---- böckerna: pärmen först, sedan uppslag. En sida i taget på smal skärm ---- */
 let bokLage=null;
-const SAGAP=()=>`<b>STYGGENS<br>STUGA</b><img src="${STYGGPL.stuga}" alt=""><span>En liten bok om en svår man</span>`;
-function bokVisa(k,s=-1){const st=$("stage").getBoundingClientRect(),en=st.width<700||st.width<st.height,P_=k==="saga"?STYGGBOK:gastSidor(),steg=en?1:2,sist=P_.length-1;s=Math.max(-1,Math.min(s,sist));if(s>0&&!en)s-=s%2;
+const SAGAP=()=>HUV.parm();
+function bokVisa(k,s=-1){const st=$("stage").getBoundingClientRect(),en=st.width<700||st.width<st.height,P_=k==="saga"?HUV.bok():gastSidor(),steg=en?1:2,sist=P_.length-1;s=Math.max(-1,Math.min(s,sist));if(s>0&&!en)s-=s%2;
  const h=Math.min(st.height-150,en?st.width*1.36:st.width*.6,600),b=Math.round(h*.74);bokLage={k,s};
  const sida=i=>`<section class="sida ${i%2?"hog":"van"}">${P_[i]||""}<em>${P_[i]?i+1:""}</em></section>`;
- const parm=k==="saga"?`<button class="parm saga" id="bOpp">${SAGAP()}</button>`:`<button class="parm gast" id="bOpp"><span class="etik"><b>Gästbok</b><i>Styggens stuga</i><small>Skriv snällt. Han läser.</small></span></button>`;
+ const parm=k==="saga"?`<button class="parm saga" id="bOpp">${SAGAP()}</button>`:`<button class="parm gast" id="bOpp"><span class="etik"><b>${HUV.pa()?"Anteckningar":"Gästbok"}</b><i>${HUV.pa()?"Roffes":"Styggens"} stuga</i><small>Skriv snällt. ${HUV.pa()?"Du":"Han"} läser.</small></span></button>`;
  sheet(`<div class="bokr" style="--b:${b}px;--h:${h}px">${s<0?parm:`<div class="uppslag ${k} ${en?"en":""}">${sida(s)}${en?"":sida(s+1)}</div>`}</div><div class="blad">${s<0?"":`<button id="bF">‹ ${s?"Bläddra bakåt":"Slå igen"}</button>`}${s<0?`<button id="bN">Öppna boken ›</button>`:s+steg<=sist?`<button id="bN">Bläddra ›</button>`:""}</div>`,1);
  $("ark").className="ark bok";const ga=n=>{noise(.16,2600,.1);bokVisa(k,n)};if($("bOpp"))$("bOpp").onclick=()=>ga(0);if($("bN"))$("bN").onclick=()=>ga(s<0?0:s+steg);if($("bF"))$("bF").onclick=()=>ga(s?s-steg:-1);
  $("ark").onkeydown=e=>{if(!$("ark").classList.contains("bok"))return;const n=e.key==="ArrowRight"?$("bN"):e.key==="ArrowLeft"?$("bF"):null;if(n){e.preventDefault();n.click()}};
  for(const o of $("ark").querySelectorAll("[data-g]"))o.onclick=()=>{S.gast=+o.dataset.g;HOS.skrev(S.gast);save();noise(.5,3200,.07);pat(12);bokVisa(k,s)};
- if(s>=0)HOS.last($("ark"));back=franBord()?bordet:null}
+ if(s>=0){if(HUV.pa()){if(s+steg>=2)HUV.last(k)}else HOS.last($("ark"))}back=franBord()?bordet:null}
 /* ---- brevet i grytan ---- */
 function brevet(){if(!(S.styggen>1)){S.styggen=2;save()}noise(.16,2600,.1);
- sheet(`<div class="gryta">${TRASK(1000,900)}${GRYTIN(-1)}<i class="sken"></i><div class="brevp"><div class="brevt"><p>Jag tog grytan när jag var ung och dum.</p><p>Sedan dess har inget gått som det ska. Inte arbetet, inte benet, inte Birgitta.</p><p>Nu får du den tillbaka. Snälla.</p><p>Vi säger att vi är kvitt.</p><p class="und_">B. (inte Birgitta)</p><p class="annan">Samma här, fast skeden.</p></div></div></div>`,1);
+ sheet(`<div class="gryta">${TRASK(1000,900)}${GRYTIN(-1)}<i class="sken"></i><div class="brevp"><div class="brevt"><p>Jag tog grytan när jag var ung och dum.</p><p>Sedan dess har inget gått som det ska. Inte arbetet, inte benet, inte Birgitta.</p><p>Nu får du den tillbaka. Snälla.</p><p>Vi säger att vi är kvitt.</p><p class="und_">${HUV.pa()?"R. (inte Birgitta)":"B. (inte Birgitta)"}</p><p class="annan">Samma här, fast skeden.</p></div></div></div>`,1);
  $("ark").className="ark brevark";$("cl").textContent="Vik ihop brevet";back=()=>grytan(1)}
 /* ---- grytan uppifrån med locket av: rost, ärg, lappar från folk som varit där, sedlar och en hög med mynt. Ritad efter bilder av den riktiga, men allt på lapparna är bara krumelurer.
    S.gryt är [tior, tjugolappar] som Roffe lagt i. De ligger kvar och syns ---- */

@@ -6,7 +6,7 @@ Object.assign(SP,{sagoman:{n:"",w:1,skin:"#c4967a",coat:"#8d7352",kind:"long",le
  sagoprast:{n:"",w:1.02,b:3,skin:"#d8a98c",coat:"#17161a",kind:"long",leg:"#17161a",hair:"#8f887c",hs:"slick",gl:"#2a2a2a",v:140,ac:[["halsduk","#ece6d6"]],sk:"fin"}});
 const SAGA=(()=>{const u=(x,z)=>STIG.ut(x,z);let spar=null;
  /* får det hända nu? Mitt i något annat är det bara en bok, och sagan väntar till en annan gång */
- const kan=()=>!S.saga&&iSkog()&&franBord()&&!incident()&&!G.closing&&!G.slutar&&!G.over&&!G.bscen&&!G.ask&&!(G.hell>0)&&!last()&&!SAT.fig()&&!(S.epilog&&slutKvar());
+ const kan=()=>!S.saga&&!G.final&&iSkog()&&franBord()&&!incident()&&!G.closing&&!G.slutar&&!G.over&&!G.bscen&&!G.ask&&!(G.hell>0)&&!last()&&!SAT.fig()&&!(S.epilog&&slutKvar());
  /* ljus och väder för en bild. Roffe själv syns inte i filmen, men taket lyfts där han är */
  const plats=inne=>{if(!spar)spar={x:P.x,y:P.y,pass:S.pass,tid:G.time,nu:Object.assign({},VAD.nu)};const p=inne===1?u(-60,20):u(0,240);P.x=WX+p[0];P.y=412+p[1]/KZ;S.pass=inne?"natt":"dag";G.time=EKO.oppnar+(inne?120:100);STIG.bok=inne===2?0:inne?STIG.bok:0;VAD.satt("mulet");Object.assign(VAD.nu,{moln:.2,vat:0,regn:0,sno:0,tacke:0,blixt:0})};
  const ater=()=>{if(!spar)return;P.x=spar.x;P.y=spar.y;S.pass=spar.pass;G.time=spar.tid;Object.assign(VAD.nu,spar.nu);spar=null;STIG.bok=0};
