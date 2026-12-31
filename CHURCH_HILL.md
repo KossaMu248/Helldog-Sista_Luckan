@@ -13,7 +13,7 @@ Ett område man åker till med nattbussen från kuren vid torget (39 kr, från a
 | `src/byinne.js` | lanthandeln inuti (`HANDELG`), rummet `handel` |
 | `src/djur.js`, `src/bydjurgfx.js`, `src/bydjur.js` | djurens former (`djurParts()`), hur de ritas och rör sig (`DJURG`), vad de gör (`BYDJ`, inställningar i `BYDK`) |
 | `src/byliv.js` | `BYL`: folket i byn och det man gör där. Inställningar i `BYK`, texterna överst, läget i `S.by` |
-| `src/tornet.js`, `src/torngfx.js` | jakttornet i skogen, utsikten, risen över grinden och stigen (`TORNET`, `TORNK`, `SIKT`, `TORNG()`, `TORNU()`) |
+| `src/tornet.js`, `src/torngfx.js` | jakttornet i skogen, utsikten, stegen som ska lagas, granarna och stigen (`TORNET`, `TORNK`, `SIKT`, `TORNG()`, `TORNU()`) |
 | `src/kyrkgfx.js` | `KYRKG()`: hur det ser ut. Byggs första gången man åker dit, bakom svart skärm |
 | `src/kyrkliv.js` | `KYBL`: allt man gör. `KYBK` inställningar, texterna överst, läget i `S.kb` |
 | `tests/kyrkan.py` | resan, att allt går att nå, varje svar i varje samtal, sparningen och balansen |
@@ -24,7 +24,7 @@ Området ligger i samma värld som stan, långt österut (X över `KYB.gr`). `S.
 ## Resan
 `KYBL.kanAka()` säger varför det inte går: kö, polis, sent på kvällen. Vagnen stängs. Medan Roffe är borta står stan stilla (`update()` kör bara `KYBL.tick()`, vädret och berusningen), men klockan går. Priset är kvällens försäljning. Sista bussen går av sig själv 32 minuter före stängning. Laddar man om hamnar man vid vagnen.
 
-**Till fots** (`KYBL.fots()` och `hemFots()`): stigen tar tolv minuter och kostar inget. Vagnen står kvar på gården. Bussen tar honom inte hem då, och har han kommit med bussen leder stigen ingenstans: vagnen står i stan. Strax före stängning går han hem av sig själv.
+**Till fots** (`KYBL.fots()` och `hemFots()`): man går den långa stigen genom skogen själv, och det kostar inget. Vagnen står kvar på gården. Bussen tar honom inte hem då, och har han kommit med bussen leder stigen ingenstans: vagnen står i stan. Strax före stängning går han hem av sig själv och hamnar vid vagnen.
 
 ## Vad man gör
 | Plats | Sak | Gräns |
@@ -122,9 +122,11 @@ Tornet står i skogen vid gården, mellan spången och rejvet. Stegen går att k
 
 **Man ser sig om själv** med A, D, W och S eller musen, kisar med mellanslag och klättrar ner med E. Det man ser är den riktiga gården med de fem fåren, den riktiga stugan med sin rök, rejvet om det är natt, och den riktiga byn med kyrkan och huset på taket. Bara träden är lägre än i verkligheten, och byn flyttas dit medan man tittar (`BYPL`). Nio saker går att få syn på (`SIKT`), och var och en har något mer för den som kisar.
 
-**Stigen**: när blicken vilar på byn första gången följer den stigen hem, från byns södra grind till risen strax norr om tornet. `S.by.stig` blir 1 och stigen syns på kartan. Innan dess går risen inte att flytta, och rishögen är inte utmärkt. Roffe drar undan riset (2), grinden är öppen, och skylten som låg med ansiktet neråt visar vart den går.
+**Stegen** är trasig. Första gången går den av under honom. Då behövs fyra pinnar (timmerboden vid skogens andra öppning), spik (sjöboden) och en hammare (Arne lånar ut den mot en korv med bröd). Tre slag per pinne. Slår man för fort träffar man tummen.
 
-**Från andra hållet**: den som kom med bussen kan titta in på skogsstigen i byns södra kant. Då ser man tornet sticka upp över topparna.
+**Stigen**: när blicken vilar på byn första gången följer den stigen hem, från byns södra grind genom tre svängar till granarna strax norr om tornet. `S.by.stig` blir 1 och stigen syns på kartan. Innan dess syns den inte alls, och där finns inget att trycka på. Granarna är lösa: någon har ställt dit dem. Roffe drar undan dem (2) och går den långa vägen norrut, förbi tre målade skyltar och en älg, till grinden mot Kyrkbyn.
+
+**Mellan byn och kyrkan** står likadana granar på vägen. De går bara att dra undan från byns håll (`S.by.oppen`). Tills dess ser den som kommer med bussen bara skog väster om församlingshemmet. Därefter kan man gå mellan dem åt båda håll.
 
 ## Regler för byn och tornet
 - Mått och hinder i `BY`, aldrig egna siffror någon annanstans. En ny sak som står på marken ska in med `BY.sma()` eller i `BY.H_`.

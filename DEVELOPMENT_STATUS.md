@@ -570,3 +570,10 @@ Inte provat: riktig telefon, ljudet.
 - Fingret och Båda är borta ur tangenttipsen. G och J fungerar som förut. När gasmasken är på visas de som stora fingrar på var sida om knappen, i takt med musiken.
 - Tangenttipsen täckte knappen för luckan i vagnen på skärmar runt 1920 punkter. Det gör de inte längre.
 - `tests/rutor.py` och `tests/hell.py` prövar det.
+
+## Stigen till Kyrkbyn blev svårare att hitta (31 december 2026)
+- Jakttornets stege är trasig och ska lagas: pinnar, spik och en hammare finns på gården.
+- Stigen syns inte förrän man har sett den från tornet. Den är sju gånger så lång som förut och går genom ny, tät skog.
+- Bussen till kyrkan avslöjar inte byn längre. Vägen mellan dem öppnas från byns håll.
+- Äldre sparfiler: stigen är okänd igen, resten i byn är kvar.
+- Test: `tests/byn.py` går hela stigen, lagar stegen och prövar båda sidorna av granarna.

@@ -92,11 +92,18 @@ const BY=(()=>{
   const b=Math.abs(x-B.back(z));if(b<52+r*.4){const k=paBro(x,z,r);if(!k)return false}for(const s of SEG)if(Math.abs(s[0]+s[2]-2*x)<Math.abs(s[2]-s[0])+2*(s[4]+r)&&tillSeg(x,z,s)<s[4]+r)return false;return!B.hinder(x,z,r)&&!B.trad(x,z,r)};
  B.sma=(x,z,a,b,ry)=>{HI.push([x,z,a,b,ry]);B.nyttHinder()};
  return B})();
+/* ===== GRANARNA MELLAN KYRKAN OCH BYN =====
+   Den som kommer med bussen ser bara skog, tills Roffe har hittat byn på stigen och dragit undan granarna från byns håll (S.by.oppen). Bandet står alltid kvar vid sidan av vägen.
+   band: rad av granar som alltid finns. fyll: skogen som syns i stället för byn medan den är okänd. bandZ är öppningen */
+BY.bandX=-62;BY.bandZ=[0,104];BY.band=(()=>{const u=sr(626),L=[];for(let r=0;r<3;r++)for(let z=-1000;z<960;z+=54){const x=BY.bandX+(r-1)*36+(u()-.5)*14,Z=z+r*18+(u()-.5)*16;if(Z>-34&&Z<150||L.some(t=>Math.hypot(t[0]-x,t[1]-Z)<40))continue;/* söder om vägen är de låga, annars syns den inte */L.push([x,Z,Z>100&&Z<420?70+u()*60:230+u()*170])}return L})();
+BY.fyll=(()=>{const u=sr(627),L=[];for(let i=0;i<5000&&L.length<330;i++){const x=-122-u()*1050,z=-1350+u()*2500;if(L.some(t=>Math.hypot(t[0]-x,t[1]-z)<62))continue;L.push([x,z,230+u()*210])}return L})();
+const byOppen=()=>!!(S.by&&S.by.oppen),/* byn är okänd för den som står vid kyrkan */byDold=()=>!byOppen()&&!skogS();
 /* är Roffe i byn, alltså väster om kyrkan */
 KYB.dorr.handel=BY.vid("handel",0,118);
 const iBy=()=>iKB()&&!iKBin()&&P.x-WX-KYB.X<BY.xo;
 /* kartan över hela området: byn, bäcken, kyrkan, kyrkogården och sjukhuset. Ritas av map3() i ui.js, i världens mått. ljus är gravarna som har ett ljus i kväll */
-function byKarta(c){const x=KYB.X,rad=(P_,w,k)=>{c.strokeStyle=k;c.lineWidth=w;c.lineCap=c.lineJoin="round";c.beginPath();P_.forEach(p=>c.lineTo(x+p[0],p[1]));c.stroke()},lada=(f,a,b,w,d,r=0,ram=1)=>{c.save();c.translate(x+a,b);c.rotate(-r);c.fillStyle=f;c.fillRect(-w/2,-d/2,w,d);if(ram){c.strokeStyle="#0c131b";c.lineWidth=5;c.strokeRect(-w/2,-d/2,w,d)}c.restore()},prick=(f,a,b,r)=>{c.fillStyle=f;c.beginPath();c.arc(x+a,b,r,0,7);c.fill()};
+function byKarta(c){byKarta_(c);if(byDold()){/* från kyrkan: bara skog västerut */c.fillStyle="#1c2a20";c.fillRect(KYB.X-4600,-2000,4540,3900);c.fillStyle="#1f3a2a";for(const t of[...BY.fyll,...BY.band]){c.beginPath();c.arc(KYB.X+t[0],t[1],36,0,7);c.fill()}}}
+function byKarta_(c){const x=KYB.X,rad=(P_,w,k)=>{c.strokeStyle=k;c.lineWidth=w;c.lineCap=c.lineJoin="round";c.beginPath();P_.forEach(p=>c.lineTo(x+p[0],p[1]));c.stroke()},lada=(f,a,b,w,d,r=0,ram=1)=>{c.save();c.translate(x+a,b);c.rotate(-r);c.fillStyle=f;c.fillRect(-w/2,-d/2,w,d);if(ram){c.strokeStyle="#0c131b";c.lineWidth=5;c.strokeRect(-w/2,-d/2,w,d)}c.restore()},prick=(f,a,b,r)=>{c.fillStyle=f;c.beginPath();c.arc(x+a,b,r,0,7);c.fill()};
  c.fillStyle="#1c2a20";c.fillRect(x-4600,-2000,8800,3900);c.fillStyle="#2e3b27";c.fillRect(x+BY.x0,BY.zn,BY.xo-BY.x0,BY.zs-BY.zn);c.fillStyle="#263226";c.fillRect(x-60,-880,3360,1120);c.fillStyle="#1f3a2a";for(const t of BY.tr)if(t[0]<BY.x0-20||t[1]<BY.zn-20||t[1]>BY.zs+50)if(t[2]!=="u"){c.beginPath();c.arc(x+t[0],t[1],36,0,7);c.fill()}
  /* fälten */c.fillStyle="#55522c";c.beginPath();c.ellipse(x-2110,700,330,180,0,0,7);c.fill();c.fillStyle="#3f4a2a";c.fillRect(x+BY.hage.x0,BY.hage.z0-30,BY.hage.x1-BY.hage.x0,BY.hage.z1-BY.hage.z0+30);c.fillStyle="#4a3a28";c.fillRect(x+BY.land.x0,BY.land.z0,BY.land.x1-BY.land.x0,BY.land.z1-BY.land.z0);
  {const L=[];for(let z=-1700;z<=1500;z+=60)L.push([BY.back(z),z]);rad(L,58,"#24485a")}
