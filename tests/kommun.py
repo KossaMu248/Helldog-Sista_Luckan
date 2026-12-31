@@ -75,11 +75,11 @@ T='''()=>{const fel=[],ok=(v,t)=>{if(!v)fel.push(t)},ut={};window.TEST=1;window.
  /* klagomålen: första brevet är gratis */
  {dag();S.dag.konflikter=9;dygnet();ok(k().brev.some(b=>b.mall==="buller")&&!KOM.oppna().length,"första klagomålet kostar");S.dag.konflikter=9;dygnet();ok(KOM.oppna().some(o=>o.category==="noise"&&o.originalAmount===75),"andra klagomålet")}
  /* anstånd en gång */
- {dag();const o=sk(100),d=o.dueDay;ok(KOM.anstand(o)&&o.dueDay===d+1&&!KOM.anstand(o)&&o.dueDay===d+1,"anstånd")}
+ {dag();const o=sk(100),d=o.dueDay;ok(KOM.anstand(o)&&o.dueDay>=d+1&&o.dueDay<=d+4&&o.anstand===o.dueDay-d&&!KOM.anstand(o),"anstånd")}
  /* dagsavslutet: posten går att öppna och man kommer tillbaka */
  {dag();sk(100);natt();ok(mode==="slut","avslut");visaDag();ok($("kPost"),"ingen post");$("kPost").click();ok($("ark").querySelector(".kfl")&&!$("ark").querySelector('[data-kf="tele"]'),"posten öppnas inte");$("clT").click();ok(mode==="slut"&&!$("sheet").hidden&&$("nk"),"kommer inte tillbaka "+mode)}
  /* replikerna: ingen upprepas direkt, och alla villkor gäller */
- {dag();const L=[];for(let i=0;i<5;i++)L.push(KOM.rad("hej"));ok(new Set(L).size===5,"hälsningar upprepas");for(const s of["NEUTRAL","CAUTIOUS","SATISFIED","IRRITATED","SUSPICIOUS","EXHAUSTED","OBSESSED"]){k().kent.relationshipState=s;ok(!!KOM.rad("hej"),"inget att säga "+s)}for(const m in BREV){const t=BREV[m][2]({typ:["kladd"],n:3,kr:10,o:10,min:5,dagar:3,kvar:0,delar:[1],g:"kast"}).join(" ");ok(t.length>20&&!/undefined|NaN/.test(t),"brevet "+m);ok(BTYP[BREV[m][0]],"sorten "+m)}}
+ {dag();const L=[];for(let i=0;i<5;i++)L.push(KOM.rad("hej"));ok(new Set(L).size===5,"hälsningar upprepas");for(const s of["NEUTRAL","CAUTIOUS","SATISFIED","IRRITATED","SUSPICIOUS","EXHAUSTED","OBSESSED"]){k().kent.relationshipState=s;ok(!!KOM.rad("hej"),"inget att säga "+s)}for(const m in BREV){const t=BREV[m][2]({typ:["kladd"],n:3,kr:10,o:10,min:5,dagar:3,dag:9,kvar:0,delar:[1],g:"kast"}).join(" ");ok(t.length>20&&!/undefined|NaN/.test(t),"brevet "+m);ok(BTYP[BREV[m][0]],"sorten "+m)}}
  /* öppna spelet efter allt: maten säljs som vanligt */
  {dag();const c=S.cash;val=[];const q=enter("trev");q.x=q.tx=WX-75;G.queue.unshift(q);nyKund(q);bokfor("forsaljning",40);ok(S.cash===c+40,"försäljning")}
  }catch(e){fel.push(String(e.stack).slice(0,600))}

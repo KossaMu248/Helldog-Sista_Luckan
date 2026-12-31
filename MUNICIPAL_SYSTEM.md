@@ -113,3 +113,11 @@ Flikarna Inkorg, Fakturor, Ekonomi, Tillstånd, Ärenden och Historik ligger i R
 
 ## Inte byggt
 Kräkningar finns inte i spelet. När de gör det: lägg en sort i `BRIST`, `KOMK.bot` och `brister()`.
+
+## Kontakta Kent
+Knappen på varje räkning öppnar ett samtal i telefonen (`kentVy()`). Fyra saker, och svaret beror på hur Kent mår (`relationshipState`):
+- Mer tid: 4 dagar om han är nöjd, 3 som vanligt, 2 om han är avvaktande, 1 om han är irriterad. En gång per räkning, inte efter förfallodagen. Brevet `tid` kommer.
+- En ny titt i morgon (bara avgifter efter tillsyn): är det rent halveras det som är kvar (`synKlar()`), annars står avgiften kvar. Breven `syn` och `synnej`.
+- Vad som står i pärmen: säger om det lönar sig att överklaga och vilken ruta man ska kryssa i (`kFraga()`, samma regler som `avgor()`).
+- Skriva vad man tycker: räknas som en förolämpning.
+Förut gav knappen en enda dag och en rad som försvann.

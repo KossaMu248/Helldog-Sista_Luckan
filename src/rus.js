@@ -143,7 +143,10 @@ const RUS=(()=>{
   if(s==="taktlos"&&!q.sn&&q.t>4){q.sn=1;snubbla(f)}if(glas&&s!=="axlar"&&!q.sp&&q.t>5&&Math.random()<dt*.05){q.sp=1;spill(f)}
   if(q.t>q.d){n.dans=null;n.daT=T+rnd(40,90);a.twist=a.rock=a.dy=a.hdx=0;a.mood=null;a.arm=glas?"hold":"hips";a.arm2="belly"}return true}
  /* ===== KUNDEN ===== samma del följer med från puben eller gatan till luckan. Andra får den efter sin personlighet. psy.ber hålls lika */
- function koppla(c,o){const p=c.psy;c.rd=o&&o.rus||ny(cl((p&&p.ber||0)/100,0,.9)*(p&&p.a==="full"?1:.7));if(p)p.ber=o?Math.round(c.rd.v*100):p.ber;c.rus=gang(c.rd.v);if(steg_(c.rd.v)===5&&p)p.agg=0;return c}
+ /* ju senare det blir, desto fler av dem som kommer till luckan har druckit: ungefär var fjärde vid elva, hälften efter ett. De är aldrig så fulla att de behöver hjälp för det, och de blir inte argare. Hälften har något kvar i handen */
+ const KVF=[[21.5,.05],[22.5,.15],[23.5,.26],[25,.4],[30,.42]];
+ function kvall(c){if(iDag()||iSkog()||iKB()||G.final||window.TEST&&!window.KOMPTEST)return;const t=FOLK.tid();let i=0;while(i<KVF.length-2&&t>KVF[i+1][0])i++;const u=cl((t-KVF[i][0])/(KVF[i+1][0]-KVF[i][0]),0,1),h=(KVF[i][1]+(KVF[i+1][1]-KVF[i][1])*u)*(/fredag|lördag/i.test(veckodag(S.night))?1.25:1);const F=c.sp.full;if(F){if(!iDag())c.rd.v=Math.max(c.rd.v,F*rnd(.9,1.12))}else if(c.rd.v<.36&&Math.random()<h)c.rd.v=.37+Math.pow(Math.random(),1.3)*.36;if(steg_(c.rd.v)>=2&&!c.item2&&Math.random()<.5){c.item2=pick(["burk","burk","ol"]);c.arm2="hold"}}
+ function koppla(c,o){const p=c.psy;c.rd=o&&o.rus||ny(cl((p&&p.ber||0)/100,0,.9)*(p&&p.a==="full"?1:.7));kvall(c);if(p)p.ber=o?Math.round(c.rd.v*100):p.ber;c.rus=gang(c.rd.v);if(steg_(c.rd.v)===5&&p)p.agg=0;return c}
  /* ===== SÖMNEN ===== */
  const sover=o=>{const r=o.rus;return!!r&&r.v>.42&&r.tr>.62&&steg_(r.v)<5};
  /* ===== SPARA ===== bara det som behövs: nivå, det på väg, magen, nekad */

@@ -48,3 +48,7 @@ Testmenyn, rubriken Fyllan. Allt prövas på en kopia: medan `RUSPROV` är satt 
 
 ## Session 10
 Sällskapen använder samma `p.rus`. Glasen räknas på puben som för alla andra. En ledare som blir för full byts ut, och den nyktra kompisen (k21) är någon med låg nivå på riktigt.
+
+## Fler fulla vid luckan, och deras kompisar
+`kvall()` i `rus.js` höjer nivån på dem som kommer till luckan ju senare det blir: ungefär 6 procent klockan nio, 20 till 25 vid elva, hälften efter ett, lite fler fredag och lördag. Aldrig över nivå 3. Hälften har en burk eller ett glas i handen. Fem kunder i `NYK` har alltid druckit (`full`).
+`kompisar.js`: sju av tio fulla kunder har en till tre vänner med sig. De står strax bakom kön, sjunger, skålar, kramas, ropar in i beställningen och sätter sig på marken. De går hem när kunden går.

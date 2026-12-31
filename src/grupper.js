@@ -6,7 +6,7 @@
    Allt finns bara i stan, aldrig i sluten, och allt har ett slut. Beskrivs i SOCIAL_GROUP_SYSTEM.md */
 const GRPT={
  storst:{dator:8,mobil:4},samtidigt:{dator:2,mobil:1},inne:{dator:6,mobil:2},port:{dator:4,mobil:3},ute:{dator:13,mobil:5},/* så många i sällskap samtidigt på gatan */
- plan:{vardag:[0,1],kvall:[1,2],helg:[2,3]},sma:{vardag:1,helg:2},/* stora och små sällskap per kväll */
+ plan:{vardag:[1,1],kvall:[1,2],helg:[2,3]},sma:{vardag:1,helg:2},/* stora och små sällskap per kväll */
  kom:[21*60+4,24*60+20],mellan:42,/* spelminuter mellan två ankomster */
  hist:40,klipp:24,arets:{natt:4,chans:.24,vila:9},/* årets julbord: tidigast natt, chans på helgen, så många kvällar emellan */
  sok:80,vanta:95,prat:[7,15]};
@@ -70,7 +70,7 @@ const GRUPP=(()=>{
  /* ----- platser: en egen fläck var runt samlingspunkten, ojämnt, aldrig i kön, i dörren eller i vägen för en bil ----- */
  const okPl=(X,Z)=>NEM.fri(X,Z,14)&&!(X>-430&&X<150&&Z>0&&Z<135)&&Math.hypot(X-700,Z+905)>58&&!AKUT.ivagen(X,Z)&&!(!P.in&&Math.hypot(X-FOLK.px(),Z-FOLK.pz())<44);
  function platser(X,Z,n,r0=34){const U=[],s=Math.random()*6;for(let i=0;i<70&&U.length<n;i++){const v=s+i*2.399,r=r0+Math.sqrt(i)*11+Math.random()*9,x=X+Math.cos(v)*r*1.25,z=Z+Math.sin(v)*r*.8;if(okPl(x,z)&&!U.some(q=>Math.hypot(q[0]-x,q[1]-z)<34)&&(Z>-400)===(z>-400))U.push([x,z])}while(U.length<n)U.push([X+rnd(-20,20),Z+rnd(-8,8)]);return U}
- const MOTE={pub:[[600,-752],[846,-742],[470,-728],[985,-690]],torg:[[-560,235],[540,226],[-850,215],[1130,170],[-640,176],[3040,-318],[2960,-500],[2250,215],[2860,205]],vagn:[[-345,222],[262,214],[330,176],[-470,190]],taxi:[[1215,-668],[1180,-725]]};
+ const MOTE={pub:[[600,-752],[846,-742],[470,-728],[985,-690]],torg:[[-560,235],[540,226],[-850,215],[1130,170],[-640,176],[3040,-318],[2960,-500],[2250,215],[2860,205]],/* vid vagnen: strax bakom kön, där hela sällskapet syns inifrån */vagn:[[-150,206],[-206,212]],taxi:[[1215,-668],[1180,-725]]};
  function punkt(k,g){const nr=MOTE[k].filter(q=>Math.abs(q[0]-FOLK.px())<1500),l=(nr.length?nr:MOTE[k]).filter(q=>okPl(...q)&&!L.some(h=>h!==g&&Math.hypot(h.X-q[0],h.Z-q[1])<170));return pick(l.length?l:nr.length?nr:MOTE[k])}
  /* alla går dit, var och en i sin takt */
  function flytta_(g,X,Z,akt){g.X=X;g.Z=Z;g.akt=akt||"WALKING_TOGETHER";const l=alla(g).filter(p=>!p.gr.del&&var_(p)==="ute"),U=platser(X,Z,l.length);/* kortaste vägen först, så att ingen korsar någon */l.sort((a,b)=>FOLK.av(a,X,Z)-FOLK.av(b,X,Z));l.forEach((p,i)=>{p.gr.slot=U[i];p.gr.nej=0;if(p.han||p.radd)return;const d=.2+i*rnd(.35,.9);if(p.nu&&p.st==="gor")p.nu.t=Math.min(p.nu.t,d);else if(p.st==="ga"&&p.nu&&/^grupp/.test(p.nu.k)){FOLK.uppdrag(p,{k:"grupp",X:U[i][0],Z:U[i][1],t:.1})}})}
@@ -104,7 +104,7 @@ const GRUPP=(()=>{
     /* dags att gå: alla reser sig inte samtidigt */if(!g.saUt){g.saUt=1;g.akt="DISCUSSING_PLANS";const[X,Z]=punkt("pub",g);g.X=X;g.Z=Z;const l=led(g),f=l&&F_(l);if(f&&f.a&&PUB.inne(P))say(f.a,"Nu går vi.",{d:2});g.inT=1}
     if((g.inT-=.5)<0){const l=i.filter(p=>!p.gr.utp);if(l.length){g.inT=rnd(1.2,4);const p=l.sort((a,b)=>(a.gr.vill<.3)-(b.gr.vill<.3))[0];p.gr.utp=1;gaUt(p)}else if(!i.length)return true}
     return g.ft>300&&!i.length}},
-  mat:{max:210,f(g){if(!G.open||G.closing||G.time>EKO.stanger-28||S.stock.korv+S.stock.burgare+G.warm.length<3)return false;const[X,Z]=punkt("vagn",g);flytta_(g,X,Z,"LOOKING_FOR_FOOD");g.best=g.best&&g.best.lage==="kvar"?g.best:null;g.vk=0},steg(g){
+  mat:{max:210,f(g){if(!G.open||G.closing||G.time>EKO.stanger-28||S.stock.korv+S.stock.burgare+G.warm.length<3)return false;const[X,Z]=punkt("vagn",g);/* den som saknar figur kommer gående in i bild: annars beställde en ensam person åt fyra osynliga */if(P.in&&!mob())for(const p of alla(g))if(!p.a&&!p.han&&!p.gr.del&&var_(p)==="ute"&&FOLK.frR(p)<FOLKT.nara){p.X=-rnd(700,800);p.Z=rnd(170,280)}flytta_(g,X,Z,"LOOKING_FOR_FOOD");g.best=g.best&&g.best.lage==="kvar"?g.best:null;g.vk=0},steg(g){
     if(g.best&&/klar|avbruten/.test(g.best.lage)){g.akt="EATING";g.atT=(g.atT??rnd(16,26))-.5;return g.atT<0}
     if(!g.vk&&framme(g,130)){const l=fria(g).filter(p=>!p.gr.del&&!p.mat&&p.gr.roll!=="kenneth");if(l.length){const v=p=>(p.id===g.ledare?1:0)+(/bestman|ansvarig|kort|kand|talare|klack/.test(p.gr.roll)?.6:0)+Math.random()*.6;g.vk=l.sort((a,b)=>v(b)-v(a))[0].id;g.akt="ORDERING_FOOD"}}
     /* luckan stängde, eller ingen hann bli kund: de ger upp */if(!G.open&&!g.best&&g.ft>45)return true;return g.ft>120&&(!g.best||g.best.lage==="kvar")&&!(g.vk&&var_(pers(g.vk))==="vagn")}},

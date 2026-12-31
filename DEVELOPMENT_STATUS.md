@@ -608,3 +608,13 @@ Inte provat: riktig telefon, ljudet.
 - Vintern: mycket mindre halka, tre saker att hitta (kängor, snöskor, halsduk), kläder och fickor. Ny jacka: brun flygarjacka med fårskinn och märket inbränt på ryggen.
 - Dagen efter: rykten vid luckan, på gatan, i rubrikerna och i telefonen.
 - Test: `tests/speltest.py`. Kollat i simulerad webbläsare, inte på riktig dator eller telefon.
+
+## Folket, Benny och Kent (31 december, kväll)
+- Sexton nya figurer bara för folket och de nya kunderna: höga, korta, breda, afro, tuppkam, sjal, hatt, huva, flätor. Sex nya namngivna kunder.
+- Sällskap vid vagnen syns nu hela. Förut saknade några av dem figur, så en ensam person beställde åt fyra.
+- Fler fulla vid luckan ju senare det blir, och de har kompisar med sig.
+- Runt 150 nya rader i förbifarten, och ingen sägs två gånger samma dag. Den som säger att hen pratar i telefon har en telefon.
+- Benny: vad om vem som säljer mest, krydda, lånat bröd, lappar i kön.
+- Kontakta Kent är ett samtal med följder.
+- Svarta skärmen "NEJ ROFFE, DU SKA HEM NU!" är borta, och alla i filmen på puben har sina egna namn.
+- Test: `tests/folket.py`. Kollat i simulerad webbläsare, inte på riktig dator eller telefon.

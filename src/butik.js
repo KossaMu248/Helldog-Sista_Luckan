@@ -1,4 +1,4 @@
-/* ===== GROSSEN: butiken man går in i, och BENNY utanför Kebabkompaniet =====
+/* ===== GROSSEN: butiken man går in i (Benny ligger i benny.js) =====
    Måtten ligger i draw.js (GROR rummet, GROH hinder, DORRAR.gro), bilden i pubgfx.js (GROSC). Man plockar varorna själv, betalar i kassan och går ut.
    GRO.korg är det han bär. Inget är köpt förrän det är betalt */
 const GRO=(()=>{
@@ -21,21 +21,9 @@ const GRO=(()=>{
   lg("Gå ut",gaUt,723,-272,34,6);lg(korg.length?`Betala ${sum()} kr`:"Prata med Grossen",betala_,776,-325,40,6);if(korg.length)lg("Ställ tillbaka allt",lagg,650,-275,38);
   for(const[v,x,z]of HYLLA)lg(`Ta ${namn(v)}, ${pris(v)} kr (${har(v)})`,()=>ta(v),x,z,44);const e=NEM.kop().find(e=>!korg.includes(e.k));lg(e?`Ta ny ${e.n}, ${e.p} kr (den gamla är stulen)`:"Titta på pallen",()=>e?ta(e.k):toast("Reservdelar. Du behöver inget. Än."),722,-372,30,-6);
   if(!INGEN.jacka()&&!korg.length)lg(`Köp en arbetsjacka, ${INGK.jacka} kr`,()=>{if(!betala(INGK.jacka))return;INGEN.nyJacka();toast("Du har en jacka igen.");sag(["Den är varm. Den är ful. Tack.","Samma som förra. Tappa inte bort den."]);save()},776,-325,40,12);L.sort((a,b)=>a[0]-b[0]);return L.length?L[0][1]:null}
- /* --- Benny på Kebabkompaniet. S.keb: rel hur han tycker om dig, spion/skylt/fred vilken kväll det gjordes, svar kvällen han slår tillbaka --- */
- const K_=()=>S.keb=S.keb||{rel:0,spion:0,skylt:0,fred:0,svar:0};let B=null;
- const drag=()=>{const k=K_(),n=S.night;return(k.spion===n?.08:0)+(k.skylt===n?.2:0)-(k.svar===n?.14:0)};
- function*benny(){const k=K_(),n=S.night,a=B;if(!a||a.gone||G.ask)return;const hej=k.svar===n?"Din skylt i går var rolig. Min är större.":k.rel<-15?"Du igen. Jag räknar servetterna.":k.rel>15?"Grannen! Sätt dig. Ät något som smakar.":pick(["Fyra kunder. Alla nöjda. Ska jag visa dig hur?","Korvkillen. Kommer du för att lära dig?","De läser min meny. Högt ibland."]);
-  const r=yield*ask("Benny",hej,["Köp en kebab, 75 kr",k.spion===n?"Titta på hans meny igen":"Smygtitta på hans meny",k.skylt===n?"Din skylt står redan här":"Ställ din skylt utanför hans dörr",k.fred===n?"Fråga hur kvällen går":"Föreslå vapenvila, 2 korvar"],14);if(r<0||a.gone)return;
-  if(r===0){if(!betala(75))return;pat(30);k.rel+=6;S.keb.at=(S.keb.at||0)+1;tone(500,.08,"sine",.05);yield say(a,"Stark sås? Du ser ut att behöva den.");roffe(pick(["Den är god. Säg det inte till någon.","Jag äter den. Jag njuter inte.","Fan. Bra bröd."]));if(LIVE.pa())viral(-3,"kebab");else if(Math.random()<.3){S.rep-=1;toast("Någon såg korvgubben äta kebab. −1 i rykte")}}
-  else if(r===1){if(k.spion===n)return yield say(a,"Samma meny som nyss. Den är fortfarande bättre.");k.spion=n;if(Math.random()<.35){k.rel-=8;yield say(a,"Ta en bild i stället. Den håller längre.");pat(-6)}else toast("Han har stora bokstäver och tre rätter. Du gör likadant ikväll: fler hittar till dig.")}
-  else if(r===2){if(k.skylt===n)return yield say(a,"Den står där. Den stör mig. Bra jobbat.");k.skylt=n;k.svar=n+1;k.rel-=15;MORAL.handla("sabotageGranne",{c:a});noise(.2,500,.4);G.spawnT=Math.min(G.spawnT,3);toast("Några av hans kunder går till dig ikväll. Han minns det i morgon.");yield say(a,"Jaså. Då vet jag vad vi håller på med.")}
-  else if(k.fred===n)yield say(a,pick(["Lugnt. Någon frågade efter korv. Jag pekade på dig.","Bra. Ingen har gråtit. Hur går det hos dig?"]));
-  else{if(S.stock.korv<2)return toast("Du har inga korvar att bjuda på.");if(k.rel<-25){k.rel+=8;return yield say(a,"Inte i dag. Men korvarna kan du ställa där.")}S.stock.korv-=2;k.fred=n;k.rel+=14;k.svar=0;yield say(a,"Vapenvila. Till midnatt. Jag skickar någon till dig.");yield 6;if(G.open&&!G.closing&&G.queue.length<5){const l=Object.keys(TY).filter(q=>!G.actors.some(a=>a.id===q));if(l.length)run(cust(valjKund(l)))}}}
- const naraB=()=>{if(!B||B.gone||G.ask||P.in||P.beast>0||G.lag)return;return Math.hypot(P.x-B.x,(P.y-B.y)*KZ)<78?{n:"Prata med Benny",f(){run(benny())}}:undefined};
- function reset(){u=0;korg=[];F=null;B=null;ut=0;var_=0;if(P.item==="lada")P.item=null}
- function tick(dt){if(iSkog())return;const i=inne(P);if(!F){const a=act("grossen",WX+846+GDX,412-325/KZ,{amb:true,pub:1,sd:50});a.pos3=[846+GDX,0,-325];a.ry3=-Math.PI/2;F={a,t:4}}if(!B){B=act("benny",WX+436,412-192/KZ,{amb:true,sd:70});B.ry3=.3}
+ function reset(){u=0;korg=[];F=null;ut=0;var_=0;if(P.item==="lada")P.item=null}
+ function tick(dt){if(iSkog())return;const i=inne(P);if(!F){const a=act("grossen",WX+846+GDX,412-325/KZ,{amb:true,pub:1,sd:50});a.pos3=[846+GDX,0,-325];a.ry3=-Math.PI/2;F={a,t:4}}
   u=cl(u+cl((i?1:0)-u,-dt*3,dt*3),0,1);if(i!==!!var_){var_=i;if(i){tone(1900,.3,"sine",.05);tone(1500,.5,"sine",.05,undefined,.16);ut=0;S.gro=S.gro||0;sag(S.gro++?["Du igen. Vad är slut?","Välkommen. Rör inget du inte ska köpa.","Snabbt nu. Jag har stängt sedan sex."]:["Betala, bär, gå. Svårare är det inte."])}else if(korg.length){korg=[];visa()}}
   if((P.in||G.slakt||P.beast>0)&&korg.length){korg=[];visa()}
-  if(F.a&&!F.a.gone){const a=F.a;a.arm=a.arm2=korg.length?"hips":"cross";a.look3=i?cl(Math.atan2(P.y*KZ-a.y*KZ,P.x-a.x)*-.2,-.5,.5):0}
-  if(B&&!B.gone&&G.actors.includes(B)){const d=Math.hypot(P.x-B.x,(P.y-B.y)*KZ);B.tx=B.x;B.ty=B.y;B.ry3=d<200&&!P.in?cl(Math.atan2(P.x-B.x,(P.y-B.y)*KZ),-1.4,1.4):.3+Math.sin(T*.2)*.4;B.arm=T%23<5?"phone":"cross";B.arm2=T%23<5?"down":"cross";B.item=T%23<5?"cigg":null}}
- return{nara,naraB,tick,reset,inne,inU:()=>u,slutLage(dt,op){u=cl(u+cl((op&&inne(P)?1:0)-u,-dt*2.6,dt*3),0,1)},drag,ta,betala:betala_,lagg,gaUt,get korg(){return korg},get F(){return F},get B(){return B},benny,sum,MAX,HYLLA}})();
+  if(F.a&&!F.a.gone){const a=F.a;a.arm=a.arm2=korg.length?"hips":"cross";a.look3=i?cl(Math.atan2(P.y*KZ-a.y*KZ,P.x-a.x)*-.2,-.5,.5):0}}
+ return{nara,naraB:()=>BENNY.nara(),tick,reset,inne,inU:()=>u,slutLage(dt,op){u=cl(u+cl((op&&inne(P)?1:0)-u,-dt*2.6,dt*3),0,1)},drag:()=>BENNY.drag(),ta,betala:betala_,lagg,gaUt,get korg(){return korg},get F(){return F},get B(){return BENNY.B},benny:()=>BENNY.benny(),sum,MAX,HYLLA}})();

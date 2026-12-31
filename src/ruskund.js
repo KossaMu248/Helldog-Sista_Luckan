@@ -2,7 +2,7 @@
    RUSKU.fore(c,O) körs när kunden kommit fram och ska beställa, RUSKU.efter(c,O) när maten är lämnad. O är den riktiga beställningen: den får ändras här men blir alltid något som går att laga.
    Pengarna räknas bara en gång, av forskott() eller give(). "Jag har inte betalat va?" är ett samtal, inte en ny betalning: bara spelarens eget val tar pengar igen, en gång per person och dag (S.dag.utn).
    Den som behöver hjälp får hjälp, ingen mat, ingen nota och inget gräl. Alla dagar har tak, så att de flesta kunder är vanliga kunder. Beskrivs i INTOXICATION_SYSTEM.md */
-const RUSKT={max:{best:6,bet:3,utn:2,prat:2,ord:5,dricks:2},chans:[0,.12,.38,.66,.85,1],vila:35};
+const RUSKT={max:{best:9,bet:5,utn:2,prat:3,ord:9,dricks:2},chans:[0,.12,.42,.7,.85,1],vila:22};
 const RUSKU=(()=>{
  let n={},sedd=[],sT=0;const steg=c=>c.rd?RUS.steg_(c.rd.v):0,har=(c,k)=>!!c.rd&&c.rd.prof.includes(k),ledigt=k=>(n[k]||0)<RUSKT.max[k],rakna=k=>{n[k]=(n[k]||0)+1};
  const ut=c=>c.gone||G.over||!!G.slakt,p_=function*(c,s,o){yield say(c,s,o)*.85},r_=function*(s,d){roffe(s);yield d||Math.min(2.6,1.1+s.length*.035)};

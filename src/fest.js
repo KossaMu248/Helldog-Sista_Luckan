@@ -36,7 +36,7 @@ const FEST=(()=>{
  const lage=()=>PUB.inne(P)&&PUB.oppet()&&!iWc(P.x-WX,Z0(P.y))&&!P.wc&&!P.dorr&&!P.mag&&!RUS.R.nek&&!G.supt&&!FYL.supNu()&&!BORD.pr&&BIO.lugnt(),kan=()=>!nu&&!G.festJa&&lage();
  function reset(){t=null;n=0;nu=null}
  const typ=f=>f.gr?"grupp":f.stam?"stam":"gast",x_=()=>P.x-WX,z_=()=>Z0(P.y);
- /* vem som följer med i filmen: samma figur som vid bordet */const fig=f=>f&&f.a?{sp:f.a.sp}:{};
+ /* vem som följer med i filmen: samma figur som vid bordet */const fig=f=>f&&f.a?{sp:f.a.sp,/* annars hette alla som figuren i manuset: Uffe */namn:BORD.namn(f)}:{};
  function*bjud(f,direkt){const a=f.a,ok=()=>f.a===a&&!a.gone&&PUB.inne(P)&&PUB.oppet()&&!G.supt&&!(P.fall>0)&&!P.dorr&&!G.lag;const hem=()=>{if(f.a===a&&f.mal==="fest"){PUB.v.stall(a);if(!PUB.gr.byt(f,f.gp&&!f.gp.av?f.gp:"PUB_TABLE")&&!PUB.gr.byt(f,"PUB_BAR"))PUB.hemat(f)}};
   const d=()=>Math.hypot(a.x-WX-x_(),Z0(a.y)-z_());if(!direkt&&d()>104){const dx=a.x-WX-x_(),dz=Z0(a.y)-z_(),l=Math.hypot(dx,dz)||1;let mal=null;for(const v of[0,.6,-.6,1.3,-1.3,2.2,-2.2]){const c=Math.cos(v),s=Math.sin(v),X=x_()+(dx*c-dz*s)/l*62,Z=z_()+(dx*s+dz*c)/l*62;if(NEM.fri(X,Z,10)&&iPub(X,Z)&&!iWc(X,Z)){mal={X,Z};break}}
    if(!mal)return hem();PUB.v.fram(f,mal);let w=0;while(ok()&&(f.vag.length||f.res)&&w<16&&d()>58){yield .2;w+=.2}if(!ok()||d()>150)return hem();f.vag.length=0;a.tx=a.x;a.ty=a.y}

@@ -301,7 +301,12 @@ Roffe går in genom dörren vid X 723, plockar varor från hyllorna (`HYLLA`) ti
 
 ## Kebabkompaniet (`GRO.benny`, `S.keb`)
 
-Benny står utanför sin dörr och minns (`rel`). Kebab: 75 kr, +30 tålamod, kan ses av folk. Smygtitta: drar lite fler kunder ikväll. Skylten utanför hans dörr: drar klart fler ikväll, men färre kvällen efter (`svar`). Vapenvila: 2 korvar, och han skickar en kund. Påverkan på kundflödet: `GRO.drag()` i `dragning()`.
+Benny (`benny.js`) håller på hela kvällen: sopar, röker, räknar, ropar in folk, dricker kaffe. Han minns (`S.keb.rel`).
+- Vadet: 100, 200 eller 500 kr på vem som säljer mest fram till klockan två. Insatsen dras direkt, vinsten är dubbla insatsen, lika ger den tillbaka. Han säljer 3,3 till 4,9 i timmen, mindre om hans meny är kopierad eller skylten står där. Ställningen står på griffeltavlan.
+- Handla: kebab 75 kr (+30 tålamod), kryddan 45 kr (+3 kr per portion hela kvällen), låna 8 bröd när det är slut (tillbaka senast dagen efter, annars hämtar han det själv).
+- Jävlas: smygtitta på menyn eller ställa skylten hos honom. Kvällen efter kommer han till kön med lappar, och en eller två kunder följer med honom om ingen kör bort honom.
+- Vän (rel 20): han ringer när Rosa är vid vagnen och skickar över någon när kön är tom. Vapenvila kostar 2 korvar.
+- Test: `tests/folket.py`, `tests/gatan.py`.
 
 ## Fyllan (`FYL` i `src/fylla.js`)
 

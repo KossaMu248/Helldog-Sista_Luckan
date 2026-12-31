@@ -3,44 +3,44 @@
    KVAL.valj() är det enda stället där nästa kund väljs. KVAL.fraga() ger en fråga som ingen har ställt i dag och som personen inte ställde förra gången. Antalet kunder ändras aldrig här, bara vilka det är.
    En ny namngiven kund: en rad i NYK (en figur ur bas i egna färger, ingen ny figur byggs) med minst två frågor. */
 const KVALK={namn:.4,/* andelen namngivna bland dem som inte redan går på gatan */igar:.3,forr:.7,/* så ofta kommer den som var här i går och i förrgår */minns:24};
-/* nyckel: [figur, namn, jacka, hår, byxor, tillbehör, tillbehör 2, mössa, sorter ur ARK, mer om figuren, frågorna] */
+/* nyckel: [figur (eller figur|figur på telefon), namn, jacka, hår, byxor, tillbehör, tillbehör 2, mössa, sorter ur ARK, mer om figuren, frågorna] */
 const NYK={
-nGun:["siv","Gun-Britt, 81","#4f5f6e","#d9d4ca","#4a4038","#8a4a3e",0,0,["lattroad","krav"],{hk:.12,v:262},[
+nGun:["vTant|siv","Gun-Britt, 81","#4f5f6e","#d9d4ca","#4a4038","#8a4a3e",0,0,["lattroad","krav"],{hk:.12,v:262},[
  {q:"Vad kostade en korv 1974?",o:[["Två kronor. Och du var arg då med.","sark","Två och femtio. Jag var rasande."],["Billigare än nu.","snall","Allt var billigare. Utom begravningar."],["Köp den som är kvar från 1974.","konf","Är den god?",1]],t:"Du vet inte. Det är snart bara jag som vet."},
  {q:"Är den varm på riktigt, eller bara lagom?",o:[["Varmare än du.","sark","Vännen, det är allt."],["Sjuttiotvå grader.","snall","Då är den yngre än jag."],["Känn själv.","konf","Aj. Ja. En sådan."]],t:"Jag har väntat på sämre karlar."},
  {q:"Min man brukade stå här. Han är död nu.",o:[["Beklagar. Vad brukade han ta?","snall","Tid på sig."],["Det var inte korven.","sark","Nej. Det var granens fot."],["Han betalade alltid jämnt.","snall","Så gjorde han med allt."]],t:"Ja. Ungefär så lät han."}]],
 nKen:["kalle","Kvitto-Kennet","#5b5f4e","#3a2c20","#3a3430","#7a6a4a","#4a4030","#3f3a34",["krav","passiv"],{vila:[0,"ficka"]},[
  {q:"Kan jag få kvitto på att jag har frågat?",o:[["Fråga igen, så skriver jag två.","sark","Då tar jag båda."],["Visst. Med moms?","snall","Äntligen någon som förstår."],["Nej.","neka","Det nejet vill jag ha skriftligt."]],t:"Jag antecknar tystnaden som ett utlägg."},
  {q:"Går en korv att dra av?",o:[["Pappret går att dra av.","sark","Och momsen?"],["Om du bjuder en kund.","snall","Jag har inga kunder. Jag har en pärm."],["Du går att dra av.","konf","Med hur mycket?",1]],t:"Då bokför jag den som resa."}]],
-nVio:["radd","Viola","#5f6b45","#5a2f20","#33302c","#a2543a","#c9a98a","#4d5a3a",["passiv","vanlig"],{mossa:1},[
+nVio:["vDun|radd","Viola","#5f6b45","#5a2f20","#33302c","#a2543a","#c9a98a","#4d5a3a",["passiv","vanlig"],{mossa:1},[
  {q:"Jag är vegan fram till midnatt. Vad är klockan?",o:[["Den är precis så mycket som du vill.","sark","Då är den midnatt."],["Den är mycket.","snall","Tack. Säg inget till någon."],["Var det därför du såg dig omkring?","konf","Min sambo jobbar i närheten."]],t:"Jag räknar det som midnatt."},
  {q:"Vet du vad den hette?",o:[["Kjell.","sark","Han ser ut som en Kjell."],["Nej. Men den hade det bra.","snall","Så säger du till alla."],["Vi hann aldrig presentera oss.","sark","Det är alltid så med er."]],t:"Då håller vi en tyst minut."}]],
-nLin:["viktor","Löpar-Linus","#8a8f3a","#a98a5a","#26282d","#3a3f48","#2a2d33",0,["otalig","vanlig"],{utanAc:1,vila:[0,0]},[
+nLin:["vHuva|viktor","Löpar-Linus","#8a8f3a","#a98a5a","#26282d","#3a3f48","#2a2d33",0,["otalig","vanlig"],{utanAc:1,vila:[0,0]},[
  {q:"Hur mycket protein är det i en korv?",o:[["Mer än i frågan.","sark","Klockan säger att du höjde min puls."],["Elva gram. Och tre som ingen känner till.","snall","Jag tar de tre också."],["Spring ett varv, så ska jag räkna.","konf","Jag kom springande. Det var åt fel håll.",1]],t:"Jag joggar på stället så länge."},
  {q:"Jag har sprungit en mil. Hur många korvar är det?",o:[["En mil åt fel håll.","sark","Den räknas ändå."],["En och en halv, med bröd.","snall","Då har jag en halv till godo."],["Noll. Nu står du i en kö.","konf","Kön har jag glömt att logga."]],t:"Pulsen går ner. Säg något."}]],
-nVak:["stefan","Nattvakten","#23272e","#2c211a","#1f2227","#5f6b45",0,"#1c1f25",["vanlig","lattroad"],{mossa:1,vila:["hips","hips"]},[
+nVak:["vChef|stefan","Nattvakten","#23272e","#2c211a","#1f2227","#5f6b45",0,"#1c1f25",["vanlig","lattroad"],{mossa:1,vila:["hips","hips"]},[
  {q:"Har du sett något misstänkt i kväll?",o:[["Dig. Nu.","sark","Bra. Det skriver jag upp."],["Bara priserna på Grossen.","snall","Det ligger utanför mitt område."],["Vad är det du vaktar?","snall","Ett tomt garage. Det är kvar."]],t:"Tystnad vid luckan. Noterat."},
  {q:"Jag får inte äta i tjänst. Kan du titta bort?",o:[["Jag har tittat bort i tolv år.","sark","Det märks på vagnen."],["Jag ser ingenting.","snall","Då sa vi så. Vem är du?"],["Vem vaktar dig?","konf","Den frågan tar jag med mig hem.",1]],t:"Radion är av. Det är bara du och jag."}]],
-nSka:["sture","Skådespelaren","#4a2f3a","#1e1815","#2b2a30","#8f8a7a","#5a5548",0,["krav","konfront"],{hk:-.06},[
+nSka:["vTopp|sture","Skådespelaren","#4a2f3a","#1e1815","#2b2a30","#8f8a7a","#5a5548",0,["krav","konfront"],{hk:-.06},[
  {q:"Du känner säkert igen mig.",o:[["Från kön, ja.","sark","Kön är min största roll hittills."],["Var du han i reklamen?","snall","Armen. Jag var armen i reklamen."],["Nej.","konf","Säg det en gång till. Med mer nerv."]],t:"Den pausen var bra. Den stjäl jag."},
  {q:"Jag spelar en hungrig man på torsdag. Får jag titta på dig?",o:[["Du spelar honom redan.","sark","Är det så tydligt?"],["Titta på. Rör inget.","snall","Handleden. Den tar jag."],["Det kostar extra.","konf","Allt gör det. Därför är jag hungrig."]],t:"Du spelar trött. Jag köper det."}]],
-nDej:["isab","Hon som väntar på Patrik","#3a4a5e","#2c211a","#24252b","#8a7a5a","#b39c78",0,["passiv","otalig"],{phone:1},[
+nDej:["vKappa|isab","Hon som väntar på Patrik","#3a4a5e","#2c211a","#24252b","#8a7a5a","#b39c78",0,["passiv","otalig"],{phone:1},[
  {q:"Han sa åtta. Vad är klockan?",o:[["Mer än åtta. Och han är mindre.","sark","Den sparar jag till brevet."],["Han kanske har fastnat i trafiken.","snall","Han bor här. Ovanför."],["Vilken dag sa han?","konf","Nu när du säger det.",1]],t:"Precis så är han också."},
  {q:"Ser det sorgligt ut om jag äter ensam?",o:[["Du ser ut som alla andra här.","sark","Det var det jag var rädd för."],["Du ser hungrig ut. Det är friskare.","snall","Då tar jag två servetter."],["Jag äter ensam varje kväll.","snall","Förlåt. Jag menade inget."]],t:"Nu sa du det. Fast tyst."},
  {q:"Han skrev 'på väg'. I tisdags.",o:[["Då är han snart i Köpenhamn.","sark","Till fots, i så fall."],["Du förtjänar bättre.","snall","Jag tar en korv. Det är en början."],["Vad skrev du?","snall","'Ok.' Jag ångrar punkten."]],t:"Inte du också."}]],
-nEko:["krister","Sparprofilen","#7a7f86","#8c8580","#40444c","#4c5f6b","#5f7380",0,["krav","gralsjuk"],{hk:.05},[
+nEko:["vFar|krister","Sparprofilen","#7a7f86","#8c8580","#40444c","#4c5f6b","#5f7380",0,["krav","gralsjuk"],{hk:.05},[
  {q:"Om jag hoppar över brödet, vad sparar jag då?",o:[["Tuggtid.","sark","Tid är pengar. Hur mycket?"],["Ingenting.","snall","Då tar jag brödet och sparar det."],["Vänner.","konf","De var dyrast av allt.",1]],t:"Jag räknar medan du tänker."},
  {q:"Har du en från igår till halva priset?",o:[["Den åt han före dig.","sark","Har han lite kvar?"],["Nej, allt är färskt.","snall","Kan du låtsas?"],["Du har en jacka från 1991.","konf","Köpt på rea. Den har gått plus sedan 2004."]],t:"Jag tolkar det som tjugo procent."}]],
-nPap:["trev","Småbarnspappan","#55585c","#6b4a2e","#33363d","#a08a5a","#cfc3a0",0,["vanlig","passiv"],{hk:.09,smile:0},[
+nPap:["vKort|trev","Småbarnspappan","#55585c","#6b4a2e","#33363d","#a08a5a","#cfc3a0",0,["vanlig","passiv"],{hk:.09,smile:0},[
  {q:"Jag skulle bara köpa mjölk. För fyra timmar sedan.",o:[["Kon har gått hem nu.","sark","Säg det till henne där hemma."],["Vill du sätta dig en stund?","snall","Sätter jag mig går jag aldrig hem."],["Då är det ost nu.","sark","Det är det bästa någon sagt till mig på hela veckan."]],t:"Vet du hur skön den där tystnaden är?"},
  {q:"Får jag bara stå här och inte svara på något?",o:[["Vad vill du ha?","konf","Du hade en enda uppgift."],["Stå. Det är gratis.","snall","Nu börjar jag nästan gråta."],["Det är det alla gör.","sark","Då har jag hittat hem."]],t:"Tack. Tack. Och en korv."}]],
-nFor:["meny","Författaren","#3a2f28","#8c8580","#2c2a2a","#4a3a2c","#2f2620",0,["lattroad","krav"],{vila:["ficka",0]},[
+nFor:["vLang|meny","Författaren","#3a2f28","#8c8580","#2c2a2a","#4a3a2c","#2f2620",0,["lattroad","krav"],{vila:["ficka",0]},[
  {q:"Jag skriver en roman om en korvgubbe. Vad känner du just nu?",o:[["Din andedräkt.","sark","Den går rakt in i kapitel två."],["Att det är kallt om fötterna.","snall","Kallt. Om fötterna. Herregud."],["Att du ska beställa.","konf","En konflikt! Äntligen en konflikt."]],t:"Han svarar inte. Det är hela boken."},
  {q:"Hur slutar det?",o:[["När jag stänger luckan.","sark","För realistiskt."],["Han säljer en korv till.","snall","Det är det sorgligaste jag har hört."],["Du dör i kön.","konf","I första person? Det går inte. Jo."]],t:"Öppet slut. Modigt."}]],
-nSpa:["maggan","Spådamen","#3b3340","#4a3324","#2a2230","#6b5a3c","#8a7a5a",0,["lattroad","krav"],{sc:.94},[
+nSpa:["vSjal|maggan","Spådamen","#3b3340","#4a3324","#2a2230","#6b5a3c","#8a7a5a",0,["lattroad","krav"],{sc:.94},[
  {q:"Jag ser en korv i din framtid.",o:[["Jag ser en räkning i din.","sark","Den såg jag inte. Konstigt."],["Jag ser tusen.","snall","Tusen och tolv. De sista får du inte veta något om."],["Jag ser en kö bakom dig.","konf","Han längst bak kommer att ångra sig."]],t:"Jag visste att du skulle tiga."},
  {q:"Ska jag läsa din hand?",o:[["Den luktar lök.","sark","Det står här också."],["Vad ser du?","snall","Brännblåsor. Och en äldre herre i kostym."],["Läs menyn i stället.","konf","Jag vet redan hur den slutar."]],t:"Du stoppade den i fickan. Det säger allt."}]],
-nRol:["ronny","Rörmokar-Rolle","#35506a","#2c211a","#2b3340","#5a5148",0,"#7a4a24",["vanlig","gralsjuk"],{mossa:1,vila:["hips",0]},[
+nRol:["vBred|ronny","Rörmokar-Rolle","#35506a","#2c211a","#2b3340","#5a5148",0,"#7a4a24",["vanlig","gralsjuk"],{mossa:1,vila:["hips",0]},[
  {q:"Vem har dragit den här gasen?",o:[["En som inte ställde frågor.","sark","Då är det samma som har gjort halva kvarteret."],["Jag själv.","snall","Då går jag ett steg bakåt. Så. En korv."],["Är det fel på den?","snall","Inte än."]],t:"Nej, jag skulle inte heller svara."},
  {q:"Jag kan laga läckan. Tretusen, inget papper.",o:[["Vilken läcka?","snall","Precis. Så lite syns den."],["Det är senap.","sark","Då är det värre än jag trodde. Fyratusen."],["Skicka en faktura.","konf","Och vi som hade det så fint."]],t:"Jag lägger kortet här. Det är blött."}]],
 nOri:["turist","Orienteraren","#6b3f24","#8a6a42","#2f3a34","#4d5f4a","#33402f","#8f9a80",["vanlig","lattroad"],{utanAc:0},[
@@ -49,12 +49,32 @@ nOri:["turist","Orienteraren","#6b3f24","#8a6a42","#2f3a34","#4d5f4a","#33402f",
 nSma:["uffe","Smakprovaren","#6b2f35","#8c8580","#2f2c30",0,0,"#2f2a26",["krav","lattroad"],{hk:.02},[
  {q:"Får man smaka?",o:[["Ja. Det kostar trettiofem kronor och heter korv.","sark","Smart. Vem kom på det?"],["En liten bit.","snall","Hm. Jag måste nog känna på hela."],["På senapen.","sark","Vilken årgång?"]],t:"Jag börjar med att lukta."},
  {q:"Vilka toner finns i den?",o:[["Rök, salt och ånger.","sark","Lång eftersmak?"],["Fläsk och lite peppar.","snall","Och en aning regn."],["Moll.","konf","Då går den bra ihop med folköl."]],t:"Den är sluten. Den behöver luftas."}]],
-nKor:["lena","Körsångerskan","#2d4a45","#8a3f2a","#23262c","#b0a48c","#d8cfb8",0,["passiv","lattroad"],{},[
+nKor:["vAfro|lena","Körsångerskan","#2d4a45","#8a3f2a","#23262c","#b0a48c","#d8cfb8",0,["passiv","lattroad"],{},[
  {q:"(viskar) Jag får inte prata. Konsert i morgon.",o:[["(viskar) Vad vill du ha?","snall","(viskar) Varför viskar du?"],["Äntligen en bra kund.","sark","(skrattar länge utan ljud)"],["VA?","konf","(skriver 'idiot' på en servett)",1]],t:"(nickar uppskattande)"},
  {q:"Har du något för halsen?",o:[["En korv. Den går ner där.","sark","Det var inte så jag… jo, det var det."],["Varmt korvvatten.","snall","Det är den bästa buljong jag har fått."],["Tystnad.","sark","Det säger dirigenten också."]],t:"Han håller pausen. Han har gått i kör."}]],
-nSta:["sista","Statistikern","#8a8272","#1e1815","#3b3f48","#3a3f48","#565c66",0,["vanlig","krav"],{vila:[0,"hips"]},[
+nSta:["vGrad|sista","Statistikern","#8a8272","#1e1815","#3b3f48","#3a3f48","#565c66",0,["vanlig","krav"],{vila:[0,"hips"]},[
  {q:"Visste du att var sjunde kund ångrar sig?",o:[["Du är nummer sju.","sark","Det ändrar underlaget."],["Och de andra sex?","snall","De svarade inte. De åt."],["Visste du att varannan fråga är onödig?","konf","Vilken av mina?",1]],t:"Låg svarsfrekvens i kväll."},
- {q:"Hur många korvar säljer du en vanlig kväll?",o:[["För få för att svara på det.","sark","Det är en kategori. Jag har den."],["Fyrtio, ungefär.","snall","Ungefär. Du vet hur man sårar en man."],["En mindre om du fortsätter.","konf","Jag justerar prognosen."]],t:"Bortfall. Igen."}]]};
+ {q:"Hur många korvar säljer du en vanlig kväll?",o:[["För få för att svara på det.","sark","Det är en kategori. Jag har den."],["Fyrtio, ungefär.","snall","Ungefär. Du vet hur man sårar en man."],["En mindre om du fortsätter.","konf","Jag justerar prognosen."]],t:"Bortfall. Igen."}]],
+/* de som har varit ute hela kvällen. full: de har alltid druckit när de kommer (kvall() i rus.js rör dem inte) */
+nBro:["vFlat|isab","Bröllopsgästen","#c9bfa8","#191312","#b8ae98",0,0,0,["full","lattroad"],{full:.5},[
+ {q:"Har du sett ett bröllop? Vi var åttio personer.",o:[["Titta i kön.","sark","Där är kusinen! Nej. Det är en lyktstolpe."],["Åt vilket håll gick de?","snall","De dansade åt vänster."],["Är du bruden?","konf","Jag är toastmaster. Var är alla toastar?",1]],t:"De hör av sig när det är tårta."},
+ {q:"Jag fångade buketten. Den är borta. Räknas det ändå?",o:[["Bara om du gifter dig före midnatt.","sark","Är du upptagen?"],["Det räknas.","snall","Tack. Jag hade planerat att gråta."],["Var det sallad i den?","konf","Det förklarar salladen."]],t:"Jag räknar det som halvt gift."}]],
+nKar:["vHood|lena","Karaoke-Kim","#7a6aa0","#c9a86a","#22242a",0,0,0,["full","konfront"],{full:.56,vila:["hips",0]},[
+ {q:"Känner du igen mig? Jag sjöng nyss. Alla hörde.",o:[["Jag hörde. Jag trodde att det var bromsar.","sark","Det var refrängen."],["Det lät modigt.","snall","Modigt! Det ska stå på affischen."],["Kan du sluta?","konf","Det frågade de också. I mikrofonen."]],t:"Jag tar en till låt medan jag väntar."},
+ {q:"Vad har du för tonart?",o:[["Fläsk.","sark","Den går jag inte upp i."],["Ta det du känner.","snall","Jag känner korv."],["Stäng av dig.","konf","Jag har ingen knapp. Folk har letat."]],t:"Då sjunger vi i fläsk."}]],
+nAgn:["vTant|ketch","Moster Agneta","#6b2f35","#b9b2a6","#3a2f38","#a08a5a","#c2b892",0,["full","krav"],{full:.42,gam:1},[
+ {q:"Jag fick tre snapsar av min systerson. Han är advokat. Vill du bli stämd?",o:[["För vad?","konf","Det kommer han på."],["Ställ dig i kön, så tar vi det sen.","sark","Jag har stått i köer sedan femtiotalet."],["Vill du ha en korv i stället?","snall","Ja. Då lägger vi ner åtalet."]],t:"Tystnad är också ett svar. I rätten."},
+ {q:"Är du gift, lilla vän?",o:[["Med vagnen.","sark","Den rostar. Tänk på det."],["Nej.","snall","Min väninna har en bra höft och ett sommarhus."],["Är du?","konf","Tre gånger. Alla är döda. Naturligt."]],t:"Jag skriver upp dig ändå."}]],
+nTru:["vTupp|viktor","Trummis-Tony","#1f2024","#8c2f3a","#2a2b2f",0,0,0,["full","lattroad"],{full:.6},[
+ {q:"VAD SA DU?",o:[["Jag har inte sagt något än.","sark","DET ÄR HÖRSELSKYDDEN. JAG GLÖMDE DEM. 1998."],["VAD VILL DU HA?","konf","JA."],["Hej.","snall","NEJ TACK, JAG HAR ÄTIT. NEJ. JAG HAR INTE ÄTIT."]],t:"FIN LÅT."},
+ {q:"Får man trumma på disken?",o:[["Du gör redan det.","sark","Det var bara inräkningen."],["Lite. Tyst.","snall","Tyst är det enda jag inte kan."],["Nej.","neka","Då trummar jag på mig själv."]],t:"Tjugo år i branschen. Alla på samma skiva."}]],
+nPal:["vChef|jurist","Palle från julbordet","#33404e","#6a5a48","#2c3440",0,0,0,["full","vanlig"],{full:.5},[
+ {q:"Jag sa vad jag tycker till min chef i kväll. Alltihop.",o:[["Hur gick det?","snall","Han skrev ner det. Med datum."],["Då har du tid att äta.","sark","All tid i världen. Från och med måndag."],["Vad tyckte du?","konf","Det minns jag inte. Men jag stod på en stol."]],t:"Han kanske inte hörde. Jag hade mikrofonen."},
+ {q:"Har du sill?",o:[["Nej.","neka","Skönt. Jag har ätit fyrtio."],["Du har en på slipsen.","sark","Den sparar jag."],["Korv har jag.","snall","Prinskorv? Nej. Ingen mer prins."]],t:"Jag ser sill när jag blundar."}]],
+nKor2:["vDun|radd","Körs-Karin","#4c5f6b","#6a4226","#2c2e36",0,0,0,["otalig","krav"],{},[
+ {q:"Jag är den enda nyktra i hela sällskapet. Har du kaffe?",o:[["Har du en egen kopp?","sark","Jag har fem fulla i en Volvo. Och ingen kopp."],["Nej, men en korv är varm.","snall","Då håller jag i den. Länge."],["Varför kör du dem?","konf","Jag drog det kortaste strået. Fjärde året i rad."]],t:"En av dem försöker öppna fönstret med tungan. Skynda dig."},
+ {q:"Hur får man ut någon som somnat i ett baksäte?",o:[["Sväng fort.","sark","Det har jag provat. De applåderade."],["Säg att det finns korv.","snall","Du är ett geni. Två, tack. En som bete."],["Det är inte mitt baksäte.","konf","Det är inte mitt heller. Det är mammas."]],t:"Jag låser bilen. Från utsidan."}]],
+};
 /* fler frågor till de gamla kunderna */
 const KEXTRA={
 meny:[{q:"Är dagens samma som igår?",o:[["Ja. Och som i morgon.","sark","Då väntar jag till torsdag."],["Vi har ingen dagens.","snall","Jag hade ställt in mig på dagens."],["Du är samma som igår.","konf","Igår var det min bror.",1]],t:"Jag läser den en gång till då."},
@@ -123,7 +143,7 @@ const TACK_=["Den är faktiskt god. Tyvärr.","Tack. Vi ses aldrig mer.","Varm. 
 /* sätt att beställa samma sak */
 const BESTALL_=[t=>t+".",t=>t+", tack.",t=>"Jag tar "+t.toLowerCase()+".",t=>"Då blir det "+t.toLowerCase()+".",t=>"Ge mig "+t.toLowerCase()+".",t=>t+". Som vanligt. Fast första gången.",t=>"Vi säger "+t.toLowerCase()+".",t=>t+". Det räcker långt.",t=>"Öh. "+t+"."];
 const KVAL=(()=>{
- for(const id in NYK){const[b,n,jacka,har,byx,t1,t2,mo,sort,mer,ex]=NYK[id],bas=SP[b]||TY[b].sp,pal=[[bas.coat,jacka],[bas.hair,har],[bas.leg,byx]];if(bas.hc)pal.push([bas.hc,mo||"#3a3f48"]);let k=0;for(const a of bas.ac||[])for(const c of a.slice(1,3))if(/^#/.test(c)&&pal.length<6){const f=[t1,t2][k++];if(f)pal.push([c,f])}
+ for(const id in NYK){const[b_,n,jacka,har,byx,t1,t2,mo,sort,mer,ex]=NYK[id],/* "vTant|siv": formen ur folkform.js på dator, den andra på telefon */B_=b_.split("|"),b=B_.length>1&&window.GROV?B_[1]:B_[0],bas=SP[b]||TY[b].sp,pal=[[bas.coat,jacka],[bas.hair,har],[bas.leg,byx]];if(bas.hc)pal.push([bas.hc,mo||"#3a3f48"]);let k=0;for(const a of bas.ac||[])for(const c of a.slice(1,3))if(/^#/.test(c)&&pal.length<6){const f=[t1,t2][k++];if(f)pal.push([c,f])}
   const sp=Object.assign({},bas,{n,bas,pal,phone:0,sway:0,smile:0,odd:0,gam:0,utanAc:0},mer,{mossa:mer.mossa&&!bas.hat?mo||"#3a3f48":null});
   /* utanför uppräkningen av TY, som folket på gatan: annars byggs de en gång till vid starten */Object.defineProperty(TY,id,{value:{sp,ex},configurable:true});Object.defineProperty(PSYK,id,{value:sort,configurable:true});CHATT.KORT[id]=n}
  for(const id in KEXTRA)if(TY[id])TY[id].ex.push(...KEXTRA[id]);
