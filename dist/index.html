@@ -203,7 +203,7 @@ let hist=[];try{hist=JSON.parse(las(D))||[]}catch(e){}if(!Array.isArray(hist))hi
 /* en start som varken blev lämnad eller gömd avbröts av webbläsaren, oftast för att minnet tog slut */
 let kraschar=0;for(let i=hist.length-1;i>=0;i--){const h=hist[i];if(h.ut||Date.now()-h.t>6e5)break;kraschar++}
 const rec={id:Math.random().toString(36).slice(2,8),t:Date.now(),steg:"start",g:namn,ut:0,klar:0,fel:""};hist.push(rec);hist=hist.slice(-5);const spara=()=>skriv(D,JSON.stringify(hist));spara();
-const t0=performance.now(),DG=window.DG={v:"1f85aad3",id:rec.id,kraschar,boot:0,tider:[],fel:[],nfel:0,forlorad:0,omstart:0,trad:0,klara:0,alla:0,sist:"",nu:"",misslyckade:[],bild:0,fps:0,kv:[],
+const t0=performance.now(),DG=window.DG={v:"5eecebf1",id:rec.id,kraschar,boot:0,tider:[],fel:[],nfel:0,forlorad:0,omstart:0,trad:0,klara:0,alla:0,sist:"",nu:"",misslyckade:[],bild:0,fps:0,kv:[],
  /* när bildens storlek ändras under spelet, och varför */kval(t){DG.kv.push(Math.round((performance.now()-t0)/1000)+" s: "+t);if(DG.kv.length>8)DG.kv.shift()},
  steg(n){const t=performance.now()-t0;DG.tider.push([n,Math.round(t)]);if(DG.tider.length>40)DG.tider.shift();rec.steg=n;spara()},
  klar(){rec.klar=1;spara()},
@@ -229,7 +229,7 @@ addEventListener("pagehide",()=>{rec.ut=1;spara()});addEventListener("pageshow",
 DG.hindra=kraschar>=2&&GP.id!=="saker"&&!window.TEST;
 })();
 </script>
-<script src="three.min.js?v=1f85aad3" onerror="DG.felet('three.js','filen three.min.js gick inte att hämta')"></script>
+<script src="three.min.js?v=5eecebf1" onerror="DG.felet('three.js','filen three.min.js gick inte att hämta')"></script>
 <script>
 "use strict";
 /* ===== FIGURER ===== */
@@ -2199,9 +2199,9 @@ const TORNET=(()=>{
  function sikta(dt){let b=null,bd=9;for(const s of SIKT){const m=mal(s),da=Math.abs(vink(m.a-a)),w=s.w*(1-.4*zo),h=(s.id==="rejv"?17:12)*(1-.3*zo),dp=Math.abs(m.p-p);if(da<w&&dp<h){const d=da/w+dp/h*.5;if(d<bd){bd=d;b=s}}}if(b!==nu){nu=b;hall=Math.min(hall,0)}else hall+=dt;if(!b||txt||hall<.45)return;const ny=!sett(b.id);
   if(ny){s_().sikt.push(b.id);rakna();G.pat=Math.min(100,G.pat+3);tone(660,.12,"triangle",.03);if(b.id==="by"&&s_().stig===0){sagt.add("by");return hitta()}sagt.add(b.id);saga(b.n,hamta(b.t));if(s_().sikt.length===SIKT.length)ko.push(["",`${SIKT.length} saker. Ingen av dem står i kö. Vilken dag.`]);save()}
   else if(zo>.75&&!sagt.has(b.id+"k")){sagt.add(b.id+"k");saga(b.n,hamta(b.k))}else if(!sagt.has(b.id)&&hall>.8){sagt.add(b.id);saga(b.n,hamta(b.t))}}
- function tick(dt){T+=dt;t+=dt;if(fas==="ladda"){/* byn och utsikten byggs medan bilden är svart */if(t>.12){try{KYBL.bygg();if(R3)R3.utsikt()}catch(e){console.error(e);DG.felet("utsikten",e)}fas="vy";t=-.1}return}
+ function tick(dt){T+=dt;t+=dt;if(fas==="ladda"){/* byn och utsikten byggs medan bilden är svart */if(t>.12){try{KYBL.bygg();if(R3)R3.utsikt()}catch(e){console.error(e);DG.felet("utsikten",e)}fas="vy";t=-.1;/* det första han säger */if(VAD.nu.dimma>.55)ko.push(["","Dimma. Härifrån ser man allt, utom allting."]);else if(s_().torn<2)ko.push(["","Högt. Så det är så här det känns att se ner på folk."])}return}
   if(fas==="ut"){slutT+=dt;fa=1-mj(slutT/.45);if(slutT>.5)stang();return}
-  fa=mj((t-.05)/.8);BYDJ.tick(dt);
+  fa=mj((t-.05)/.8);BYDJ.tick(dt);if(t>.7&&!txt&&!F&&ko.length)saga(...ko.shift());
   if(F){const l=F.L[F.i],u=mj(F.t/(l.d*.72));a=F.a0+vink(l.a-F.a0)*u;p=F.p0+(l.p-F.p0)*u;zo=F.z0+(l.z-F.z0)*u;fr=F.f0+((l.lys?1:0)-F.f0)*mj(F.t/(l.d*.5));va=vink(l.a-F.a0)*.2;if((F.t+=dt)>l.d)nasta()}
   else{const x=K.ax||(K.right?1:0)-(K.left?1:0),y=K.ay||(K.down?1:0)-(K.up?1:0),f=TORNK.fart*(1-.62*zo)*(K.shift?1.5:1);if(x||y)rorT+=dt;va+=(x*f-va)*Math.min(1,dt*7);vp+=(-y*f*.55-vp)*Math.min(1,dt*7);if(!dr){a+=va*dt;p+=vp*dt}p=cl(p,-42,14);a=(a%360+360)%360;zo+=cl(zm-zo,-dt*2.6,dt*2.6);fr+=cl(-fr,-dt*1.2,dt*1.2);sikta(dt)}
   if(txt){txt.t+=dt;const n=RM?txt.s.length:Math.min(txt.s.length,Math.ceil(txt.t*38));if(n!==txt.n_){txt.n_=n;const b=document.createElement("span"),c=document.createElement("span");b.textContent=txt.s.slice(0,n);c.textContent=txt.s.slice(n);c.style.opacity=0;$("toT").replaceChildren(b,c);$("toN").textContent=txt.n}if(txt.t>txt.d){txt=null;$("toT").textContent=$("toN").textContent="";if(ko.length)saga(...ko.shift())}}
