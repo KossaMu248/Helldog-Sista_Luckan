@@ -6,7 +6,7 @@ T='''()=>{const fel=[],ok=(v,t)=>{if(!v)fel.push(t)},ut={};window.TEST=1;
  /* på gatan, i gränden och i vagnen utan folk */
  for(const[n,inne,y]of[["gatan",0,440],["gränden",0,412-640/KZ],["vagnen",1]]){dag(inne);if(!inne){P.y=y;if(n==="gränden")P.x=WX+190}let klar=0;run((function*(){yield*helldog();klar=1})());const t=kor(()=>klar&&P.beast<=0,120);ut[n]=+t.toFixed(1);ok(t>24&&t<45,n+" "+t);ok(!P.lock&&!G.vild&&P.sp===SP.roffe,"fastnar "+n)}
  /* i vagnen: han tar den som kommer fram */
- dag(1);{const n0=S.dag.forlorade;let klar=0,tog=0;run((function*(){yield*helldog();klar=1})());kor(()=>0,6);ok(P.sp===SP.hund,"hunden slutar i förtid");run(cust("sture"));const t=kor(()=>{tog=tog||G.slakt;return klar&&!G.slakt},90);ok(tog,"tar inte kunden");ok(klar,"blir aldrig klar");ut.tog=+t.toFixed(1)}
+ dag(1);{const n0=S.dag.forlorade;let klar=0,tog=0;run((function*(){yield*helldog();klar=1})());kor(()=>0,6);ok(P.sp===SP.hund,"hunden slutar i förtid");/* inte från puben: då hinner han inte fram */run(cust("sture",{a:{}}));const t=kor(()=>{tog=tog||G.slakt;return klar&&!G.slakt},90);ok(tog,"tar inte kunden");ok(klar,"blir aldrig klar");ut.tog=+t.toFixed(1)}
  /* går ut ur vagnen och letar vidare, sedan hittar han någon */
  dag(1);{let klar=0,tog=0;run((function*(){yield*helldog();klar=1})());kor(()=>0,4);leave();P.x=WX-700;P.y=440;kor(()=>0,2);ok(G.vild,"letar inte ute");const c=act("sture",WX-560,440);const t=kor(()=>{tog=tog||G.slakt;return klar&&!G.slakt&&P.beast<=0},90);ok(tog,"tar ingen ute");ok(!P.lock,"låst ute")}
  /* gatan */

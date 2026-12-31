@@ -25,7 +25,7 @@ T='''()=>{const fel=[],ok=(v,t)=>{if(!v)fel.push(t)},ut={},hord={};window.TEST=1
  /* lura: behålla förskottet utan att ge mat. Att neka den som ätit är inget */
  for(const[fick,svar,n]of[[0,1,1],[1,1,0],[0,0,0],[0,-1,0]]){dag();const c=kund("jurist",{});c.betalt=40;c.fick=fick;c.st="ARGUING";let r=0;run((function*(){yield*verkstall(c,"ater");r=1})());till(()=>{if(G.ask&&G.ask.res===null)G.ask.res=svar;return r},900);ok(MORAL.antal("lurat")===n,"lurat "+[fick,svar,MORAL.antal("lurat")]);if(n)ok(m().history[0].financialImpact===40,"beloppet")}
  /* Bengt och taxin */
- {const o=TY.fred.ex.flatMap(e=>e.o).filter(q=>q[4]);ok(o.length===1&&MOR[o[0][4]],"taxisvaret");dag();const c=kund("fred",{a:"full"});let r=0;run((function*(){yield*banter(c,"Taxi?",[o[0]]);yield*banter(c,"Taxi?",[o[0]]);r=1})());till(()=>{if(G.ask&&G.ask.res===null)G.ask.res=0;return r});ok(MORAL.antal("hjalptFull")===1&&m().compassion===4,"samma samtal två gånger")}
+ {const o=TY.fred.ex.flatMap(e=>e.o).filter(q=>q[4]);ok(o.length===2&&o.every(q=>MOR[q[4]]),"taxisvaret");dag();const c=kund("fred",{a:"full"});let r=0;run((function*(){yield*banter(c,"Taxi?",[o[0]]);yield*banter(c,"Taxi?",[o[0]]);r=1})());till(()=>{if(G.ask&&G.ask.res===null)G.ask.res=0;return r});ok(MORAL.antal("hjalptFull")===1&&m().compassion===4,"samma samtal två gånger")}
  /* muta vittnet till elden, inte vittnet till en smäll */
  for(const[rad,n]of[[RING,1],[["Hej.","Hej.","Hej."],0]]){dag();const a=act("trev",WX+60,450);run(ringer(a,rad));till(()=>G.vittne&&a.item==="phone");P.in=false;P.x=a.x;P.y=a.y;const q=nara();ok(q&&/Muta/.test(q.n),"mutan");if(q)q.f();ok(MORAL.antal("tystatVittne")===n,"tystat "+n)}
  /* 8 dubbletter och avtagande värde */
