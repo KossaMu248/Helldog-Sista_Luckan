@@ -6,7 +6,7 @@ const KYB={gr:5400,X:9000,x1:3190,/* gatan där ute: X från 9000, x1 bred. Byn 
  /* kyrkan är lika stor som taket ovanpå (taket.js, 1100 x 560) och så hög (kh) att taket aldrig syns från marken */kh:640,
  hall:[170,196],/* hållplatsen */hem:[80,400,-430,-236],kyrka:[440,1540,-822,-262],gard:[1640,2440,-812,-236],sjuk:[2580,3120,-500,-236],
  /* dörrarna ute: X, Z */dorr:{hem:[240,-236],kyrka:[770,-222],sjuk:[2820,-236]},grind:[1994,2086],
- /* rummen: mittpunkt, bredd och djup. Söderkanten är Z 0 */rum:{kyrka:{X:13000,b:600,d:800},hem:{X:14600,b:740,d:460},sjuk:{X:16200,b:860,d:460},/* ovanpå kyrkan (taket.js): tak är ute, resten inne */tak:{X:18000,b:1100,d:560},loft:{X:19600,b:470,d:320},klock:{X:21200,b:360,d:330},verk:{X:22800,b:400,d:330}},
+ /* rummen: mittpunkt, bredd och djup. Söderkanten är Z 0 */rum:{kyrka:{X:13000,b:600,d:800},hem:{X:14600,b:740,d:460},sjuk:{X:16200,b:860,d:460},/* ovanpå kyrkan (taket.js): tak är ute, resten inne */tak:{X:18000,b:1100,d:560},loft:{X:19600,b:470,d:320},klock:{X:21200,b:360,d:330},verk:{X:22800,b:400,d:330},/* i byn */handel:{X:24400,b:560,d:420}},
  bank:[-180,-260,-340,-420,-500],/* bänkraderna i kyrkan */
  /* gravarna står i gravar.js: GRAVAR, en person per sten. De här har egna platser */
  gosta:[1786,-420],evert:[2292,-420],rut:[2300,-700],tom:[[1694,-764],[1756,-764],[1818,-764],[1880,-764]],lund:[2040,-752],bankG:[2292,-672],
@@ -14,7 +14,7 @@ const KYB={gr:5400,X:9000,x1:3190,/* gatan där ute: X från 9000, x1 bred. Byn 
  /* lyktorna vid vägen */lykt:[60,440,1010,1290,1590,2520,3160],
  /* hinder: X, Z, halva bredden, halva djupet. Ute räknat från KYB.X, i rummen från rummets mitt */
  H:[[170,232,70,12],[1950,-590,10,10],[640,-196,18,8],[2610,-196,46,12],/* kyrkans torn, portal och strävpelare */[535,-240,102,24],[655,-250,16,18],[885,-250,16,18],[1050,-250,16,18],[1215,-250,16,18],[1380,-250,16,18],[1530,-250,22,18],[546,-206,30,12]],
- HR:{kyrka:[[0,-764,64,26],[222,-690,40,14],[-262,-600,36,58],[-150,-660,18,18],[140,-640,24,22],[292,-300,8,60]],hem:[[70,-366,190,18],[-170,-190,116,40],[190,-190,116,40],[-346,-250,16,70],[330,-330,30,60]],sjuk:[[-270,-120,90,22],[-60,-370,34,70],[110,-370,34,70],[280,-370,34,70],[330,-120,46,40],[-400,-330,20,60]]}};
+ HR:{kyrka:[[0,-764,64,26],[222,-690,40,14],[-262,-600,36,58],[-150,-660,18,18],[140,-640,24,22],[292,-300,8,60]],hem:[[70,-366,190,18],[-170,-190,116,40],[190,-190,116,40],[-346,-250,16,70],[330,-330,30,60]],sjuk:[[-270,-120,90,22],[-60,-370,34,70],[110,-370,34,70],[280,-370,34,70],[330,-120,46,40],[-400,-330,20,60]],handel:[[20,-250,132,18],[0,-400,280,16],[-262,-280,16,78],[-242,-108,20,42],[226,-352,28,28],[224,-120,34,34],[128,-196,24,18],[186,-206,10,10],[-196,-46,16,15]]}};
 for(const x of KYB.lykt)KYB.H.push([x,-170,6,6]);for(const[x,z]of KYB.tom)KYB.H.push([x,z,10,5]);KYB.H.push([KYB.lund[0],KYB.lund[1],26,12],[KYB.bankG[0],KYB.bankG[1]-6,34,8],[KYB.oppen[0],KYB.oppen[1],30,56],[KYB.oppen[0]+86,KYB.oppen[1]-20,34,40],[KYB.pump[0],KYB.pump[1],9,9]);
 for(const z of KYB.bank)for(const s of[-1,1])KYB.HR.kyrka.push([s*130,z,96,15]);
 /* ===== TAKET ovanpå kyrkan: huset, altanen, tornet och frukostbordet. Allt räknat från takets mitt, huset (hx, hz) är altandörrens linje. Hindren följer måtten */
@@ -28,5 +28,5 @@ const takH=(x,Z)=>{const m=TAKM,X=x-m.hx,z=Z-m.hz;return Math.abs(X)<268&&z>-150
 const iKBx=X=>X>KYB.gr,iKB=()=>!P.in&&iKBx(P.x-WX),rumX=X=>{for(const k in KYB.rum)if(Math.abs(X-KYB.rum[k].X)<KYB.rum[k].b/2+60)return k;return null},iKBin=()=>iKB()?rumX(P.x-WX):null,/* under tak: taket ovanpå kyrkan är ute */iKBtak=()=>{const v=iKBin();return!!v&&v!=="tak"};
 /* var man får gå */
 function friKB(X,Z,r=15){const k=rumX(X);if(k){const R=KYB.rum[k],x=X-R.X;if(Math.abs(x)>R.b/2-r-4||Z<-R.d+r+6||Z>-r-2)return false;for(const h of KYB.HR[k])if(Math.abs(x-h[0])<h[2]+r&&Math.abs(Z-h[1])<h[3]+r)return false;return true}
- const x=X-KYB.X;/* byn nedanför (byn.js) */if(x<BY.xo+r)return BY.fri(x,Z,r);if(x>KYB.x1-r)return false;const g=KYB.gard,ig=x>g[0]+8+r&&x<g[1]-8-r&&Z<g[3]-10-r&&Z>g[2]+10+r,gr=x>KYB.grind[0]+r&&x<KYB.grind[1]-r&&Z<-190&&Z>g[3]-70;if(Z>214-r+15)return false;if(Z<-222+r&&!ig&&!gr)return false;
+ const x=X-KYB.X;/* byn nedanför (byn.js) */if(x<BY.xo+r)return BY.fri(x,Z,r)&&!BYDJ.tatt(x,Z,r);if(x>KYB.x1-r)return false;const g=KYB.gard,ig=x>g[0]+8+r&&x<g[1]-8-r&&Z<g[3]-10-r&&Z>g[2]+10+r,gr=x>KYB.grind[0]+r&&x<KYB.grind[1]-r&&Z<-190&&Z>g[3]-70;if(Z>214-r+15)return false;if(Z<-222+r&&!ig&&!gr)return false;
  for(const h of KYB.H)if(Math.abs(x-h[0])<h[2]+r&&Math.abs(Z-h[1])<h[3]+r)return false;return true}

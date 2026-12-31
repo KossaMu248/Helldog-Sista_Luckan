@@ -93,4 +93,5 @@ const BY=(()=>{
  B.sma=(x,z,a,b,ry)=>{HI.push([x,z,a,b,ry]);B.nyttHinder()};
  return B})();
 /* är Roffe i byn, alltså väster om kyrkan */
+KYB.dorr.handel=BY.vid("handel",0,96);
 const iBy=()=>iKB()&&!iKBin()&&P.x-WX-KYB.X<BY.xo;
