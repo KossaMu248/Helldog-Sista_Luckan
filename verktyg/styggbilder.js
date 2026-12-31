@@ -15,7 +15,7 @@ window.SB=(()=>{const u=(x,z)=>STIG.ut(x,z),R=STIG.stuga.ry;
   gryta:()=>{forb(1);return kam([168,132,58],[74,70,-22],36)},
   elden:()=>{forb(1);return kam([20,70,20],[-125,48,-8],40,{foll:[...((p)=>[p[0],60,p[1]])(u(-95,-8)),1.7]})},
   dorr:()=>{forb();return kam([-60,100,330],[-70,92,100],40)},
-  foto:()=>{forb();return kam([-30,88,352],[-40,84,100],40,{fig:[fig("f1","meny",-104,0,150,.1,{arm:"cheer",mood:"glad"}),fig("f2","sb3",-50,0,158,0,{arm:"hips",arm2:"hips",mood:"glad"}),fig("f3","siv",6,0,150,-.15,{mood:"irr",arm:"cross",arm2:"cross2"})]})}};
+  /* längst bak, utanför gärsgården, står någon och tittar. Han kommer aldrig in på tomten */foto:()=>{forb();const q=(X,Z)=>{const p=STIG.lok(X,Z);return p};return kam([74,92,366],[80,84,100],50,{foll:[...((p)=>[p[0],190,p[1]])(u(60,300)),.6],fig:[fig("f1","meny",-34,0,196,.1,{arm:"cheer",mood:"glad"}),fig("f2","sb3",26,0,204,0,{arm:"hips",arm2:"hips",mood:"glad"}),fig("f3","siv",88,0,196,-.15,{mood:"irr",arm:"cross",arm2:"cross2"}),fig("s1","satan",SB.sx??336,0,SB.sz??-192,-.25,{arm:"rygg",arm2:"rygg",mood:"lugn"})]})}};
  /* samma bilder med Roffe i, till boken i slut A (src/roffebilder.js): kör await SB.roffe(1) */
  Object.assign(V,{
   r_man:()=>{forb();return kam([40,112,330],[-66,86,100],46,{fig:[fig("r1","roffe",-30,0,150,.12,{arm:"hips",arm2:"hips",mood:"irr"})]})},
@@ -26,7 +26,7 @@ window.SB=(()=>{const u=(x,z)=>STIG.ut(x,z),R=STIG.stuga.ry;
   r_gryta:()=>{forb(1);return kam([176,122,66],[58,66,-14],44,{fig:[fig("r1","roffe",25,undefined,-8,Math.PI/2,{sitt:1,arm:"belly",arm2:"belly",nick:.25,mood:"ledsen"})]})},
   r_elden:()=>{forb(1);return kam([70,96,30],[-120,56,-8],46,{foll:[...((p)=>[p[0],60,p[1]])(u(-95,-8)),1.7],fig:[fig("r1","roffe",-62,undefined,-2,-Math.PI/2+.25,{arm:"varm",arm2:"varm",nick:.2})]})},
   r_dorr:()=>{forb();return kam([-60,100,330],[-70,84,100],40,{fig:[fig("r1","roffe",-80,0,122,.05,{arm:"palm",arm2:"down",mood:"ledsen"})]})},
-  r_foto:()=>{forb();return kam([-30,88,372],[-40,80,100],42,{fig:[fig("r1","roffe",-122,0,150,.1,{arm:"cheer",arm2:"down",mood:"glad"}),fig("r2","roffe",-44,0,162,0,{arm:"hips",arm2:"hips",mood:"lugn"}),fig("r3","roffe",36,0,150,-.15,{mood:"irr",arm:"cross",arm2:"cross2"})]})}});
+  /* i slut A är Roffe ensam på kortet. Och någon står inne, i fönstret, bakom glaset */r_foto:()=>{forb();return kam([-8,90,360],[-8,82,100],47,{fig:[fig("r1","roffe",-86,0,158,.08,{arm:"hips",arm2:"cheer",mood:"glad"}),fig("s1","satan",SB.wx??64,SB.wy??-58,SB.wz??90,.05,{arm:"down",arm2:"down",mood:"lugn"})]})}});
  const C=(w,h)=>{const c=document.createElement("canvas");c.width=w;c.height=h;return c},UT={};
  async function ta(k,W=660,H=350){let s=V[k]();for(const q of["a","b"])for(const f of s.fig||[]){const sp=SP[f.w]||TY[f.w].sp;if(!R3.har(sp))R3.parts(sp)}const g=$("g3")||document.querySelector("canvas"),a=g.width/g.height;for(let i=0;i<14;i++)R3.scen(s,2,.12,a,1);const c=C(W,H),x=c.getContext("2d"),sh=g.width/(W/H),sy=(g.height-sh)/2;x.imageSmoothingQuality="high";R3.scen(s,2,.02,a,1);sy>=0?x.drawImage(g,0,sy,g.width,sh,0,0,W,H):x.drawImage(g,(g.width-g.height*W/H)/2,0,g.height*W/H,g.height,0,0,W,H);return UT[k]=c}
  /* framkallar: k "plansch" (sepia med lite färg kvar och trasig kant), "foto" (blekt färgfoto) eller "guld" (pärmens tryck) */

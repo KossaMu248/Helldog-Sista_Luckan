@@ -55,7 +55,7 @@ const BORD=(()=>{
    yield*folj(f,ut)})());g.amb=1;g.pub=1}
  /* följderna, sist */
  function*folj(f,L){let p=0,r=0;for(const e of L){const m=/^([pr])\+(\d+)$/.exec(e);if(m)m[1]==="p"?p+=+m[2]:r+=+m[2]}if(p)pat(p);if(r)f.gr?SNACK.M(f.gr).v=cl((SNACK.M(f.gr).v||0)+1,-5,5):TY[f.id]&&relat(f.id,Math.round(r/2));BUSS.ut("PUB_TALK",{id:f.a.id,bord:1});
-  if(L.includes("lar")){const o=DANSA.okanda()[0];if(o){DANSA.ny(o.id);yield .3;toast(`${namn(f)} visade dig en ny dans: ${o.n}. Du kan ${DANSA.s().k.length} av ${DANSER.length}.`);yield 1.4}}
+  if(L.includes("lar")){const o=DANSA.okanda()[0];if(o){DANSA.ny(o.id);yield .3;toast(`${namn(f)} visade dig en ny dans: ${o.n}. Du kan ${DANSA.s().k.length} av ${DANSA.antal()}.`);yield 1.4}}
   if(L.includes("ol")&&f.a&&!RUS.R.nek&&!G.supt){yield say(f.a,"Maggan! Två till!",{d:1.8,lv:2});FYL.bjuden();return}
   if(L.includes("fest")&&f.a){yield .6;if(FEST.kan())FEST.borja(f,1);return}
   if(L.includes("dans")&&f.a&&PUB.inne(P)){PUBL.starta(40);yield .5;if(f.a&&klar(f)){say(f.a,"Kom nu då!",{d:1.8});PUB.gr.byt(f,"PUB_DANCE")}toast("Dansgolvet är mitt i lokalen.")}}

@@ -4,6 +4,10 @@
    VARDSMS är meddelanden som kommer en vanlig kväll, högst ett per kväll, och bara om det stämmer (kan). Oläst syns som en röd siffra på telefonknappen (även på dator) och på appen */
 const SMSO=[["Tack för att du hör av dig.","Det var inget."],["Vem är det här?","Det frågade du i går också."],["Ring Kent.","Vem är Kent?"]];
 const SMSR={
+ svkada:[["Vilken låt var det?","Ingen. Det var generatorn. Sedan inte ens den."],["Skicka filmen.","Den är fyra timmar. Du är med i alla."],["Kommer ni tillbaka?","Vi är där varje natt. Du också, verkar det som."]],
+ svsiv:[["Vad heter hon?","Det sa du inte. Du sa att det var privat."],["Kan jag lämna tillbaka henne?","Hon har varit bra för dig, Roffe.","p+4"],["Vad kostade hon?","Du betalade med blåbär."]],
+ svarne:[["I dag.","De hälsar att det inte är någon brådska.","p+4"],["Säg förlåt från mig.","Det har du redan sagt. Till vart och ett. Med namn."],["Vad gjorde jag?","Du höll tal. De lyssnade, som får gör."]],
+ svgran:[["Vem är det här?","Tredje från vänster."],["Jag dansar inte med vem som helst.","Det märktes. Du dansade med alla."],["Ses i jul?","Det där var inte roligt."]],
  kebab:[["Förlåt.","Nej. Det är det du inte ska göra."],["Vad sa jag?","Du kallade mig för ”min lök”. Två gånger."],["Har ni öppet?","Inte för dig. Till elva."]],
  kent:[["Du vet varför.","Det gör jag inte, Rolf. Därför skriver jag."],["Fel nummer.","Du sa ”hej Kent” och läste upp min titel."],["Jag saknade dig.","Jag har lagt det här i akten."]],
  jobb:[["I kväll.","Toppen! Vad har ni för klädkod?","",[["Kläder.","Uppfattat."],["Rosa.","Jag har en overall."]]],["Vem är det här?","Fredrik. Vi skakade hand. Länge."],["Du har redan fått sparken.","Fortare än på mitt förra jobb. Tack för ärligheten."]],

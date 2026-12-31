@@ -60,7 +60,7 @@ const HOS=(()=>{
  const epKan=()=>{const h=h_();return!G.final&&!!S.flagg[SLUT_KLAR]&&/^[EF]$/.test(S.moral.ending||"")&&S.gast!=null&&h.dagar.some(d=>d<S.night||!d)&&!MORAL.last()};
  const rad=(k,t,o={})=>`<div class="${k}"${o.d?` data-hos="${o.d}"`:""}>${o.dag?`<small>${o.dag}</small>`:""}${t}${o.n?`<i>${o.n}</i>`:""}</div>`;
  /* sidorna mellan de gamla raderna och fotot */
- function sidor(){const h=h_(),s=[],B=HOSB.filter(b=>!b[4]||h.filt&&h.dagar.some(d=>d>h.filt));for(let i=0;i<B.length;i+=3)s.push(B.slice(i,i+3).map(([k,d,t,n])=>rad(k,t,{dag:d,n:"/ "+n})).join(""));
+ function sidor(){const h=h_(),s=[],B=HOSB.filter(b=>!b[4]||h.filt&&h.dagar.some(d=>d>h.filt));for(let i=0;i<B.length;i+=2)s.push(B.slice(i,i+2).map(([k,d,t,n])=>rad(k,t,{dag:d,n:"/ "+n})).join(""));
   if(S.satan&&S.satan.presented)for(let i=0;i<h.sat.length;i+=2)s.push(h.sat.slice(i,i+2).map(e=>rad("h5",HOSL.find(q=>q.id===e.id).t,{n:"L.",d:"sat:"+e.id})).join(""));return s}
  const okandRad=()=>{const h=h_();return h.okand?rad("hx",HOSO[h.okand.i],{d:"okand"}):""},epRad=()=>epKan()?rad("hx","Det blev folk av dig till slut.",{n:"/ En gammal bekant",d:"ep"}):"";
  /* det som ligger uppslaget är läst */

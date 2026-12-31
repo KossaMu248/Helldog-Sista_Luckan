@@ -7,7 +7,7 @@ const MINK={bak:75,/* spelminuter tills baksmällan släppt */pat:18,/* så myck
 function rusNy_(){return{v:1,bak:0,sko:null,pase:0,van:null,sms:[],utf:[],gub:null}}
 function rusFlytta(r){const N=rusNy_();if(!r||typeof r!=="object"||Array.isArray(r))return N;for(const k in N)if(r[k]===undefined||Array.isArray(N[k])!==Array.isArray(r[k])||typeof N[k]==="number"&&!Number.isFinite(r[k]))r[k]=N[k];if(r.sko&&!SKOPL[r.sko.i])r.sko=null;r.sms=r.sms.filter(m=>m&&m.t&&m.v).slice(-MINK.maxSms);return r}
 /* där skon kan ligga: rimliga ställen, alltid åtkomliga */
-const SKOPL=[{X:806,Z:-802,t:"vid papperskorgen utanför Sista Utvägen"},{X:214,Z:-396,t:"i gränden, vid gallret"},{X:1236,Z:-640,t:"vid taxiplatsen"}];
+const SKOPL=[{X:806,Z:-802,t:"vid papperskorgen utanför Sista Utvägen"},{X:214,Z:-396,t:"i gränden, vid gallret"},{X:1236,Z:-640,t:"vid taxiplatsen"},/* efter svampen */{X:236,Z:-1822,t:"på dansgolvet i skogen",omr:"skog"},{X:-446,Z:-1748,t:"vid spången",omr:"skog"}];
 /* svart bild med det han hörde på vägen */
 const minSvart=(plats,tid,lj="dorr")=>[{svart:1,d:1.5,ljud:[[.2,"glas"],[.8,"skratt"]]},{svart:1,v:"micke",t:"NEJ ROFFE, DU SKA HEM NU!",fore:.2,efter:.3,lv:3},{svart:1,d:1,ljud:[[.1,lj]]},{svart:1,v:"roffe",t:"Jag ska bara...",fore:.1,efter:.9},{svart:1,d:1.4},{svart:1,d:2.4,r_:[plats,tid]}];
 const minFolk=()=>{/* den han oftast är osams med */const L=Object.keys(S.km).filter(id=>TY[id]&&S.km[id].rel<-8&&(!R3||R3.har(TY[id].sp)));return L.sort((a,b)=>S.km[a].rel-S.km[b].rel)[0]||null};
@@ -61,7 +61,7 @@ const MIN=(()=>{
  const GUB={id:"GUBBEN_BLACKOUT_ALLEY",session:"14B",plats:[190,-470],kam:[[190,96,-250,190,70,-470]],klar:1,kan:()=>INGEN.kanLucka()};
  /* följden av en scen */
  function folj(id,x){const r=s_(),u=r.utf[r.utf.length-1];if(u)u.id=id;S.vak=null;const sat=S.satan.presented;
-  if(id==="SAKNAD_SKO"){const i=Math.random()*SKOPL.length|0;r.sko={i,dag:S.night};sms("MICKE",i===0?"Du kan hämta din sko när vi öppnar.":"Du gick härifrån med två skor. Jag räknade.",r.bak,"sko");if(sat){sms("FERM","Saknar du något?",r.bak);sms("FERM","Förutom självrespekt.",r.bak,"satan1")}}
+  if(id==="SAKNAD_SKO"){const i=Math.random()*3|0;r.sko={i,dag:S.night};sms("MICKE",i===0?"Du kan hämta din sko när vi öppnar.":"Du gick härifrån med två skor. Jag räknade.",r.bak,"sko");if(sat){sms("FERM","Saknar du något?",r.bak);sms("FERM","Förutom självrespekt.",r.bak,"satan1")}}
   else if(id==="MYSTISK_PASE")r.pase=1;else if(id==="EFTERFESTEN")sms("OKÄNT NUMMER","Du glömde ditt kaffe. Det står kvar. Vi också.",r.bak,"kaffe");else if(id==="OVANTAD_VAN"&&x&&TY[x]){relat(x,45);delete S.ban[x];r.van=x;sms(TY[x].sp.n.toUpperCase(),"Var det i går vi blev sams?",r.bak,"van")}}
  /* 1 till 0 medan den släpper */const bak=()=>S.rus&&S.rus.bak===S.night&&S.dag?cl(1-(G.time-EKO.oppnar)/MINK.bak,0,1):0;
  function morgon(){const r=s_();if(r.bak!==S.night)return;G.vaknat=1;pat(-MINK.pat);ljT=S.ingen&&S.ingen.morgon?24:9;smT=14;if(r.pase===1){r.pase=2;run((function*(){yield 9;toast("Påsen står i vagnen. Ugnsvante, plastblomma, tavelram, servetter, cykelklocka, gurka.")})())}
@@ -70,6 +70,6 @@ const MIN=(()=>{
   if((smT-=dt)<0){smT=rnd(...MINK.sms);const m=r.sms.find(m=>!m.l&&m.dag<=S.night);if(m&&!G.ask&&!G.lag&&!G.strid&&!G.slakt&&!last()&&!(G.hell>0)){MEDD.kom(m)}else if(!m)smT=6}
   if(b>.25&&(ljT-=dt)<0){ljT=rnd(38,70);if(!(P.sayT>0)&&!G.ask&&!G.lag&&!P.sp.dog){bT=(bT+1)%MINK.ljud.length;const t=MINK.ljud[bT];if(bT!==0||iDag()&&VAD.nu.regn<.1)roffe(t)}}}
  /* skon */
- function nara(){const k=S.rus&&S.rus.sko;if(!k||P.in||iSkog())return null;const p=SKOPL[k.i];if(Math.hypot(P.x-WX-p.X,Z0(P.y)-p.Z)>46)return null;return{n:"Ta på skon",f(){S.rus.sko=null;noise(.2,500,.2);pat(12);roffe(pick(["Där är du. Säg inget om i går.","Den är blöt. Den är min. Det räcker."]));sparaDag()}}}
- const skoL=()=>S.rus&&S.rus.sko&&!iSkog()?SKOPL[S.rus.sko.i]:null;
+ function nara(){const k=S.rus&&S.rus.sko;if(!k||P.in)return null;const p=SKOPL[k.i];if(iSkog()!==(p.omr==="skog"))return null;if(Math.hypot(P.x-WX-p.X,Z0(P.y)-p.Z)>46)return null;return{n:"Ta på skon",f(){S.rus.sko=null;noise(.2,500,.2);pat(12);roffe(pick(["Där är du. Säg inget om i går.","Den är blöt. Den är min. Det räcker."]));sparaDag()}}}
+ const skoL=()=>{const p=S.rus&&S.rus.sko&&SKOPL[S.rus.sko.i];return p&&iSkog()===(p.omr==="skog")?p:null};
  return{borja,folj,morgon,tick,bak,nara,sko:skoL,olasta:()=>MEDD.olasta(),html:()=>MEDD.html(),GUB,sms,HAND_}})();

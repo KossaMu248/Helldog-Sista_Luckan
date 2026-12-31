@@ -21,8 +21,8 @@ const HUV=(()=>{
    ["2 september","En person från kommunen var här. Han höll mig om handleden och tittade på sin klocka. Sedan skrev han något."],["14 september","Hörde en rock som skällde. Det var min."],["31 oktober","Sov över. Det gör jag visst varje natt."]];
   if(S.satan&&S.satan.presented)L.push(["Någon gång","Han i kostymen satt här och bläddrade. Han sa att det var ovanligt att folk hade det så här fint."]);
   if(S.rejv)L.push(["En natt","Dansade med folk jag inte känner. Alla kunde mina steg."]);
-  const h=([d,t])=>`<div class="h6"><small>${d}</small>${roffeHand(t)}<i>${roffeHand("/ Roffe")}</i></div>`,s=[];for(let i=0;i<L.length;i+=2)s.push(L.slice(i,i+2).map(h).join(""));
-  s.push(`<div class="kort"><img src="${ROFFEPL.foto}" alt="Tre personer utanför stugan"></div><div class="h6">${roffeHand("Vi tog ett kort. Bara vi tre var här.")}</div>`);
+  const h=([d,t])=>`<div class="h6"><small>${d}</small>${t}<i>/ Roffe</i></div>`,s=[];for(let i=0;i<L.length;i+=2)s.push(L.slice(i,i+2).map(h).join(""));
+  s.push(`<div class="kort"><img src="${ROFFEPL.foto}" alt="En person utanför stugan"></div><div class="h6">Tog ett kort. Bara jag var här.</div><div class="h6">Vem höll i kameran?</div>`);
   s.push(h(["I kväll",S.gast!=null?GASTRAD[S.gast]:"Tack för att jag fick komma in."])+`<p class="tom">Det stod där redan när du kom.</p>`);return s}
  /* det han säger när han slår igen. En gång per bok */
  function last(k){if(!pa()||!SLUT.ny(SLUT.E.sagt,"bok_"+k))return;const E=SLUT.E,L=k==="saga"?[[P,"Det där är jag.",2.2],[P,"På varenda bild.",2.4],[P,"Vem fan har suttit här och ritat av mig?",3]]:[[P,"Det är min handstil.",2.4],[P,"På allihop.",2.2],[P,"Familjen med det blå tältet. Det var jag det också.",3.6]];

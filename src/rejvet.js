@@ -2,13 +2,14 @@
    Långt inne i skogen, på andra sidan bäcken: ljust sågspån på marken, en skivvändare bakom ormbunkar, högtalare spända mot stammarna, granar som lyser rosa nerifrån och violetta lasrar från hyllor i träden.
    Bara på natten (pa()). På dagen står bordet kvar under en presenning och ingen är där. Kommer hunden springer alla, och då är det slut för den natten (S.dag.rejvS).
    REJV.tick() håller folket, musik() skivorna (SKIVOR, fem stycken i blandad ordning, hörs svagt genom skogen, bara basen), REJVG() utseendet. Lamporna är vagnens fyra som lånas ut, granarnas ljus ligger i trädens shader (REJVF). Tänd aldrig egna lampor här */
-const REJVU={uRk:{value:0},uRv:{value:[]}};
+/* uTr är svampen (svampen.js): styrka, slag, tid. Träden dansar i sin egen shader (SVAV, i tona() och nmT), bara kring rejvet */const REJVU={uRk:{value:0},uRv:{value:[]},uTr:{value:new THREE.Vector4()}};
+const SVAV="float sr_=uTr.x*(1.-smoothstep(900.,1350.,length(rot_.xy-vec2(330.,-1868.))));if(sr_>.002){float f_=rot_.x*.011+rot_.y*.017,b_=uTr.y*3.14159,h_=max(0.,wv_.y),m_=min(h_*h_*.0009,h_*.24);wv_.x+=sr_*(sin(b_*.5+f_)*m_+sin(b_*.25+f_)*22.);wv_.z+=sr_*cos(b_*.5+f_)*m_*.35;wv_.y+=sr_*(max(0.,sin(b_+f_))*10.-h_*.05*sin(b_+f_));}";
 const REJVF="if(uRk>.01){for(int i=0;i<5;i++){float dr_=length(vWp.xz-uRv[i].xy),qr_=uRk*uRv[i].z*(1.-smoothstep(20.,150.+vWp.y*.25,dr_))*exp(-vWp.y*.0016);qr_=floor(qr_*5.+.3)/5.;gl_FragColor.rgb=mix(gl_FragColor.rgb,(i==1||i==3?vec3(.42,.1,1.):vec3(1.,.02,.8))*(.14+dot(diffuseColor.rgb,vec3(.4,.5,.1))*3.4),min(.9,qr_*.95));}}";
 const REJV=(()=>{
  const R_=STIG.rejv,BPM=126,ST=60/BPM/4,/* platser på golvet: X, Z och åt vilket håll de helst tittar */PLATS_=[[205,-1925,2.6],[268,-1908,.5],[388,-1914,-.6],[318,-1918,3],[452,-1896,-1.9],[238,-1864,1.2],[372,-1866,.4],[506,-1930,-1],[432,-1848,-2.5],[152,-1886,1.5]],
   VILKA=["ronny","isab","simon","trev","uffe","viktor","radd","fred","turist","meny","sture","jurist"];
  let L=[],dj=null,sagT=6,sist=-1,rad=0;
- const pa=()=>iSkog()&&!iDag()&&!(S.dag&&S.dag.rejvS)&&!(G&&G.final&&G.final.k==="A"),avst=()=>P.in?9e3:Math.hypot(P.x-WX-R_.X,Z0(P.y)-R_.Z);
+ const pa=()=>iSkog()&&!iDag()&&!(S.dag&&S.dag.rejvS)&&!SVAMP.tyst&&!(G&&G.final&&G.final.k==="A"),avst=()=>P.in?9e3:Math.hypot(P.x-WX-R_.X,Z0(P.y)-R_.Z);
  /* hur starkt det hörs, 0 till 1. Tyst hos Styggen */
  const niva=()=>{if(typeof S==="undefined"||!S||mode==="meny"||!pa()||G.final)return 0;const X=P.x-WX,Z=Z0(P.y);if(P.in||STIG.iTomt(X,Z))return 0;const u=cl((1250-avst())/1050,0,1);return u*u};
  const takt=()=>(AC&&AC.state==="running"?AC.currentTime:T)/ST/4;
@@ -26,7 +27,7 @@ const REJV=(()=>{
   if(!pa()||d>1350){if(finns&&!S.dag.rejvS)bort();return}
   if(!finns&&d<1100)folk();if(!L.length&&!dj)return;
   if(P.beast>0&&d<620)return fly();
-  for(let i=0;i<L.length;i++){const a=L[i];if(G.slakt&&G.slakt.c===a||a.fall>0)continue;a.tx=a.x;a.ty=a.y;const o=pose(a,i,a.rr);a.ry3=o.ry;delete a.ry}
+  if(!SVAMP.folk(L,dj))for(let i=0;i<L.length;i++){const a=L[i];if(G.slakt&&G.slakt.c===a||a.fall>0)continue;a.tx=a.x;a.ty=a.y;const o=pose(a,i,a.rr);a.ry3=o.ry;delete a.ry}
   if(dj&&!(G.slakt&&G.slakt.c===dj)){dj.tx=dj.x;dj.ty=dj.y;const o=pose(dj,2,0);dj.ry3=Math.sin(T*.5)*.25;delete dj.ry;const n=(takt()/8|0)%4;dj.arm=n===3?"cheer":"offer";dj.arm2=n===1?"ear":"offer";dj.lean=n===3?0:.12;dj.dy=o.dy*.5}
   if(d<330&&!S.rejv){S.rejv=1;S.rep+=2;save();toast("En fest mitt i skogen. Ingen bjöd in dig. Ingen säger nej heller.");roffe("Jaha. Det är hit alla mina kunder går.")}
   sagT-=dt;if(sagT<0&&d<420&&mode==="spel"&&!G.ask&&L.length){sagT=rnd(6,11);say(pick(L),pick(["Vilken låt är det här? Samma som förut?","Jag tappade min sko. Det gör inget.","Bor du i den där stugan?","Finns det mat här? Snälla?","Jag har dansat med en gran i en timme. Hon är fin.","Är det sågspån? Jag trodde det var strand.","Vi parkerade vid ett får.","Min mamma tror att jag är på biblioteket."]),{d:3})}}
@@ -97,9 +98,9 @@ function REJVG(K_,g,f,h_){const{mk,tm,tmN,tex,G3,skylt}=K_,{bx,cy,kr,mob,stolpe}
 
  const V=(...a)=>new THREE.Vector3(...a),lj=(x,y,z,c,s,r)=>({v:V(x,y,z),c:new THREE.Color(c),s,r}),MAN=new THREE.Color(0x90a8b4),C1=new THREE.Color("#ff3ec2"),C2=new THREE.Color("#6a38ff"),C3=new THREE.Color("#ffb070");
  /* de fyra vid golvet byter färg i takt. På dagen är de vanligt skogsljus */const RL=[lj(R_.X-150,210,-1960,0x90a8b4,1.5,470),lj(R_.X+150,210,-1955,0x90a8b4,1.5,470),lj(R_.X-60,220,-1850,0x90a8b4,1.5,470),lj(R_.X+80,220,-1845,0x90a8b4,1.5,470)];
- let av=0;
+ let av=0;const SV_=SVAMPG(K_,g);
  return{lampor:[...RL,lj(-1130,220,-1450,0x90a8b4,1.4,480),lj(-740,220,-1560,0x90a8b4,1.4,500),lj(-445,210,-1700,0xa9bccb,1.7,480),lj(-140,220,-1780,0x9fb6c0,1.6,470),lj(800,220,-1870,0x9fb6c0,1.5,480),lj(1040,220,-1790,0x90a8b4,1.4,480),lj(1380,220,-1760,0xa9bccb,1.6,480),lj(1680,220,-1580,0x90a8b4,1.5,500),lj(1720,220,-1250,0x9fb6c0,1.5,500),lj(1800,170,-880,0xffd890,2,420),lj(1750,220,-1030,0x90a8b4,1.3,460),lj(1740,220,-640,0x9fb6c0,1.5,480),lj(1630,210,-390,0xffc890,1.5,440)],
-  rita(px,pz,dt){const pa=REJV.pa(),nara=Math.hypot(px-R_.X,pz-R_.Z)<1700,B=REJV.takt(),i4=B/4|0,sl=RM?.6:Math.pow(1-B%1,1.6);av+=((pa?1:0)-av)*Math.min(1,dt*3);rig.visible=pa||!iDag();tack.visible=!rig.visible;
+  rita(px,pz,dt){SV_.rita(dt);const pa=REJV.pa(),nara=Math.hypot(px-R_.X,pz-R_.Z)<1700,B=REJV.takt(),i4=B/4|0,sl=RM?.6:Math.pow(1-B%1,1.6);av+=((pa?1:0)-av)*Math.min(1,dt*3);rig.visible=pa||!iDag();tack.visible=!rig.visible;
    /* granarna: en eller två i taget, som på filmen */REJVU.uRk.value=nara?av:0;GR.forEach((o,i)=>{const lyser=(i4+i*2)%5<2||i===i4%5?1:.12,v=REJVU.uRv.value[i];v.x=o.x;v.y=o.z;v.z+=((lyser*(.55+.6*sl))-v.z)*Math.min(1,dt*(RM?2:14));o.o.visible=pa;o.o.material.opacity=1});
    for(const l of LAS){l.p.visible=av>.05&&nara;l.m.opacity=.34*av*(.5+.5*sl);l.B.forEach((b,i)=>{const n=l.B.length,u=(i-(n-1)/2)/n;b.rotation.y=(RM?0:Math.sin(T*.7+l.s)*.35)*l.s+u*(.7+.5*Math.sin(T*.43));b.rotation.z=l.s*(-.06-.1*Math.sin(T*.9+i*.7))})}
    for(const r of ROK){const u=T*.05+r.i*.37;r.s.visible=nara&&av>.05;r.s.position.set(r.x+Math.sin(u*2)*40,34+Math.sin(u*3+r.i)*10,r.z+Math.cos(u*1.4)*22);r.s.scale.set(210,84,1);r.s.material.opacity=.15*av*(.7+.3*sl)}
