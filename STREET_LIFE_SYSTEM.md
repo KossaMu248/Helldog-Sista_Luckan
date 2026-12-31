@@ -80,4 +80,9 @@ En person med typ `grupp` hör till ett sällskap (`p.gr`). Kärnan i `folk.js` 
 En person med typ `gubbe` och `i:-9` i `FOLK.L`. Han skapas bara av `gubben.js`, flyr inte, blir aldrig kund och räknas inte som vittne. Folk som lånas till hans småhändelser har `p.han` som vanligt.
 
 ## Fasta platser
-`POSTER` i `folk.js`: sju platser där någon alltid håller till, mest i den breda delen av stan. Gitarristen framför statyn på torget, en turist som fotograferar den, någon vid kaffeautomaten, bion, busskuren, kajen och Sista Rundan. Det är vanliga personer ur `FOLK` i sina vanliga roller. De räknas inte in i hur många som är ute, blir aldrig kunder, går hem i hårt regn och byts ut efter ett par timmar. På telefon är varannan plats tom.
+`POSTER` i `folk.js`: sju platser där någon alltid håller till, mest i den breda delen av stan. Gitarristen framför statyn på torget, en turist som fotograferar den, någon vid kaffeautomaten, bion, busskuren, kajen och Sista Rundan. Det är vanliga personer ur `FOLK` i sina vanliga roller. De räknas inte in i hur många som är ute, blir aldrig kunder och byts ut efter ett par timmar. På telefon är varannan plats tom.
+
+Platserna måste fungera i regn: innan gården är upptäckt regnar det alltid i stan. `tak` på en plats är dit man flyttar när det regnar (gitarristen spelar under biotaket), `tak:1` att platsen redan ligger under något. De andra fäller upp paraplyet och håller koppen, luren, kameran eller cigaretten i andra handen. I åska och snöstorm är bara de under tak kvar.
+
+## Saker i vägen
+Folk letar väg runt det som står i `HINDER` (`nemesis.js`). Pollarna (`POLLARE` i `draw.js`) och de lösa sakerna på trottoaren (stolar, papperskorgar, skyltar) är inga hinder där, för Roffe och tjuven ska kunna springa omkull det lösa. Folk går runt dem ändå (`sma()` i `folk.js`) och ställer sig aldrig i dem.

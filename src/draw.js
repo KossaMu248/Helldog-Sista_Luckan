@@ -46,7 +46,9 @@ const BILM=[150,54],BILZ=92;
 /* husens portar mot gatan: fylls i när fasaderna målas (gfx.js), används av folket (folk.js). o är hur öppen den är */
 const PORTAR=[];/* containrarna och bajamajan på trottoaren står mellan portarna, aldrig framför en. tests/dorrar.py går ut genom varje dörr */const KONT=[-1057,640],BAJA=[-1540,-66],KORG=778;
 /* torget i öster: ytan, statyn, träden, tidningskiosken, busskuren, kaffeautomaten och färjan vid kajen. H är hindren [X, Z, halva bredden, halva djupet]. Se torget.js */
-const TORG={x0:2800,x1:3280,staty:[3040,-392],trad:[[2872,-300],[3208,-300],[2872,-470],[3208,-470]],kiosk:[3222,-388],kur:[2140,-196],kaffe:[2446,-206],tavla:[2520,392+KAJ],farja:[2740,590+KAJ],klocka:[3330,-215],H:[[3040,-392,34,34],[2872,-300,9,9],[3208,-300,9,9],[2872,-470,9,9],[3208,-470,9,9],[3222,-388,44,30],[2405,-216,58,8],[2327,-216,17,12],[2520,398+KAJ,7,7]]},iTorg=(X,Z)=>!iSkog()&&X>TORG.x0&&X<TORG.x1&&Z>-556;
+const TORG={x0:2800,x1:3280,staty:[3040,-392],trad:[[2872,-300],[3208,-300],[2872,-470],[3208,-470]],kiosk:[3222,-388],kur:[2140,-196],kaffe:[2446,-206],tavla:[2520,392+KAJ],farja:[2740,590+KAJ],klocka:[3330,-215],H:[[3040,-392,34,34],[2872,-300,9,9],[3208,-300,9,9],[2872,-470,9,9],[3208,-470,9,9],[3222,-388,44,30],[2520,398+KAJ,7,7]]},iTorg=(X,Z)=>!iSkog()&&X>TORG.x0&&X<TORG.x1&&Z>-556;
+/* kurens och kaffeautomatens hinder räknas från dem själva, så att de följer med om något flyttas */TORG.H.push([TORG.kur[0],-216,58,8],[TORG.kaffe[0],-216,17,12]);
+/* pollarna i grändernas mynningar, alla på samma Z. Folk på gatan går runt dem (sma() i folk.js) */const POLLARE=[-826,-734,144,236,1154,1246],POLLZ=-142;
 /* bänkarna: X, Z, riktning. Två platser på varje, se PLA i folk.js */const BANKAR=[[-560,350+KAJ,0],[420,350+KAJ,0],[985,350+KAJ,0],[895,-207,0],[2960,-296,0],[3120,-296,0],[2000,350+KAJ,0],[2700,350+KAJ,0],[3180,350+KAJ,0]];
 const PLATSER={pant:{X:-1245,Z:-196},kikare:{X:-1190,Z:396+KAJ},brunn:{X:1370,Z:235},affisch:{X:1432,Z:-176}};/* de nya platserna, X och Z i världsmått */
 const LAMPS=[168,585,940,1532,1780,2064,-172,2480,2680,3158,3420,3800,4220,4640];

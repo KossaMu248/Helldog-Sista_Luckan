@@ -498,10 +498,10 @@ Inte provat: riktig telefon, ljudet.
 
 ## Provspelning: täcken, fart, presentationer, längre natt (31 december 2026)
 - Täcken och filtar mäter kroppen under sig (`tacke.js`): sjukhuset, sovrummet, loftet och Kyrkbacken. Förut stack mage, händer och ben igenom.
-- Folk på gatan gick 2,2 gånger för fort i djupled. Rättat för alla figurer. De som går på gatan glider nu längs hinder i stället för igenom dem.
+- Folk på gatan gick 2,2 gånger för fort i djupled. Rättat för alla figurer. De som går på gatan glider nu längs hinder i stället för igenom dem. Busskuren och kaffeautomaten hade hindren kvar där de stod förut, så folk gick rakt igenom dem. Nu följer hindren med. Folk går också runt pollare, stolar och papperskorgar.
 - Rosa Pantern presenterar sig andra kvällen (`hej` i `nemesis.js`), Börje först i kapitel 2 (`borjeHej` i `borje.js`). Den stora scenen i kapitel 3 är orörd.
 - Åtta sätt att börja dagen (`dagstart.js`): fällstolen, kajen, rökning, kaffe, en tupplur, recensioner och busringningar. Stolen står kvar och går att sitta i.
-- Fasta platser på gatan, se `STREET_LIFE_SYSTEM.md`.
+- Fasta platser på gatan, även i regn. Se `STREET_LIFE_SYSTEM.md`.
 - Natten slutar 06.00 och dagpasset 20.00, nio timmar var (förut fem). Händelser, folk, väder, solnedgång, puben (03.00, helg 04.00) och lagret är utsträckta. Kundmålen i kapitlen är höjda till 35, 35, 45 och 70 (förut 20, 20, 25 och 40).
 - Priserna på bilen och vagnarna och de moraliska värdena är orörda.
 - Ej provat på riktig telefon.
