@@ -73,14 +73,14 @@ Se `MORF()`. Namnen är specens. Läs med `MORAL.flagga(namn)`. `borjeEncounterC
 `MORAL.lista(typ eller funktion)`, `MORAL.antal(…)`, `MORAL.grupp(kategori)` och `MORAL.svar()`, som har färdiga svar till det personliga kvittot. Är `heltMinne` falskt hände saker före `from` som spelet inte vet något om: låt kvittot säga det i stället för att hitta på.
 
 ## Sluten
-**Låset:** når ondskan 300 sätts `absoluteCorruptionLocked`, och då är A det enda möjliga slutet för alltid. Det gäller även med 300 i omtanke, och överlever laddning. Spelet fortsätter, och slutet väntar till kapitel 4. 250 är bara sista varningen. Omtanke låser aldrig något. Fråga med `MORAL.last()`.
+**Låset:** når ondskan 300 sätts `absoluteCorruptionLocked`, och då är A det enda möjliga slutet för alltid. Det gäller även med 300 i omtanke, och överlever laddning. Spelet fortsätter, och slutet väntar till kapitel 5. 250 är bara sista varningen. Omtanke låser aldrig något. Fråga med `MORAL.last()`.
 
 Annars läses `SLUTEN` uppifrån, första som stämmer gäller: F, D, A, C, B, E.
 - **F** det hemliga: självkontroll, nekat kontrakt, hjälpt den hemlöse, lämnat plånboken, aldrig bränt eller ätit någon. Går inte att nå än, eftersom innehållet saknas.
 - **D** blandat: båda minst 100 och det lägre minst hälften av det högre. Därför vinner aldrig ett högt värde under 300 bara för att det kontrolleras först.
 - **A** ondska minst 250. **C** såld själ eller tre kontrakt. **B** omtanke minst 250. **E** allt annat.
 
-`MORAL.preliminart()` är bara för utveckling. `MORAL.borjaSista()` avgör slutet en enda gång, bara i kapitel 4. `spelaSlut()` i `borje.js` anropar den efter sista kunden och kör `SLUT.spela(id)`. Uppfylls villkoren för F väljs nästa slut i listan, tills F är byggt (`SLUT.finns`).
+`MORAL.preliminart()` är bara för utveckling. `MORAL.borjaSista()` avgör slutet en enda gång, bara i kapitel 5. `spelaSlut()` i `borje.js` anropar den efter sista kunden och kör `SLUT.spela(id)`. Uppfylls villkoren för F väljs nästa slut i listan, tills F är byggt (`SLUT.finns`).
 
 | Slut | Innehåll (`ENDING_SYSTEM.md`) |
 |---|---|

@@ -153,7 +153,7 @@ const INGEN=(()=>{
   hittad:{m:1,pl:["bank","golv"],vikt:()=>g_().plb&&/^(roffe|tom)$/.test(g_().plb.st)?INGK.vikt.hittad:0},
   snott:{m:1,stor:1,b:"GUBBEN_STOLEN_JACKET",pl:["golv","bank"],vikt:()=>hans()&&nr()>=(hans().dag||0)+3&&!klar("GUBBEN_STOLEN_JACKET")?ska("snott"):0,liv:snottLiv},
   hanad:{m:1,stor:1,b:"GUBBEN_PUBLIC_HUMILIATION",kap:2,pl:["bank","golv"],tid:()=>rnd(22.4,24.2),vikt:()=>tal()&&!iDag()&&!klar("GUBBEN_PUBLIC_HUMILIATION")?ska("hanad"):0,liv:hanadLiv,nara:D=>D.G&&D.klarI&&!D.klar&&Math.hypot(D.p.X-px(),D.p.Z-pz())<135?{n:"Gå fram till dem",f:()=>H.spel(D,"hanad",hanadVal)}:null},
-  sista:{m:1,stor:1,b:"GUBBEN_LAST_CONVERSATION",kap:4,pl:["bank"],tid:()=>rnd(24.7,25.3),vikt:()=>tal()&&s_().nT>2&&!klar("GUBBEN_LAST_CONVERSATION")?ska("sista"):0},
+  sista:{m:1,stor:1,b:"GUBBEN_LAST_CONVERSATION",kap:5,pl:["bank"],tid:()=>rnd(24.7,25.3),vikt:()=>tal()&&s_().nT>2&&!klar("GUBBEN_LAST_CONVERSATION")?ska("sista"):0},
   skriver:{pl:["bank","golv"],vikt:()=>tal()?1.8:0},gammal:{pl:["bank","golv"],vikt:()=>tal()?1.6:0},sover:{bak:1,pl:["golv"],vikt:()=>0,liv:function*(D){yield*H.satt(D);H.gor("sover");yield()=>D.t>D.kvar}},automat:{bak:1,pl:["ga"],vikt:()=>0,liv:function*(D){const p=D.p,[X,Z]=PLATSER.pant?[PLATSER.pant.X,PLATSER.pant.Z+34]:[D.q.X,D.q.Z];yield H.ga(p,X,Z,{ry:Math.PI});D.st="har";for(let i=0;i<3;i++){H.gor("plocka");yield 1.2;H.lj(500,.1);H.gor("sta");yield 2.4}if(Math.hypot(p.X-px(),p.Z-pz())<430)H.sag(p,"Den tog den ju i går.");yield 3}}});
  Object.assign(GREP,{
   skriver:["skriv_",1.6,R("Vad fan skriver du?"),U("Småsaker."),R("Som vadå?"),1.4,U("Sånt folk glömmer."),1.2],

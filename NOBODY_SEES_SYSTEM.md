@@ -12,7 +12,7 @@
 | `GUBBEN_LOST_WALLET` | plånboken på gatan, sedan `hittad` | från dag 3, dagen efter att de pratat | hel +8, inlamnad +3, tom /10, stal /10, lat 0. Pengarna tillbaka senare: +3, ondskan står kvar |
 | `GUBBEN_STOLEN_JACKET` | `snott` | minst tre dagar efter att han fått jackan | behall +7, kop +7, bada +15, tog /5, lat 0 |
 | `GUBBEN_PUBLIC_HUMILIATION` | `hanad` | från kapitel 2, på natten | stoppade eller mat +7 (+12 om en kund gick), skratt /10, sand /15, inget 0 |
-| `GUBBEN_LAST_CONVERSATION` | `sista` | kapitel 4, sent, på en bänk | aldrig moral. Svaret sparas i `S.ingen.ord` |
+| `GUBBEN_LAST_CONVERSATION` | `sista` | kapitel 5, sent, på en bänk | aldrig moral. Svaret sparas i `S.ingen.ord` |
 
 Dagarna kan heta något annat i spelet: tiderna ovan är spelets inre klocka. Högst ett stort möte per kväll, och minst `INGK.paus` dagar mellan dem. Att gå förbi är alltid neutralt. En sträcka på 16 kvällar ger i snitt 2,7 stora möten utöver plånboken och gränden, aldrig fler än fem. Allt går att nå nykter: gränden behövs inte.
 

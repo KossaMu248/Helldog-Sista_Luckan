@@ -5,7 +5,7 @@
    Han ger aldrig moral, pengar, tålamod eller mål. GUBBG() sist i filen ritar hans saker på marken. Beskrivs i GUBBEN_SYSTEM.md */
 const GUBK={
  chans:[0,0,.3,.55,.8],/* kvällar sedan sist: 0, 1, 2, 3, 4 eller fler */forsta:[.45,.7,1],/* chansen att han syns första gången, per kväll */
- efter:.25,/* extra när kapitlet inte har haft sitt möte */mal:[0,1,2,3,4],/* så många gånger ska han ha synts per kapitel */tak:6,/* så många riktiga möten, sedan är han nästan bara i bakgrunden */over:.35,
+ efter:.25,/* extra när kapitlet inte har haft sitt möte */mal:[0,1,2,3,3,4],/* så många gånger ska han ha synts per kapitel */tak:6,/* så många riktiga möten, sedan är han nästan bara i bakgrunden */over:.35,
  bak:.12,/* chansen att han bara går förbi en annan kväll */tid:[21.5,24.2],stanna:[130,200],/* sekunder han är kvar */varning:250,
  satan:950,/* så nära får Satan inte vara samtidigt */av:.4,/* chansen att något är lite konstigt */reak:[22,45]};
 const GREP={
@@ -254,7 +254,7 @@ const GUBBE=(()=>{
   GUBBEN_LOST_WALLET:{plats:"bank",kan:()=>vanlig()&&g_().talat>0,moral:["planbok"]},
   GUBBEN_STOLEN_JACKET:{plats:"gata",kan:()=>vanlig()&&g_().fick.jacka>0,moral:[]},
   GUBBEN_PUBLIC_HUMILIATION:{plats:"gata",kan:()=>vanlig()&&S.kap>=3,moral:[]},
-  GUBBEN_LAST_CONVERSATION:{plats:"bank",kan:()=>vanlig()&&S.kap>=4&&g_().nT>2,moral:[],film:1}};
+  GUBBEN_LAST_CONVERSATION:{plats:"bank",kan:()=>vanlig()&&S.kap>=SISTAKAP&&g_().nT>2,moral:[],film:1}};
  const bokning=id=>({id,session:"14B",klar:INGEN.klar(id)?1:0,lage:INGEN.klar(id)?"KLAR: "+S.ingen.m[id].val:"FINNS",...BOK[id],kan:!!BOK[id].kan()});
  /* Satans stora scener efter kvällen hålls undan när Gubben har varnat samma kväll. Kyrkan är undantaget */BIO.bokat.push(()=>g_().varnat===S.night);
  /* kyrkan i bio.js */const kyrkaKan=()=>S.satan.presented&&g_().talat>0&&!last_()&&!g_().kyrka&&S.kap>=2&&g_().nT>1&&S.night>g_().talat;

@@ -58,14 +58,17 @@ function*vastScen(){const t0=T,sent=()=>T-t0>300||G.time>EKO.stanger-4,vid_=c=>{
  k.arm=k.arm2="down";k.item="burger";k.arm="hold";b.item=null;b.arm="down";b.ry3=null;G.gral=null;G.hush=false;G.bscen=null;P.lock=false;head(pick(["Man höll fram hamburgare tills det blev fred.","Man i rutig väst löste konflikt. Använde fyra ord."]));run(bye(k,-1));
  /* rättar till västen och äter sin egen */
  b.arm="belly";yield 1.6;b.arm="hips";yield 1;b.arm="down";roffe(pick(["Nu kommer alla vägra gå.","Du vet att det där lär dem fel sak?","Du betalade för den där."]));yield 2.6;b.arm2="phone";yield 3.2;b.arm2="hold";if(!b.gone)yield say(b,"Jaha.");b.item2=null;b.arm2="down";if(!b.gone)run(bye(b,1));return 1}
+/* --- början av kapitel 2: han presenteras. Han handlar och går. Han löser ingenting och bjuder ingen --- */
+function*borjeHej(){if(S.film.borje||S.kap!==2)return;const b=borje();put(b);yield front(b);if(b.gone)return;yield*engang("borje",borjeFilm);if(b.gone)return;say(b,"Två hamburgare.");const V=["Två? Är du två?","Och vem är du?","Kommer."],r=yield*ask("Börje","Två hamburgare.",V,8);if(b.gone)return;if(r>=0){roffe(V[r]);yield 1.6;yield say(b,["Nej.","Börje.","Mm."][r])}
+ const ok=yield*serve(b,{k:"burgare",bread:true,s:[],n:2},{t:140});if(!ok||b.gone)return;const i=G.queue.indexOf(b);if(i>=0)G.queue.splice(i,1);b.item=b.item2="burger";b.arm=b.arm2="hold";yield 1;yield say(b,"Bra. Jag kommer tillbaka.");roffe(pick(["Det låter som ett hot. Fast mysigt.","Han sa åtta ord. Det är rekord för en kund jag gillar."]));yield*bye(b)}
 /* --- vanligt besök: två hamburgare, äter tyst vid vagnen, tittar på. Han lägger sig inte i något --- */
 function*borjeBesok(){if(!borjeKlar())return;const b=borje();put(b);yield front(b);if(b.gone)return;say(b,"Två hamburgare.");roffe(pick(["Jag vet, Börje.","Den här gången äter du dem själv.","Samma som sist. Bra."]));yield 1.6;const ok=yield*serve(b,{k:"burgare",bread:true,s:[],n:2},{t:140});if(!ok||b.gone)return;
  const i=G.queue.indexOf(b);if(i>=0)G.queue.splice(i,1);b.item=b.item2="burger";b.arm=b.arm2="hold";yield*go(b,WX+(Math.random()<.5?150:190),490,60);b.dir=-1;run((function*(){for(let j=0;j<7&&!b.gone;j++){yield rnd(1.6,3);b.arm=j%2?"hold":"phone";if(j===4){b.item2=null;b.arm2="down"}}if(b.gone)return;b.item=null;b.arm="belly";yield 1.4;b.arm="down";if(!G.ask&&!G.strid&&!G.gral)yield say(b,pick(["Mm.","Jaha.","Bra."]));if(!b.gone)yield*bye(b)})())}
 /* ===== SISTA KUNDEN ===== */
-/* Kapitel 4: när allt annat är klart. Han har stått på gatan sedan kvällen började (vantare()) */
-const sistaDax=()=>S.kap===4&&!S.epilog&&malKvar().every(m=>m[0]==="sista");
-function vantare(){if(S.kap===4&&!S.epilog&&S.dag)act("sista",WX-352,478,{sd:70})}
-function*sistaKund(){G.closing=true;G.mis="Klockan är två. En kund är kvar.";for(const c of[...G.queue])if(!G.order||G.order.c!==c)run(bye(c));const c=G.actors.find(a=>a.id==="sista"&&!a.gone)||enter("sista");c.sd=60;yield 3;G.queue.push(c);for(const k of["korv","brod"])S.stock[k]=Math.max(1,S.stock[k]);
+/* Sista kapitlet: när allt annat är klart. Han har stått på gatan sedan kvällen började (vantare()) */
+const sistaDax=()=>S.kap===SISTAKAP&&!S.epilog&&malKvar().every(m=>m[0]==="sista");
+function vantare(){if(S.kap===SISTAKAP&&!S.epilog&&S.dag)act("sista",WX-352,478,{sd:70})}
+function*sistaKund(){G.closing=true;G.mis="Klockan är sex. En kund är kvar.";for(const c of[...G.queue])if(!G.order||G.order.c!==c)run(bye(c));const c=G.actors.find(a=>a.id==="sista"&&!a.gone)||enter("sista");c.sd=60;yield 3;G.queue.push(c);for(const k of["korv","brod"])S.stock[k]=Math.max(1,S.stock[k]);
  const klar=()=>c.gone||G.queue[0]===c&&at(c)&&G.open&&P.in&&!G.lag;let t=0;while(!klar()){yield .5;if((t+=.5)%14===0&&at(c))toast(P.in?"En kund är kvar. Öppna luckan.":"En kund är kvar vid vagnen.")}
  if(!c.gone){yield 1;const F=[["Kan jag få en kokt med bröd nu?","Har du stått här hela tiden?","Ja."],["Ja.","Varför?","Jag är hungrig."]];for(const[q,s,sv]of F){if(q!=="Ja.")say(c,q);yield*ask("Kunden",q,[s],9);roffe(s);yield 2.4;yield say(c,sv);yield .8}
   while(!c.gone&&!(yield*serve(c,{k:"korv",bread:true,s:[],n:1,sist:1},{t:1e6})))yield .5}

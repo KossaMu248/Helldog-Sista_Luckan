@@ -1,0 +1,32 @@
+/* ===== TÄCKENA: filtar och täcken som lägger sig över den som ligger där =====
+   Ett täcke var förut en låda med fast höjd, och då stack knän, lår och mage rakt igenom. TACKG(K) ger TACKE. TACKE.ny(p,o) gör ett rutnät som mäter figuren under sig
+   och lägger sig ovanpå, så att ingen kropp kan sticka igenom vad den än har för storlek eller ställning. Sätter sig figuren upp glider täcket ner i knät av sig själv.
+   Alla sängar har huvudändan mot -z. Skriv aldrig en fast låda ovanpå en figur: använd det här. tests/tacke.py räknar hörnen som sticker upp.
+   o: x mitten, z0/z1 huvudända och fotända, b bredden, bas madrassens ovansida, hang hur långt det hänger ner, max största halva bredden (sänggrindar), tak hur högt över madrassen det får nå,
+      filt och kant materialen, vem() figurens modell eller null */
+function TACKG(K){const{mk}=K,NX=22,NZ=30,W=NX+3,H=NZ+3,L=[],LUFT=1.9,inv=new THREE.Matrix4(),M=new THREE.Matrix4(),R=52;
+ function ny(p,o){o=Object.assign({x:0,hang:9,tak:46,max:1e9,vem:()=>null},o);const n=W*H,g=new THREE.BufferGeometry(),pos=new Float32Array(n*3),uv=new Float32Array(n*2),ix=[];
+  /* de första raderna är lakanets vikta kant */const kantR=4;for(const del of[0,1]){const s=ix.length;for(let j=0;j<H-1;j++)if((j<kantR)===!del)for(let i=0;i<W-1;i++){const a=j*W+i;ix.push(a,a+W,a+1,a+1,a+W,a+W+1)}g.addGroup(s,ix.length-s,del)}
+  g.setAttribute("position",new THREE.BufferAttribute(pos,3));g.setAttribute("uv",new THREE.BufferAttribute(uv,2));g.setIndex(ix);
+  const t={o,p,g,pos,uv,h:new Float32Array((NX+1)*(NZ+1)),sig:"",z0:o.z0};t.mesh=mk(g,[o.kant,o.filt],p);t.mesh.frustumCulled=false;L.push(t);lagg(t,null);return t}
+ /* hörnen på allt som syns av figuren utom huvudet, i sängens egna mått */
+ function horn(t,m,f){t.p.updateWorldMatrix(true,false);inv.copy(t.p.matrixWorld).invert();m.g.updateMatrixWorld(true);const ga=o=>{if(!o.visible||o===m.hd)return;const q=o.geometry&&o.geometry.attributes.position;if(o.isMesh&&q&&!(o.layers.mask&2)){M.multiplyMatrices(inv,o.matrixWorld);const e=M.elements,s=Math.max(1,Math.floor(q.count/2600)),a=q.array;for(let i=0;i<q.count;i+=s){const x=a[i*3],y=a[i*3+1],z=a[i*3+2];f(e[0]*x+e[4]*y+e[8]*z+e[12],e[1]*x+e[5]*y+e[9]*z+e[13],e[2]*x+e[6]*y+e[10]*z+e[14])}}for(const c of o.children)ga(c)};ga(m.g)}
+ function lagg(t,m){const o=t.o,h=t.h,V=[],l=o.z1-o.z0,hb=o.b/2;let z0=o.z0;h.fill(0);
+  if(m)horn(t,m,(x,y,z)=>{if(y>o.bas-3&&z>o.z0-6&&z<o.z1+4&&Math.abs(x-o.x)<Math.min(o.max,hb+26))V.push(x-o.x,y-o.bas,z)});
+  /* var kroppen reser sig för högt slutar täcket: då ligger det i knät */if(V.length){const top=new Float32Array(R);for(let i=0;i<V.length;i+=3){const r=cl((V[i+2]-o.z0)/l*R|0,0,R-1);if(V[i+1]>top[r])top[r]=V[i+1]}for(let r=R-1;r>=0;r--)if(top[r]>o.tak){z0=Math.min(o.z1-30,o.z0+(r+1.5)*l/R);break}}
+  t.z0=z0;const D=o.z1-z0,dz=D/NZ,v_=new Float32Array(NZ+1).fill(-hb),h_=new Float32Array(NZ+1).fill(hb);
+  for(let i=0;i<V.length;i+=3){const r=Math.round((V[i+2]-z0)/dz);if(V[i+1]<0)continue;for(let k=r-1;k<=r+1;k++)if(k>=0&&k<=NZ){v_[k]=Math.min(v_[k],V[i]-3);h_[k]=Math.max(h_[k],V[i]+3)}}
+  /* kanterna rätas ut, aldrig inåt */for(let k=0;k<6;k++)for(let j=0;j<=NZ;j++){const a=Math.max(0,j-1),b=Math.min(NZ,j+1);v_[j]=Math.min(v_[j],(v_[a]+v_[b])/2);h_[j]=Math.max(h_[j],(h_[a]+h_[b])/2)}
+  for(let j=0;j<=NZ;j++){v_[j]=Math.max(v_[j],-o.max);h_[j]=Math.min(h_[j],o.max)}
+  /* varje hörn lyfter de närmaste punkterna i nätet, så att ytan emellan också går fri */for(let i=0;i<V.length;i+=3){const w=(V[i+2]-z0)/dz;if(w<-1||w>NZ+1)continue;const j=cl(Math.floor(w),0,NZ-1),u=(V[i]-v_[j])/(h_[j]-v_[j])*NX,c=cl(Math.floor(u),0,NX-1),y=V[i+1]+LUFT;for(let a=-1;a<=2;a++)for(let b=0;b<=1;b++){const q=c+a;if(q<0||q>NX)continue;const n=(j+b)*(NX+1)+q;if(y>h[n])h[n]=y}}
+  /* tyget faller inte rakt ner från en mage: högst så här brant */const sx=o.b/NX*1.5,sz=dz*1.25,N=NX+1;for(let k=0;k<2;k++){for(let j=0;j<=NZ;j++)for(let i=0;i<=NX;i++){const n=j*N+i;let y=h[n];if(i)y=Math.max(y,h[n-1]-sx);if(j)y=Math.max(y,h[n-N]-sz);h[n]=y}for(let j=NZ;j>=0;j--)for(let i=NX;i>=0;i--){const n=j*N+i;let y=h[n];if(i<NX)y=Math.max(y,h[n+1]-sx);if(j<NZ)y=Math.max(y,h[n+N]-sz);h[n]=y}}
+  for(let k=0;k<2;k++)for(let j=1;j<NZ;j++)for(let i=1;i<NX;i++){const n=j*N+i;h[n]=Math.max(h[n],(h[n-1]+h[n+1]+h[n-N]+h[n+N])/4)}
+  /* nätet, med en krans som hänger ner runt om */const P_=t.pos,U=t.uv;for(let J=0;J<H;J++)for(let I=0;I<W;I++){const j=cl(J-1,0,NZ),i=cl(I-1,0,NX),ut=I===0||I===W-1,fot=J===H-1,hu=J===0,x=v_[j]+(h_[j]-v_[j])*i/NX,z=z0+j*dz,v=(J*W+I)*3,top=h[j*N+i]+1.6+.7*(1+Math.sin(z*.21+x*.13))*(1-Math.abs(i/NX*2-1)*.5);
+   P_[v]=o.x+x+(ut?(I?1.4:-1.4):0);P_[v+2]=z+(fot?1.4:hu?.4:0);P_[v+1]=o.bas+(ut||fot?Math.min(top-2,-o.hang+.8*Math.sin((ut?z:x)*.5)):hu?Math.max(-1,top-3.4):top);U[(J*W+I)*2]=(I-.0)/(W-1);U[(J*W+I)*2+1]=1-(z-o.z0)/l}
+  /* en ny form varje gång: ändrade hörn i den gamla skickas inte till grafikkortet i filmrummen */const G_=t.mesh?t.g.clone():t.g;G_.computeVertexNormals();if(t.mesh){t.mesh.geometry=G_;t.g.dispose();t.g=G_;t.pos=G_.attributes.position.array;t.uv=G_.attributes.uv.array}}
+ const syns=o=>{for(;o;o=o.parent)if(!o.visible)return false;return true};
+ /* räknar bara om när figuren har rört sig */
+ function tick(){for(const t of L){if(!syns(t.mesh))continue;let m=t.o.vem();if(m&&!m.g.visible)m=null;let s="";if(m){const q=[m.bod.rotation.x,m.bod.rotation.y,m.bod.rotation.z,m.legs[0].h.rotation.x,m.legs[1].h.rotation.x,m.legs[0].n.rotation.x,m.legs[1].n.rotation.x];for(const a of m.arms)q.push(a.s.rotation.x,a.s.rotation.z,a.e.rotation.x);s=m.g.id+":"+[m.g.position.x,m.g.position.y,m.g.position.z].map(v=>v.toFixed(0))+q.map(v=>(v*40).toFixed(0))}if(s===t.sig)continue;t.sig=s;lagg(t,m)}}
+ /* för testet: hur många av figurens hörn som sticker upp genom täcket, och hur mycket som mest */
+ function sticker(t){const m=t.o.vem();if(!m)return null;const o=t.o,ray=new THREE.Raycaster(),ned=new THREE.Vector3(0,-1,0),q=new THREE.Vector3();let n=0,ut=0,mest=0;t.mesh.updateMatrixWorld(true);t.g.computeBoundingSphere();t.g.computeBoundingBox();horn(t,m,(x,y,z)=>{if(z<t.z0+1||z>o.z1||y<o.bas||Math.abs(x-o.x)>Math.min(o.max,o.b/2+26)||n++%23)return;q.set(x,y+200,z).applyMatrix4(t.p.matrixWorld);ray.set(q,ned);const r=ray.intersectObject(t.mesh)[0];if(!r)return;const d=r.distance-200;if(d>.05){ut++;mest=Math.max(mest,d)}});return{n:Math.ceil(n/23),ut,mest:+mest.toFixed(2)}}
+ return{ny,tick,sticker,L}}

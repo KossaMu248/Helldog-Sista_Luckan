@@ -6,7 +6,7 @@ En arbetsdag är inte ett kapitel. `S.night` är dagens nummer (1 är en fredag)
 
 **Lägen** (`S.dag.fas`, byts med `fas()`): PREPARATION → OPENING → OPEN ⇄ INCIDENT → CLOSING → DAY_SUMMARY → nästa dag. INCIDENT gäller medan `incident()` är sant (polis, dragkamp, ilska och liknande). NEXT_DAY finns i tabellen `FASER`, men används inte: nästa dag skapas direkt av `nyDag()`.
 
-**Tid:** `EKO.oppnar` (21.00) och `EKO.stanger` (02.00), minuter från midnatt samma arbetsdag. 26*60 är alltså 02.00. Dagen behåller sitt namn efter midnatt på dagsavslutet, men klockan i spelet visar rätt veckodag.
+**Tid:** `EKO.oppnar` (21.00) och `EKO.stanger` (06.00), minuter från midnatt samma arbetsdag. 30*60 är alltså 06.00. Dagpasset är lika långt och visas som 11.00 till 20.00 (`visTid`). Dagen behåller sitt namn efter midnatt på dagsavslutet, men klockan i spelet visar rätt veckodag.
 
 **`S.dag`** är dagens uppgifter: `bok` (kronor per kategori), `kunder`, `nojda`, `forlorade`, `konflikter`, `skador`, `svinn`, `ev` (händelser som redan varit), `tid`, `kassa0`, `rep0`, `skuld`.
 
@@ -26,7 +26,7 @@ Håll F i vagnen i `EKO.hall` sekunder, eller välj ”Avsluta arbetsdagen” i 
 
 | Typ | När | Rykte | Kaxighet | Färdig mat som slängs |
 |---|---|---|---|---|
-| ordinarie | efter 02.00 | 0 | 0 | ingen |
+| ordinarie | efter 06.00 | 0 | 0 | ingen |
 | tidigt | lugnt | −5 | −10 | hälften |
 | konflikt | pågående händelse eller bråk de senaste 20 sekunderna | −15 | −25 | allt |
 | gripen | polisen tar Roffe | 0 här | 0 | hälften |
@@ -46,7 +46,7 @@ Det går inte att stänga under förhör, jakt, gasmask, när han är hund eller
 
 **Andrum:** `andrum()` är sant `EKO.andrum[kapitel]` sekunder efter en strid, jakt, dragkamp, polis eller eld (`G.storT`). Då börjar ingen ny kundstrid (`vikter()`) och Rosa dyker inte upp.
 
-**Sista kunden (`src/borje.js`):** `vantare()` ställer honom på gatan varje kväll i kapitel 4. Är allt annat klart vid stängning (`sistaDax()`) kommer `sistaKund()` i stället för Stefan. Målet `sista` klaras när han fått sin kokta med bröd. Stänger man i förtid står han kvar nästa dag.
+**Sista kunden (`src/borje.js`):** `vantare()` ställer honom på gatan varje kväll i sista kapitlet (5). Är allt annat klart vid stängning (`sistaDax()`) kommer `sistaKund()` i stället för Stefan. Målet `sista` klaras när han fått sin kokta med bröd. Stänger man i förtid står han kvar nästa dag.
 
 **Slutet:** `spelaSlut()` spelar ett av fem slut en gång (`HELLDOG_FINAL_COMPLETED`), efter hur man spelat, se `MORALITY_SYSTEM.md`. `finalFilm()` med Börje hör till slut E. Sedan kommer dagsavslutet med knapp till huvudmenyn. Avbryts filmen visas den nästa gång. Regn, regnljud och musik är borta under den.
 
@@ -358,7 +358,7 @@ Fjorton scener med Satan, högst en per kväll. Regissören `BIO` väljer, spara
 - Slutar en kväll med en scen visas den i stället för den vanliga slutfilmen, och dagsavslutet kommer efteråt.
 
 ## Sluten (`src/sluten.js`, `slutA.js`, `slutB.js`)
-Börjar efter sista kunden i kapitel 4 (`spelaSlut()` i `borje.js`). Allt sker på en kopia av spelet med eget sparat läge. Beskrivs i `ENDING_SYSTEM.md`, `HELLDOG_ENDING.md` och `HEAVENDOG_ENDING.md`.
+Börjar efter sista kunden i kapitel 5 (`spelaSlut()` i `borje.js`). Allt sker på en kopia av spelet med eget sparat läge. Beskrivs i `ENDING_SYSTEM.md`, `HELLDOG_ENDING.md` och `HEAVENDOG_ENDING.md`.
 
 ## Beaglarna
 `src/hundar.js`. De finns bara på gården i skogen, vid elden nere vid sjön (`HUNDK.hem`), i stan är `HUNDAR.L` tom. Lägen: `ligg`, `sitt`, `sta`, `nosa`, `ga`, `folj` och `radd`. `HUNDAR.tick()` kör dem, `HUNDAR.nara()` är E och kommer sist i `near()`. Hund 1 ligger helst, hund 2 nosar och följer efter, hund 3 sitter och vaktar (`V` i `HUNDAR.tick()`). Klapp ger `HUNDK.klapp` i tålamod och en korv `HUNDK.korv`, högst var `HUNDK.vila` sekund per hund. Ingen moral, inga pengar och ingen sparning.
@@ -390,3 +390,11 @@ Stugan, tomten, böckerna och det som minns: se `STYGGENS_STUGA.md`. Kod: `skogs
 
 ## Ingen ser dig (session 14B)
 Åtta möten med Gubben där valet spelar roll, `INGEN` i `src/ingen.js`. Se `NOBODY_SEES_SYSTEM.md`.
+
+## Ut ur stan (`utur.js`)
+Kapitlen: 1 (35 kunder), 2 (35, och köp bilen), 3 (45), 4 "Ut ur stan" (50), 5 "Folkhemmets undergång" (70). I kapitel 4 står bara kunderna som mål.
+- Första dagen är Kornhamn uppgrävt. Lappen syns på dagsavslutet kvällen före, vagnen börjar på gården, och det går inte att åka hem före 23.00.
+- En senare dag somnar Roffe i busskuren och vaknar vid Kyrkbacken, utan att betala. Väljer man gården den dagen kommer bussen nästa dag i stället.
+- Den som redan varit där på egen hand skickas inte dit. Utan bil hoppas gården över. Hinner man klart med kapitlet före bussen kommer den i kapitel 5.
+- När kapitlet är klart står mannen kvar vid vagnen i en kort filmscen. Han säger ingenting.
+- Sparfiler före version 3 i kapitel 4 flyttas till kapitel 5. I tester händer inget utan `window.UTURTEST`.

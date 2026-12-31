@@ -1,5 +1,5 @@
 /* ===== LJUDBILDEN: regnet, vinden och musiken på varje plats =====
-   LJB.plats() är "stad", "gard", "skog" eller "stuga". Stadens låt ligger kvar i music() i main.js, de andra spelas här och tonar in och ut.
+   LJB.plats() är "stad", "gard", "skog" eller "stuga". Stadens låt ligger i stadsmusik.js, de andra spelas här och tonar in och ut.
    Regnet: niva() ger volymen [regn, vind, hur ljust det låter]. Det hörs när det börjar, sedan vänjer man sig (vana) och det drar sig undan. Uppehåll är tyst. Under tak är det dovt.
    Spelaren väljer själv styrkan i pausmenyn: S.volR för regn och vind, S.volM för musiken */
 const LJBK={regn:.05,vind:.07,vana:.32,vantid:14,vagn:.45,inne:.1,meny:.3,paus:.25};

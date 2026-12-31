@@ -47,7 +47,7 @@ Själen kostar och ger samma som förut (75, 500 eller 600 kr). Från steg 4 fö
 | `HEAVENDOG_FIRST_FLOWER` | går ute i stan eller på gården (inte intill vagnen), godhet 220, minst en blomma har vuxit | ja |
 | `SATAN_FLOWER_DISCOVERY` | tomt vid luckan efter 21.30, godhet 200, en blomma har vuxit. Stan och gården | ja |
 | `SATAN_PRIVATE_PHONE` | går förbi gränden på natten, steg 4, har gett bort mat | ja |
-| `SATAN_LAST_OFFER` | kapitel 4, efter midnatt, i vagnen med tomt vid luckan eller där Roffe står ute, i stan eller på gården, godhet 285, minst fyra möten | ja |
+| `SATAN_LAST_OFFER` | kapitel 5, efter midnatt, i vagnen med tomt vid luckan eller där Roffe står ute, i stan eller på gården, godhet 285, minst fyra möten | ja |
 
 Satans filmer och trappan delar på en stor scen per kväll (`BIO.kvot()`). Hoppa över stannar vid valet och skriver aldrig under.
 

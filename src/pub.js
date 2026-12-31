@@ -2,7 +2,7 @@
 /* Måtten ligger i draw.js (PB, PUBR, PUBH, DORRAR), bilden i pubgfx.js. Allt som rör sig drivs av PUB.tick().
    Folket är en fast lista (folk): samma person kommer, sitter, går till vagnen och hem. En figur finns bara medan personen är ute i världen.
    Nästa session: läs personens fält `fyll` (berusning 0-1, alltid 0 nu) och `grupp`, och lyssna på händelserna i BUSS. Se GAME_SYSTEMS.md */
-const PUBT={vardag:[18*60,25*60],helg:[18*60,25.5*60],/* minuter från midnatt, över 24*60 är natten efter. Arbetsdagen slutar 02, så båda stängningarna hinner synas */
+const PUBT={vardag:[18*60,27*60],helg:[18*60,28*60],/* minuter från midnatt, över 24*60 är natten efter. Arbetsdagen slutar 06, så båda stängningarna hinner synas */
  forbered:15,sista:30,stanger:6,tomma:16,/* minuter: öppnar snart, sista beställningen, slutar släppa in, alla ut */
  gaster:{dator:[9,3],mobil:[4,1]},/* så många inne och ute när det är som mest */
  stanna:[50,150],kom:[5,14],/* sekunder: hur länge man sitter, hur ofta någon kommer */

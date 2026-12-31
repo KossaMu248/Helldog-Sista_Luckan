@@ -3,7 +3,7 @@ T regler, sparning och C, D, E · A och B hela genomspelningar · V alla förhan
 from common import *
 # det som alla delar använder. spelaren styr med samma tangenter som en människa och går dit pilen visar
 H='''const fel=[],ok=(v,t)=>{if(!v&&fel.length<25)fel.push(t)};window.SLUTTEST=1;
- const dag=(o={})=>{FILM=null;filmStang();$("sheet").hidden=true;$("menu").hidden=true;document.body.classList.remove("bokslut");S=Object.assign(S0(),{night:9,kap:4,cash:300,bil:1},o);S.kommun.sist=S.night;start();G.iz=1;G.tl=[];G.spawnT=1e9;G.nemCd=1e9;for(let i=0;i<4;i++)update(.05)};
+ const dag=(o={})=>{FILM=null;filmStang();$("sheet").hidden=true;$("menu").hidden=true;document.body.classList.remove("bokslut");S=Object.assign(S0(),{night:9,kap:5,cash:300,bil:1},o);S.kommun.sist=S.night;start();G.iz=1;G.tl=[];G.spawnT=1e9;G.nemCd=1e9;for(let i=0;i<4;i++)update(.05)};
  const DP=[700,-965],tan=c=>SLUT.ner({code:c,preventDefault(){}}),dit=(x,z)=>{const l=Math.hypot(x,z)||1;x/=l;z/=l;K.ax=x*Math.cos(AZ)-z*Math.sin(AZ);K.ay=x*Math.sin(AZ)+z*Math.cos(AZ)};
  /* spelar vidare tills klar är sann. val: svaret på frågorna. o.lat: rör ingenting, o.steg(F,E) körs varje steg */
  const kor=(klar,val=0,o={})=>{const L=[],fas=new Set();let n=0,ft=0,si=null,R={},gx=0,gz=0,still=0,fri=0,fr=0,v=null,vt=0;while(!klar()&&n++<(o.max||60000)){
@@ -22,9 +22,9 @@ H='''const fel=[],ok=(v,t)=>{if(!v&&fel.length<25)fel.push(t)};window.SLUTTEST=1
  const slut_=f=>{f=f||1;window.SLUTTEST=0;return JSON.stringify({fel:fel.length?fel:"inga"})};'''
 T='''()=>{'''+H+'''
  try{
- /* vad man gjort avgör, och bara i kapitel 4 */
+ /* vad man gjort avgör, och bara i kapitel 5 */
  const val=(ond,god,o)=>{dag();S.moral.corruption=ond;S.moral.compassion=god;o&&o();return MORAL.borjaSista()};
- ok(val(0,0)==="E","vanlig");ok(val(300,0)==="A","ond");ok(val(300,300)==="A","trehundra låser");ok(val(0,300)==="B","god");ok(val(150,150)==="D"||val(260,260)==="D","blandad");ok(val(0,0,()=>{S.satan.hasPurchasedSoul=true;S.satan.soul.state="SOLD";S.moral.flags.hasSoldSoul=true})==="C","såld själ");dag({kap:3});ok(MORAL.borjaSista()===null,"före kapitel 4");
+ ok(val(0,0)==="E","vanlig");ok(val(300,0)==="A","ond");ok(val(300,300)==="A","trehundra låser");ok(val(0,300)==="B","god");ok(val(150,150)==="D"||val(260,260)==="D","blandad");ok(val(0,0,()=>{S.satan.hasPurchasedSoul=true;S.satan.soul.state="SOLD";S.moral.flags.hasSoldSoul=true})==="C","såld själ");dag({kap:4});ok(MORAL.borjaSista()===null,"före kapitel 5");
  ok(["A","B","C","D","E"].every(SLUT.finns)&&!SLUT.finns("F"),"vilka som är byggda");
  /* C, D och E som efter sista kunden */
  const m={C:[0,0],D:[260,260],E:[0,0]};

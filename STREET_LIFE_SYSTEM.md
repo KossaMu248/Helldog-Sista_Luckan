@@ -26,7 +26,7 @@ Ingen dyker upp på öppen gata närmare än 680. De kommer ur en port, ur puben
 | Vardag | 12 | 18 | 14 | 8 | 7 | 7 |
 | Helg | 16 | 28 | 34 | 26 | 24 | 9 |
 
-Arbetsdagen slutar 02.00. Klockslagen efter det går bara att se i testmenyn (`FOLK.tidF`), och finns för den dag spelet får en längre natt.
+Arbetsdagen slutar 06.00, så hela natten går att spela: städarna kommer efter 03.12 och morgonjobbarna efter 03.48.
 
 ## Vad de gör (`AKT` och `TYP`)
 Går, skriver på telefonen, pratar i telefon, sitter på bänk, lutar sig mot vägg (ibland med cigarett), söker skydd för regn, står vid brunnen, väntar och tittar på klockan, letar efter en port, tittar i skyltfönster, läser Roffes meny, handlar kebab, går in på puben, skräpar ner, tappar något, går in i en gränd när det är kö till toaletten. Efter 2 till 5 saker går de hem: genom en port, med taxin eller ut ur kvarteret.
@@ -78,3 +78,6 @@ En person med typ `grupp` hör till ett sällskap (`p.gr`). Kärnan i `folk.js` 
 
 ## Gubben (session 14A)
 En person med typ `gubbe` och `i:-9` i `FOLK.L`. Han skapas bara av `gubben.js`, flyr inte, blir aldrig kund och räknas inte som vittne. Folk som lånas till hans småhändelser har `p.han` som vanligt.
+
+## Fasta platser
+`POSTER` i `folk.js`: sju platser där någon alltid håller till, mest i den breda delen av stan. Gitarristen framför statyn på torget, en turist som fotograferar den, någon vid kaffeautomaten, bion, busskuren, kajen och Sista Rundan. Det är vanliga personer ur `FOLK` i sina vanliga roller. De räknas inte in i hur många som är ute, blir aldrig kunder, går hem i hårt regn och byts ut efter ett par timmar. På telefon är varannan plats tom.

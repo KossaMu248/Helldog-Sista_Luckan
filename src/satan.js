@@ -67,7 +67,7 @@ const PRAT=[
  ["Vet du vilka som skriver på snabbast? Folk på gym.",[["De har inte läst något på länge.","De signerar med svett."],["Jag tränar inte.","Det märks. Det är därför vi pratar."],["Vad får de?","Vader. Alla vill ha vader."]]],
  ["Hur länge har du stått här egentligen?",[["Elva år.","Jag har stått i sextusen. Man vänjer sig inte."],["Sedan sju.","Jag menade på det stora hela."],["För länge.","Det finns ett ord för det. Vi har det på dörren."]]],
  ["Jag provade er kebab där borta.",[["Och?","Jag har straff som smakar bättre."],["Förrädare.","Det är min titel, ja."],["Det är inte min kebab.","Nej. Men det skulle kunna vara ditt problem att den finns."]]],
- ["Får jag fråga en personlig sak? Är du lycklig?",[["Jag har öppet till två.","Det är inte ett nej."],["Jag är hungrig.","Det räknas."],["Vem har frågat?","Ingen. Någonsin. Det är det sorgliga."]]],
+ ["Får jag fråga en personlig sak? Är du lycklig?",[["Jag har öppet till sex.","Det är inte ett nej."],["Jag är hungrig.","Det räknas."],["Vem har frågat?","Ingen. Någonsin. Det är det sorgliga."]]],
  ["Skatteverket och jag har samma tryckeri.",[["Det förklarar mycket.","Vi har också samma kaffemaskin."],["Vad trycker ni?","Du får se. Alla får se."],["Jag betalar min skatt.","Jag vet. Jag har sett dig gråta över den."]]],
  ["Regnet är inte mitt. Det tror alla.",[["Vems är det?","Stockholms. De är stolta över det."],["Kan du stänga av det?","Kan du sluta le på det där sättet? Nej. Vi är vad vi är."],["Du blir inte ens blöt.","Bra skrädderi."]]],
  ["Du har något på kinden.",[["Vad?","Fyrtio år av artighet. Det sitter hårt."],["Senap.","Vi säger det."],["Sluta titta på min kind.","Jag tittar på skulden under den."]]],

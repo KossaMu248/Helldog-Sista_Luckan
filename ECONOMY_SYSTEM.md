@@ -14,7 +14,7 @@ Start 250 kr. Korv 35, hamburgare 65, bröd 5. Inköp: 12, 26 och 4. Streamingmo
 | Kostnad | Belopp | Var |
 |---|---|---|
 | Platshyra | 15, 35, 60 eller 110 kr per kväll efter vagn | `VAGN.hyra`, fanns |
-| Gas och el | 22 kr per timme, 110 för en hel kväll | `EKO.drift`, fanns |
+| Gas och el | 22 kr per timme, 198 för en hel kväll (21 till 06) | `EKO.drift`, fanns |
 | Tillstånd | 100 kr per 7 kvällar, ungefär 14 per kväll | `KOMK.tillstand` |
 | Avfall | 35 kr per 3 kvällar, ungefär 12 per kväll | `KOMK.sopor` |
 | Avgift efter tillsyn | 50 till 200 per brist, högst 300 | `KOMK.bot` |
@@ -24,6 +24,8 @@ Start 250 kr. Korv 35, hamburgare 65, bröd 5. Inköp: 12, 26 och 4. Streamingmo
 Specens förslag på platshyra (40) och gas och el (20 till 35) lades inte till, eftersom de kostnaderna redan fanns.
 
 ## Uppmätt
+Mätt när kvällen slutade 02.00. Sedan den slutar 06.00 är både intäkter och kostnader större, och tabellerna är inte ommätta.
+
 Automatspelare, tre kvällar per omgång, tidigt i spelet. Den är inte en människa: siffrorna säger hur det är jämfört med förut, inte vad en spelare tjänar. Variationen är stor.
 
 | Läge | Före | Efter |

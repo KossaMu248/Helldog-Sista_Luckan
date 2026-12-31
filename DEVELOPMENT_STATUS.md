@@ -368,7 +368,7 @@ Trianglar med 30 figurer: 9,2 till 2,3 miljoner, för att figurer längre bort h
 **Fel som hittades och rättades på vägen:** den som flytt från hunden sprang resten av spelet, hunden tog folk på gatan direkt så att jakten blev fyra sekunder, folk gick genom hus när en port var inbyggd bakom saker.
 
 **Kända brister**
-- Arbetsdagen slutar 02.00. Det som ska hända 02.45, 03.15 och 04.30 går bara att se i testmenyn.
+- Arbetsdagen slutade 02.00 då. Sedan 31 december 2026 slutar den 06.00.
 - Folk kan ibland nudda ett hörn i ett par sekunder (en gång på 54 körda kvällar).
 - `tests/nattliv.py` missar ibland av slump ("inget gräl", "släpptes in"). Det gjorde den oftare före den här ändringen.
 - Inte provat: riktig telefon, ljud.
@@ -495,3 +495,22 @@ Inte provat: riktig telefon, ljudet.
 - Inte provat: bildfrekvens och minne på riktig telefon med taket byggt, och hur grammofonen låter i en telefonhögtalare.
 - Rättat i slut B: när korgen är tom visar ljuset nu vägen till vagnen. Förut stod det kvar på någon som väntade på en korv, och då kunde man fastna där (`uppdrag()` i `slutB.js`).
 - Hela testsviten godkänd utom `start.py`, som mest gäller telefonen och är sparad till senare.
+
+## Provspelning: täcken, fart, presentationer, längre natt (31 december 2026)
+- Täcken och filtar mäter kroppen under sig (`tacke.js`): sjukhuset, sovrummet, loftet och Kyrkbacken. Förut stack mage, händer och ben igenom.
+- Folk på gatan gick 2,2 gånger för fort i djupled. Rättat för alla figurer. De som går på gatan glider nu längs hinder i stället för igenom dem.
+- Rosa Pantern presenterar sig andra kvällen (`hej` i `nemesis.js`), Börje först i kapitel 2 (`borjeHej` i `borje.js`). Den stora scenen i kapitel 3 är orörd.
+- Åtta sätt att börja dagen (`dagstart.js`): fällstolen, kajen, rökning, kaffe, en tupplur, recensioner och busringningar. Stolen står kvar och går att sitta i.
+- Fasta platser på gatan, se `STREET_LIFE_SYSTEM.md`.
+- Natten slutar 06.00 och dagpasset 20.00, nio timmar var (förut fem). Händelser, folk, väder, solnedgång, puben (03.00, helg 04.00) och lagret är utsträckta. Kundmålen i kapitlen är höjda till 35, 35, 45 och 70 (förut 20, 20, 25 och 40).
+- Priserna på bilen och vagnarna och de moraliska värdena är orörda.
+- Ej provat på riktig telefon.
+
+## Nytt kapitel: Ut ur stan (31 december 2026)
+- Fem kapitel i stället för fyra, bilen är ett mål i kapitel 2. Se `GAME_SYSTEMS.md`. Test: `tests/utur.py`.
+- Ej provat på riktig telefon.
+
+## Ny musik i stan (31 december 2026)
+- Slingan på åtta sekunder är borta. Nu en lugn jazzlåt på drygt fyra minuter per varv med små variationer, som ändrar färg med natt, dag, regn och snö. Gatumusikanten spelar i samma tonart, och låten viker undan för honom.
+- Pubens, kyrkans, skogens, gårdens och stugans musik är orörd.
+- Kontrollerad med mätning, inte lyssnad på. Ej provad på telefon.

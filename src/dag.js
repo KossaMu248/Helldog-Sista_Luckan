@@ -1,14 +1,14 @@
 /* ===== ARBETSDAG, KASSABOK OCH KAPITEL ===== */
-/* Alla belopp är kronor, alla tider minuter från midnatt samma arbetsdag (26*60 = 02.00 natten efter). Ändra balansen här */
-const EKO={startkassa:250,oppnar:21*60,stanger:26*60,
+/* Alla belopp är kronor, alla tider minuter från midnatt samma arbetsdag (30*60 = 06.00 morgonen efter). Ändra balansen här */
+const EKO={startkassa:250,oppnar:21*60,stanger:30*60,
  pris:{korv:12,burgare:26,brod:4},/* vad en ny enhet kostar hos Grossen vid dagsavslutet */
  takt:[14,25],/* sekunder mellan kunderna, delas med dragning() i vagn.js */
- minst:{korv:8,burgare:5,brod:10},/* så mycket finns alltid när dagen börjar, även med tom kassa */
+ minst:{korv:13,burgare:8,brod:17},/* så mycket finns alltid när dagen börjar, även med tom kassa */
  drift:{timme:22},/* gas och el. Platshyran beror på vagnen, se VAGN */
  forskott:.35,/* så många av kunderna betalar när de beställer */
  lagning:35,/* per sak som ligger omkull vid stängning */
  nodkassa:60,/* har man mindre än så efter avslutet skjuter Börje till mellanskillnaden. Det betalas inte tillbaka */
- andrum:[50,45,45,35],/* lugna sekunder efter en strid, jakt eller polis, per kapitel, innan nästa får börja */
+ andrum:[50,45,45,45,35],/* lugna sekunder efter en strid, jakt eller polis, per kapitel, innan nästa får börja */
  hall:1.5,/* sekunder man håller F */
  straff:{ordinarie:{rep:0,sav:0,svinn:0},tidigt:{rep:-5,sav:-10,svinn:.5},konflikt:{rep:-15,sav:-25,svinn:1},gripen:{rep:0,sav:0,svinn:.5},fyllan:{rep:-6,sav:0,svinn:1},saga:{rep:0,sav:0,svinn:.5},vaka:{rep:0,sav:0,svinn:.5},inlagd:{rep:0,sav:0,svinn:.5}}};
 /* --- händelser som andra system kan lyssna på: BUSS.on("CUSTOMER_SERVED",d=>…) ---
@@ -41,15 +41,17 @@ function aterbetala(O,skal){if(!O||!(O.bet>0))return 0;const b=-bokfor("aterbet"
 /* ===== KAPITEL ===== */
 /* [mål, antal, text]. Ett kapitel tar så många arbetsdagar det tar. Målen följer med till nästa dag, och timeline() lägger ouppklarade händelser först */
 const KAPITEL=[
- {n:"Korv med bröd och personangrepp",mal:[["servera",20,"Servera 20 kunder"],["ket",1,"Överlev frågan om ketchup"],["kent",1,"Ta emot Kommun-Kent"]]},
- {n:"The Pink Menace",mal:[["servera",20,"Servera 20 kunder"],["stold",1,"Bli bestulen av Rosa Pantern"],["ater",1,"Få tillbaka eller ersätt det stulna"]]},
- {n:"Mannen i den rutiga västen",mal:[["servera",25,"Servera 25 kunder"],["borje",1,"Möt mannen i den rutiga västen"]]},
- {n:"Folkhemmets undergång",mal:[["servera",40,"Servera 40 kunder"],["satan",1,"Servera en gäst nerifrån"],["kent",1,"Överlev ännu en inspektion"],["sista",1,"Servera den som är kvar vid stängning"]]}],
+ {n:"Korv med bröd och personangrepp",mal:[["servera",35,"Servera 35 kunder"],["ket",1,"Överlev frågan om ketchup"],["kent",1,"Ta emot Kommun-Kent"]]},
+ {n:"The Pink Menace",mal:[["servera",35,"Servera 35 kunder"],["stold",1,"Bli bestulen av Rosa Pantern"],["ater",1,"Få tillbaka eller ersätt det stulna"],["bil",1,"Köp bilen i garaget"]]},
+ {n:"Mannen i den rutiga västen",mal:[["servera",45,"Servera 45 kunder"],["borje",1,"Möt mannen i den rutiga västen"]]},
+ /* gården och Kyrkbacken står inte som mål: han hamnar där ändå (utur.js) */{n:"Ut ur stan",mal:[["servera",50,"Servera 50 kunder"]]},
+ {n:"Folkhemmets undergång",mal:[["servera",70,"Servera 70 kunder"],["satan",1,"Servera en gäst nerifrån"],["kent",1,"Överlev ännu en inspektion"],["sista",1,"Servera den som är kvar vid stängning"]]}],
  MALEV={ket:"ket",kent:"kent",borje:"borje1",satan:"satan"};
-const kapNu=()=>KAPITEL[S.kap-1],malKvar=()=>kapNu().mal.filter(m=>(S.mal[m[0]]||0)<m[1]);
+const SISTAKAP=KAPITEL.length;
+const kapNu=()=>KAPITEL[S.kap-1],malV=id=>id==="bil"?S.bil?1:0:S.mal[id]||0,malKvar=()=>kapNu().mal.filter(m=>malV(m[0])<m[1]);
 function delmal(id){const m=kapNu().mal.find(m=>m[0]===id);if(!m||mode!=="spel")return;const v=S.mal[id]||0;if(v>=m[1])return;S.mal[id]=v+1;if(v+1===m[1])setTimeout(()=>toast("Delmål klart: "+m[2]),900)}
 BUSS.on("CUSTOMER_SERVED",()=>delmal("servera"));
-const kapHtml=()=>`<ul class="mal">${kapNu().mal.map(([k,n,t])=>{const v=Math.min(n,S.mal[k]||0);return`<li class="${v>=n?"ok":""}">${t}${n>1?` (${v} av ${n})`:""}</li>`}).join("")}</ul>`;
+const kapHtml=()=>`<ul class="mal">${kapNu().mal.map(([k,n,t])=>{const v=Math.min(n,malV(k));return`<li class="${v>=n?"ok":""}">${t}${n>1?` (${v} av ${n})`:""}</li>`}).join("")}</ul>`;
 /* ===== LÄGEN ===== */
 const FASER={PREPARATION:["OPENING","CLOSING","DAY_SUMMARY"],OPENING:["OPEN","CLOSING","INCIDENT","DAY_SUMMARY"],OPEN:["INCIDENT","CLOSING","DAY_SUMMARY"],INCIDENT:["OPEN","CLOSING","DAY_SUMMARY"],CLOSING:["DAY_SUMMARY"],DAY_SUMMARY:["NEXT_DAY"],NEXT_DAY:["PREPARATION"]};
 function fas(n){const D=S.dag;if(!D||D.fas===n)return true;if(!FASER[D.fas].includes(n)){console.warn("fas",D.fas,"till",n);return false}D.fas=n;D.fasT=0;return true}
@@ -69,7 +71,7 @@ function sparaDag(){const D=S.dag;if(BIO.prov||RUSPROV||!D||D.avr||G.closing||G.
  try{localStorage.setItem("sistaluckan",JSON.stringify(C));return true}catch(e){return false}}
 function aterstall(){const D=S.dag,g=D.g;G.time=D.tid;G.sparT=D.tid;if(g)Object.assign(G,g);delete D.g;if(D.folk)FOLK.in_(D.folk);delete D.folk;GRUPP.in_(D.grupp);delete D.grupp;RUS.in_(D.rus);delete D.rus;D.fas="PREPARATION";G.tl=timeline(S.kap).filter(e=>!D.ev.includes(e[1]))}
 /* äldre sparfiler: kvällsnumret var också kapitlet */
-function flytta(s,ra){if(!(ra.v>=2)){s.kap=cl(s.night|0||1,1,KAPITEL.length);s.v=2}const D0=S0();s.stock=Object.assign(D0.stock,s.stock);for(const k of["night","cash","xp","rep","kap"])if(!Number.isFinite(s[k]))s[k]=D0[k];if(ra.vad===undefined)s.vad=s.omr==="skog"||s.pass==="dag"||s.recept?1:0;if(!s.vad)s.pass="natt";s.night=Math.max(1,s.night|0);s.cash=Math.max(0,Math.round(s.cash));s.kap=cl(s.kap|0,1,KAPITEL.length);s.live=Object.assign(D0.live,s.live);s.rus=rusFlytta(s.rus);s.grupp=grFlytta(ra.grupp);s.minns=minnsFlytta(ra.minns);s.gubben=gubbFlytta(ra.gubben,s);s.hos=hosFlytta(ra.hos,s);s.ingen=ingenFlytta(ra.ingen);s.nerv=nervFlytta(ra.nerv);s.kb=kbFlytta(ra.kb);s.tak=takFlytta(ra.tak);delete s.follow;{const n=sasNy();for(const k in n)if(!s.sas||!Array.isArray(s.sas[k])||!s.sas[k].every(Number.isFinite))(s.sas=s.sas||{})[k]=n[k]}/* den vagn som fanns före vagnhandeln */if(!ra.vagn)s.vagn=3;if(!VAGN[s.vagn|0])s.vagn=1;/* Börjes scen och slutet: den som redan passerat kapitel 3 har sett den gamla */if(!s.flagg||typeof s.flagg!=="object")s.flagg={};if(!ra.flagg&&(s.kap>3||s.mal&&s.mal.borje))s.flagg[BORJE_KLAR]=1;if(!ra.flagg&&s.epilog){/* slutet fanns inte då */s.epilog=0;s.mal={servera:40,satan:1,kent:1}}s.moral=moralFlytta(ra.moral,s);s.satan=satanFlytta(ra.satan,s);s.kommun=kommunFlytta(ra.kommun,s);s.bio=bioFlytta(ra.bio);if(s.dag&&(s.dag.n!==s.night||s.dag.avr||!s.dag.bok))s.dag=null;return s}
+function flytta(s,ra){if(!(ra.v>=2)){s.kap=cl(s.night|0||1,1,4);s.v=2}/* "Ut ur stan" kom in före det sista kapitlet: den som var i slutet är kvar i slutet */if(!(ra.v>=3)){if(s.kap===4)s.kap=SISTAKAP;if(s.kapSedd===4)s.kapSedd=SISTAKAP;s.v=3}const D0=S0();s.stock=Object.assign(D0.stock,s.stock);for(const k of["night","cash","xp","rep","kap"])if(!Number.isFinite(s[k]))s[k]=D0[k];if(ra.vad===undefined)s.vad=s.omr==="skog"||s.pass==="dag"||s.recept?1:0;if(!s.vad)s.pass="natt";s.night=Math.max(1,s.night|0);s.cash=Math.max(0,Math.round(s.cash));s.kap=cl(s.kap|0,1,KAPITEL.length);s.live=Object.assign(D0.live,s.live);s.rus=rusFlytta(s.rus);s.grupp=grFlytta(ra.grupp);s.minns=minnsFlytta(ra.minns);s.gubben=gubbFlytta(ra.gubben,s);s.hos=hosFlytta(ra.hos,s);s.ingen=ingenFlytta(ra.ingen);s.nerv=nervFlytta(ra.nerv);s.kb=kbFlytta(ra.kb);s.tak=takFlytta(ra.tak);delete s.follow;{const n=sasNy();for(const k in n)if(!s.sas||!Array.isArray(s.sas[k])||!s.sas[k].every(Number.isFinite))(s.sas=s.sas||{})[k]=n[k]}/* den vagn som fanns före vagnhandeln */if(!ra.vagn)s.vagn=3;if(!VAGN[s.vagn|0])s.vagn=1;/* Börjes scen och slutet: den som redan passerat kapitel 3 har sett den gamla */if(!s.flagg||typeof s.flagg!=="object")s.flagg={};if(!ra.flagg&&(s.kap>3||s.mal&&s.mal.borje))s.flagg[BORJE_KLAR]=1;if(!ra.flagg&&s.epilog){/* slutet fanns inte då */s.epilog=0;s.mal={servera:KAPITEL[SISTAKAP-1].mal[0][1],satan:1,kent:1}}s.moral=moralFlytta(ra.moral,s);s.satan=satanFlytta(ra.satan,s);s.kommun=kommunFlytta(ra.kommun,s);s.bio=bioFlytta(ra.bio);if(s.dag&&(s.dag.n!==s.night||s.dag.avr||!s.dag.bok))s.dag=null;return s}
 /* ===== STÄNGA I FÖRTID: håll F i vagnen ===== */
 const kanStanga=()=>mode==="spel"&&!G.bscen&&P.in&&!P.lock&&!(G.strid&&G.strid.fas!=="kamp")&&!G.over&&!G.slutar&&!G.lag&&!G.slakt&&!G.combo&&!G.kok&&!G.smack&&!(G.hell>0)&&!G.bil&&!G.kl&&!(P.beast>0)&&!last();
 const slutTyp=()=>G.closing||G.time>=EKO.stanger?"ordinarie":G.hold>0||G.strid||G.gral||G.meter||G.vittne||G.pvag||NEM.akt()||G.konfT&&T-G.konfT<20?"konflikt":"tidigt";
@@ -102,7 +104,7 @@ function avrakna(typ){const D=S.dag;if(D.avr)return S.sista;aterbetala(G.order,"
  S.rep=cl(S.rep,-99,99);const res=S.cash-D.kassa0,R={n:D.n,kap:D.kap,dag:veckodag(D.n),pass:S.pass,vader:VAD.nam,tid:G.time,typ,ord:pick(SLUTORD[typ]),bok:D.bok,res,intakt:summa(D.bok,v=>v>0),kostnad:-summa(D.bok,v=>v<0),kunder:D.kunder,nojda:D.nojda,forlorade:D.forlorade,konflikter:D.konflikter,skador:D.skador,rep:S.rep-D.rep0,kassa:S.cash,fel:G.wN,heads:G.heads,revs:G.revs,gripen:G.gripen,fylla:typ==="fyllan"?{kr:G.supKr||0,ol:G.olN||0,dans:G.dansN||0}:null,live:LIVE.rapport(),visad:0};
  fas("DAY_SUMMARY");D.avr=1;
  /* kapitlet går vidare när målen är klara, högst ett per dag */
- if(!malKvar().length&&!S.epilog){R.klart=kapNu().n;if(S.kap<KAPITEL.length){S.kap++;S.mal={}}else S.epilog=1}
+ if(!malKvar().length&&!S.epilog){R.klart=kapNu().n;if(S.kap===UTURK.kap)UTUR.klart();if(S.kap<KAPITEL.length){S.kap++;S.mal={}}else S.epilog=1}
  S.tot.dagar=(S.tot.dagar||0)+1;S.tot.kunder=(S.tot.kunder||0)+D.kunder;S.tot.nojda=(S.tot.nojda||0)+D.nojda;S.hist.push({n:R.n,kap:R.kap,typ,res,intakt:R.intakt,kostnad:R.kostnad,kunder:R.kunder,nojda:R.nojda,kassa:R.kassa,bok:D.bok});if(S.hist.length>30)S.hist.shift();
  S.sista=R;S.night++;S.dag=nyDag();BUSS.ut("WORKDAY_ENDED",{n:R.n,typ,tid:R.tid});BUSS.ut("DAILY_SUMMARY_CREATED",R);return R}
 const kr=v=>(v<0?"−":v>0?"+":"")+String(Math.abs(v)).replace(/\B(?=(\d{3})+$)/g,"\u00a0")+" kr";

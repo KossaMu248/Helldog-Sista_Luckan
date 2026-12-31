@@ -108,7 +108,7 @@ const MORAL=(()=>{
  /* --- sluten. preliminart() är bara för utveckling. borjaSista() är det enda som bestämmer, en gång, i kapitel 4. Anropas av spelaSlut() i borje.js --- */
  const last=()=>!!M().flags.absoluteCorruptionLocked||M().corruption>=MORK.max;
  const mojliga=()=>{if(last())return["A"];const m=M(),f=flaggor(),q={kontroll:grupp("kontroll").length};return SLUTEN.filter(e=>e.om(m,f,q)).map(e=>e.id)},preliminart=()=>mojliga().find(SLUT.finns)||"E";
- function borjaSista(){const m=M();if(S.kap<4)return null;if(!m.ending){m.ending=preliminart();m.flags.finalEpisodeStarted=true;BUSS.ut("FINAL_EPISODE_STARTED",{ending:m.ending})}return m.ending}
+ function borjaSista(){const m=M();if(S.kap<SISTAKAP)return null;if(!m.ending){m.ending=preliminart();m.flags.finalEpisodeStarted=true;BUSS.ut("FINAL_EPISODE_STARTED",{ending:m.ending})}return m.ending}
  /* --- provläget: testmenyn räknar på en kopia. Det riktiga ligger kvar orört, och det är det som sparas (toJSON) --- */
  const iProv=()=>!!M().prov;
  function prov(){if(iProv())return;const akta=M(),kopia=JSON.parse(JSON.stringify(akta));S.moral=Object.assign(Object.create({prov:1,akta,toJSON(){return akta}}),kopia)}
