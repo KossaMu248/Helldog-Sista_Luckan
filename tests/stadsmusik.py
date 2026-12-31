@@ -5,6 +5,7 @@ T='''()=>{window.TEST=1;requestAnimationFrame=()=>0;document.getElementById('nyt
  /* melodin mot ackordet: aldrig en halvton ovanför en ackordton, aldrig ett tomt ackord */
  for(const d in DEL){ok(DEL[d].a.length===8&&DEL[d].m.every(m=>m.length===8&&m.every(t=>t.length===8)),'form '+d);DEL[d].m.forEach((M,v)=>M.forEach((t,b)=>{const A=ACK[DEL[d].a[b]];t.forEach((m,s)=>{if(!m)return;ok(m>=60&&m<=79,'läge '+m);const nara=A.filter(k=>((m-k)%12+12)%12===1);if(nara.length&&!A.some(k=>(m-k)%12===0))fel.push('skär '+d+v+' takt '+b+' slag '+s+': '+m+' mot '+DEL[d].a[b])})}))}
  for(const f in FORM)for(const q of FORM[f])ok(DEL[q[0]]&&(q[1]==='-'||DEL[q[0]].m[+q[1]]),'del '+q);
+ ok(STADMK.bpm[0]>=96&&STADMK.bpm[0]>STADMK.bpm[1],'natten är för långsam');
  const varv=f=>FORM[f].length*8*4*60/STADMK.bpm[f==='dag'?1:0]/60;
  /* färgen följer dygnet och vädret */
  const dag=(pass,v)=>{S=Object.assign(S0(),{night:5,pass,vad:1});S.dag=nyDag();mode='spel';start();G.tl=[];VAD.tvinga(v);G.time=EKO.oppnar+200;for(let i=0;i<900;i++)VAD.tick(.05);return STADM.farg().map(x=>+x.toFixed(2))};

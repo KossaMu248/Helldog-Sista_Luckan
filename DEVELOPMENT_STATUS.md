@@ -513,6 +513,7 @@ Inte provat: riktig telefon, ljudet.
 ## Ny musik i stan (31 december 2026)
 - Slingan på åtta sekunder är borta. Nu en lugn jazzlåt på drygt fyra minuter per varv med små variationer, som ändrar färg med natt, dag, regn och snö. Gatumusikanten spelar i samma tonart, och låten viker undan för honom.
 - Pubens, kyrkans, skogens, gårdens och stugans musik är orörd.
+- Natten gjordes om samma dag, ägaren tyckte att den var för sömnig: 104 slag i minuten i stället för 74, gående bas, korta ackord mellan slagen, mjuka trummor (toner, inget brus) och ett eget riff. Ett varv är 3,7 minuter. Dagens musik är som förut. Kontrollerat med mätning, inte lyssnat på.
 - Kontrollerad med mätning, inte lyssnad på. Ej provad på telefon.
 
 ## Rutor som låg på varandra på dator (31 december 2026)
