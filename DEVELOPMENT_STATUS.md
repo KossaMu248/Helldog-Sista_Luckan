@@ -605,6 +605,6 @@ Inte provat: riktig telefon, ljudet.
 - Delad räkning går att betala hel. "Betala allt" i listan.
 - Själen: 4 000 kr, högsta ondskan, ingen väg tillbaka.
 - Kunderna: ingen kommer två gånger samma dag. Sexton nya namngivna, 34 nya frågor för vanligt folk och 26 för de gamla.
-- Vintern: mycket mindre halka, tre saker att hitta, kläder och fickor.
+- Vintern: mycket mindre halka, tre saker att hitta (kängor, snöskor, halsduk), kläder och fickor. Ny jacka: brun flygarjacka med fårskinn och märket inbränt på ryggen.
 - Dagen efter: rykten vid luckan, på gatan, i rubrikerna och i telefonen.
 - Test: `tests/speltest.py`. Kollat i simulerad webbläsare, inte på riktig dator eller telefon.

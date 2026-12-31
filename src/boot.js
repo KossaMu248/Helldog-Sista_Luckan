@@ -19,7 +19,7 @@ function kon(){const ty=Object.values(TY).map(q=>q.sp),forst=[...ty.slice(0,5),S
  /* ett uppdrag är slut, en enda gång */
  function slut(q,st){if(sista(q))return;q.st=st;q.w=null;klara++;DG.klara=klara;DG.sist=q.n;R3.vanta&&R3.vanta.delete(q.sp);if(st==="FAILED"){DG.misslyckade.push(q.n);console.error("Figuren kunde inte byggas:",q.n)}visa();
   if(!window.REDO&&L.every(q=>q.p>1||sista(q))){window.REDO=1;DG.steg("första kunderna")}
-  if(klara===L.length&&!slutat){slutat=true;clearInterval(vakt);for(const w of[...W])bort(w);if(url)URL.revokeObjectURL(url);R3.vanta=null;window.REDO=window.ALLA=1;DG.nu="";DG.steg("alla figurer");DG.klar();try{R3.kollaShader()}catch(e){DG.felet("shader",e)}$("ladd").classList.add("klar");setTimeout(()=>$("ladd").hidden=true,700)}}
+  if(klara===L.length&&!slutat){slutat=true;clearInterval(vakt);for(const w of[...W])bort(w);if(url)URL.revokeObjectURL(url);R3.vanta=null;window.REDO=window.ALLA=1;DG.nu="";DG.steg("alla figurer");DG.klar();try{R3.KLG.varm()}catch(e){DG.felet("kläderna",e)}try{R3.kollaShader()}catch(e){DG.felet("shader",e)}$("ladd").classList.add("klar");setTimeout(()=>$("ladd").hidden=true,700)}}
  /* det som är bra att ha men inte krävs: går det fel ska kön ändå gå vidare */
  function extra(q){const f=(n,g)=>{try{g()}catch(e){DG.felet(n+" "+q.n,e)}};if(q.sp===SP.hund)f("förvärmning",()=>R3.varma(SP.hund));else if(!q.sp.bgl&&!q.sp.djur&&(mode==="meny"||G.iz<1))f("porträtt",()=>R3.portrait(q.sp));f("fråga",()=>{if(G.ask&&whoSp(G.ask.who)===q.sp)drawAsk()})}
  /* geometrin måste vara hel innan den används */
