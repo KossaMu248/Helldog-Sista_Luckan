@@ -1,5 +1,6 @@
 "use strict";
 /* ===== FIGURER ===== */
+/* mannen i kostym heter Ferm ända till slutfilmerna. Först då står det vem han är (SLUT.spela, start) */let satVisa=0;
 const SP={
 roffe:{n:"Roffe",w:1.2,b:8,h:-105,short:1,skin:"#dfa68c",coat:"#17181d",kind:"sweat",print:1,leg:"#2d3038",hair:"#6f6259",hs:"shaved",goat:["#9c9085","#d8d2c6"],eye:"#3f5a70",v:120,bx:"jeans"},
 /* Roffe i bastun: ett stort vitt badlakan från bröstet och ner, utan märke, och tofflor. Samma kropp, bara andra kläder */
@@ -35,7 +36,7 @@ arne:{n:"Arne",w:1.12,skin:"#d29a78",coat:"#4c5a3a",kind:"shirt",leg:"#3b4a63",h
  sjukroffe:{n:"Roffe",w:1.2,b:8,h:-105,hy:59.5,short:1,skin:"#dfa68c",coat:"#b9c9c6",kind:"tee",leg:"#b9c9c6",hair:"#6f6259",hs:"shaved",goat:["#9c9085","#d8d2c6"],eye:"#3f5a70",v:120},
  /* den äldre mannen med tidningen (gubben.js, GUBBEN_SYSTEM.md). Samma figur på gatan, i kyrkan och i sluten. slit: trasigt blixtlås med tröjan under, skagg: helskägg, vante: vantar utan fingrar, rodn: röd om näsa och kinder */
  gubben:{n:"Gubben",w:.98,skin:"#cf9c80",coat:"#55513a",kind:"zip",slit:"#7d6a52",leg:"#2e2d30",hair:"#b8ad9a",hs:"side",hat:"beanie",hc:"#26292d",must:"#c0b6a2",skagg:["#b5aa96","#cfc5b1"],bryn:1,rodn:1,vante:"#2f3230",eye:"#5d6f78",gam:1,v:92,b:1,hk:.13,sc:.96,ax:.92,sk:"kanga",skf:"#3b322a",lapp:"#37342a",ac:[["halsduk","#6a5a44","#4e4436"]]},
-/* en äldre herre i mörk kostym. Hornen är bara en skugga (djavul i gfx.js) */satan:{n:"Satan",w:.98,h:5,skin:"#c79a7e",coat:"#1d1a22",kind:"suit",leg:"#19171d",hair:"#8f8a88",hs:"slick",djavul:1,goat:["#6d6765","#a39c98"],slips:[.3,.035,.075],nasduk:"#8a1f2e",eye:"#a8701c",gam:1,v:70,sc:1.06,skf:"#0d0c0e",sk:"fin",hk:-.03},
+/* en äldre herre i mörk kostym. Hornen är bara en skugga (djavul i gfx.js) */satan:{get n(){return satVisa?"Satan":"Ferm"},w:.98,h:5,skin:"#c79a7e",coat:"#1d1a22",kind:"suit",leg:"#19171d",hair:"#8f8a88",hs:"slick",djavul:1,goat:["#6d6765","#a39c98"],slips:[.3,.035,.075],nasduk:"#8a1f2e",eye:"#a8701c",gam:1,v:70,sc:1.06,skf:"#0d0c0e",sk:"fin",hk:-.03},
 };
 /* tonlägen: sark, snall, konf, neka. [replik, ton, svar, 1=kunden vinner, handling i MOR (moral.js)] */
 const TY={
@@ -132,5 +133,5 @@ forhor:["Inget att anmärka på","Klara ett polisförhör."],gomd:["Bara sopor",
 kombo:["Djupa andetag","Lugnade sig. Den här gången."],
 stang:["Den sista kunden","Stäng luckan för Stefan."],
 goran:["Det var en kort evighet","Göran kommer tillbaka."],bengt:["SL accepterar inte korv","Ta emot fem av Bengts betalningar."],
-pant:["Pant-Pelle","Samla tio burkar."],finger:["Internationell handsignal","Ge en kund fingret."],finger2:["Stereo","Ge fingret med båda händerna."],mask:["Gasmasken på","Ta på gasmasken och få hela gatan att dansa."],satan:["Satan står sist i kön","Servera någon som aldrig har behövt vänta."]};
+pant:["Pant-Pelle","Samla tio burkar."],finger:["Internationell handsignal","Ge en kund fingret."],finger2:["Stereo","Ge fingret med båda händerna."],mask:["Gasmasken på","Ta på gasmasken och få hela gatan att dansa."],satan:["Ferm står sist i kön","Servera någon som aldrig har behövt vänta."]};
 const UPS={grill:["Större grill","Två platser till på grillen. Följer med till nästa vagn.",400],kaffe:["Bättre kaffe","En stor bryggare. Fem koppar per kväll, och de hjälper mer.",250],skylt:["Köskylt","Ställs vid vagnen. Kunder väntar längre innan de klagar.",300],flaska:["Industriketchup","En riktigt stor flaska. Dubbelt så mycket ketchup varje gång.",200],mick:["Bättre mikrofon","Står på disken bredvid streamingmobilen. Donationerna blir större.",350],svar:["Telefonsvarare","Står på disken och blinkar. Busringare får prata med sig själva.",300]};

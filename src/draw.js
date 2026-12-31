@@ -14,7 +14,7 @@ const TUNNA={X:514,Z:-206};/* vattentunnan, där Roffe kan kyla ner sig */
 /* OST är hur mycket längre österut stan är sedan den byggdes ut (torget, bion, hotellet). oX(a,b): en punkt som från början låg vid x = b, vid gatans gamla ände. Är Roffe långt österut följer den med, a framför honom, så att folk och bilar alltid kommer in utanför bild och aldrig mitt framför honom. vX är samma sak åt väster */
 const OST=1570,oX=(a,b)=>iSkog()?b:Math.min(b+OST,Math.max(b,P.x-WX+a)),vX=b=>iSkog()?b:Math.max(b,P.x-WX-2400);
 /* KAJ är hur mycket djupare gatan är sedan kajen flyttades ut: allt som står vid vattnet ligger på Z + KAJ. GDX är hur långt österut Grossen har flyttat, KDX hur långt västerut Kommunens hus har flyttat. GARAGE är det öppna garaget där bilen står till salu */
-const KAJ=150,GDX=850,KDX=-2500,ANSL=-1615,/* anslagstavlan vid Kommunens hus */GARAGE={X:1000,x0:918,x1:1082,h:122,Z:-388};
+const KAJ=150,GDX=850,/* Grossens skyltfönster: ett riktigt hål i väggen */GROF=[1462,1542,32,104],KDX=-2500,ANSL=-1615,/* anslagstavlan vid Kommunens hus */GARAGE={X:1000,x0:918,x1:1082,h:122,Z:-388};
 const GA0=-560,GA1=3060+OST,/* gården är längre västerut än gatan */GS0=-1140/* gårdens ände, oberoende av gatans */,gA0=()=>iSkog()?GS0:GA0;
 /* gränderna (x från, till) leder upp från gatan till bakgatan. BAK är bakgatans djup i Z, HUSF husens framkant */
 const GRAND=[[330,470],[1290,1450],[2310,2450],[3640,3780],/* torget: räknas som en bred gränd */[3980,4460]],BAK=[-800,-556],HUSF=-225;

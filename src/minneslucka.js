@@ -61,7 +61,7 @@ const MIN=(()=>{
  const GUB={id:"GUBBEN_BLACKOUT_ALLEY",session:"14B",plats:[190,-470],kam:[[190,96,-250,190,70,-470]],klar:1,kan:()=>INGEN.kanLucka()};
  /* följden av en scen */
  function folj(id,x){const r=s_(),u=r.utf[r.utf.length-1];if(u)u.id=id;S.vak=null;const sat=S.satan.presented;
-  if(id==="SAKNAD_SKO"){const i=Math.random()*SKOPL.length|0;r.sko={i,dag:S.night};sms("MICKE",i===0?"Du kan hämta din sko när vi öppnar.":"Du gick härifrån med två skor. Jag räknade.",r.bak,"sko");if(sat){sms("SATAN","Saknar du något?",r.bak);sms("SATAN","Förutom självrespekt.",r.bak,"satan1")}}
+  if(id==="SAKNAD_SKO"){const i=Math.random()*SKOPL.length|0;r.sko={i,dag:S.night};sms("MICKE",i===0?"Du kan hämta din sko när vi öppnar.":"Du gick härifrån med två skor. Jag räknade.",r.bak,"sko");if(sat){sms("FERM","Saknar du något?",r.bak);sms("FERM","Förutom självrespekt.",r.bak,"satan1")}}
   else if(id==="MYSTISK_PASE")r.pase=1;else if(id==="EFTERFESTEN")sms("OKÄNT NUMMER","Du glömde ditt kaffe. Det står kvar. Vi också.",r.bak,"kaffe");else if(id==="OVANTAD_VAN"&&x&&TY[x]){relat(x,45);delete S.ban[x];r.van=x;sms(TY[x].sp.n.toUpperCase(),"Var det i går vi blev sams?",r.bak,"van")}}
  /* 1 till 0 medan den släpper */const bak=()=>S.rus&&S.rus.bak===S.night&&S.dag?cl(1-(G.time-EKO.oppnar)/MINK.bak,0,1):0;
  function morgon(){const r=s_();if(r.bak!==S.night)return;G.vaknat=1;pat(-MINK.pat);ljT=S.ingen&&S.ingen.morgon?24:9;smT=14;if(r.pase===1){r.pase=2;run((function*(){yield 9;toast("Påsen står i vagnen. Ugnsvante, plastblomma, tavelram, servetter, cykelklocka, gurka.")})())}

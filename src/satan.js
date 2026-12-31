@@ -160,9 +160,9 @@ function kLage(k,st){if(k.state!==st||!k.history.length){k.state=st;k.history.pu
 function kErbjud(typ,mer){const s=s_(),k={id:typ+"-"+S.night+"-"+(++s.nr),type:typ,state:"",day:S.night,terms:{v:KON[typ].v,...(KON[typ].villkor?KON[typ].villkor():{}),...mer},history:[]};kLage(k,"OFFERED");s.contracts.push(k);s.contractsOffered++;s.lastContractType=typ;return k}
 /* ja. Körs högst en gång per kontrakt: läget måste vara OFFERED */
 function kJa(k,a){const s=s_(),D=KON[k.type];if(!k||k.state!=="OFFERED"||D.sjal&&(s.hasPurchasedSoul||s.soul.state!=="AVAILABLE"))return false;kLage(k,"ACCEPTED");s.contractsAccepted++;let kr=0;if(D.sjal){kr=k.terms.kr;s.hasPurchasedSoul=true;Object.assign(s.soul,{state:"SOLD",negotiated:kr>SATK.sjal.pris,price:kr,day:S.night});bokfor("avtal",kr);kassa()}
- MORAL.handla(D.sjal?"saltSjalen":"kontrakt",{c:a||null,npc:"satan",namn:"Satan",v:k.terms.v??D.v,id:k.id,kontrakt:k.id,kr,ctx:{typ:k.type,...(D.sjal?{forhandlat:s.soul.negotiated}:{})}});
+ MORAL.handla(D.sjal?"saltSjalen":"kontrakt",{c:a||null,npc:"satan",namn:SP.satan.n,v:k.terms.v??D.v,id:k.id,kontrakt:k.id,kr,ctx:{typ:k.type,...(D.sjal?{forhandlat:s.soul.negotiated}:{})}});
  const l=k.state;D.gynn(k);const n=k.state;k.state=l;kLage(k,n);s.specialEncounterHistory.push([k.type,S.night]);relation();return true}
-function kNej(k,a){const s=s_();if(!k||k.state!=="OFFERED")return false;kLage(k,"REJECTED");s.contractsRejected++;if(KON[k.type].sjal)s.soul.state="REJECTED";MORAL.handla("kontraktNekat",{c:a||null,npc:"satan",namn:"Satan",id:k.id,kontrakt:k.id,ctx:{typ:k.type}});relation();return true}
+function kNej(k,a){const s=s_();if(!k||k.state!=="OFFERED")return false;kLage(k,"REJECTED");s.contractsRejected++;if(KON[k.type].sjal)s.soul.state="REJECTED";MORAL.handla("kontraktNekat",{c:a||null,npc:"satan",namn:SP.satan.n,id:k.id,kontrakt:k.id,ctx:{typ:k.type}});relation();return true}
 const kAktiv=t=>s_().contracts.find(k=>k.type===t&&k.state==="ACTIVE"),kSkuld=t=>s_().contracts.find(k=>k.type===t&&k.state==="AWAITING_PAYMENT"&&k.payDay<=S.night);
 /* får typen erbjudas nu: aldrig två av samma, och inte igen förrän efter SATK.paus kvällar */
 const kFar=t=>{const D=KON[t],L=s_().contracts.filter(k=>k.type===t);return!D.kommer&&s_().presented&&!L.some(k=>/OFFERED|ACCEPTED|ACTIVE|AWAITING/.test(k.state))&&!L.some(k=>S.night-k.day<(k.state==="EXPIRED"?1:SATK.paus))&&D.kan()};
@@ -300,7 +300,7 @@ const SAT=(()=>{
   /* vid vagnen börjar han själv prata, ute väntar han på att man kommer fram */if(q.o.vagn&&P.in&&q.t>1.6&&stilla()&&G.open)return void borja(a,mote(a,q.vill));if(d<120&&!P.in&&!q.hej&&!(a.sayT>0)){q.hej=1;say(a,pick(["God kväll.","Där är du.","Fin kväll för dåliga beslut.","Sätt dig inte. Eller gör det."]))}
   if(q.t>q.stanna&&!(d<140&&!P.in)){if(!a.met){a.met=1;const s=s_();s.totalEncounters++;s.lastEncounterLocation=q.o.id}ut(a)}
   /* i sändningen syns han inte. Det märker chatten */if(LIVE.sands()&&d<420&&(chT-=dt)<0){chT=rnd(22,34);chat("satan",2)}}
- function nara(){if(P.in)return;const t=G.satTing;if(t&&Math.hypot(t.X-px(),t.Z-pz())<44)return{n:"Ta upp kortet",f(){toast(t.t);G.satTing=null;s_().specialEncounterHistory.push(["kort",S.night]);tone(110,.5,"sine",.06,70)}};const a=fig();if(!a||a.gone||!a.sat||a.sat.st!=="dar"||prat()||langt(a)>90||!stilla())return;return{n:"Prata med "+(s_().presented?"Satan":"mannen i kostym"),f(){borja(a,mote(a,a.sat.vill))}}}
+ function nara(){if(P.in)return;const t=G.satTing;if(t&&Math.hypot(t.X-px(),t.Z-pz())<44)return{n:"Ta upp kortet",f(){toast(t.t);G.satTing=null;s_().specialEncounterHistory.push(["kort",S.night]);tone(110,.5,"sine",.06,70)}};const a=fig();if(!a||a.gone||!a.sat||a.sat.st!=="dar"||prat()||langt(a)>90||!stilla())return;return{n:"Prata med "+(s_().presented?SP.satan.n:"mannen i kostym"),f(){borja(a,mote(a,a.sat.vill))}}}
  /* --- det andra system frågar efter --- */
  const tal=n=>{if(n>=0)return n;if(kAktiv("talamod"))return 0;return prat()?Math.max(n,Math.min(0,6-G.pat)):n},/* medan han pratar kokar det inte över */
   vila=v=>v>0&&s_().tiredDay===S.night&&G.time<SATK.talamod.till?v*SATK.talamod.vila:v,

@@ -45,7 +45,7 @@ const KAPITEL=[
  {n:"The Pink Menace",mal:[["servera",35,"Servera 35 kunder"],["stold",1,"Bli bestulen av Rosa Pantern"],["ater",1,"Få tillbaka eller ersätt det stulna"],["bil",1,"Köp bilen i garaget"]]},
  {n:"Mannen i den rutiga västen",mal:[["servera",45,"Servera 45 kunder"],["borje",1,"Möt mannen i den rutiga västen"]]},
  /* gården och Kyrkbacken står inte som mål: han hamnar där ändå (utur.js) */{n:"Ut ur stan",mal:[["servera",50,"Servera 50 kunder"]]},
- {n:"Folkhemmets undergång",mal:[["servera",70,"Servera 70 kunder"],["satan",1,"Servera en gäst nerifrån"],["kent",1,"Överlev ännu en inspektion"],["sista",1,"Servera den som är kvar vid stängning"]]}],
+ {n:"Folkhemmets undergång",mal:[["servera",70,"Servera 70 kunder"],["satan",1,"Servera mannen i mörk kostym"],["kent",1,"Överlev ännu en inspektion"],["sista",1,"Servera den som är kvar vid stängning"]]}],
  MALEV={ket:"ket",kent:"kent",borje:"borje1",satan:"satan"};
 const SISTAKAP=KAPITEL.length;
 const kapNu=()=>KAPITEL[S.kap-1],malV=id=>id==="bil"?S.bil?1:0:S.mal[id]||0,malKvar=()=>kapNu().mal.filter(m=>malV(m[0])<m[1]);

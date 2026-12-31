@@ -532,3 +532,9 @@ Inte provat: riktig telefon, ljudet.
 - Puben har öppet till 06.00 alla nätter (förut 03.00, helg 04.00). Sista beställningen och rusningen är 05.30.
 - Rosa Pantern kom och försvann i gränden precis bakom vagnen. Nu går han till gatans eller bakgatans ändar, minst 900 enheter bort när han kommer, och försvinner aldrig framför Roffe. Jagas han till gatans ände svänger han runt över hela bredden och springer tillbaka förbi Roffe, högst tre gånger. Jagas han för länge släpper han det han bär.
 - Kaxighet heter nu Popularitet på skärmen, i dagsavslutet och i Satans kontrakt. Värdet (`S.xp`) är detsamma.
+
+## Ferm och bilen (31 december 2026)
+- Mannen i kostym heter Ferm tills slutfilmerna börjar. Äldre sparfiler får det nya namnet i brev, kvitton och meddelanden när de laddas.
+- Bilen går att köpa direkt i garaget så fort pengarna räcker, i alla kapitel. Bladet har riktiga uppgifter om modellen och säljarens handskrivna rader längst ner.
+- Filten hos Styggen syns nu: om Roffes axlar i filmens sista bild av honom och när han vaknar. När han reser sig är den borta.
+- Grossens skyltfönster är ett riktigt fönster med karm, glas, varor på hyllor och lokalen bakom.

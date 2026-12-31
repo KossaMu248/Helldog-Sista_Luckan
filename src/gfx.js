@@ -94,14 +94,14 @@ function init3(){
  /* husen ligger i husG och fälls ner till låga murar när Roffe är i en gränd eller på bakgatan (husU) */
  /* HUSL: ett hus i taget med sina delar, för sluten (slutgfx.js) */const HUSL=[],husG=new THREE.Group(),tak=mat({color:"#141a20"});sc.add(husG);let husU=0;const skal=[],GAR=[];
  /* en vägg med ett riktigt hål i (dörren, porten): tre block i stället för ett, med samma bild. hal är [x från, x till, höjd] */
- const halV=(par,x0,x1,z,hal,M)=>{const w=x1-x0,bit=(a,b,y0,y1)=>{const g=new THREE.BoxGeometry(1,1,1),u=g.attributes.uv;for(let i=16;i<20;i++)u.setXY(i,(a-x0+(b-a)*u.getX(i))/w,(y0+(y1-y0)*u.getY(i))/H3);return mk(g,M,par,(a+b)/2,(y0+y1)/2,z,b-a,y1-y0,6)};return[bit(x0,hal[0],0,H3),bit(hal[1],x1,0,H3),bit(hal[0],hal[1],hal[2],H3)]};
+ const halV=(par,x0,x1,z,hal,M,fon)=>{const w=x1-x0,bit=(a,b,y0,y1)=>{const g=new THREE.BoxGeometry(1,1,1),u=g.attributes.uv;for(let i=16;i<20;i++)u.setXY(i,(a-x0+(b-a)*u.getX(i))/w,(y0+(y1-y0)*u.getY(i))/H3);return mk(g,M,par,(a+b)/2,(y0+y1)/2,z,b-a,y1-y0,6)};/* fon: även ett fönster till vänster om dörren, [x från, x till, y från, y till] */return[...(fon?[bit(x0,fon[0],0,H3),bit(fon[0],fon[1],0,fon[2]),bit(fon[0],fon[1],fon[3],H3),bit(fon[1],hal[0],0,H3)]:[bit(x0,hal[0],0,H3)]),bit(hal[1],x1,0,H3),bit(hal[0],hal[1],hal[2],H3)]};
  for(let i=0;i<B_.length;i++){const b=B_[i];if(b==="g"){const p=B_[i-1][1],n=B_[i+1][0];side(runx,p);runx=n;const z=tex(128,64,4,c=>{for(let k=0;k<6;k++){c.fillStyle="#a8a294";c.fillRect(4+k*21,2,12,60)}c.globalCompositeOperation="destination-out";speck(c,128,64,900,"#000a",2.6)}),o=mk(G3.PL,mat({map:z,transparent:true,opacity:.6,shininess:30}),sc,(p+n)/2-WX,.7,-122,n-p,56,1);o.rotation.x=-Math.PI/2;o.castShadow=false;o.layers.set(1);
    continue}
   const w=b[1]-b[0],col=cols[(li*3+1)%8],n0_=husG.children.length;li++;const m=front(w,col,b[2],li),fm=mat({map:m[0],emissive:0xffffff,emissiveMap:m[1],emissiveIntensity:1}),sd=mat({map:front(300,col,undefined,li+20)[0]});
   {const s_=b[2]!==undefined,sh_=w>110&&li%2===0;PORTAR.push({X:b[0]-WX+(s_?w-37:sh_?w-28:w*.5),Z:ff+(li%3)*5,butik:s_?SIGNS[b[2]][3]:null,o:0,ut:0})}const pro=(li%3)*5,zf=ff+pro,ni=NISCH.find(q=>q[0]+48===b[1]-WX||q[1]-48===b[0]-WX);
   /* Grossens lokal ligger i två av husen: de är bara skal, med ett tak som göms när Roffe är inne */
   if(b[0]===2070)GAR.push({zf,sd,fm,w});
-  else if(b[0]===1770+GDX||b[0]===1940+GDX){const x=(b[0]+b[1])/2-WX,z=ff-150+pro;const forst=b[0]===1770+GDX;if(forst){skal.gz=zf;halV(husG,b[0]-WX,b[1]-WX,zf-3,[704+GDX,742+GDX,112],[sd,sd,tak,sd,fm,sd])}else mk(G3.BOX,[sd,sd,tak,sd,fm,sd],husG,x,H3/2,zf-3,w,H3,6);mk(G3.BOX,sd,husG,x,H3/2,zf-297,w,H3,6);mk(G3.BOX,sd,husG,forst?b[0]-WX+2:b[1]-WX-2,H3/2,z,4,H3,300);skal.push(mk(G3.BOX,tak,husG,x,H3-5,z,w,10,299))}
+  else if(b[0]===1770+GDX||b[0]===1940+GDX){const x=(b[0]+b[1])/2-WX,z=ff-150+pro;const forst=b[0]===1770+GDX;if(forst){skal.gz=zf;halV(husG,b[0]-WX,b[1]-WX,zf-3,[704+GDX,742+GDX,112],[sd,sd,tak,sd,fm,sd],GROF)}else mk(G3.BOX,[sd,sd,tak,sd,fm,sd],husG,x,H3/2,zf-3,w,H3,6);mk(G3.BOX,sd,husG,x,H3/2,zf-297,w,H3,6);mk(G3.BOX,sd,husG,forst?b[0]-WX+2:b[1]-WX-2,H3/2,z,4,H3,300);skal.push(mk(G3.BOX,tak,husG,x,H3-5,z,w,10,299))}
   else if(!ni)mk(G3.BOX,[sd,sd,tak,sd,fm,sd],husG,(b[0]+b[1])/2-WX,H3/2,ff-150+pro,w,H3,300);
   else{/* huset har en nisch mot gränden: tre block i stället för ett, med samma väggbilder */const a0=b[0]-WX,a1=b[1]-WX,v=a1===ni[0]+48,xi=v?ni[0]:ni[1],bit=(x0,x1,z0,z1)=>{const g=new THREE.BoxGeometry(1,1,1),u=g.attributes.uv,sk=(s,p,q)=>{for(let i=s*4;i<s*4+4;i++)u.setX(i,p+(q-p)*u.getX(i))},d=300;sk(4,(x0-a0)/w,(x1-a0)/w);sk(0,(zf-z1)/d,(zf-z0)/d);sk(1,1-(zf-z0)/d,1-(zf-z1)/d);mk(g,[sd,sd,tak,sd,fm,sd],husG,(x0+x1)/2,H3/2,(z0+z1)/2,x1-x0,H3,z1-z0)};
    bit(v?a0:xi,v?xi:a1,zf-300,zf);bit(v?xi:a0,v?a1:xi,ni[3],zf);bit(v?xi:a0,v?a1:xi,zf-300,ni[2])}
@@ -475,7 +475,7 @@ function init3(){
   if(!s.kl&&(ny||!bgT||bgT.width!==rc1.width||bgT.height!==rc1.height))gatbild(s.bg,asp,s.bgk);r.shadowMap.autoUpdate=false;r.setRenderTarget(rc1);r.setClearColor(0x000000,1);r.render(fSc,fcam);r.setRenderTarget(rn);r.setClearColor(0x8080ff,1);fSc.overrideMaterial=nm;r.render(fSc,fcam);fSc.overrideMaterial=null;filmbild(s,0,fa,LH/vh)}
  /* ===== BIO: de stora filmscenerna (bio.js). Rummen och sakerna ligger i biogfx.js. rum: egen scen. gata: riktiga gatan, ritas av draw() ===== */
  let hall_=false,KN=null,kFig=new Map(),kSist=null,kKam=null,kKt=0,kPa=0;const kP=new THREE.Vector3(),kQ=new THREE.Vector3(),kT_=t=>{t=cl(t,0,1);return t*t*(3-2*t)};
- const DAGG=DAGSG({sc,ms,tm,tmN,tex,G3,steel}),TACKE=TACKG({mk}),TKK={tacke:TACKE,modell:a=>live.get(a)||null,kfig:id=>kFig.get(id)||null};
+ const DAGG=DAGSG({sc,ms,tm,tmN,tex,G3,steel}),TACKE=TACKG({mk,tex,tmN,sc,live:()=>live,kfig:()=>kFig}),TKK={tacke:TACKE,modell:a=>live.get(a)||null,kfig:id=>kFig.get(id)||null};
  const kn_=()=>KN||(KN=KINOG({...TKK,sc,mk,ms,mat,toon,tm,tmN,tex,speck,BXG,G3,steel,vagT,vagRita,r,smT,korv:p=>ms(KG,vm("#a8401d",60),p,0,0,0,1.05)}));
  function kinoBort(){if(!kPa)return;kPa=0;kSist=kKam=null;for(const m of kFig.values()){m.g.visible=false;m.syns=0}for(const k in KN.sakB)KN.sakB[k].g.visible=false}
  /* bygger rum, saker och figurer i förväg, medan bilden är svart. En sak per bildruta */
@@ -531,7 +531,7 @@ function init3(){
  GARAGEG({sc,husG,GAR,halV,H3,tak,mk,ms,mat,tm,toon,tex,speck,q,G3,BW,FN,steel,lampAt,smT});stB();
  const DESB=DESOG({sc,mk,ms,tm,tmN,tex,speck,q,G3,BW,FN,smT});let riggN=null;
  stA();const PUBG=PUBSC({halV,grann:grann_,tm,sc,husG,bakG,mk,mat,toon,tex,speck,q,steel,G3,tak,cols,front,tag,BXG,IR,H3,bilB,lfT,rcT,r,G:()=>G});
- const GROG=GROSC({tm,sc,mk,mat,toon,speck,q,steel,G3,tag,BXG,tak,FN},Object.assign({skal,gz:skal.gz},PUBG.verk));const GUBG=GUBBG({sc,mk,ms,tm,tmN,G3}),GATG=GATANG({smalt:PUBG.verk.smalt,sc,husG,mk,ms,tm,tmN,toon,G3,steel,live,tex,FN,BW});TORGG({smalt:PUBG.verk.smalt,sc,husG,mk,ms,mat,tm,toon,G3,tex,speck,FN,BW,steel});stB();
+ const GROG=GROSC({husG,HUSL,tm,sc,mk,mat,toon,speck,q,steel,G3,tag,BXG,tak,FN},Object.assign({skal,gz:skal.gz},PUBG.verk));const GUBG=GUBBG({sc,mk,ms,tm,tmN,G3}),GATG=GATANG({smalt:PUBG.verk.smalt,sc,husG,mk,ms,tm,tmN,toon,G3,steel,live,tex,FN,BW});TORGG({smalt:PUBG.verk.smalt,sc,husG,mk,ms,mat,tm,toon,G3,tex,speck,FN,BW,steel});stB();
  const GARG=GARDG(Object.assign({sc,mk,ms,mat,toon,tm,tmN,tex,speck,G3,BW,FN,HG:"#e8b53a",steel,gmat,lampAt,kvad},PUBG.verk));let omrNu="stad",KYR=null;const stadV=new Map();
  /* fönster, skyltar och annat som lyser av sig självt bleknar i dagsljus */
  let lysM=null;const himN=new THREE.Color(0x05070b),himD=new THREE.Color(0x9fb0bd),himK=new THREE.Color(0x8fb0cc),himV=new THREE.Color(0xd99a6a),vfA=new THREE.Color(),vfB=new THREE.Color();
