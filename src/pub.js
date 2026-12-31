@@ -4,7 +4,7 @@
    Nästa session: läs personens fält `fyll` (berusning 0-1, alltid 0 nu) och `grupp`, och lyssna på händelserna i BUSS. Se GAME_SYSTEMS.md */
 const PUBT={vardag:[18*60,30*60],helg:[18*60,30*60],/* minuter från midnatt, över 24*60 är natten efter. Öppet till 06, lika länge som arbetsnatten. Rusningen till korven kommer därför vid sista beställningen, 05.30 */
  forbered:15,sista:30,stanger:6,tomma:16,/* minuter: öppnar snart, sista beställningen, slutar släppa in, alla ut */
- gaster:{dator:[9,3],mobil:[4,1]},/* så många inne och ute när det är som mest */
+ gaster:{dator:[12,3],mobil:[4,1]},/* så många inne och ute när det är som mest */
  stanna:[50,150],kom:[5,14],/* sekunder: hur länge man sitter, hur ofta någon kommer */
  tillVagn:{OPEN:.34,LAST_CALL:.5,CLOSING:.75,CLEARING_OUT:.85},/* hur ofta nästa kund kommer från puben */
  taxi:[45,95]};
@@ -13,18 +13,21 @@ const PUB=(()=>{
  const IN={X:700,Z:-1034},UT={X:700,Z:-905},GAT={X:690,Z:-775},GR={X:190,Z:-640},/* nav: innanför dörren, utanför, bakgatan, gränden */
   GRUT=[[190,-150],[208,-40],[208,70],[90,112]],HALV=Math.PI/2;
  /* sittplatser: X, Z, riktning, varifrån man sätter sig. h är sitsens höjd */
- const s=(id,kat,X,Z,ry,fr,o={})=>Object.assign({id,kat,X,Z,ry,fr,sitt:1,av:null},o),st=(id,kat,X,Z,ry,fr=[],o={})=>Object.assign({id,kat,X,Z,ry,fr,sitt:0,av:null},o),MIT=[655,-1068],VA=[470,-1066],BA=[648,-1336],NO=[640,-1182],DG=[(DGOLV[0]+DGOLV[1])/2,(DGOLV[2]+DGOLV[3])/2],GRV=[[690,-775],[190,-640],[190,-380]];
+ const s=(id,kat,X,Z,ry,fr,o={})=>Object.assign({id,kat,X,Z,ry,fr,sitt:1,av:null},o),st=(id,kat,X,Z,ry,fr=[],o={})=>Object.assign({id,kat,X,Z,ry,fr,sitt:0,av:null},o),MIT=[655,-1068],VA=[470,-1066],BA=[560,-1290],BB=[560,-1500],NO=[640,-1182],DG=[(DGOLV[0]+DGOLV[1])/2,(DGOLV[2]+DGOLV[3])/2],GRV=[[690,-775],[190,-640],[190,-380]];
  const PLATS=[
   s("bas1","PUB_TABLE",412,-1079,0,[MIT,VA,[458,-1079]],{inne:1,stam:"uffe"}),s("bas2","PUB_TABLE",412,-1011,Math.PI,[MIT,VA,[458,-1011]],{inne:1,stam:"lena"}),
   s("bas3","PUB_TABLE",412,-1179,0,[MIT,VA,[458,-1179]],{inne:1,stam:"lasse"}),s("bas4","PUB_TABLE",412,-1111,Math.PI,[MIT,VA,[458,-1111]],{inne:1}),
-  s("bas5","PUB_TABLE",412,-1379,0,[MIT,NO,[500,-1300],[458,-1379]],{inne:1}),s("bas6","PUB_TABLE",412,-1311,Math.PI,[MIT,NO,[500,-1290],[458,-1311]],{inne:1}),
-  /* dansgolvet: bara när det spelas dansmusik. Bredvid och bakom Roffe, aldrig mellan honom och kameran */st("dans1","PUB_DANCE",DG[0]-60,DG[1]+34,.5,[MIT,NO],{inne:1,kort:[14,26]}),st("dans2","PUB_DANCE",DG[0]+66,DG[1]-34,.1,[MIT,NO],{inne:1,kort:[14,26]}),st("dans3","PUB_DANCE",DG[0]-34,DG[1]-44,.4,[MIT,NO],{inne:1,kort:[14,26]}),
+  s("bas5","PUB_TABLE",412,-1379,0,[MIT,NO,[468,-1300],[458,-1379]],{inne:1}),s("bas6","PUB_TABLE",412,-1311,Math.PI,[MIT,NO,[470,-1290],[458,-1311]],{inne:1}),
+  s("bas7","PUB_TABLE",412,-1489,0,[MIT,NO,[468,-1300],[458,-1489]],{inne:1}),s("bas8","PUB_TABLE",412,-1421,Math.PI,[MIT,NO,[468,-1300],[458,-1421]],{inne:1}),
+  s("bas9","PUB_TABLE",412,-1589,0,[MIT,NO,[468,-1300],[460,-1500],[458,-1589]],{inne:1}),s("bas10","PUB_TABLE",412,-1521,Math.PI,[MIT,NO,[468,-1300],[458,-1521]],{inne:1}),
+  /* vid biljarden: den ena siktar, den andra väntar */st("bil1","PUB_TABLE",BILJ[0],BILJ[1]+64,Math.PI,[MIT,NO,[540,-1300]],{inne:1,ko:1}),st("bil2","PUB_TABLE",BILJ[0]+42,BILJ[1]-36,-1.2,[MIT,NO,[556,-1300]],{inne:1,ko:2}),
+  /* dansgolvet: bara när det spelas dansmusik. Bredvid och bakom Roffe, aldrig mellan honom och kameran, och minst 44 mellan varje: stod de tätare knuffade de varandra så att de skakade */...[[-70,30],[86,-34],[-74,-36],[54,-84],[-4,-78],[-60,-112],[4,-132],[88,-118]].map(([x,z],i)=>st("dans"+(i+1),"PUB_DANCE",DG[0]+x,DG[1]+z,[.5,.1,.4,-.2,0,.3,-.1,.2][i],[MIT,NO],{inne:1,kort:[14,26]})),
   s("fon1","PUB_TABLE",515,-1018,HALV,[MIT,[512,-1050]],{inne:1}),s("fon2","PUB_TABLE",575,-1018,-HALV,[MIT,[578,-1050]],{inne:1}),
   s("mit1","PUB_TABLE",530,-1100,HALV,[MIT,[524,-1072]],{inne:1}),s("mit2","PUB_TABLE",590,-1100,-HALV,[MIT,[600,-1074]],{inne:1}),
-  st("bar1","PUB_BAR",512,-1188-PUBD,Math.PI,[MIT,BA],{inne:1,stam:"ronny"}),st("bar2","PUB_BAR",575,-1188-PUBD,Math.PI,[MIT,BA],{inne:1}),st("bar3","PUB_BAR",638,-1188-PUBD,Math.PI,[MIT,BA],{inne:1}),
+  st("bar1","PUB_BAR",512,-1188-PUBD,Math.PI,[MIT,BA,BB],{inne:1,stam:"ronny"}),st("bar2","PUB_BAR",575,-1188-PUBD,Math.PI,[MIT,BA,BB],{inne:1}),st("bar3","PUB_BAR",638,-1188-PUBD,Math.PI,[MIT,BA,BB],{inne:1}),
   s("wc1","TOILET",226,-1262,HALV,[MIT,VA,[468,-1158],[452,-1204],[432,-1224],[404,-1240],[372,-1240,"wc"],[288,-1240],[284,-1262]],{inne:1,kort:[9,20]}),
   st("nis1","ALLEY",82,-370,HALV,GRV,{kort:[25,60]}),st("nis2","ALLEY",288,-488,-.75,[...GRV,[205,-476]],{kort:[30,70]}),st("nis3","ALLEY",262,-460,2.35,[...GRV,[205,-476]],{kort:[30,70]}),
-  st("hog1","PUB_TABLE",735,-1088,HALV,[],{inne:1}),st("hog2","PUB_TABLE",764,-1055,Math.PI,[],{inne:1}),st("hog3","PUB_TABLE",741,-1348,HALV,[MIT,[700,-1190]],{inne:1}),st("hog4","PUB_TABLE",770,-1315,Math.PI,[MIT,[700,-1190]],{inne:1}),
+  st("hog1","PUB_TABLE",735,-1088,HALV,[],{inne:1}),st("hog2","PUB_TABLE",764,-1055,Math.PI,[],{inne:1}),st("hog3","PUB_TABLE",741,-1565,HALV,[MIT,[576,-1210],BB,[700,-1530]],{inne:1}),st("hog4","PUB_TABLE",770,-1532,Math.PI,[MIT,[576,-1210],BB,[740,-1520]],{inne:1}),
   ...[["ute1",397,-932,1],["ute2",453,-932,-1],["ute3",492,-935,1],["ute4",548,-935,-1],["ute5",402,-842,1],["ute6",458,-842,-1],["ute7",502,-845,1]].map(([id,X,Z,k])=>s(id,"OUTDOOR_SEATING",X,Z,k*HALV,[[664,-885],[X,-886]])),
   st("rok1","SMOKING_AREA",618,-905,.5,[[664,-885]]),st("rok2","SMOKING_AREA",612,-866,2.4,[[664,-885]]),st("rok3","PUB_ENTRANCE",779,-876,-1.5,[[745,-880]]),st("vagg1","WALL_LEAN_POINT",768,-948,.2,[[752,-900]])];
  /* platser som senare system kan använda. Alla är nåbara till fots */
@@ -63,7 +66,7 @@ const PUB=(()=>{
  /* --- en person per bildruta --- */
  function steg(f,dt){const a=f.a;if(!a)return;if(!G.actors.includes(a)||a.gone||a.dold||G.slakt&&G.slakt.c===a)return slapp(f);if(NL.steg(f,dt))return;const p=f.plats;
   if(f.res&&!f.gp&&!p){/* skickades hem mitt i rörelsen: stolen är redan någon annans */f.res=f.sit=0;stall(a);return}if(f.res){/* reser sig */f.sit-=dt/.75;sittPos(f,f.gp||p,Math.max(0,f.sit));if(f.sit<=0){f.res=f.sit=0;stall(a)}return}
-  if(f.vag.length){const w=f.vag[0];if(w.d){const d=D[w.d===1?"fram":w.d];d.oppen=Math.max(d.oppen,1.1);if(d.o<.7){a.tx=a.x;a.ty=a.y;return}}if(a.ry3!=null&&!a.sitt)stall(a);a.tx=WX+w.X;a.ty=412+w.Z/KZ;const d=Math.hypot(a.x-a.tx,(a.y-a.ty)*KZ);if(d<(w.d?9:14)){f.fast=0;f.vag.shift();if(w.h)BUSS.ut(w.h,{id:f.id,a});if(!f.vag.length){a.tx=a.x;a.ty=a.y;if(f.mal==="plats"){f.t=rnd(...(p.kort||PUBT.stanna));if(p.sitt)f.gp=p;else framme(f)}else if(f.mal==="hem")bort(f);else if(f.mal==="grut")return gr_.klar(f);else if(f.mal==="taxi")f.vantar=1}}
+  if(f.vag.length){const w=f.vag[0];if(w.d){const d=D[w.d===1?"fram":w.d];d.oppen=Math.max(d.oppen,1.1);if(d.o<.7){a.tx=a.x;a.ty=a.y;return}}if(a.ry3!=null&&!a.sitt)stall(a);a.tx=WX+w.X;a.ty=412+w.Z/KZ;const d=Math.hypot(a.x-a.tx,(a.y-a.ty)*KZ);if(d<(w.d?9:14)||/* någon står redan på platsen: stanna bredvid i stället för att knuffas och skaka */f.vag.length===1&&!w.d&&f.fast>.8&&d<48&&!(f.mal==="plats"&&p&&p.sitt)){f.fast=0;f.vag.shift();if(w.h)BUSS.ut(w.h,{id:f.id,a});if(!f.vag.length){a.tx=a.x;a.ty=a.y;if(f.mal==="plats"){f.t=rnd(...(p.kort||PUBT.stanna));if(p.sitt)f.gp=p;else framme(f)}else if(f.mal==="hem")bort(f);else if(f.mal==="grut")return gr_.klar(f);else if(f.mal==="taxi")f.vantar=1}}
    else{/* fast bakom någon: gå rakt fram en bit */if(d>(f.dd||1e9)-.5)f.fast=(f.fast||0)+dt;else f.fast=Math.max(0,(f.fast||0)-dt*2);f.dd=d;if(f.fast>1.6){const l=Math.min(d,70*dt)/d;a.x+=(a.tx-a.x)*l;a.y+=(a.ty-a.y)*l}}return}
   if(f.mal!=="plats"||!p)return;
   if(p.sitt&&(f.sit||0)<1){/* sätter sig: backar mot stolen och sjunker ner */if(!f.sit)f.fr=[px(a),pz(a)];f.sit=Math.min(1,(f.sit||0)+dt/.85);sittPos(f,p,f.sit);if(f.sit>=1)framme(f);return}
