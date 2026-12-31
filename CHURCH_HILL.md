@@ -1,19 +1,30 @@
 # Kyrkbacken
 
-Ett område man åker till med nattbussen från kuren vid torget (39 kr, från arbetsdag 2). Kyrkan, kyrkogården, sjukhuset och församlingshemmet med soppköket. Det är hit man går för att göra något annat än att sälja korv.
+Ett område man åker till med nattbussen från kuren vid torget (39 kr, från arbetsdag 2), eller går till på stigen från gården när man har hittat den. Kyrkan, kyrkogården, sjukhuset och församlingshemmet med soppköket, och nedanför backen **Kyrkbyn**: en hel liten by. Det är hit man går för att göra något annat än att sälja korv.
 
 ## Filer
 | Fil | Vad |
 |---|---|
 | `src/kyrkbacken.js` | `KYB`: måtten, rummen, hindren. `iKB()` (Roffe är där), `iKBin()` (rummets namn), `friKB()` (var man får gå) |
+| `src/kyrkfasad.js` | `FASADG()`: kyrkans framsida, västra muren, det man ser på långt håll, kyrkogården, gravljusen |
+| `src/gravar.js`, `src/gravliv.js` | `GRAVAR`: en person per sten. `GRAVL`: det man gör på kyrkogården och vid fasaden (`GRAVK`, `PIHLT`, `FASL`) |
+| `src/byn.js` | `BY`: byns mått, marken, husen, stängslen, träden och var man får gå. `iBy()`. `byKarta()` är kartan över hela området |
+| `src/bygge.js`, `src/bygfx.js`, `src/bygront.js` | verktygen (`BYGGSATS`), husen, vägarna och bäcken (`BYNG`), träden och blommorna (`BYGRONT`) |
+| `src/byinne.js` | lanthandeln inuti (`HANDELG`), rummet `handel` |
+| `src/djur.js`, `src/bydjurgfx.js`, `src/bydjur.js` | djurens former (`djurParts()`), hur de ritas och rör sig (`DJURG`), vad de gör (`BYDJ`, inställningar i `BYDK`) |
+| `src/byliv.js` | `BYL`: folket i byn och det man gör där. Inställningar i `BYK`, texterna överst, läget i `S.by` |
+| `src/tornet.js`, `src/torngfx.js` | jakttornet i skogen, utsikten, risen över grinden och stigen (`TORNET`, `TORNK`, `SIKT`, `TORNG()`, `TORNU()`) |
 | `src/kyrkgfx.js` | `KYRKG()`: hur det ser ut. Byggs första gången man åker dit, bakom svart skärm |
 | `src/kyrkliv.js` | `KYBL`: allt man gör. `KYBK` inställningar, texterna överst, läget i `S.kb` |
 | `tests/kyrkan.py` | resan, att allt går att nå, varje svar i varje samtal, sparningen och balansen |
+| `tests/byn.py` | byn, djuren, gravarna natt för natt, fasaden, jakttornet, stigen och sparningen |
 
-Området ligger i samma värld som stan, långt österut (X över 8000). `S.omr` är fortfarande `"stad"`. Rummen är egna platser ännu längre bort, med golv och två väggar.
+Området ligger i samma värld som stan, långt österut (X över `KYB.gr`). `S.omr` säger var vagnen står: `"stad"` om man kom med bussen, `"skog"` om man gick från gården. `iSkog()` är alltid falskt medan Roffe är här, `skogS()` säger att vagnen är på gården. Rummen är egna platser ännu längre bort, med golv och två väggar.
 
 ## Resan
 `KYBL.kanAka()` säger varför det inte går: kö, polis, sent på kvällen. Vagnen stängs. Medan Roffe är borta står stan stilla (`update()` kör bara `KYBL.tick()`, vädret och berusningen), men klockan går. Priset är kvällens försäljning. Sista bussen går av sig själv 32 minuter före stängning. Laddar man om hamnar man vid vagnen.
+
+**Till fots** (`KYBL.fots()` och `hemFots()`): stigen tar tolv minuter och kostar inget. Vagnen står kvar på gården. Bussen tar honom inte hem då, och har han kommit med bussen leder stigen ingenstans: vagnen står i stan. Strax före stängning går han hem av sig själv.
 
 ## Vad man gör
 | Plats | Sak | Gräns |
@@ -66,3 +77,62 @@ Ett hus på kyrkans tak, efter ägarens två bilder: grästak, faluröd och grå
 **Det som ändras mellan besöken** (`TAK.har()`, besök nummer `S.tak.ggr`): 2 luvan på bysten, Roffes tröja på tvättlinan, en sko till på hyllan, en servett från vagnen om han ätit. 3 en tallrik och en låda till, tofflor vid sängen, en fågel i holken om han lämnat mat. 4 en krok med hans namn. 5 en kudde på stolen.
 
 **Tekniken.** Ingenting byggs vid starten: `R3.tak()` kör `TAKG` och `TAKI` bakom svart första gången. Taket räknas som ute (`iKBtak()` är falskt), så regn, väder och dagsljus syns där. Bygden långt där nere är en målad karta 470 enheter under taket, i en fjärdedels skala, med dimma emellan och nattbussens två ljus som kör på vägen. Stadens silhuett syns bara i filmbilden.
+
+# Kyrkan utifrån
+Kyrkan är lika stor som taket ovanpå: 1100 bred, 560 djup och `KYB.kh` (640) hög. Står man framför den går murarna och tornet ut ur bilden. **Inget tak syns någonsin från marken.** Det som finns där uppe (huset, det övre tornet, skorstenen) ligger i en egen grupp, `FAS.FJ`, och visas bara från jakttornet och i filmen när man kommer till byn. Så förblir det en hemlighet för den som inte har varit där.
+
+Framsidan från vänster: hörntornet med klockan som går rätt, årtalet 1623 och en runsten, vapenhuset med fyra valv i två färger och en relief över dörren, porten med smide, ett blyinfattat fönster, tre helgon i nischer (ett är lånat sedan 1971), en gammal kalkmålning, ett fönster till och solvisaren. Allt går att titta på (`FASL`). Vattenkastarna är hundar.
+
+# Kyrkogården
+Trettio gravar, och ingen är den andra lik: eget namn, egna år, egen text, egen form, och något Roffe säger om just den (`GRAVAR`). Gösta, Evert, Rut och de tomma gravarna har kvar sina platser.
+
+| Sak | Vad som händer | Gräns |
+|---|---|---|
+| Läs en sten | texten och Roffes ord | hur ofta som helst |
+| Tänd ett ljus, 5 kr | ljuset brinner resten av natten | ett per sten och natt |
+| Alla trettio | hela kyrkogården lyser. Ingen ser det | en gång. Ger `tantLjus`, som har sitt vanliga tak |
+| Pihls klocka | han var rädd att vakna där nere. Någon ringer. En lapp kommer upp ur röret: han vill ha en kokt med bröd | tre nätter, en sak per natt, ur vagnens lager |
+| Stina Falls sten | lutar. Räta upp den, så lutar den åt andra hållet nästa natt | tre nätter, sedan säger hon ifrån |
+| Den öppna graven | gräv med Verner i tre nätter. Är man klar för natten kan man titta ner. Då ramlar man ner | |
+| Stenen på fjärde natten | ”ROLF. KÖN SLUTAR HÄR.” Beställd och betald av en herre i svart kostym | en gång |
+
+# Kyrkbyn
+Efter ägarens bild: tre röda gårdar med vita farstukvistar och staket, en gul lanthandel med randig markis, folkskolan med klocka och flagga, loge, ladugård, hönshus, två torp med grönsaksland och tvättlina, ett dass, ett hus som är till salu, prästgården, hus uppe på kullen, brunnen mitt i byn, en bäck med två träbroar, hagen, hässjorna och äppelträden. Grusvägen är samma väg som går upp till kyrkan.
+
+**Djuren** (`BYDJ`): fyra kor i hagen, hästen Balder vid hölasset, hästen Pärla med mjölkkärran som går sin runda runt byn, sju höns och en tupp. De har sina egna dagar: betar, tittar, lägger sig på natten. Kärran stannar för Roffe. Inget djur kan skadas, och hunden finns inte här.
+
+**Folket** (`BYPRAT`, figurerna i `BYL.FO`): Bror på bänken, Hedvig vid linan, Evald som är bonde, Oskar på kärran, Holger som städar skolan som stängde 1974, Signe i syrenbersån, Elsa i handeln och Verner som gräver gravarna. De är figurer som redan fanns, i egna kläder. Bara vuxna bor här.
+
+| Sak | Vad |
+|---|---|
+| Brunnen | veva upp vatten, drick det eller bär det till Hedvigs land |
+| Hönorna | tre rymmer varje dag. Fånga dem, bär hem dem en i taget. Evald betalar med korv |
+| Korna | locka, klia, mjölka i lugn takt. Går det för fort sparkar hon |
+| Hästarna | klappa, eller ge dem äpplet eller moroten man har plockat |
+| Mjölkkärran | åk med hela varvet, på dagen |
+| Kaffe hos Signe | sju sorter. Efter det hälsar byn på ett annat sätt |
+| Hässjorna, hölasset | hjälp till, eller lägg dig en stund |
+| Skolklockan, bron, äppelträdet, dasset, huset till salu | |
+| Lanthandeln | öppen på dagen: såser, bröd och kola. På natten står en låda och en burk utanför |
+
+Inget där ger pengar, och samtalen ändrar varken moral eller något annat. Handeln är dyrare än Grossen.
+
+# Jakttornet och stigen
+Tornet står i skogen vid gården, mellan spången och rejvet. Stegen går att klättra på riktigt (`P.gor` med `k:"torn"`). Där uppe är `mode` `"torn"`: spelet står stilla och bara `TORNET.tick()` går.
+
+**Man ser sig om själv** med A, D, W och S eller musen, kisar med mellanslag och klättrar ner med E. Det man ser är den riktiga gården med de fem fåren, den riktiga stugan med sin rök, rejvet om det är natt, och den riktiga byn med kyrkan och huset på taket. Bara träden är lägre än i verkligheten, och byn flyttas dit medan man tittar (`BYPL`). Nio saker går att få syn på (`SIKT`), och var och en har något mer för den som kisar.
+
+**Stigen**: när blicken vilar på byn första gången följer den stigen hem, från byns södra grind till risen strax norr om tornet. `S.by.stig` blir 1 och stigen syns på kartan. Innan dess går risen inte att flytta, och rishögen är inte utmärkt. Roffe drar undan riset (2), grinden är öppen, och skylten som låg med ansiktet neråt visar vart den går.
+
+**Från andra hållet**: den som kom med bussen kan titta in på skogsstigen i byns södra kant. Då ser man tornet sticka upp över topparna.
+
+## Regler för byn och tornet
+- Mått och hinder i `BY`, aldrig egna siffror någon annanstans. En ny sak som står på marken ska in med `BY.sma()` eller i `BY.H_`.
+- Allt högt byggs med `tona:1`, så att det löses upp när det står mellan kameran och Roffe.
+- `skiva()` i `kyrkfasad.js` vänder själv en kontur som går åt fel håll. En yta som går att se igenom är nästan alltid vänd åt fel håll.
+- Utsikten får bara röra sådant som `satt()` i `torngfx.js` ställer tillbaka.
+- Vem som bor på taket besvaras inte här heller. Uppifrån tornet syns bara att det lyser.
+- Ferm finns i byn bara på skylten vid huset till salu och på räkningen för stenen.
+
+## Inte provat
+Riktig telefon och riktigt grafikkort, och musiken med öronen. Utsikten byggs första gången man kommer upp (knappt tre sekunder i testmiljön, bakom svart).

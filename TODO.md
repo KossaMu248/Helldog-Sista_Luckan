@@ -2,7 +2,13 @@
 
 ## Sparat till telefonen (ägaren jobbar på datorn just nu, 30 december)
 - Kör `python3 tests/start.py 10` på den senaste versionen. Den hoppades över när taket pushades.
-- Prova på telefonen: tar det tid när taket byggs bakom den svarta skärmen, och flyter det sedan?
+- Prova på telefonen: tar det tid när taket, byn och utsikten från jakttornet byggs bakom den svarta skärmen, och flyter det sedan?
+
+## Efter Kyrkbyn och jakttornet (klar)
+- Provspela: hittar man tornet och stigen utan hjälp, och är det lagom mycket att göra i byn på dagen jämfört med natten?
+- Lyssna på byns musik, klockorna och djuren.
+- Tänkbart: vagnen till byn en marknadsdag, och att Verner, Hedvig eller Signe syns i stan någon gång.
+- Vid sluten syns byn inte alls. Slut B skulle kunna ha en scen där.
 
 ## Efter taket ovanpå kyrkan (klar)
 - Lapparna tar slut efter ungefär åtta besök. Fler rader läggs sist i `TAKL`.

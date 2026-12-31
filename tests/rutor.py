@@ -2,7 +2,7 @@
 from common import *
 MAT=((1920,1080),(1366,768),(1280,720),(1024,768),(900,600))
 KROCK=r'''()=>{const l=document.getElementById('ladd');l.hidden=false;l.classList.remove('klar');document.getElementById('laddt').textContent='Folk på väg till vagnen: 43 av 43';
- const V=[...document.querySelectorAll('#ladd,#mission,#stat,#hK,#chat,#sand,#map,#keys,#act,#cook,#order,#talk,#toast,#rad,#klart,#spak,#danb,#stang,#fh,#pip,#mb,#visk')].filter(e=>{if(e.closest('[hidden]'))return false;for(let x=e;x;x=x.parentElement){const c=getComputedStyle(x);if(c.display==='none'||c.visibility==='hidden')return false}const r=e.getBoundingClientRect();return r.width>2&&r.height>2}),ut=[];
+ const V=[...document.querySelectorAll('#ladd,#mission,#stat,#hK,#chat,#sand,#map,#keys,#act,#cook,#order,#talk,#toast,#rad,#klart,#spak,#danb,#stang,#fh,#pip,#mb,#visk,#bF1,#bF2')].filter(e=>{if(e.closest('[hidden]'))return false;for(let x=e;x;x=x.parentElement){const c=getComputedStyle(x);if(c.display==='none'||c.visibility==='hidden')return false}const r=e.getBoundingClientRect();return r.width>2&&r.height>2}),ut=[];
  for(let i=0;i<V.length;i++){const p=V[i].getBoundingClientRect();if(p.left<-1||p.top<-1||p.right>innerWidth+1||p.bottom>innerHeight+1)ut.push(V[i].id+' utanför kanten');for(let j=i+1;j<V.length;j++){if(V[i].contains(V[j])||V[j].contains(V[i]))continue;const q=V[j].getBoundingClientRect(),w=Math.min(p.right,q.right)-Math.max(p.left,q.left),h=Math.min(p.bottom,q.bottom)-Math.max(p.top,q.top);if(w>2&&h>2)ut.push(V[i].id+' på '+V[j].id+' '+(w|0)+'x'+(h|0))}}
  return{ut,ladd:V.includes(l)}}'''
 LAGEN=[('meny',None),
@@ -19,7 +19,8 @@ LAGEN=[('meny',None),
  ('viskslut',"()=>{VSK.bort();P.in=true;renderCook();G.ask=FRV||null;drawAsk()}"),
  ('spak',"()=>document.body.classList.add('spak')"),
  ('lugn',"()=>{document.body.classList.remove('spak');G.pat=20;rage();for(let i=0;i<5;i++)update(.05)}"),
- ('film',"()=>{G.combo=null;window.FILMTEST=1;film(UTUR.gardFilm(),()=>0,1);for(let k=0;k<40;k++)filmTick(.05)}")]
+ ('helv',"()=>{G.combo=null;G.pat=80;G.hell=20;G.hT=1;renderCook();for(let i=0;i<3;i++)render()}"),
+ ('film',"()=>{G.hell=0;renderCook();render();G.combo=null;window.FILMTEST=1;film(UTUR.gardFilm(),()=>0,1);for(let k=0;k<40;k++)filmTick(.05)}")]
 with sync_playwright() as p:
     b,pg=page(p,{'width':1280,'height':720},alla=True);pg.evaluate("window.TEST=1;requestAnimationFrame=()=>0");pg.add_style_tag(content='*{animation:none!important;transition:none!important}');fel=[];syns={}
     for n,js in LAGEN:

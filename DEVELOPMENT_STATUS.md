@@ -555,3 +555,18 @@ Inte provat: riktig telefon, ljudet.
 
 ## Rejvets musik (31 december 2026)
 - Fem skivor i blandad ordning, en minut var: den ursprungliga, eurodansen som förut låg i pubens jukebox, syra, trance och breakbeat. Puben fick en rock and roll-låt i stället. De delar ingen låt.
+
+## Kyrkbyn, jakttornet och den stora kyrkan (31 december 2026)
+- Ny del av Kyrkbacken efter ägarens bild: Kyrkbyn. Tre gårdar, loge, ladugård, hönshus, torp, folkskola, lanthandel, prästgård, brunn, bäck med två träbroar, hage, hässjor, äppelträd och grönsaksland. Kor, två hästar, höns och en tupp som har egna dagar. Åtta personer: sex att prata med (28 samtal med tre svar i varje), Signe som bjuder på sju sorters kakor och Elsa i handeln. Drygt tjugo saker att göra.
+- Barnen på bilden är utelämnade med flit: folk blir uppätna i det här spelet. Skolan stängde 1974.
+- Jakttornet i skogen vid gården går att klättra upp i. Man ser sig om själv, kisar, och kan få syn på nio saker. Ser man byn följer blicken stigen hem, och då går risen över grinden att flytta. Stigen kostar inget och tar tolv minuter.
+- Kyrkan är lika stor som taket ovanpå. Från marken går murarna ut ur bilden, så att taket och huset där uppe förblir en hemlighet. Från jakttornet ser man alltihop. Framsidan har stenbild, kalkmålning, helgon, smide, runsten och solvisare, och allt går att titta på.
+- Kyrkogården: trettio gravar med egna namn, år och texter. Ljus att tända, Pihl som beställer mat, stenen som lutar, graven man kan hjälpa till med och ramla ner i.
+- Musik i byn: egen låt i moll, dag och natt, bara toner.
+- Test: `tests/byn.py`. Den går med spaken till allt man kan göra, dag och natt, och prövar varje svar i varje samtal.
+- Inte provat: riktig telefon, riktigt grafikkort (utsikten byggs på knappt tre sekunder i testmiljön) och ljudet med öronen.
+
+## Fingret bara när det behövs (31 december 2026)
+- Fingret och Båda är borta ur tangenttipsen. G och J fungerar som förut. När gasmasken är på visas de som stora fingrar på var sida om knappen, i takt med musiken.
+- Tangenttipsen täckte knappen för luckan i vagnen på skärmar runt 1920 punkter. Det gör de inte längre.
+- `tests/rutor.py` och `tests/hell.py` prövar det.
