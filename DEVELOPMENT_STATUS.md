@@ -585,3 +585,8 @@ Inte provat: riktig telefon, ljudet.
 - Slut A: boken och gästboken handlar om Roffe (`roffebok.js`), han skjuter på sig själv i den gamla luckan (`AL4`), gården säger mer (`PLR`, `PLR2`), och gläntan hänger inramad på avdelningen.
 - Gästboken har riktiga handstilar, inbakade i spelet (`handstil.js`), två rader per sida, och någon står bakom gärsgården på fotot.
 - Test: `tests/huvudet.py`. Inte prövat: riktig telefon, riktigt grafikkort, ljudet med öronen.
+
+## Zoom, hetta och tålamod (31 december)
+- Mushjulet zoomar (0,68 till 2,4 gånger), även + och -, 0 ställer tillbaka.
+- Gasmasken kom åtta till nio gånger om dagen för den som serverade rätt, 2 400 kr. Nu högst en gång, högst 600 kr. Mätt med en bot som aldrig gör fel: en gång första dagen, ingen gång de två följande.
+- Tålamod noll gjorde ingenting ute, i en tom vagn eller om kunden inte stod exakt rätt. Nu kokar det alltid över. Test: `tests/noll.py`.

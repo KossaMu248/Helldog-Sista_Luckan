@@ -40,7 +40,7 @@ const GOR=(()=>{
    else if(q.fas==="opp"){if(q.t>.4)fas("in")}
    else if(q.fas==="in"){if(ga(in_,dt,95)){P.dold=1;fas("inne");noise(.18,260,.4);noise(1.7,2800,.22,.6);q.p0=G.pat;q.h0=G.heat||0;toast("Klockan går fortare härinne. Gå ut medan det är skönt.")}}
    else if(q.fas==="inne"){G.time+=dt*.8;q.lo=(q.lo??6)-dt;if(q.lo<0){q.lo=rnd(5,8);noise(1.5,2800,.18)}
-    if(q.t<LIVT.nog){pat(LIVT.bastu*dt);G.heat=Math.max(G.heat||0,Math.min(95,(G.heat||0)+LIVT.het*dt))}else if(G.pat>LIVT.botten)G.pat=Math.max(LIVT.botten,G.pat-7*dt);
+    if(q.t<LIVT.nog){pat(LIVT.bastu*dt);het(LIVT.het*dt,HETK.utan)}else if(G.pat>LIVT.botten)G.pat=Math.max(LIVT.botten,G.pat-7*dt);
     if(q.t>LIVT.varna&&!q.v){q.v=1;toast("Det svider i öronen. Snart har du suttit för länge.")}if(q.t>LIVT.nog&&!q.v2){q.v2=1;tone(180,.4,"sawtooth",.06,90);toast("För varmt. Tålamodet rinner ur honom. Gå ut!")}
     if(q.t>LIVT.ut){q.kokt=1;ut_(q)}}
    else if(q.fas==="oppUt"){if(q.t>.35){P.dold=0;fas("ut")}}
