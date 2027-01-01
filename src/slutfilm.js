@@ -120,7 +120,7 @@ function SJUK(k){const A=k==="A",inl=[{rum:"avdelning",s:{teck:A?0:1,stolar:A?0:
 /* eftertexterna. Inga riktiga namn */
 function EFTER(){const t=[["HELLDOG","SISTA LUCKAN"],["I LUCKAN","Roffe"],["I KÖN","Alla andra"],["KORV","Slut för i kväll"],["TACK","för att du väntade på din tur"]];return[{svart:1,d:1.8,gor(){SLUT.efter()}},...t.map(r_=>({svart:1,d:2.9,r_})),{svart:1,d:1.2}]}
 /* ===== RESORNA ===== [film, hur länge]. Första gången åt varje håll visas allt, sedan en kort */
-/* huvudet i takt med låten (138 slag i minuten): tungt ner, mjukt upp */const bang=d=>t=>RM?d*.3:d*Math.pow(.5+.5*Math.cos(t*14.451),1.4);
+/* huvudet i takt med låten (116 slag i minuten): tungt ner, mjukt upp */const bang=d=>t=>RM?d*.3:d*Math.pow(.5+.5*Math.cos(t*12.147),1.4);
 const SLRESA=(k,till,kort,genom)=>{const land=till==="land",A=k==="A";if(A){const sitt={roffe:{w:"roffe",x:32,y:-9,z:60,sitt:1,arm:"styre",arm2:"styre",mood:"rasande",rok:1,nick:.04},satan:{w:"satan",x:-32,y:-24,z:58,sitt:1,arm:"knappt",arm2:"knappt",mood:"lugn"}},M=land?0:1,ut={gata:1,k:[[-560,70,250,-500,60,60],[-620,64,230,-560,58,60]],fov:40},kor=v=>t=>[-300-t*v,62,0],
   bilar={fram:[[33,97,2,24,90,120]],sida:[[-34,88,96,32,84,56]],mot:[[20,108,122,31,83,58]],spegel:[[-26,100,92,34,84,58]],brada:[[12,82,64,30,58,106]],bak:[[-34,94,-34,24,80,110]],djav:[[14,104,121,-33,94,58],[10,103,119,-33,95,58]],par:[[0,106,128,0,88,52],[0,104,125,0,89,52]]},ut_=(omr,x0,v,kam)=>({gata:1,s:{omr,lucka:0,desoto:t=>[x0-t*v,70,0],hel:undefined},k:kam,fov:40,f:{}});
   /* de pratar om vägen, inte om det som har hänt. På hemvägen frågar Satan om gården: det är där det sägs att ingen annan var där */

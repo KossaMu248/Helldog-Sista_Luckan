@@ -1,0 +1,35 @@
+/* ===== LÅTEN I BILEN (HOGV): hemresan från gården i slut A =====
+   Rak hårdrock i A, 116 slag i minuten: gitarren ensam först, sedan trummor och bas, refräng, solo och refräng igen. Egen låt, i samma anda som de stora från sjuttiotalet: ägaren ville att det ska kännas som att köra rakt ner.
+   Gitarren är riktiga strängar (Karplus-Strong) genom en överstyrd förstärkare, uträknade en gång och sparade (buf). Inget av det andra i slut A låter så. varm() räknar ett ljud i taget medan man är på gården, så att det inte hackar när låten börjar.
+   takt(M,i,t) spelar sextondel i vid tiden t i bussen M.ren */
+const HOGV=(()=>{
+ const BPM=116,K={};let kAC=null;const m2=m=>440*Math.pow(2,(m-69)/12),st=60/BPM/4;
+ /* en sträng: brus i en slinga som dämpas. damp nära 1 klingar länge */
+ function strang(ut,sr,f,damp,ljus,fas){const N=sr/f,n=Math.ceil(N)+2,d=new Float32Array(n);let l=0,s=fas*9973+1;for(let i=0;i<n;i++){s=(s*16807)%2147483647;const b=s/1073741823.5-1;l+=(b-l)*ljus;d[i]=l}let w=0,f1=0;const fr=N-Math.floor(N),D=Math.floor(N);for(let i=0;i<ut.length;i++){const a=d[(w-D+n*4)%n],b=d[(w-D-1+n*4)%n],x=a+(b-a)*fr;f1=x*.56+f1*.44;d[w]=f1*damp;ut[i]+=x;w=(w+1)%n}}
+ /* förstärkaren: två tagningar, lite olika stämda, genom rör och högtalare */
+ function amp(L,sek,o){const sr=AC.sampleRate,n=sr*sek|0,B=AC.createBuffer(1,n,sr),y=B.getChannelData(0);for(const[ta,det]of[[1,1],[2,1.0035]]){const x=new Float32Array(n);L.forEach((m,j)=>strang(x,sr,m2(m)*det,o.damp,o.ljus,ta*31+j*7+m));let hp=0,px=0,a=0,b=0,c=0,e=0;const k1=Math.exp(-6.283*140/sr),l1=1-Math.exp(-6.283*o.tak/sr),b1=1-Math.exp(-6.283*420/sr);for(let i=0;i<n;i++){hp=k1*(hp+x[i]-px);px=x[i];let v=Math.tanh(hp*o.driv+.12);v=Math.tanh(v*1.7);a+=(v-a)*l1;b+=(a-b)*l1;c+=(b-c)*b1;e=b+1.5*(b-c);y[i]+=e*.5}}
+  let m=0;for(const v of y)m=Math.max(m,Math.abs(v));for(let i=0;i<n;i++)y[i]*=.9/m*Math.min(1,(n-i)/2400);return B}
+ const AK={A:[45,52,57],C:[48,55,60],D:[50,57,62],G:[43,50,55,59],E:[40,47,52],Fs:[42,50,57],Ah:[45,52,57,61,64]},LISTA=[...Object.keys(AK).map(k=>"g"+k),...[45,43,40].map(k=>"d"+k),...[33,36,38,31,28,30].map(k=>"b"+k),...[69,72,74,76,79,81,84,67].map(k=>"s"+k)];
+ function buf(k){if(kAC!==AC){kAC=AC;for(const q in K)delete K[q]}if(K[k])return K[k];const t=k[0],v=k.slice(1);return K[k]=t==="g"?amp(AK[v],2.6,{damp:.9975,ljus:.62,driv:2.6,tak:3600}):t==="d"?amp([+v,+v+7],.4,{damp:.975,ljus:.4,driv:3.2,tak:2400}):t==="b"?amp([+v],1.3,{damp:.994,ljus:.26,driv:.9,tak:900}):amp([+v],2.2,{damp:.9985,ljus:.7,driv:5,tak:3900})}
+ const varm=()=>{if(!AC)return;if(kAC!==AC||!LISTA.every(k=>K[k])){const k=LISTA.find(k=>kAC!==AC||!K[k]);if(k)buf(k)}};
+ const spel=(M,k,t,d,v,o={})=>{const s=AC.createBufferSource(),g=AC.createGain();s.buffer=buf(k);if(o.boj){s.playbackRate.setValueAtTime(Math.pow(2,-o.boj/12),t);s.playbackRate.linearRampToValueAtTime(1,t+.16)}if(o.vib)for(let i=0;i<Math.min(12,(d-.3)/.09);i++)s.playbackRate.linearRampToValueAtTime(i%2?1.009:.993,t+.3+i*.09);g.gain.setValueAtTime(v,t);g.gain.setValueAtTime(v,t+Math.max(.02,d-.05));g.gain.linearRampToValueAtTime(0,t+d);s.connect(g).connect(M.ren);s.start(t);s.stop(t+d+.02)},
+  ton=(M,f,f2,d,v,t,ty="sine")=>{const o=AC.createOscillator(),g=AC.createGain();o.type=ty;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f2,t+d*.5);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(M.ren);o.start(t);o.stop(t+d)},
+  brus=(M,d,f,v,t,ty="highpass")=>{const o=AC.createBufferSource(),b=AC.createBiquadFilter(),g=AC.createGain();o.buffer=NB;b.type=ty;b.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(b).connect(g).connect(M.ren);o.start(t,Math.random()*.5);o.stop(t+d)};
+ /* riffet, två takter i taget: [sextondel, ackord, hur länge]. Luften mellan slagen är halva riffet */
+ const RIFF=[[[0,"A",2],[2,"A",2.5],[7,"C",1.6],[9,"C",1.4],[11,"D",4],[18,"D",1.7],[20,"C",1.7],[22,"A",7]],[[0,"A",2],[2,"A",2.5],[7,"C",1.6],[9,"C",1.4],[11,"D",4],[18,"G",3.4],[22,"D",1.8],[24,"E",7]]],
+  REF=[[[0,"Ah",5.6],[6,"G",1.8],[8,"D",7.5],[16,"Fs",3.6],[20,"G",3.6],[24,"D",7.5]],[[0,"Ah",5.6],[6,"G",1.8],[8,"D",7.5],[16,"C",3.6],[20,"G",3.6],[24,"E",7.5]]],BAS={A:33,Ah:33,C:36,D:38,G:31,E:28,Fs:30},
+  SOLO=[[0,76,3,2],[3,74,1.6],[5,72,1.6],[7,74,4,0,1],[12,69,3],[16,72,1.6],[18,74,1.6],[20,76,1.6],[22,79,6,2,1],[30,76,2],[32,81,5,2,1],[38,79,1.6],[40,76,1.6],[42,74,1.6],[44,72,1.6],[46,69,2],[48,67,1.6],[50,69,1.6],[52,72,3,1],[55,74,1.6],[57,76,7,2,1],[64,81,1.5],[66,79,1.5],[68,76,1.5],[70,81,1.5],[72,79,1.5],[74,76,1.5],[76,74,3.6,0,1],[80,76,1.5],[82,79,1.5],[84,81,3.5,2],[88,84,7.5,2,1],[96,81,1.5],[97,79,1.5],[99,76,1.5],[101,74,1.5],[103,72,1.5],[105,74,1.5],[107,72,1.5],[109,69,2.8],[112,76,2,2],[114,76,2,2],[116,79,2,1],[118,81,9,2,1]];
+ /* delarna i takter: 4 gitarren själv, 8 vers, 8 refräng, 8 solo, 8 refräng, och om igen från versen */
+ const del=b=>{if(b<4)return["in",b];const q=(b-4)%32;return q<8?["v",q]:q<16?["r",q-8]:q<24?["s",q-16]:["r",q-24]};
+ function takt(M,i,t){const s=i&15,[d,b]=del(i>>4),p=(b&1)*16+s,rad=(b>>1)&1,ref=d==="r",full=d!=="in"||b>1,L=(ref?REF:RIFF)[rad];
+  for(const[x,k,l]of L)if(x===p)spel(M,"g"+k,t,l*st*1.02,d==="s"?.6:.85);
+  if(!full){if(s%4===0)brus(M,.05,8200,.13,t);if(b===1&&s>11)ton(M,190,120,.16,.5,t,"triangle"),brus(M,.16,1400,.35,t,"bandpass");return}
+  /* basen: jämna åttondelar på grundtonen */if(s%2===0){let k="A";for(const[x,a]of L)if(x<=p+1)k=a;spel(M,"b"+BAS[k],t,st*1.9,.2)}
+  /* trummorna: rakt och tungt, virveln på två och fyra */if(s===0||s===8||s===10||ref&&s===6)ton(M,165,62,.13,.5,t),brus(M,.02,2600,.26,t);if(s===4||s===12){ton(M,215,150,.14,.5,t,"triangle");brus(M,.2,1500,.62,t,"bandpass");brus(M,.12,5200,.25,t)}
+  if(s%(ref?4:2)===0)brus(M,ref?.28:s%4?.045:.07,ref?6200:7800,ref?.15:s%4?.1:.16,t);if(s===0&&(b===0||ref&&b%4===0))brus(M,1.5,4800,.34,t);
+  /* virvel in i nästa del */if(b===7&&s>9)ton(M,[190,170,150,130,112,98][s-10],70,.2,.6,t,"triangle"),brus(M,.1,1300,.3,t,"bandpass");
+  /* kören i refrängen: hela baksätet sjunger med */if(ref&&(p===0||p===8||p===16||p===24)){const r={0:57,8:62,16:57,24:rad?64:62}[p];for(const[h,dt]of[[0,1],[0,1.009],[0,.992],[7,1.004],[12,.997]])kor(M,m2(r+h)*dt,st*6.6,t)}
+  if(d==="s")for(const[x,k,l,bo,vi]of SOLO)if(x===b*16+s)spel(M,"s"+k,t,l*st,.72,{boj:bo||0,vib:vi})}
+ /* en röst som ropar "å": såg genom två formanter */
+ function kor(M,f,d,t){const o=AC.createOscillator(),g=AC.createGain();o.type="sawtooth";o.frequency.setValueAtTime(f*.94,t);o.frequency.linearRampToValueAtTime(f,t+.07);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.085,t+.05);g.gain.setValueAtTime(.085,t+d*.7);g.gain.linearRampToValueAtTime(0,t+d);for(const[F_,q,v]of[[520,6,1],[920,7,.7],[2500,8,.16]]){const b=AC.createBiquadFilter(),h=AC.createGain();b.type="bandpass";b.frequency.value=F_;b.Q.value=q;h.gain.value=v*2.2;o.connect(b).connect(h).connect(g)}g.connect(M.ren);o.start(t);o.stop(t+d+.02)}
+ return{BPM,takt,varm,del}})();
