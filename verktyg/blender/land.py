@@ -119,7 +119,7 @@ def conny(n,sp):
         for i in range(m):
             a=math.pi+(i/(m-1)*2-1)*(1.28-.25*lag); x,z=math.sin(a),math.cos(a); e=y1+abs(i/(m-1)*2-1)*6+slump(-1.5,1.5); K=[(x*9.6*W,2.5,z*10.6-1.6,1.3),(x*10.4*W,-3,z*11-1.8,1.9),(x*(r_+2)*W,-10,z*9.6-2.6,1.9),(x*(r_+1.6)*W+slump(-.5,.5),(e-10)/2-2,z*9.4-3.4,1.5),(x*(r_+2.2)*W+slump(-1,1),e,z*9.8-3.6,.1)]
             stycke(d,*ror(K,9,5,.5,(x,0,z)),h*slump(.72,1.18),2.4)
-    kind(d,Y,W,h,4.2); m=hx(sp['must'])
+    kind(d,Y,W,h,4.2); m=hx(sp['must'])*1.35
     for q in(-1,1):
         for i in range(5): t=i/4; K=[(q*x*W,y,Y.ra((q*x*W,y,30),(0,0,-1))[2]+u,r_) for x,y,r_,u in((.2+t*1.4,-3.9-t*.25,.5,.3),(1.2+t*1.6,-4.4-t*.35,.62,.6),(2.3+t*1.9,-5.0-t*1.1,.1,.35))]; stycke(d,*ror(K,5,5,.6),m*slump(.8,1.25),2.4)
 def tompa(n,sp):
@@ -289,17 +289,17 @@ def pa_conny(n,sp):
     def val(P): x,y,z=P.T; k=np.abs(x); return np.minimum.reduce([y-2.6,np.hypot(k-15.4,(y-40)*.62)-6.3,(np.hypot(x/5.3,(y-50)/np.where(z>0,11.5,7.))-1)*5,60-y])
     skaldel(d,n,val,smuts,.3,1700,.45,.5)
     for q in(-1,1): pass
-    c=DENIM; d,Y,w=vast(n,sp,c,.3,lambda y:4.6+np.maximum(0,20-y)*.08,5,2000,True,60,lambda P:np.hypot(np.abs(P[:,0])-17.6,(P[:,1]-39)*.8)-6.6,1.5)
-    GUL=A([.86,.64,.16]); BLA=A([.10,.25,.44]); BEN=A([.84,.79,.66])
-    skiva(d,Y,(0,24.5),10.6,BEN,True,.35,n=26); skiva(d,Y,(0,24.5),6.9,GUL,True,.55,n=22); skiva(d,Y,(0,24.5),6.3,BLA,True,.72,n=22)
-    bagtext(d,Y,'BENSIN',(0,24.5),8.7,0,.37,3.0,A([.62,.15,.11]),.36,False,.6); bagtext(d,Y,'PILSNER',(0,24.5),8.7,math.pi,.35,3.0,A([.62,.15,.11]),.34,True,.6)
-    bagtext(d,Y,'V8',(0,26.8),0,0,4.6,5.2,GUL,.62,False,.95)
+    c=DENIM; d,Y,w=vast(n,sp,c,.3,lambda y:4.6+np.maximum(0,20-y)*.08,5,2000,True,60,lambda P:np.hypot(np.abs(P[:,0])-17.6,(P[:,1]-39)*.8)-6.6,1.5,False)   # inga fickor: locken hamnade ovanpå märkena
+    GUL=A([.86,.64,.16]); BLA=A([.10,.25,.44]); BEN=A([.93,.89,.77]); ROD=A([.60,.07,.06])       # stora och feta: i spelet är en bokstav bara några bildpunkter hög
+    skiva(d,Y,(0,21.5),12.3,BEN,True,.35,n=30); skiva(d,Y,(0,21.5),7.6,GUL,True,.55,n=24); skiva(d,Y,(0,21.5),6.9,BLA,True,.72,n=24)
+    bagtext(d,Y,'BENSIN',(0,21.5),9.95,0,.385,3.7,ROD,.5,False,.6); bagtext(d,Y,'PILSNER',(0,21.5),9.95,math.pi,.37,3.7,ROD,.48,True,.6)
+    bagtext(d,Y,'V8',(0,23.9),0,0,5.4,6.2,GUL*1.08,.95,False,.95)
     O=lambda a,b,c0,v:[(c0[0]+math.sin(t)*a*math.cos(v)+math.cos(t)*b*math.sin(v),c0[1]-math.sin(t)*a*math.sin(v)+math.cos(t)*b*math.cos(v)) for t in np.arange(16)/16*6.2832]
-    lapp(d,Y,O(4.5,1.75,(0,21.3),.14),.95,A([.80,.56,.27]),.3,1.6,True); lapp(d,Y,O(5.1,.95,(0,21.5),.14),1.2,A([.58,.20,.11]),.3,1.6,True)
-    lapp(d,Y,[(-11,36.6),(-5.8,36.6),(-5.8,32.8),(-11,32.8)],.6,GUL,.3,1.5); bagtext(d,Y,'V8',(-8.4,34.7),0,0,2.1,2.7,A([.10,.09,.09]),.32,False,.85,False)          # märkena på bröstet: V8, flaggan, korven och en knapp
-    lapp(d,Y,[(6,36.8),(11.2,36.8),(11.2,33.4),(6,33.4)],.6,BLA,.3,1.5); lapp(d,Y,[(7.4,36.8),(8.3,36.8),(8.3,33.4),(7.4,33.4)],.78,GUL,.3,1.5); lapp(d,Y,[(6,35.55),(11.2,35.55),(11.2,34.65),(6,34.65)],.8,GUL,.3,1.5)
-    skiva(d,Y,(-8.6,20.5),2.7,BEN,False,.6,n=16); lapp(d,Y,O(1.9,.85,(-8.6,20.3),-.3),.8,A([.80,.56,.27]),.3,1.5); lapp(d,Y,O(2.2,.45,(-8.6,20.5),-.3),.98,A([.58,.20,.11]),.3,1.5)
-    skiva(d,Y,(8.8,26.5),1.5,A([.66,.17,.13]),False,.6); skiva(d,Y,(8.8,26.5),.7,BEN,False,.85)
+    lapp(d,Y,O(5.2,2.1,(0,18.0),.14),.95,A([.80,.56,.27]),.3,1.6,True); lapp(d,Y,O(5.8,1.15,(0,18.3),.14),1.2,A([.58,.20,.11]),.3,1.6,True)
+    lapp(d,Y,[(-10.9,37.3),(-4.9,37.3),(-4.9,31.9),(-11.5,31.9)],.6,GUL*1.12,.3,1.5); bagtext(d,Y,'V8',(-8.1,34.6),0,0,3.0,4.0,A([.07,.06,.06]),.42,False,1.,False)          # märkena på bröstet: V8, flaggan, korven och en knapp
+    lapp(d,Y,[(4.9,37.4),(10.9,37.4),(11.5,32.1),(4.9,32.1)],.5,BEN,.3,1.5); lapp(d,Y,[(5.5,36.9),(10.4,36.9),(10.8,32.6),(5.5,32.6)],.68,A([.05,.24,.55]),.3,1.5); lapp(d,Y,[(6.9,36.9),(8.2,36.9),(8.2,32.6),(6.9,32.6)],1.2,GUL*1.08,.3,1.5); lapp(d,Y,[(5.5,35.4),(10.55,35.4),(10.65,34.1),(5.5,34.1)],1.25,GUL*1.08,.3,1.5)   # ljus kant: blått på jeans syns inte. Högt upp: kameran ser uppifrån, och under bröstet viker ytan undan
+    skiva(d,Y,(-9,20.5),3.9,BEN,False,.85,n=18); lapp(d,Y,O(2.8,1.3,(-9,20.2),-.3),1.1,A([.80,.56,.27]),.3,1.5); lapp(d,Y,O(3.2,.7,(-9,20.5),-.3),1.3,A([.62,.14,.08]),.3,1.5)
+    skiva(d,Y,(9,22.5),2.7,A([.74,.12,.09]),False,.6); skiva(d,Y,(9,22.5),1.3,BEN,False,.85)
 def balte(n,sp,d,farg,y=1.5):
     P,F,_,_=BAS[n+'_torso']; Y=Yta(P,F); UY=larY(n,sp,P,F)
 def kropp_(n,former,cell=.8,mjuk=6):
@@ -351,7 +351,7 @@ def ryggtext(d,Y,text,y0,hojd,bredd,lut,farg,seed=1,tj=.62):
         x+=(b_+lucka)*k
 def pa_tompa(n,sp):
     bar_tompa(n,sp); OPP=lambda y:6.2+np.maximum(0,30-y)*.2; c=A([.15,.12,.11]); d,Y,w=vast(n,sp,c,3.3,OPP,2.5,2100,True,60,lambda P:np.hypot(np.abs(P[:,0])-22.5,(P[:,1]-38.5)*.8)-8.2,1.1)
-    ryggtext(d,Y,'KUKEN STÅR!',21,9.2,40,.15,A([.90,.87,.78]),3)
+    for t_,y_,b_,s_ in(('KUKEN',28.2,31,3),('STÅR!',13.6,29,5)): ryggtext(d,Y,t_,y_,8.9,b_,.13,A([.97,.95,.88]),s_,.82)   # två rader: på en rad blir bokstäverna så smala att de flyter ihop i spelet
     for q in(-1,1):
         for y in(34,23,13): h=Y.ra((q*(OPP(y)+2.1),y,50),(0,0,-1)); knapp(d,h,Y.nara(h)[1],.75,MASS) if h is not None and h[2]>0 else 0
     P,F,_,_=BAS[n+'_torso']; B0=Yta(P,F); K=[]                                                  # kedjan till plånboken
