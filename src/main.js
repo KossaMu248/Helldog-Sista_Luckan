@@ -165,7 +165,7 @@ function*kokar(c){reta(c,"harakiri");yield .5;G.combo=null;const ute=!P.in,t0=ko
  /* en enda gång i spelet säger någon nej (nervos.js). Resten av tiden är det tunnan som gäller */yield 1.2;if(NERV.nejKan(k)){const v=yield*NERV.nej(k);if(v){if(G.mis==="Stoppa huvudet i vattentunnan")G.mis=mal;return}}
  yield()=>k.ok||k.t<=0||G.over||G.lag;if(G.mis==="Stoppa huvudet i vattentunnan")G.mis=mal;if(!k.ok){G.kok=null;if(!G.over&&!G.lag)yield*helldog();return}
  MORAL.handla("sjalvkontroll",{c,ctx:{satt:"tunnan"}});yield()=>!G.dopp;G.kok=null;P.lock=false;pat(55);S.xp+=20;roffe(pick(["Aaah. Lagom.","Det smakar cykel.","Nu är jag lugn. Och blöt."]));chat("snall",2)}
-function doppa(){const k=G.kok;if(!k||k.ok)return;k.ok=1;P.lock=true;P.mov=false;P.x=WX+TUNNA.X-37;P.y=412+(TUNNA.Z+32)/KZ;G.dopp={t:0,d:2.8,n:0}}
+function doppa(){const k=G.kok;if(!k||k.ok)return;k.ok=1;P.lock=true;P.mov=false;{const[a,b]=TUNNA.fr;P.x=WX+TUNNA.X+a;P.y=412+(TUNNA.Z+b)/KZ};G.dopp={t:0,d:2.8,n:0}}
 function doppTick(dt){const k=G.kok,D=G.dopp;if(k&&!k.ok){k.t-=dt;if((k.t*3|0)!==k.n){k.n=k.t*3|0;tone(k.n%2?70:90,.09,"sine",.2)}}if(!D)return;D.t+=dt;if(!D.n&&D.t>.45){D.n=1;noise(.6,900,.5);noise(1.6,4200,.28,.1);G.shake=4}if((D.t*7|0)!==D.b&&D.t>.6&&D.t<2.1){D.b=D.t*7|0;tone(rnd(180,420),.07,"sine",.1,rnd(420,700))}if(D.t>=D.d)G.dopp=null}
 /* han hann inte: hunden tar över, tar sig till vagnen och ger sig på kunden */
 function*helldog(){MORAL.forvandlad(null,{ute:!P.in,skugga:!P.in&&iSkugga(P)});S.film.hundS=1;const ute=!P.in;P.beast=HUNDT+4;P.fuck=P.sad=P.glad=0;P.item=null;if(P.gomd)P.gomd=null;const sk=!P.in&&iSkugga(P);if(!sk){viral(14,"hund");komm(.5);chat("sark",6);head("Korvgubben tappar det över ingenting. Igen.")}yield 1;

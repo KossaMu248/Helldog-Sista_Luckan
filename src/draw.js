@@ -9,7 +9,7 @@ function srMinns(f){const u=SRR,m=SRR=new Map();try{f()}finally{SRR=u;if(u)for(c
 function srIgen(m,f){const nu=new Map();for(const[g,v]of m){nu.set(g,g.st());g.st(v)}const u=SRR;SRR=null;try{return f()}finally{SRR=u;for(const[g,v]of nu)g.st(v)}}
 const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 function cv(w,h,k){const c=document.createElement("canvas");c.width=w*k;c.height=h*k;const x=c.getContext("2d");if(!x){c.width=c.height=0;const e=new Error("Slut på bildminne ("+Math.round(w*k)+"x"+Math.round(h*k)+")");e.minne=1;throw e}x.scale(k,k);return[c,x]}
-const TUNNA_={stad:[299,-459],skog:[514,-206]},/* i stan står den i nischen i gränden. På gården vid lyktan */TUNNA={get X(){return TUNNA_[iSkog()?"skog":"stad"][0]},get Z(){return TUNNA_[iSkog()?"skog":"stad"][1]}};/* vattentunnan, där Roffe kan kyla ner sig */
+const TUNNA_={stad:[299,-459],skog:[514,-206]},/* i stan står den i nischen i gränden. På gården vid lyktan */TUNNA={/* var han står när han doppar huvudet, räknat från tunnan */get fr(){return iSkog()?[-37,32]:[-48,-8]},get X(){return TUNNA_[iSkog()?"skog":"stad"][0]},get Z(){return TUNNA_[iSkog()?"skog":"stad"][1]}};/* vattentunnan, där Roffe kan kyla ner sig */
 /* gatans ändar i spelmått (x). Husen fortsätter en bit utanför */
 /* OST är hur mycket längre österut stan är sedan den byggdes ut (torget, bion, hotellet). oX(a,b): en punkt som från början låg vid x = b, vid gatans gamla ände. Är Roffe långt österut följer den med, a framför honom, så att folk och bilar alltid kommer in utanför bild och aldrig mitt framför honom. vX är samma sak åt väster */
 const OST=1570,oX=(a,b)=>iSkog()?b:Math.min(b+OST,Math.max(b,P.x-WX+a)),vX=b=>iSkog()?b:Math.max(b,P.x-WX-2400);
