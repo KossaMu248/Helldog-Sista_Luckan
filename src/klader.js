@@ -17,16 +17,16 @@ const HALKR=["Halt.","Någon borde salta. Inte korven. Marken.","Jag tänkte än
  KANGR=["Broddar på sten. Som att gå på bestick.","Klick. Klick. Jag låter som en häst.","Kängorna väger mer än jag minns.","Ingen snö. Bara jag och tre kilo känga.","Det skär i gatan. Och i mig.","Jag borde byta skor. Jag borde byta mycket.","De är bra i snö. Det är inte snö."];
 const KLAD=(()=>{
  const s=()=>S.klad||(S.klad=kladNy()),har=k=>s().har.includes(k),sko=()=>s().sko===1&&har("kanga")?1:s().sko===2&&har("sno")?2:0,duk=()=>!!s().duk&&har("duk"),agJ=()=>!!INGEN.jacka(),inne=()=>inomhus(P.x-WX,Z0(P.y));
- /* det som syns på honom just nu, i spelet och i filmbilderna från gatan */const syns=()=>typeof S==="undefined"||!S||mode==="meny"||G.final||mode==="final"?null:{sko:S.rus&&S.rus.sko?0:sko(),duk:duk()};
+ /* det som syns på honom just nu, i spelet och i filmbilderna från gatan */const syns=()=>typeof S==="undefined"||!S||mode==="meny"||G.final||mode==="final"?null:{sko:S.rus&&S.rus.sko||sko()===2&&inne()?0:sko(),duk:duk()};
  /* jackan: "pa" alltid, "av" aldrig, "auto" när vädret kräver det. ruskigt() räknas i ingen.js */const jacka=r=>agJ()&&(s().jack==="pa"||s().jack!=="av"&&r),utan=()=>!agJ()||s().jack==="av";
  const snoig=()=>VAD.nu.tacke>.38&&!P.in&&!inne();
  let halT=-99,halk=0,hM=0,ljT=0,snT=0,klT=3;const tipset=q=>q==="kanga"&&(s().fall||0)>=KLK.tydlig?KLADPL.kanga.v2:KLADPL[q].v;
  /* halkan. Anropas av vädret medan han rör sig på snö ute. Hunden har klor */function halka(dt){if(sko()||P.sp.dog||P.beast>0){halk=0;return false}const d=S.dag||{};if(T<halT)halT=-99;if(T-halT<KLK.vila)return false;if((halk+=dt*VAD.nu.tacke*(P.vf>170?1:KLK.ga))<(hM=hM||rnd(...KLK.halk)))return false;halk=hM=0;halT=T;d.halk=(d.halk||0)+1;return true}
  /* tipset kommer efter andra fallet, och ett tydligare efter fler. Har han skor som duger säger det bara åt honom att byta */function efterHalk(){const k=s();k.fall=(k.fall||0)+1;roffe(NYRAD("halkan",HALKR,1));if(k.fall!==2&&k.fall!==KLK.tydlig)return;k.tips=1;run((function*(){yield 3.4;if(har("kanga")||har("sno"))toast("Du har skor som inte halkar. Byt "+byt_());else toast("Det finns bättre skor för det här. "+tipset("kanga"))})()).amb=1}
  const byt_=()=>document.body.classList.contains("touch")?"i menyn, under Kläder och fickor.":"med I.";
- const takt=()=>{const k=sko();if(P.in||!k||P.sp.dog||S.rus&&S.rus.sko)return 1;return snoig()?k===2?KLK.sno:1:k===2?KLK.bar:KLK.kbar};
+ /* inne: snöskorna lämnas vid dörren, och kängorna klagar han inte på */const takt=()=>{const k=sko();if(P.in||!k||P.sp.dog||S.rus&&S.rus.sko||inne())return 1;return snoig()?k===2?KLK.sno:1:k===2?KLK.bar:KLK.kbar};
  function tick(dt){if(mode!=="spel"||P.in||P.sp.dog)return;if(duk()&&!inne()&&(VAD.kall||VAD.nu.sno>.3||VAD.nu.vind>.5))pat(dt*KLK.duk);
-  /* fel skor på bar mark: det hörs, han snavar i snöskorna, och han klagar tills han byter */const k=sko();if(!k||!P.mov||P.fall>0||snoig()||S.rus&&S.rus.sko)return;if((ljT-=dt)<0){ljT=k===2?.5:.38;k===2?noise(.05,900,.16):noise(.025,3600,.07)}
+  /* fel skor på bar mark: det hörs, han snavar i snöskorna, och han klagar tills han byter */const k=sko();if(!k||!P.mov||P.fall>0||snoig()||inne()||S.rus&&S.rus.sko)return;if((ljT-=dt)<0){ljT=k===2?.5:.38;k===2?noise(.05,900,.16):noise(.025,3600,.07)}
   if(k===2&&(snT-=dt)<0){const b=snT>-1;snT=rnd(...KLK.snava);if(b){if(P.vf>170&&!G.kl){NEM.ramla(P,1.3);klT=rnd(...KLK.klag[1]);roffe(NYRAD("snavar",SNAVR,1));return}P.snub=.8}}
   if((klT-=dt)<0){if(P.sayT>0||G.ask||G.lag)klT=1.5;else{klT=rnd(...KLK.klag[k-1]);roffe(NYRAD("felsko"+k,k===2?SNOSKR:KANGR,1))}}}
  const finns=k=>!har(k)&&KLADPL[k].omr===(iSkog()?"skog":"stad")&&!iKB();
