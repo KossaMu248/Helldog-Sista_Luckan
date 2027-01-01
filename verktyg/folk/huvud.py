@@ -211,6 +211,7 @@ def polismossa(h,y=5.):
     stycke(h.d,*vand(*varv(R)),'hc*1.25',0); q=[(*(p+A([0,0,0])),.24) for p in R[3]]; stycke(h.d,*ror(q+[q[0]],0,5,runda=(0,0)),'hc*.6',0)
     skarm(h,y+.1,'#15171b',3,1.,4.9,2.6,.35,1.,1.,.7)
     z=h.Y.fram(0,y+1.2,30)+1.; stycke(h.d,*ror([(x,y+.55-.05*x*x*.3,h.Y.fram(x,y+1.2,30)+1.15,.3) for x in np.linspace(-6,6,9)],0,5),'#c9a14a',3)          # snodden
+    z=float(np.interp(y+6.2,[p[1] for p in(r_[n//2] for r_ in R[:6])],[p[2] for p in(r_[n//2] for r_ in R[:6])]))-1.75; y+=1.2     # märket sitter mot kullen
     stycke(h.d,*ell((0,y+4.6,z+1.9),(1.5,1.7,.5),12,8),'#c9a14a',3); stycke(h.d,*ell((0,y+4.7,z+2.3),(.8,1.,.4),10,6),'#2f5a9a',3)
     for i in range(5): v=(i-2)*.5; stycke(h.d,*ror([(math.sin(v)*1.4,y+4.6+math.cos(v)*1.5,z+1.9,.3),(math.sin(v)*2.1,y+4.6+math.cos(v)*2.5,z+2.,.12)],3,4),'#c9a14a',3)
 SIDH=[(0,5.6),(60,5.4),(68,2.),(73,-2.4),(80,-2.),(87,3.1),(100,3.4),(113,.4),(127,-4.4),(150,-6.6),(180,-7.)]   # det som syns under mössan
