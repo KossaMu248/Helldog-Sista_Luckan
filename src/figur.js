@@ -38,8 +38,8 @@ varying vec3 vP,vO,vS;varying float vT;uniform sampler2D fm;uniform vec4 fr;unif
  {vec3 sx=dFdx(-vViewPosition),sy=dFdy(-vViewPosition),R1=cross(sy,normal),R2=cross(normal,sx);float dt_=dot(sx,R1);vec3 gr=sign(dt_)*(dFdx(fH)*R1+dFdy(fH)*R2);normal=normalize(abs(dt_)*normal-clamp(length(gr)>abs(dt_)*1.1?abs(dt_)*1.1/length(gr):1.,0.,1.)*gr);}`)
  .replace("#include <envmap_fragment>",`#include <envmap_fragment>
  {/* hårda toner som i en tecknad serie: ljuset delas i steg, huden går från varm dager till mörkbrun skugga */
- vec3 lj=reflectedLight.directDiffuse+reflectedLight.indirectDiffuse;const vec3 LU=vec3(.3,.59,.11);float al=max(dot(diffuseColor.rgb,LU),.003),li=dot(lj,LU)/al,x=sqrt(max(li,0.))*3.3,f=fwidth(x)*.8+.02,b=floor(x)+smoothstep(.5-f,.5+f,fract(x)),n=(b+.32)*(b+.32)/10.9;
- vec3 lc=lj/max(diffuseColor.rgb,vec3(.003));lc/=max(dot(lc,LU),.003);lc=mix(vec3(1.),lc,.8);float tn=clamp(b/2.6,0.,1.);
+ vec3 lj=reflectedLight.directDiffuse+reflectedLight.indirectDiffuse;const vec3 LU=vec3(.3,.59,.11);float al=max(dot(diffuseColor.rgb,LU),.003),li=dot(lj,LU)/al,x=sqrt(max(li,0.))*3.3,f=min(.5,fwidth(x)*.8+.15),b=floor(x)+smoothstep(.5-f,.5+f,fract(x)),n=(b+.32)*(b+.32)/10.9;n=n<.9?n+.035*(1.-n):.935+.2*(1.-exp(-(n-.9)*2.2));/* starkt ljus bränner inte ut färgen, och skuggan är aldrig helt svart: inne på puben blev folk gula och fläckiga */
+ vec3 lc=lj/max(diffuseColor.rgb,vec3(.003));lc/=max(dot(lc,LU),.003);lc=clamp(mix(vec3(1.),lc,hud&&rit?.42:.62),.45,1.5);float tn=clamp(b/2.6,0.,1.);
  vec3 a_=diffuseColor.rgb*(hud&&rit?mix(vec3(.86,.62,.5),vec3(1.14,1.04,.86),tn):vec3(1.));outgoingLight=a_*lc*n+a_*.03+totalEmissiveRadiance+fG*vec3(1.7,.42,.05)+fP*vec3(.95,.13,.05)*(.6+.5*fP)+(lad?.25:0.)*step(.12,dot(reflectedLight.directSpecular,LU))*vec3(.8);}
 `)};
 const RG=(c,a=1)=>`rgba(${c.map(v=>Math.round(cl(v,0,1)*255)).join(",")},${a})`;

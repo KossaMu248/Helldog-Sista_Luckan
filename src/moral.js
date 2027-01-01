@@ -11,6 +11,7 @@ const MORK={max:300,steg:[25,50,100,150,200,250,300],/* gränsen för steg 1 til
    per: samma handling räknas bara en gång per "kampanj", "dag", "npc", "npcdag" eller "mote" (ett besök). Upprepningar kastas.
    avtar: varje ny gång ger så här stor del av den förra, aldrig under golv. over:"npc" räknar per person. max: efter så många gånger ger den noll men skrivs ändå upp */
 const MOR={
+ slagit:{c:6,kat:"grymhet",per:"mote",avtar:.85,golv:.4},
  fornedrat:{c:2,kat:"grymhet",per:"mote",avtar:.85,golv:.5},
  lurat:{c:4,kat:"vinning",per:"mote",avtar:.9,golv:.5},
  sabotageGranne:{c:3,kat:"vinning",per:"dag",avtar:.6,golv:0},

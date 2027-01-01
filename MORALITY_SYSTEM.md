@@ -43,6 +43,7 @@ En post har `id, actionType, category, chapter, workingDay, gameTime, location, 
 | `lurat` | 4 ond | kunden har betalat men inte fått mat, och Roffe väljer att behålla pengarna |
 | `tystatVittne` | 5 ond | mutar den som såg elden |
 | `sabotageGranne` | 3 ond | ställer sin skylt utanför Bennys dörr |
+| `slagit` | 6 ond | slår till en kund som skriker, i vagnen eller på gatan |
 | `fornedrat` | 2 ond | tre fingrar eller fler mot en oförarglig kund som inte gjort något |
 | `kontrakt` | 10 till 25 ond | skriver på ett av Satans papper. Värdet står i kontraktet (`o.v`) och ersätter grundvärdet |
 | `saltSjalen` | 300 ond | säljer själen, en gång. Ondskan låses |

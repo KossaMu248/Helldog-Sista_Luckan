@@ -692,3 +692,12 @@ Inte provat: riktig telefon, ljudet.
 ## Bussen, taxin och starten (1 januari 2027, kväll)
 - Bussen till Kyrkbacken går att ta från hela busskuren och från första dagen, och kuren har en skylt. Taxin frågar vart. Hem från kyrkan går buss (gratis) och taxi.
 - Starten fryser inte efter en ny version: grafikkortet förbereder gatan i bakgrunden med en mätare. Kollat i simulerad webbläsare med låtsad bakgrundskompilering, inte på riktig Windows-dator.
+
+## Flaskan, folket på gatan och kvasten (1 januari 2027, sen kväll)
+- Filmen med flaskan är omgjord: Maggan, fyra olika gäster, musik på full volym, flaskan i handen hela tiden, fallet syns.
+- Morgonen efter hänger ihop: han vaknar där natten slutade och vagnen står kvar. Vinterkläderna syns i bilen.
+- Folk på gatan skakar inte och fastnar inte (mätt: från ungefär 450 störningar till 10 på samma tid), och de står inte i varandra. Mätningen är en simulering, inte en riktig dator.
+- Ny kvast gjord i Blender, damm, paraplyer rakt upp, vattentunnan med ånga, stolen, fall med vingel.
+- Ljuset på figurerna är mjukare. Jackans nedre text syns. Bilder saknas inte längre på de namngivna kunderna.
+- Slå till, ketchuptanten mer sällan, lockelserna bara en gång, ingen paus när man byter skärm.
+- Inte prövat: ljudet (bara att det inte finns brus i koden) och en riktig dator med grafikkort.

@@ -85,7 +85,7 @@ const GRAL=[
  {id:"vem",nar:c=>c.psy.sjalv>60,q:"Vet du vem jag är?",s:"Du sa ditt namn för tre minuter sen. Jag har redan återhämtat mig."},
  {id:"nekad",nar:c=>c.nekad,q:"Kan du bara vägra så där?",s:"Ja. Titta. Nu gjorde jag det igen."}];
 const REP={proffs:["Jag förstår. Jag löser det nu.","Det ska inte behöva ta så lång tid. Jag gör det direkt.","Tack för att du säger till. Vad behöver du?"],ursakt:["Förlåt. Det blev fel.","Jag ber om ursäkt. På riktigt.","Förlåt. Det har varit en lång kväll."],konf:["Sluta tjafsa eller gå hem.","Du är inte viktig. Du är hungrig.","Lägg ner. Du är vuxen."],ignorera:["…"],laga:["Den ligger på grillen. Titta.","Jag lagar mat nu. Prata med korven."],neka:["Du får ingen mat. Hej då.","Nästa. Inte du."],ater:["Här. Dina pengar. Alla.","Ta pengarna. Ät någon annanstans."]};
-const VAL_={proffs:"Proffsigt",ursakt:"Ursäkt",sark:"Ironi",konf:"Rakt på",ater:"Ge pengarna tillbaka",laga:"Fortsätt laga",ignorera:"Ignorera",neka:"Neka servering"};
+const VAL_={proffs:"Proffsigt",ursakt:"Ursäkt",sark:"Ironi",konf:"Rakt på",ater:"Ge pengarna tillbaka",laga:"Fortsätt laga",ignorera:"Ignorera",neka:"Neka servering",slag:"Slå till"};
 /* vad kunden har betalat och kan få tillbaka: förskottet eller maten som redan serverats */
 const har_betalt=c=>(G.order?.c===c&&G.order.bet>0?G.order.bet:0)||c.betalt||0;
 function aterKund(c){if(G.order?.c===c&&G.order.bet>0)return aterbetala(G.order,"klagomål");if(!(c.betalt>0))return 0;const b=-bokfor("aterbet",-c.betalt);c.betalt=0;if(b){BUSS.ut("ORDER_REFUNDED",{id:c.id,kr:b,skal:"klagomål"});toast(`Återbetalt: −${b} kr`)}return b}
@@ -97,14 +97,14 @@ function*grala(c,o={}){if(c.gralat&&!o.om||c.gone||G.gral)return null;c.gralat=1
  const topp0=c.irr;let ut=null,amne=o.amne;const sagt=[];
  for(let i=0;i<PSY.rundor&&!ut;i++){if(c.gone||G.over)break;const A=amne?GRAL.find(g=>g.id===amne):pick(GRAL.filter(g=>!sagt.includes(g.id)&&g.nar(c)&&(i||g.id!=="folk")));amne=null;sagt.push(A.id);
   const ar=yield*fraga(c,A,i);if(c.gone||G.over)break;c.hist.push([ar,A.id]);
-  if(ar==="ater"){ut="ater";break}if(ar==="neka"){ut="nekad";break}
+  if(ar==="ater"){ut="ater";break}if(ar==="neka"){ut="nekad";break}if(ar==="slag"){ut="slagen";break}
   if(c.irr<PSY.tr.lugn){ut="lugn";break}
   if(c.irr>=PSY.tr.kritisk&&i>0||c.irr>=99){ut=utfall(c,i);if(ut==="fortsatter")ut=null}}
  if(!c.gone&&!G.over){if(!ut)ut=c.irr<PSY.tr.gral?"lugn":utfall(c,9);yield*verkstall(c,ut,o)}
  G.hold=Math.max(0,G.hold-1);G.gral=null;G.gralT=T;BUSS.ut("CONFLICT_RESOLVED",{id:c.id,ut:c.utf||ut||"avbrutet",irr:Math.round(c.irr),topp:Math.round(topp0)});return c.utf||ut}
 /* en runda: kunden klagar, Roffe svarar, kunden reagerar efter sin personlighet */
-function*fraga(c,A,i){const lv=c.irr>84?4:c.irr>68?3:2;say(c,A.q,{lv});const O=G.order,min=O?.c===c&&!O.done,L=["proffs","ursakt","sark","konf"];if(har_betalt(c)>0)L.push("ater");if(min)L.push("laga");L.push("ignorera");if(!c.nekad&&!c.fick)L.push("neka");
- const R={};for(const k of L)R[k]=k==="sark"?A.s:nyRep("r"+k,REP[k]);const r=yield*ask(c.sp.n,A.q,L.map(k=>k==="ignorera"||k==="laga"&&!R[k]?VAL_[k]:`${VAL_[k]}: ”${R[k]}”`),13,c);if(c.gone)return null;const v=r<0?"ignorera":L[r],f=c.irr;let ton="lugn",d=0;
+function*fraga(c,A,i){const lv=c.irr>84?4:c.irr>68?3:2;say(c,A.q,{lv});const O=G.order,min=O?.c===c&&!O.done,L=["proffs","ursakt","sark","konf"];if(har_betalt(c)>0)L.push("ater");if(min)L.push("laga");L.push("ignorera");if(!c.nekad&&!c.fick)L.push("neka");/* kunden skriker och Roffe har nästan inget kvar */if(kanSla(c,lv))L.push("slag");
+ const R={};for(const k of L)R[k]=k==="sark"?A.s:k==="slag"?"":nyRep("r"+k,REP[k]);const r=yield*ask(c.sp.n,A.q,L.map(k=>k==="ignorera"||k==="slag"||k==="laga"&&!R[k]?VAL_[k]:`${VAL_[k]}: ”${R[k]}”`),13,c);if(c.gone)return null;const v=r<0?"ignorera":L[r],f=c.irr;let ton="lugn",d=0;
  if(v==="sark"){if(A.steg){const x=CK[0]>(LA.r0+LA.r1)/2-16?CK[0]-52:CK[0]+52;P.goal={x:cl(x,LA.r0+4,LA.r1-18),f(){}};yield 1.1}roffe(A.s);d=reta(c,"sark");S.xp+=6;pat(2);chat("sark",2);viral(2,"sark")}
  else if(v==="konf"){roffe(R.konf);d=reta(c,"konf");S.xp+=3;S.rep-=2;pat(5);komm(.1);viral(1,"konf")}
  else if(v==="ursakt"){roffe(R.ursakt);d=reta(c,"ursakt");pat(-6);if(c.forl<2)S.rep++}
@@ -112,6 +112,7 @@ function*fraga(c,A,i){const lv=c.irr>84?4:c.irr>68?3:2;say(c,A.q,{lv});const O=G
  else if(v==="laga"){const ok=G.tray?.it?.k===O.k||G.slots.some(s=>s&&s.k===O.k)||G.warm.some(s=>s.k===O.k);roffe(ok?R.laga:"Jag ska precis lägga på den.");d=reta(c,ok?"laga":"ingenmat")}
  else if(v==="ater"){roffe(R.ater);yield 1;aterKund(c);reta(c,"ater");kmin(c.id).ater++;relat(c.id,12);kassa();return v}
  else if(v==="neka"){roffe(R.neka);reta(c,"neka");return v}
+ else if(v==="slag"){yield*slaKund(c);return v}
  else{G.hush=true;yield 1.2;G.hush=false;d=reta(c,"ignorera")}
  if((v==="sark"||v==="konf")&&d>0&&G.queue.length>2&&!c.skam){c.skam=1;d+=reta(c,"skam");if(c.gone)return v}
  yield Math.min(2.2,.9+(v==="sark"?A.s:"").length*.025);if(c.gone)return v;
@@ -123,6 +124,17 @@ function*fraga(c,A,i){const lv=c.irr>84?4:c.irr>68?3:2;say(c,A.q,{lv});const O=G
 function vikter(c,rund){const p=c.psy,V=PSY.vikt,K=PSY.kast,D=S.dag,lar=c.id==="krister"&&S.kap===1&&!S.film.kast1,/* spelets första strid */allv=D&&(D.allv||0)<K.perDag&&!andrum()&&(S.night>=K.fran||lar);
  return{gar:V.gar*(1.3-p.sjalv/200),recension:V.recension*(p.a==="krav"||p.a==="passiv"?2:1),fortsatter:rund<PSY.rundor-1?V.fortsatter*p.tem/50:0,skams:V.skams*(100-p.sjalv)/45,lugnar:V.lugnar*p.hum/50*(c.irr<95?1:.4),forolampa:V.forolampa*p.tem/50*(1+p.ber/150),ater:har_betalt(c)>0?V.ater:0,
   stor:allv&&p.agg>38?V.stor*p.agg/60:0,kast:allv&&p.agg>=K.agg&&c.irr>=K.irr?V.kast*p.agg/70*(lar?4:1):0}}
+/* ===== SLÅ TILL ===== går när kunden skriker (röd bubbla) och Roffes tålamod är nere. I vagnen som ett val i grälet, på gatan med E intill den som skriker. Det kostar: rykte, moral, och ibland slår någon tillbaka */
+const SLAG={pat:62,tillbaka:.3,rykte:-5};
+const kanSla=(c,lv)=>lv>=3&&G.pat<SLAG.pat&&!P.sp.dog&&!G.slakt&&!G.lag&&!/^polis|kent|satan/.test(c.id)&&c.id!=="berit";
+function*slaKund(c){if(P.in){if(!(yield*smäll(c)))return}else{/* ute: ett steg fram och en rak höger */P.lock=true;P.goal=null;P.mov=false;const s=G.slagU={c,t:0,hit:0,x:P.x,y:P.y};c.tx=c.x;c.ty=c.y;yield()=>s.t>=1.1||G.slagU!==s||c.gone;if(G.slagU===s)G.slagU=null;P.lock=false}
+ if(c.gone)return;S.rep+=SLAG.rykte;pat(26);S.xp+=10;viral(12,"small");chat("small",3);MORAL.handla("slagit",{c});ach("small");head("Korvgubbe slog kund. Kunden hade fel om senapen.");rev(1,"Fick en smäll. Ingen servett.");roffe(NYRAD("slog",["Så. Nu var det tyst.","Den ingick i priset.","Jag räknade till tre. Jag kan bara till två.","Förlåt. Nej. Inte förlåt."])||"Så.")}
+const SLAGNA=new Map();/* den som har fått en smäll faller på riktigt: samma fall som alla andra */
+function slagTick(dt){for(const[a,f]of SLAGNA){if(a.gone||!G.actors.includes(a)||(f.k-=dt)<=0){NEM.fallslut(a);a.ry3=null;a.arm=a.arm2="down";SLAGNA.delete(a);continue}a.tx=a.x;a.ty=a.y;a.ry3=f.F.ry;f.F.X=a.x-WX;f.F.Z=Z0(a.y);NEM.fallpos(a,f.F,f.d-f.k,f.k,a.sp)}
+ const s=G.slagU;if(!s)return;const c=s.c;s.t+=dt;const X=c.x-P.x,Y=(c.y-P.y)*KZ,l=Math.hypot(X,Y)||1;s.h=cl((s.t-.34)/.1,0,1)*(1-cl((s.t-.75)/.35,0,1));s.ry=Math.atan2(X,Y);if(s.t>=.42&&!s.hit){s.hit=1;G.shake=14;noise(.09,1500,.5);tone(130,.22,"square",.22,42);tone(70,.35,"sawtooth",.18,34,.02);say(c,"AJ!",{lv:4,d:1});c.item=c.item2=null;SLAGNA.set(c,{F:NEM.fallplan(c.x-WX,Z0(c.y),s.ry+Math.PI,X/l*80,Y/l*80,c),d:2.9,k:2.9})}}
+function*efterSlag(c){c.slutar=1;gaArg(c,-40);yield P.in?1.2:3.1;if(c.gone||G.over)return;const D=S.dag;if(P.in&&c.psy.agg>45&&Math.random()<SLAG.tillbaka&&D&&(D.allv||0)<1&&!andrum())return yield*hota(c);c.sd=130;return yield*gar(c,pick(["Min advokat är också min mamma! Hon kommer!","Alla såg! ALLA!","Jag ville bara ha lök!","Du kommer att höra från min tand!"]),{lv:4})}
+/* på gatan: den närmaste som skriker */
+function slaNara(){if(P.in||P.lock||P.sp.dog||G.ask||G.slagU||P.fall>0)return null;const c=G.actors.find(a=>a.psy&&!a.gone&&!a.slagen&&a.sayT>0&&a.lv>=3&&!flyg(a)&&Math.hypot(a.x-P.x,(a.y-P.y)*KZ)<64&&kanSla(a,a.lv));return c?{n:"Slå till",f(){c.slagen=1;run((function*(){yield*slaKund(c);if(G.gral===c){if(G.ask)G.ask.res=-1;c.utf="slagen"}if(!c.gone)yield*efterSlag(c)})())}}:null}
 function utfall(c,rund){const W=vikter(c,rund);let r=Math.random()*Object.values(W).reduce((a,b)=>a+b,0);for(const k in W){r-=W[k];if(r<=0&&W[k])return k}return"gar"}
 const ALDRIG=["Jag kommer aldrig tillbaka.","Det här var sista gången.","Du har sett mig för sista gången."];
 /* gå därifrån. arg: minns det, kanske lovar kunden att aldrig komma tillbaka */
@@ -135,6 +147,7 @@ function*verkstall(c,ut,o={}){if(c.utf)return;/* en gång per besök */c.utf=ut;
    else{if(r>0)roffe(c.fick?"Nej. Du åt av den.":"Nej. Kassan är stängd för känslor.");if(r>0&&!c.fick)MORAL.handla("lurat",{c,kr:har_betalt(c),ctx:{utanMat:true}});yield 1.4;if(G.order?.c===c)G.order.bet=0;c.betalt=0;reta(c,"neka");S.rep-=4;komm(.35);rev(1,"Fick varken pengar eller förklaring. Senapen såg bra ut.");return yield*gar(c,gaArg(c,-28)||"Det här anmäler jag. Till någon.",{lv:4})}}
   return yield*gar(c,pick(["Tack. Det var det jag ville.","Korrekt. Inte trevligt, men korrekt.","Jaha. Tack."]))}
  if(ut==="nekad"){c.nekad=1;S.ban[c.id]=S.night;S.neka++;m.neka++;S.rep-=3;pat(5);if(S.neka>=3)ach("port");chat("neka",2);rev(1,`${c.sp.n}: ”Jag kommer aldrig tillbaka. När öppnar ni imorgon?”`);gaArg(c,-24);yield 1.2;if(c.gone)return;if(c.irr>=PSY.tr.kritisk){const u=utfall(c,9);if(u==="stor"||u==="kast"){c.utf=u;return yield*(u==="kast"?hota(c):valter(c))}}return yield*gar(c,pick(["Fint. Då äter jag ilska.","Jag ville ändå ha kebab.","Skriftligt! Jag vill ha det skriftligt!"]),{lv:3})}
+ if(ut==="slagen")return yield*efterSlag(c);
  if(ut==="skams"){kst(c,"CALMING_DOWN");c.irr=30;relat(c.id,-4);return yield*gar(c,pick(["Förlåt. Alla tittar. Jag går.","Jag hörde precis mig själv. Hej då.","Glöm att jag var här."]),{lv:1})}
  if(ut==="recension"){S.rep-=2;rev(1,pick(["Personalen svarade på mina frågor. Det var problemet.","En stjärna. Den är för grillen.","Skriver detta från kön. Eller det som var kön."]));gaArg(c);chat("sark",1);return yield*gar(c,pick(["Det här blir en stjärna. En.","Jag skriver recensionen nu. Med stora bokstäver.","Vet du hur många följare min moster har?"]),{lv:3})}
  if(ut==="forolampa"){pat(-9);S.rep--;gaArg(c);chat("lose",1);yield say(c,pick(["Du är en korv med förkläde.","Din vagn luktar som du ser ut.","Inte ens måsarna äter här.","Du är anledningen till att folk lagar mat hemma."]),{lv:4});return yield*gar(c,null)}

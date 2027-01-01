@@ -146,7 +146,7 @@ const SLUT=(()=>{
  /* hoppa till nästa del. Det som hänt ligger kvar */
  function hoppa(){const F=G.final;if(!F||F.lage!=="varld")return;F.paus=false;$("slP").hidden=true;if(F.k==="A"&&!E.finalBossStarted){karta("stad");E.pos=[-80,150];varld();return SLA.boss()}if(F.k==="A"){E.finalBossCompleted=true;return till("resolution")}till("ascension")}
  function hem(){cp();rensa();klarF=null;E=null;menu()}
- for(const t of["blur"])addEventListener(t,()=>{if(G.final&&G.final.lage==="varld"&&!window.TEST)paus(true)});
+ for(const t of["visibilitychange"])document.addEventListener(t,()=>{if(document.hidden&&G.final&&G.final.lage==="varld"&&!window.TEST)paus(true)});
  const kn=(id,f)=>{const e=$(id);e.onclick=q=>{q.stopPropagation();f()};e.onpointerdown=q=>q.stopPropagation()};kn("slX",hoppa);kn("slF",()=>paus(false));kn("slE",()=>paus());kn("slM",hem);kn("slC",kont);kn("slS",prim);
  /* testmenyn: allt på en kopia, inget sparas och inget räknas */
  function prov(id,o={}){BIO.provIn([]);const m="spel",K0=S.satan;if(id==="C"&&!slMinne().kontrakt.length){Object.assign(K0,{hasPurchasedSoul:true,soul:Object.assign(K0.soul,{state:"SOLD",price:4000})});for(const t of["girighet","vrede"])K0.contracts.push({id:"prov"+t,type:t,state:"FULFILLED",history:[]})}spela(id,()=>{BIO.provUt();mode=m;size()},{...o,prov:1})}

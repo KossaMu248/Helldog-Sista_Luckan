@@ -61,7 +61,7 @@ const LAMPS=[168,585,940,1532,1780,2064,-172,2480,2680,3158,3420,3800,4220,4640]
    Bennys trädäck ligger på gatan utanför Kebabkompaniet, 120 enheter öster om grändens mynning så att den är fri, i höjd med trottoaren och öppet åt den, så att den som bara ska förbi aldrig behöver gå på det. Mot söder slutar det innan polisbilens körfält (BILZ).
    disk är serveringsdisken [X, Z, halva bredden, halva djupet], B Bennys plats bakom den, pall hans pall. bord och korv är mitten på bänkborden: 88 breda och 86 djupa, en bänk på var sida, två platser på varje.
    korv är Roffes egna bord, som man köper (S.up.bord). Alla mått passar rutnätet i NEM (29 enheter), så att folk kommer fram mellan dem: kör tests/servering.py om något flyttas */
-const UTE={x0:387,x1:801,z0:-146,z1:22,disk:[435,-62,12,42],B:[407,-62],pall:[407,-32],bord:[[553,-72],[697,-72]],/* Roffes bord står ute på gatan, en bit från trottoaren, med bänkarna åt sidorna */korv:[[-440,-6],[-590,-6]],/* skylten på staketet, mitt [X] */skylt:[673],BH:[44,43],
+const UTE={x0:387,x1:801,z0:-146,z1:22,disk:[441,-62,12,42],B:[405,-62],pall:[407,-32],bord:[[553,-72],[697,-72]],/* Roffes bord står ute på gatan, en bit från trottoaren, med bänkarna åt sidorna */korv:[[-440,-6],[-590,-6]],/* skylten på staketet, mitt [X] */skylt:[673],BH:[44,43],
  pa:()=>!iSkog()&&!(G&&G.final),korvPa:()=>UTE.pa()&&!!S.up.bord,inne:(X,Z)=>X>UTE.x0&&X<UTE.x1&&Z>UTE.z0&&Z<UTE.z1&&UTE.pa(),
  nyckel:()=>(UTE.pa()?1:0)+(UTE.korvPa()?2:0),hin:()=>UTE.H[UTE.nyckel()]};
 {const b=q=>[q[0],q[1],...UTE.BH],D=[UTE.disk,[UTE.x0,-62,3,82],[UTE.x1,-62,3,82],[(UTE.x0+UTE.x1)/2,19,(UTE.x1-UTE.x0)/2,3],...UTE.bord.map(b)],/* vridna ett kvarts varv */K=UTE.korv.map(q=>[q[0],q[1],UTE.BH[1],UTE.BH[0]]);UTE.H=[[],D,K,[...D,...K]]}
