@@ -1,4 +1,4 @@
-# Delarna. Läses in av roffe.py, som har alla verktyg (ror, ell, varv, voxel, veck, bula, Yta).
+# Roffes delar. Läses in av bygg.py, som har alla verktyg (ror, ell, varv, voxel, veck, bula, Yta).
 W=1.08
 # ================= HUVUDET =================
 P,F,_,_=BAS['head']
@@ -113,10 +113,6 @@ ribb([krage(10.9,-1,0),krage(10.75,-.05,.5),krage(10.3,.8,1),krage(9.6,1.3,1),kr
 
 # ================= ÄRMARNA =================
 def cyl(Y,v,y): return Y.runt((0,0),v,y)
-def snitt(P,F,punkt,riktn):
-    """skär rakt genom formen och behåller sidan som riktningen pekar mot"""
-    import bmesh; o=obj(P,F); bm=bmesh.new(); bm.from_mesh(o.data); k=lambda v:Vector((v[0],-v[2],v[1]))
-    bmesh.ops.bisect_plane(bm,geom=bm.verts[:]+bm.edges[:]+bm.faces[:],plane_co=k(punkt),plane_no=k(riktn),clear_inner=True,dist=1e-4); bm.to_mesh(o.data); bm.free(); return nat(o)
 def kapa(P,F,y): return snitt(P,F,(0,y,0),(0,1,0)) if y>-90 else (P,F)
 def arm(namn,ut,VE,antal,kap=-99):
     P,F,_,_=BAS[namn]; Y=Yta(P,F); N=normaler(P,F); d=np.zeros(len(P))
@@ -240,3 +236,13 @@ a=pa(-rad[0][0],rad[0][1]);b=pa(rad[0][0],rad[0][1]);c=pa(0,rad[0][1]); stycke('
 
 # hela kängan lite större än den gamla skon, så att han står stadigt
 DEL['bo']=[(P*A([1.17,1,1.1]),F,c,m) for P,F,c,m in DEL['bo']]
+
+# hela figuren uppställd i .blend-filen
+def uppstall(satt):
+    H=17+14.5+6.9; SW=17.5*1.2*.94+8*.4
+    satt('torso','Bål',(0,H,0)); satt('head','Huvud',(0,H+59.5,2))
+    for s,n in((1,'V'),(-1,'H')):
+        u=satt('up','Överarm '+n,(s*SW,H+39.5,-1),(s,1,1),(0,0,0)); u.rotation_euler=(0,-.16*s,0); f=satt('fo','Underarm '+n,(0,-22,0),par=u); f.rotation_euler=(-.25,.0,0); h=satt('ha','Hand '+n,(0,-18,0),(1.4,1.4,1.4),par=f)
+        l=satt('th','Lår '+n,(s*10,H,0),(s,1,1)); k=satt('sh','Smalben '+n,(0,-17,0),par=l); satt('bo','Känga '+n,(0,-14.5,0),par=k)
+    for i,d in enumerate(('kn','pe','fi')): satt(d,{'kn':'Knytnäve','pe':'Pekande hand','fi':'Långfinger'}[d],(60+i*22,H+30,0),(1.4,1.4,1.4))
+BILDER=dict(hel=((0,66,0),430,.5,30,19),bak=((0,66,0),430,2.7,30,19),huvud=((0,96,0),170,.55,10,13),sida=((0,96,0),170,1.5,5,13),nacke=((0,94,0),170,2.6,20,13),hand=((27,26,8),120,.9,15,14),nave=((82,62,0),200,.5,20,20),naveb=((82,62,0),200,2.9,20,20),sko=((8,8,5),150,.7,60,14))
