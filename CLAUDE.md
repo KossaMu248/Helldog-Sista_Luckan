@@ -392,7 +392,7 @@ Systemen och deras kopplingar: `GAME_SYSTEMS.md`. Staden: `CITY_WORLD.md`, `STRE
 - Roffes stol (`STOLP`), menytavlan (`skylt` i `VAGN`) och köskylten (`koX`) står till vänster om vagnen och följer den: skriv aldrig ett fast X. Till höger om vagnen ska gränden vara fri hela vägen till Bennys däck (ägarens krav, `tests/servering.py` kontrollerar). Vagnen själv står alltid i X 0: flytta det runt den i stället.
 - Bennys däck flyttas bara i hela rutor (29): annars tar folk omvägen över trottoaren.
 - Platserna vid borden har `Xf` och `Zf`, där man ställer sig innan man sätter sig. Roffes bord är vridna ett kvarts varv: räkna aldrig med att bara Z skiljer.
-- Pubens toalett: måtten ligger i `WCM` i `draw.js` (båsen, pissoarerna, handfaten). Huset bredvid är delat i två: bara den del som står framför toaletten fälls.
+- Pubens toalett: måtten ligger i `WCM` i `draw.js` (båsen, pissoarerna, handfaten). Huset bredvid är delat i två: bara den del som står framför toaletten fälls. Rummet går hela vägen ut till bakgatan (`z1`), och det fällda huset försvinner helt under golvet: ägaren vill inte ha någon död yta där. Vid södra och östra väggen får bara låga saker stå, de står närmast kameran.
 - Den som klättrar i jakttornet hänger `TORNK.mage` utanför stegen: närmare går magen genom pinnarna.
 - Paraply bara i regn. I snö ska folk ha mössa.
 - Kylan: ändra värdet bara genom `KYLA`. Den som har alla vinterkläder på sig ska aldrig frysa, och att stelna får aldrig ta slut på kvällen eller låsa spelaren. Med `window.TEST` är den av om inte `window.KYLTEST` är satt.

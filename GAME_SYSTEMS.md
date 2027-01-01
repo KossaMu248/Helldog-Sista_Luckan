@@ -272,7 +272,7 @@ Vägar mellan puben och vagnen: gränden vid vagnen, gränden vid X 1200, gränd
 
 **Berusning.** Varje person i `folk` har `fyll` (0–1) och `grupp`. Resten finns under Nattlivet.
 
-Tillagt efteråt: två nischer i gränden (`NISCH`) där gäster ringer, pratar eller tar luft (platserna `nis1` till `nis3`), en toalett man kan gå in på (`iWc()`, dörren `wc`), och öl i baren.
+Tillagt efteråt: två nischer i gränden (`NISCH`) där gäster ringer, pratar eller tar luft (platserna `nis1` till `nis3`), en toalett man kan gå in på (`iWc()`, dörren `wc`) med två bås, fyra pissoarer (den sista är gästernas, `wc2`), handfat, tvättränna och bänk, och öl i baren.
 
 **Dansen** (`DANSA`, `src/danser.js`). E på dansgolvet, efter en öl. Varje rörelse är åtta slag. Tre kort visar vad som kan komma sedan (1, 2, 3 eller tryck). Väljer man inget är dansen slut. Kortet med frågetecken är en dans han inte kan: väljer man det lär han sig den. Publiken går från 0 till 100: nytt och i takt höjer, upprepning sänker. Över 42 kommer gäster ut på golvet, över 72 bjuder någon. Sexton danser, tre från början.
 

@@ -1,14 +1,14 @@
 /* ===== TOALETTEN PÅ SISTA UTVÄGEN (PUBWC): allt där inne går att använda på riktigt =====
-   P.wc är det Roffe gör: k "bas" (det lediga båset), "pis" (pissoaren) eller "tvatt" (handfatet). Han går dit själv, och spelaren kan avbryta med styrningen eller E.
+   P.wc är det Roffe gör: k "bas" (det lediga båset), "pis" (pissoaren) eller "tvatt" (handfatet eller tvättrännan). Han går dit själv, och spelaren kan avbryta med styrningen eller E.
    På toalettstolen sitter han med P.sitt (p.wc), så att figuren ritas som när han sitter annars. Han är alltid klädd, och dörren är stängd.
    Det går att göra hur många gånger som helst, men det hjälper bara en gång i WCK.vila sekunder. PUBWC.dorr() är 0 till 1 för båsdörren (pubgfx.js) */
 const WCK={vila:90,sitt:9,pis:5.2,tvatt:3.4,kliv:120/* enheter i sekunden */};
-const WCP={bas:{X:226,Z:WCM.bas[1],ry:Math.PI/2,v:[[WCM.xb+30,WCM.bas[1]],[256,WCM.bas[1]]]},pis:Z=>({X:229,Z,ry:-Math.PI/2,v:[[262,Z]]}),tvatt:X=>({X,Z:-1256,ry:Math.PI,v:[[X,-1236]]})};
+const WCP={bas:{X:226,Z:WCM.bas[1],ry:Math.PI/2,v:[[WCM.xb+30,WCM.bas[1]],[256,WCM.bas[1]]]},pis:Z=>({X:229,Z,ry:-Math.PI/2,v:[[262,Z]]}),tvatt:X=>({X,Z:-1256,ry:Math.PI,v:[[X,-1236]]}),/* tvättrännan vid västra väggen: samma sak som handfatet */ranna:Z=>({X:243,Z,ry:-Math.PI/2,v:[[264,Z]]})};
 const PUBWC=(()=>{
  const SUCK=["Äntligen ett rum utan kunder.","Lyset blinkar i takt med mitt liv.","Någon har ristat in ett klockslag. Jag vill inte veta.","Pappret är slut. Kvittot får duga.","Det drar. Från en vägg utan fönster."],KLAR=["Så. Ny människa. Nästan.","Lättare. Spolningen lät som en färja.","Det där blev kvällens lugnaste stund."],PISS=["Sikta. Stå still. Det är som att lägga senap.","Kakelplattan har en spricka. Jag brukar följa den.","Någon har skrivit ”du skulle ha gått hem”. I ögonhöjd."],TVATT=["Kallt vatten. Det finns bara kallt.","Spegeln är sprucken på rätt ställe.","Handdukarna är slut. Byxorna är inte det."],BANK=[["Är det någon där?","Nej."],["Skynda dig!","Jag har betalat för hela kvällen."],["Upptaget?","Vad tror du, Sherlock?"]];
  let d=0,dm=0;const px=()=>P.x-WX,pz=()=>Z0(P.y),satt=(X,Z)=>{P.x=WX+X;P.y=412+Z/KZ},fri=()=>!P.wc&&!P.lock&&!G.ask&&!P.dorr&&!(P.fall>0);
  const strila=v=>noise(.34,rnd(2300,3000),v),plask=()=>{noise(.5,1700,.06);tone(rnd(500,700),.12,"sine",.02,320)};
- function borja(k,q){if(!fri())return;for(const n in K)K[n]=false;const p=k==="bas"?WCP.bas:WCP[k](q);P.wc={k,p,fas:"ga",v:p.v.map(w=>w.slice()),t:0,u:0,r:0,hj:!((G.vila.wc||0)>T)};P.sitt=null;if(P.item==="ol")P.item=null}
+ function borja(k,q){if(!fri())return;for(const n in K)K[n]=false;const p=k==="bas"?WCP.bas:WCP[k](q);P.wc={k:k==="ranna"?"tvatt":k,p,fas:"ga",v:p.v.map(w=>w.slice()),t:0,u:0,r:0,hj:!((G.vila.wc||0)>T)};P.sitt=null;if(P.item==="ol")P.item=null}
  /* avbryter eller blir klar i förtid */function klar(){const w=P.wc;if(!w)return;if(w.fas==="gor"&&w.t>.8)w.fas="klar",w.t=0;else if(w.fas==="ga")slut()}
  function slut(){const w=P.wc;P.wc=null;if(w){P.sitt=null;const v=w.p.v[0];if(w.k!=="tvatt"||w.fas!=="ga")satt(v[0],v[1])}}
  function hjalp(w){if(!w.hj)return;G.vila.wc=T+WCK.vila;pat(w.k==="tvatt"?5:12);/* magen: hellre här än på gatan */const R=RUS.R;if(w.k==="bas"&&R.ill>.25){RUS.ulk(.8);R.ill=.08;R.ig=RUSK.ater;R.p*=.5;toast("Magen är tom. Det snurrar mindre nu.")}}
