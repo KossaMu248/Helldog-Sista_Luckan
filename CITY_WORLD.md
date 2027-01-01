@@ -35,3 +35,8 @@ Inget står längre framför en port. Containrarna har flyttat till X −1057 oc
 - Man pratar på längre håll än förut, och kan klicka eller trycka på någon (`klick.js`).
 
 Test: `python3 tests/klick.py` och `python3 tests/bil.py`.
+
+## Gatans ändar och taken (1 januari 2027)
+- I väster går gatan in i **Kornhamnstunneln** under en viadukt, X -1985. Alla bilar försvinner där. I öster fälls husen undan när Roffe är nära, och marken fortsätter bortom den gamla kanten.
+- `nattstad.js` är hela staden sedd uppifrån på natten: vatten, broar, fönster, gatlyktor. Den finns bara som filmrum.
+- Alla hus man kan gå in i har tak och fyra väggar i närbilderna (`innetak.js`). Det snöar och regnar aldrig i dem (`inomhus()`).

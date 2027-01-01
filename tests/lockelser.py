@@ -17,6 +17,7 @@ T='''()=>{const fel=[],ok=(v,t)=>{if(!v)fel.push(t)},H=.05,ut={};
  /* av sig själv: efter en stund i vagnen, aldrig mitt i något */
  window.LOCKTEST=1;dag();G.pat=100;let t=0;steg(()=>LOCKA.nu,8000,()=>{t+=H;G.pat=100;G.time=22.6*60});ut.forsta=Math.round(t);ok(LOCKA.nu&&t>LOCKT.efter-5&&t<LOCKT.efter+120,"kommer inte av sig själv "+t);dag();LOCKA.iV=1e3;G.lag="jakt";steg(()=>LOCKA.nu,60);ok(!LOCKA.nu,"mitt i en jakt");G.lag=null;
  {dag();let n=0;for(let i=0;i<LOCKT.natt+2;i++){LOCKA.iV=1e3;if(steg(()=>LOCKA.nu,400,()=>{G.time=22.6*60})){n++;steg(()=>!LOCKA.nu,2600,()=>{if(G.ask)G.ask.res=-1;G.time=22.6*60});P.in=true;P.x=WX+18;G.snart=null;LOCKA.s().nej=0}}ok(n===LOCKT.natt,"så många på en natt: "+n)}window.LOCKTEST=0;
+ /* raderna tar slut: då är det tyst, inget kraschar */ok(say(P,null)===0,"tom replik");for(let i=0;i<12;i++)roffe(NYRAD("lockT",["a","b"]));
  /* sparningen */S.lock.nej=1;const o=JSON.parse(JSON.stringify(S));ok(o.lock&&o.lock.nej===1,"sparas inte");
  return JSON.stringify({fel:fel.length?fel:"inga",ut})}'''
 if __name__=="__main__":
