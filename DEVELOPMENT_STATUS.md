@@ -638,3 +638,9 @@ Inte provat: riktig telefon, ljudet.
 - Roffe sitter på en tunna på puben i filmerna, inte genom en stol.
 - Roffe och Helveteshunden gjorda i Blender kom in från ägarens andra arbetspass och är ihopslagna med det här.
 - Test: `tests/fordon.py`, `tests/lockelser.py`. Kollat i simulerad webbläsare, inte på riktig dator eller telefon. Ljudet är inte avlyssnat.
+
+## Halkan och skorna (1 januari 2027)
+- Ingen gräns för hur ofta Roffe halkar i vanliga skor på snö. Också den som går halkar, men mer sällan. Aldrig inomhus, aldrig som hund.
+- Kängorna har flyttat från gränden vid vagnen till bakgatans bortre ände i öster. Det folk säger är vagt först, och tydligt efter sex fall.
+- Kängorna är segare på bar mark. Snöskorna är nästan omöjliga där: han går på mindre än halva farten, snavar, och ramlar om han springer. Han klagar mycket i båda.
+- Test: `tests/speltest.py`. Kollat i simulerad webbläsare, inte på riktig dator eller telefon.
