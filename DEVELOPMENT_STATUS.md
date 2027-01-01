@@ -2,6 +2,10 @@
 
 Version 0.2, alla sex sessioner klara. 26 december 2026. Senaste läget står sist.
 
+## Raggarnas kläder går att läsa (1 januari 2027)
+- Connys ryggmärke (BENSIN, V8, PILSNER) och märkena fram är större, med fetare bokstäver. Flaggan har en ljus kant, mustaschen är ljusare och fickorna som täckte märkena är borta.
+- Tompas text står på två rader.
+
 ## Ägarens karta (1 januari 2027)
 - 21 anteckningar från ägarens karta är gjorda: fri gränd, borden vridna ute på gatan, tunnan i nischen, Nätkafé flyttat, ny fontän, blommor och detaljer längs kajen.
 - Puben: baren hela vägen, dansgolvet tvärs över, biljardbordet borta, två rymliga bås, en mur vid Micke, och huset bredvid står kvar.
