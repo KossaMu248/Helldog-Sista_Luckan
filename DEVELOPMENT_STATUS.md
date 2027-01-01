@@ -627,6 +627,16 @@ Inte provat: riktig telefon, ljudet.
 - Roffes sovrum, köket, sjukhusrummet och avdelning 7B: riktiga fönster med utsikt på djupet, och mycket mer i rummen.
 - Test: `tests/dansgolv.py`. Kollat i simulerad webbläsare, inte på riktig dator eller telefon.
 
+## Gångtakten, uteserveringarna och kylan (1 januari 2027)
+- Folk går i normal takt, inte i slowmotion, och fastnar inte längre utanför Kebabkompaniet. De som står blockerar inte trottoaren.
+- Benny har ett trädäck med staket, bänkbord, parasoller med värme, ljusslinga och en egen bar. Kebaben görs inne, spettet syns i ett burspråk vid dörren. "Vi har fullständiga rättigheter" står på staketet och bakom baren. Han sitter på sin pall däremellan.
+- Roffes fällstol har flyttat in till vagnens gavel, med vindskydd, ölback och lykta.
+- Nya köp: två rastbord och parasoller. Kunderna sitter där och äter.
+- Paraply bara i regn.
+- Kylan: Roffe blir kallare och kallare i snö utan vinterkläder, och stelnar till slut.
+- Containern utanför Kebabkompaniet står vid kajen.
+- Test: `tests/servering.py`, `tests/kyla.py`. Kollat i simulerad webbläsare, inte på riktig dator eller telefon.
+
 ## Polisbilen, sjukhuset, taken och det som lockar (1 januari 2027)
 - Ny polisbil och ambulans med genomskinliga rutor. De kör alltid framåt och försvinner i en tunnel. Ambulansen syns nu ungefär varje kväll.
 - Filmen när Roffe grips: fasta platser, Ferm sitter kvar, ny replik från polisen, tystnad efter svaret, och kameran lyfter över hela staden innan dagen är slut.
@@ -638,6 +648,15 @@ Inte provat: riktig telefon, ljudet.
 - Roffe sitter på en tunna på puben i filmerna, inte genom en stol.
 - Roffe och Helveteshunden gjorda i Blender kom in från ägarens andra arbetspass och är ihopslagna med det här.
 - Test: `tests/fordon.py`, `tests/lockelser.py`. Kollat i simulerad webbläsare, inte på riktig dator eller telefon. Ljudet är inte avlyssnat.
+
+## Genomgången av stan (1 januari 2027)
+- Rastborden står till vänster om vagnen, bilen är parkerad vid kajen i väster.
+- Containern och bajamajan hör till ett vägarbete i hörnet mot kajen.
+- Plankorna med gula lådor på bakgatan är borta. De var bakdörrar som hamnat framför fasaderna.
+- Muren mot bakgården är hel. Grossens rum syns inte från bakgatan. Snön har inga svarta streck.
+- Toaletten syns som en del av huset så fort man är på puben, och dörren går av sig själv åt båda hållen.
+- Sällskap står glesare och aldrig i gångstråken.
+- Test: `tests/omradet.py`. Kollat i simulerad webbläsare, inte på riktig dator eller telefon.
 
 ## Halkan och skorna (1 januari 2027)
 - Ingen gräns för hur ofta Roffe halkar i vanliga skor på snö. Också den som går halkar, men mer sällan. Aldrig inomhus, aldrig som hund.

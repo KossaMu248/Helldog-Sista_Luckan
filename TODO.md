@@ -1,5 +1,15 @@
 # Nästa steg
 
+## Efter vagnarnas saker och handen vid grillen (klar)
+- Provspela: är det lagom tempo när Roffe vänder (`GRH.vand`), tar upp (`GRH.upp`) och lägger på (`GRH.lagg`), också när man klickar fort?
+- Att sakna tången märks nu på riktigt (det gjorde det inte förut, `fingrar()` frågade fel). Är 2,4 sekunder och två i tålamod lagom?
+- Prova på telefonen: flyter det med de nya sakerna? Det är färre ritanrop än förut.
+
+## Efter uteserveringarna och kylan (1 januari)
+- Provspela: blir Roffe kall lagom fort (`KYLK`), och märks det i tid? Är det lagom många hos Benny (`SERVK.minst`, `SERVK.sitt`)?
+- Prova på telefon: däcket är nya former och två bilder till.
+- Tänkbart: att Kent undrar över bygglovet för däcket, och att någon frågar varför Roffes bord inte har dynor.
+
 ## Efter folket i Blender (kroppar åt alla, huvuden åt tolv bifigurer och de tolv kunderna)
 - Egna huvuden (`bl`, `HV` i `verktyg/folk/huvud.py`) åt resten: Rune, Stefan, Kalle, Uffe, Ronny, Lena, Siv, Arne, Bettan, DJ Kåda, sjuksköterskan, den andra polisen, sista kunden och de sexton i `folkform.js`. Ett huvud är ungefär 40 kB. Frisyrer som saknas: tupp, afro, flätor, hästsvans, hatt, sjal och huva.
 - Bilderna i böckerna hos Styggen (`styggbilder.js`, `roffebilder.js`) är tagna med de gamla figurerna: gör om dem när alla huvuden är klara.

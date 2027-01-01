@@ -16,7 +16,7 @@ body{background:#05070b;color:var(--txt);font:600 var(--u)/1.25 "Barlow Semi Con
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0;touch-action:manipulation}button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 [hidden]{display:none!important}
 #stage{position:relative;height:100%;overflow:hidden}
-#rusV{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 50% 50%,#07090c00 38%,#07090c8c 78%,#07090ce0 100%);transition:opacity .6s}#rusV i{position:absolute;left:0;right:0;height:0;background:#050608;transition:height .16s ease-in-out}#rusV i:first-child{top:0}#rusV i:last-child{bottom:0}#rusV.blink i{height:34%}.glomt #order,.glomt #rad #order{filter:blur(4px);opacity:.75}
+#rusV{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 50% 50%,#07090c00 38%,#07090c8c 78%,#07090ce0 100%);transition:opacity .6s}#rusV i{position:absolute;left:0;right:0;height:0;background:#050608;transition:height .16s ease-in-out}#rusV i:first-child{top:0}#rusV i:last-child{bottom:0}#rusV.blink i{height:34%}#kylV{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity .5s}.glomt #order,.glomt #rad #order{filter:blur(4px);opacity:.75}
 #g3,#c{position:absolute;inset:0;width:100%;height:100%;display:block}#g3{image-rendering:pixelated}#c{pointer-events:none}
 svg.px{width:1.35em;height:1.35em;flex:none;shape-rendering:crispEdges;display:block}
 .pan{position:absolute;background:var(--pan);border:1px solid #d5a33f8c;box-shadow:0 0 0 1px #05070bcc}
@@ -24,7 +24,7 @@ svg.px{width:1.35em;height:1.35em;flex:none;shape-rendering:crispEdges;display:b
 #mission{left:12px;top:12px;display:flex;align-items:center;gap:.55em;padding:.4em .75em .4em .5em;max-width:min(21em,46vw)}
 #mission i{font-style:normal;color:var(--gold);display:block;max-height:0;overflow:hidden;transition:max-height .3s}#mission.ny i{max-height:1.3em}#mission.ny{animation:in .35s ease-out}@keyframes in{from{transform:translateX(-30px);opacity:0}}
 #mission b{font-weight:700}
-#stat{right:12px;top:12px;display:grid;grid-template-columns:auto auto auto;gap:.18em .6em;padding:.4em .65em;align-items:center;font-size:1.02em}#stat>div{display:contents}#bStat{display:none}#stat b{text-align:right;font-variant-numeric:tabular-nums}#hX{color:var(--gold)}#hC{color:#b3c98f}
+#stat{right:12px;top:12px;display:grid;grid-template-columns:auto auto auto;gap:.18em .6em;padding:.4em .65em;align-items:center;font-size:1.02em}#stat>div{display:contents}#stat>div[hidden]{display:none}#hKv{color:#9cc7e6}#bStat{display:none}#stat b{text-align:right;font-variant-numeric:tabular-nums}#hX{color:var(--gold)}#hC{color:#b3c98f}
 #hK{right:12px;top:calc(12px + 8.5em);padding:.2em .6em;border-color:#b3433299;color:#d98a78;font-size:.8em}
 #chat{position:absolute;right:12px;top:calc(12px + 9.1em);width:clamp(170px,19vw,330px);font-size:.88em;font-weight:500;line-height:1.22;text-shadow:0 1px 2px #000,0 0 3px #000}
 #chat header{display:flex;align-items:center;gap:.5em;padding:.15em .1em .3em;color:var(--dim)}#chat header b{color:#d9604c;display:flex;align-items:center;gap:.35em}#chat header b:before{content:"";width:.5em;height:.5em;background:#d9402c}#chat header button{margin-left:auto;padding:.1em .5em;background:var(--pan);color:var(--dim);pointer-events:auto}
@@ -177,7 +177,7 @@ h1{font:400 clamp(50px,9.4vw,150px)/.86 "Bowlby One",Impact,sans-serif;margin:0 
 <div class="ui" id="ui"><div id="slots"></div>
 <div class="pan" id="mission"><span id="mi"></span><span class="hd"><i>Nytt mål</i><b id="mt"></b></span></div>
 <button class="pan" id="bStat" aria-label="Visa tålamod, kassa och tid"><span id="bsI"></span><b id="bsP"></b></button>
-<div class="pan" id="stat"><div data-r="p"><span id="i1"></span><span class="hd">Tålamod</span><b id="hP"></b></div><div data-r="x"><span id="i2"></span><span class="hd">Popularitet</span><b id="hX"></b></div><div data-r="c"><span id="i3"></span><span class="hd">Kassa</span><b id="hC"></b></div><div data-r="h"><span id="i4"></span><span class="hd">Hetta</span><b id="hH"></b></div></div>
+<div class="pan" id="stat"><div data-r="p"><span id="i1"></span><span class="hd">Tålamod</span><b id="hP"></b></div><div data-r="x"><span id="i2"></span><span class="hd">Popularitet</span><b id="hX"></b></div><div data-r="c"><span id="i3"></span><span class="hd">Kassa</span><b id="hC"></b></div><div data-r="h"><span id="i4"></span><span class="hd">Hetta</span><b id="hH"></b></div><div data-r="k" id="hKy" hidden><span id="i5"></span><span class="hd">Kyla</span><b id="hKv"></b></div></div>
 <div class="pan hd" id="hK" hidden></div>
 <button class="pan" id="sand" hidden><i></i>Sänd live <kbd>L</kbd></button>
 <aside id="chat" hidden><header><b class="hd" id="liv">Live</b><span id="vw"></span><button id="bSlut" aria-label="Avsluta sändningen">■</button><button id="bChat" aria-label="Minimera chatten">–</button></header><div id="log" aria-live="off"></div></aside>

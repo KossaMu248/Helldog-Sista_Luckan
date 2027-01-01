@@ -95,13 +95,16 @@ EARLY_CLOSURE har även `under` (`strid`, `gral` eller tomt). Livestreamen skick
 - Byte sker på dagsavslutet med `kopVagn(k)`: inbytet bokförs in och priset ut under "utrustning". Det går aldrig att tjäna på att byta fram och tillbaka.
 - "Större grill" ger två platser till, högst `max` för vagnen (`platserN()`).
 - Nytt spel börjar på vagn 1. Sparningar från före vagnhandeln får vagn 3 (`flytta()`).
+- Sakerna på vagnarna: `vagnprylar.js`. De visar läget i spelet: såsens nivå och reserven (`S.sas`), bröden (`S.stock.brod`), kaffet (`G.cups`), trasig grill och kortläsare (`S.dag.smuts`).
+- Händerna vid grillen: `grillhand.js`. En bit som tas upp är genast flyttad i spelet (`G.warm`, `G.tray`), `G.lyft` är bara bilden av den på väg dit.
+- Utan tång (korv) eller stekspade (burgare) vänder Roffe med fingrarna: en bit var 2,4 sekunder, och tålamodet sjunker (`fingrar()`).
 - Grafiken: `vG[nr]` i `gfx.js` är det fasta, `vagnVisa(nr)` byter och flyttar det lösa, `vagnbild()` ritar bilderna i handeln. Alla vagnar har Helldogs dekor (`eld()`, `marke()`, `namn()`).
 
 ### Såserna
 Ketchup, senap och stark sås ligger i `S.sas` som `[portioner i flaskan, flaskor i reserv]` och sparas mellan kvällarna. En flaska är 8 portioner (16 för ketchup med Industriketchup). Nytt spel: en flaska av varje och en i reserv av ketchup och senap. Nya köps hos Grossen (15, 15 och 20 kr, bokförs som råvaror). Senap och stark sås byts av sig själva när flaskan är tom, ketchupen byts för hand. När allt är slut betalar kunden 10 kr mindre och beställningen går vidare utan. Ketchuptanten tömmer flaskan men en ny följer med, så hon kan alltid serveras. Dagsavslutet visar vad som är kvar, och är något under 5 portioner påminner spelet när dagen börjar.
 
 ### Tillbehören
-Varje köp under "Rusta vagnen" syns: köskylt vid vagnens vänstra gavel, kaffebryggare på bakre skåpet, kromad ram och gasolflaska för grillen, större ketchupflaska, mikrofon vid streamingmobilen och telefonsvarare med blinkande lampa på disken.
+Varje köp under "Rusta vagnen" syns: köskylt vid vagnens vänstra gavel, kaffebryggare på bakre skåpet, kromad ram och gasolflaska för grillen, större ketchupflaska, mikrofon vid streamingmobilen och telefonsvarare med blinkande lampa på disken. Rastborden (350 kr) och parasollerna (200 kr, kräver borden) ställs till vänster om vagnen och finns bara i stan: kunderna sitter där och äter (`SERV.efter()`), och `dragning()` stiger med 0,07 och 0,05. Utan parasoll är borden tomma när det regnar eller snöar.
 
 ## Affischer och kundflöde
 
@@ -301,7 +304,7 @@ Roffe går in genom dörren vid X 723, plockar varor från hyllorna (`HYLLA`) ti
 
 ## Kebabkompaniet (`GRO.benny`, `S.keb`)
 
-Benny (`benny.js`) håller på hela kvällen: sopar, röker, räknar, ropar in folk, dricker kaffe. Han minns (`S.keb.rel`).
+Benny (`benny.js`) håller till på sitt trädäck utanför huset, bakom en bardisk (`UTE` i `draw.js`, `servering.js`), ur vägen för dem som går på trottoaren. Kebaben görs inne av farbrodern. Ute tappar Benny upp öl åt den som står vid disken, för han har fullständiga rättigheter, och däremellan sopar han, torkar bord, räknar, ropar in folk, skriver på tavlan eller sitter på pallen med kaffe och telefon. Han minns (`S.keb.rel`).
 - Vadet: 100, 200 eller 500 kr på vem som säljer mest fram till klockan två. Insatsen dras direkt, vinsten är dubbla insatsen, lika ger den tillbaka. Han säljer 3,3 till 4,9 i timmen, mindre om hans meny är kopierad eller skylten står där. Ställningen står på griffeltavlan.
 - Handla: kebab 75 kr (+30 tålamod), kryddan 45 kr (+3 kr per portion hela kvällen), låna 8 bröd när det är slut (tillbaka senast dagen efter, annars hämtar han det själv).
 - Jävlas: smygtitta på menyn eller ställa skylten hos honom. Kvällen efter kommer han till kön med lappar, och en eller två kunder följer med honom om ingen kör bort honom.
@@ -416,6 +419,23 @@ Kapitlen: 1 (35 kunder), 2 (35, och köp bilen), 3 (45), 4 "Ut ur stan" (50), 5 
 
 ## Kläder och fickor (`src/klader.js`)
 Öppnas med I på gatan eller från pausmenyn. Ligger det snö halkar han i vanliga skor, hur många gånger som helst, mest när han springer. Kängor med broddar (längst bort på bakgatan i öster, vid sista avspärrningen) och snöskor (timmerbodens vägg) gör att han inte halkar. På bar mark är kängorna segare och snöskorna nästan omöjliga att gå i, och Roffe klagar tills man byter. Halsduken (en stolpe vid gården) ger lite tålamod i kylan, jackan kan vara på, av eller på vid behov. Fickorna visar det han bär på.
+
+## Uteserveringarna (`src/servering.js`, `SERV`, mått `UTE` i `src/draw.js`)
+- **Bennys däck**: X 300 till 714, Z -146 till 22. Öppet mot trottoaren, staket mot gatan. Disk med plats för tre i kön (`SERV.KO`), två bänkbord med fyra platser var, parasoller med värme, ljusslinga. Den som är hungrig (`AKT.kebab`) går in genom dörren (`SERV.inKebab()`), kommer ut med rullen och sätter sig. Den som är törstig (`AKT.bar`, en gång per kväll) går till disken, Benny tappar i `SERVK.tapp` sekunder. Utan ledig plats säljs inget glas, och glaset lämnar aldrig däcket. Varje glas räknas en gång i berusningen (`tomt()`). Är det glest går någon som ändå är ute dit (`locka()`, `SERVK.minst`). Är det fullt eller oväder tar de med sig kebaben därifrån.
+- **Skyltarna**: "VI HAR FULLSTÄNDIGA RÄTTIGHETER" på staketet och i ljuslådan bakom baren. Uttrycket är det riktiga, från små krogar och pizzerior: tillstånd att servera öl, vin och sprit. E vid staketet läser skylten. Roffe kan köpa en stor stark av Benny (`BENK.ol`), som säger nej i samma läge som Maggan varnar (`FYLT.varn`).
+- **Roffes rastbord** (`S.up.bord`, `S.up.parasoll`): till vänster om vagnen, X -420 och -560, Z -80. Den som har handlat sätter sig där.
+- **Roffe** kan sätta sig vid båda (`SERV.sittR()`, `DAGS.vid()`), första steget reser honom.
+- Platserna ligger i `FOLK.PLA` med `k:"kebab"` och `k:"korvb"`. I åska och storm reser sig alla.
+- Hindren (`UTE.hin()`) gäller bara i stan och aldrig i sluten, där däcket inte finns.
+- **Hörnan vid vagnen**: fällstolen (`STOLP`) följer vagnens gavel, flyttas av `satVagn()`.
+- Test: `tests/servering.py`.
+
+## Kylan (`src/kyla.js`, `KYLA`, inställningar i `KYLK`)
+`S.dag.kyla`, 0 till 100. Stiger bara ute när det snöar, blåser på vintern eller ligger snö. Kläderna tar sin del: jackan 60 %, halsduken 20 %, kängor eller snöskor 15 %. Utan något: runt två minuter till 100 i snöfall, under en minut i storm. Med bara jackan: drygt sju minuter. Med allt: aldrig.
+- 25: huttrar, tips. 50: 10 % saktare, tålamodet sjunker. 75: 24 % saktare, bråttom. 100: `frys()`.
+- Stelfrusen: kort film, 25 minuter går, kylan blir 38, rykte -1 (en till för varje gång samma kväll). I stan bär Benny in honom under värmarna, 45 kr för te. På gården ligger hundarna på honom, gratis.
+- Varmt: vagnen (fortare med mat på grillen), inomhus, Bennys parasoller, elden vid sjön, bastun, kaffe.
+- Syns som is i bildens kant (`#kylV`), raden Kyla i panelen, armarna om kroppen. Test: `tests/kyla.py`.
 
 ## Skylten "Strax tillbaka" (`SNART` i `src/skylten.js`)
 V i vagnen, eller knappen Strax. Roffe hänger ut skylten och kliver ut. Medan den hänger väntar kön (`SNART.fart()` bromsar väntan, beställningen och irritationen) i 170, 125, 90 och 60 sekunder, mindre för varje gång samma dag. Kommer han tillbaka i god tid stiger ryktet med ett. Går tiden ut blir skylten en lögn: de tröttnar fortare än utan den. Den tas ner av sig själv när han går in. Den sparas inte. Rutan `FORSTA.snart` förklarar den när maten nästan är slut och någon väntar.

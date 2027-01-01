@@ -4,7 +4,7 @@
    På gården: bilen står vid vägen hela natten, med dem bredvid. På dagen är de inte där.
    Bilen är ett hinder (i, nara) precis som polisbilen, men den kör aldrig på någon: den stannar och tutar. */
 const RAGM={L:172,B:59,HJ:[[-106,47],[98,46]],FIL:104,
- /* i stan till höger om containern: gömstället bakom den och polisbilens körfält är fria */stad:{X:842,Z:-12},/* på gården nära stängslet: Rosas gömmor ligger på båda sidor */skog:{X:-985,Z:-78},
+ /* i stan ute på gatan mellan garaget och kajen: Bennys trädäck (UTE), garageporten och polisbilens körfält är fria */stad:{X:900,Z:262},/* på gården nära stängslet: Rosas gömmor ligger på båda sidor */skog:{X:-985,Z:-78},
  /* var de står, räknat från bilens mitt. Nosen pekar åt -X */
  pl:{mona:[-112,80],conny:[-34,86],tompa:[46,80]},
  sits:[["mona",-4,20],["conny",-2,-19],["tompa",60,3]],

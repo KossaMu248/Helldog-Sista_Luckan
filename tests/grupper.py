@@ -41,6 +41,7 @@ if __name__=="__main__":
     for i in IDS:
       for _ in range(3 if i=="k16" else 1):# Rune kan ha gått hem innan han hinner berätta
         x=pg.evaluate(H,i)
+        if '"t":0,' in x:x=pg.evaluate(H,i)  # ingen ledig just då: ett försök till
         if '"fel":"inga"' in x:break
       r.append(x);print(x)
     for q in KV:r.append(pg.evaluate(N,q));print(r[-1])
