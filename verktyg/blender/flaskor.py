@@ -2,7 +2,7 @@
 # Samma märken och samma silhuett som på hyllan (FO och ETIK i src/pubinre.js). Varje flaska: g glaset, v det som är i, b blänken, k kapsylen. Botten på 0, y uppåt, i spelets mått.
 # grepp är Roffes hand runt en cylinder med radien GR. Tummen åt -x som alla händer, flaskans hals åt samma håll som tummen. Lappen läggs på i src/flaskor.js: höjd och radie i FLMATT där måste vara samma som lapp här.
 src=open(f'{HAR}/roffe.py',encoding='utf-8').read(); exec(src[src.index('NAG=mix('):src.index('def hand(d,lage)')])
-PI=math.pi; GR=5.15
+PI=math.pi; GR=3.62
 def rund(p,n=3):
     """rundar hörnen (Chaikin) utan att flytta ändarna"""
     p=A(p,float)
@@ -26,7 +26,11 @@ FL={
  'moln':(24,[(0,.03),(.14,.03),(.175,0),(.2,.0),(.212,.03),(.212,.56),(.19,.65),(.085,.72),(.062,.75),(.062,.91),(.086,.915),(.086,.975),(.05,1)],(.13,.50),'#3a2c52','kork',6),
  'bjorn':(27,[(0,.03),(.12,.03),(.15,0),(.17,.01),(.18,.04),(.178,.2),(.172,.4),(.178,.58),(.17,.68),(.1,.8),(.064,.85),(.064,.93),(.084,.935),(.084,.98),(.05,1)],(.19,.56),'#2a1a10','kork',None),
  'johan':(28,[(0,.03),(.12,.03),(.15,0),(.168,.0),(.172,.02),(.172,.60),(.166,.64),(.12,.68),(.07,.72),(.056,.78),(.056,.93),(.072,.935),(.072,.985),(.045,1)],(.14,.54),'#8c2f26','folie',8)}
+# en riktig flaska på 75 cl är 30 cm hög och 7,5 bred: den ska rymmas i en hand. Alla kroppar har samma radie KR, halsen är två femtedelar av den
+KR={'moln':3.72}
+def smal(pr,H_,n_): R=KR.get(n_,3.5)/H_; mx=max(a for a,_ in pr); h=.09; return [(a*.8 if a<=h else h*.8+(a-h)/(mx-h)*(R-h*.8),b) for a,b in pr]
 for n_,(H_,pr,lapp,kf,form,kant) in FL.items():
+    pr=smal(pr,H_,n_)
     p=rund(pr,2)*H_; r_=max(a for a,_ in pr)*H_
     fas=(lambda a,y,k=kant,h=H_,l=lapp: 1+(.035*(abs(math.cos(a*k/2))**3) if y>h*.03 and (y>l[1]*h+.6 and y<h*.7 or y<l[0]*h-.5) else 0)) if kant else None
     P,F=svarv(p,32,fas); stycke('g_'+n_,P,F,hx('#9fb4b0'),3.3)
@@ -50,17 +54,16 @@ for n_,(H_,pr,lapp,kf,form,kant) in FL.items():
         P,F=svarv(rund([(0,H_*1.085),(rl*.72,H_*1.08),(rl*.82,H_*1.06),(rl*.74,H_*.97),(0,H_*.97)],2),24); stycke('k_'+n_,P,F,lambda P:mix(hx('#b98a58'),hx('#7a5230'),sm(.2,.8,np.sin(P[:,0]*7+P[:,1]*5)*np.sin(P[:,2]*8)*.5+.5)),.3)
     else: P,F=svarv(rund([(0,H_*1.012),(rl*.9,H_*1.012),(rl*1.1,H_*1.0),(rl*1.1,H_*.95),(rl*.92,H_*.94),(rl*.94,H_*.86),(rl*.8,H_*.855)],1),30); stycke('k_'+n_,P,F,K_,3.3)
 # ================= HANDEN RUNT FLASKAN =================
-yc=-5.1; zc=1.45+GR
+yc=-4.75; zc=1.4+GR
 def pa(a,r,x,ut=0): R=GR+r*.93+ut; return (x,yc-R*math.sin(a),zc-R*math.cos(a),r)
-X=[-2.95,-.98,.98,2.85]
-B_=[ell((0,-3.3,.1),(3.6,3.5,1.5),18,12),ror([(0,.8,0,2.3),(0,-2.2,.1,2.7)],4,12),ell((-2.3,-2.7,1.1),(1.65,2.5,1.25)),ell((2.2,-3.0,1.0),(1.3,2.6,1.1)),ror([(-1.6,-1.4,.4,1.3),(-3.2,-2.7,1.5,1.15)],4,10)]
+X=[-2.9,-.97,.97,2.8]
+B_=[ell((0,-3.2,0),(3.85,3.6,1.75),18,12),ror([(0,3.2,-.1,2.9),(0,.6,0,2.9),(0,-2.2,0,3.0)],5,14),ell((-2.3,-2.7,1.1),(1.65,2.5,1.25)),ell((2.2,-3.0,1.0),(1.3,2.6,1.1)),ror([(-1.6,-1.4,.4,1.3),(-3.2,-2.7,1.5,1.15)],4,10)]
 for i,x in enumerate(X): B_.append(ell((x*.97,-5.9,-.1),(1.1,1.5,1.15),12,8))
 p,f=voxel(B_,.24,4)
 # handflatan följer flaskan
 d=np.hypot(p[:,1]-yc,p[:,2]-zc); inne=d<GR+.05; s=(GR+.05)/np.maximum(d,1e-6); p[inne,1]=yc+(p[inne,1]-yc)*s[inne]; p[inne,2]=zc+(p[inne,2]-zc)*s[inne]
 n=normaler(p,f); dd=np.zeros(len(p))
-for x in X: dd+=bula(p,(x*.97,-6.0,-1.2),(.65,.8,.8),.2)
-for x in(-1.9,0,1.9): dd+=veck(p,[(x,-3.4,-1.5),(x,-5.2,-1.5),(x,-6.8,-1.0)],.34,.24,.1)
+for x in X: dd+=bula(p,(x*.97,-6.0,-1.3),(.75,.8,.8),.1)
 p=p+n*dd[:,None]; p,f=glesa(p,f,620)
 def fa_(P):
     h=np.broadcast_to(HUD,(len(P),3)).copy()
@@ -68,26 +71,27 @@ def fa_(P):
     return h
 stycke('grepp',p,f,fa_,1)
 for i,x in enumerate(X):
-    # samma längd och tjocklek som på handen 'ha' i roffe.py: de griper om sidan och går aldrig runt flaskan
-    r=[.91,.93,.91,.82][i]; slut=[1.3,1.38,1.34,1.18][i]; dx=[-.1,-.04,.05,.12][i]
-    K=[(x*.93,-4.6,-.25,r*.85),(x*.97,-6.0,-.25,r*1.06)]+[pa(slut*u,r*(1.05-.06*j),x+dx*j,ut) for j,(u,ut) in enumerate(((.42,.25),(.63,.2),(.82,.05),(1,-.05)))]
-    finger('grepp',K,(0,math.sin(slut)*-1,math.cos(slut)*-1),10,11)
+    # knubbiga som gästernas knytnävar: korta, tjocka och tätt ihop. De håller om sidan och når aldrig längre än halva flaskan
+    r=[1.16,1.2,1.16,1.06][i]; slut=[1.5,1.6,1.55,1.36][i]
+    K=[(x*.96,-4.4,-.3,r*1.0),(x*.98,-5.7,-.3,r*1.08)]+[pa(slut*u,r*(1.06-.05*j),x,ut) for j,(u,ut) in enumerate(((.36,.15),(.6,.12),(.81,.05),(1,-.02)))]
+    finger('grepp',K,(0,math.sin(slut)*-1,math.cos(slut)*-1),10,10)
 # tummen: går emot från andra hållet, snett uppåt längs halsen
-K=[(-1.7,-2.3,.7,1.05),(-2.7,-2.0,1.6,1.2)]+[(-3.1-.25*j,yc+(GR+.75)*math.sin(a),zc-(GR+.75)*math.cos(a),1.14-.09*j) for j,a in enumerate((.78,1.05,1.32))]
-finger('grepp',K,(0,math.sin(1.32),-math.cos(1.32)),10,9)
+pt=lambda a,x,r: (x,yc+(GR+r*.9)*math.sin(a),zc-(GR+r*.9)*math.cos(a),r)
+K=[(-1.3,-2.2,.3,1.45),(-2.7,-1.7,.9,1.42),pt(.78,-4.2,1.3),pt(.86,-5.5,1.22),pt(.92,-6.7,1.08)]
+finger('grepp',K,(0,math.sin(.9),-math.cos(.9)),10,9)
 # ================= HANDEN OM GRILLTÅNGEN OCH STEKSPADEN =================
 # Uppifrån: handflatan över skaftet, tummen längs ena skänkeln, fyra fingrar över den andra. Trycket kommer mitt på, mellan leden och klon.
 # Skaftet går genom (0,-4.6,zc) åt hållet AX (mot klon). Samma tal står i src/grillhand.js (TAG). w är halva bredden, t halva tjockleken. Samma fingerlängd som på 'ha' i roffe.py
 AX=A([-.82,-.57,0]); BX=A([.57,-.82,0])
 def taghand(namn,w,t):
     top=1.35; zc=top+t; X=[-2.75,-.92,.92,2.65]; PU=lambda s_,u,z:(AX[0]*s_+BX[0]*u,-4.6+AX[1]*s_+BX[1]*u,z)
-    B_=[ell((0,-3.4,-.05),(3.5,3.5,1.45),18,12),ror([(0,.8,0,2.3),(0,-2.2,.05,2.7)],4,12),ell((-2.2,-2.6,.7),(1.6,2.3,1.2)),ell((2.1,-3.1,.5),(1.3,2.5,1.1))]
+    B_=[ell((0,-3.3,-.15),(3.75,3.6,1.6),18,12),ror([(0,3.0,-.1,2.9),(0,.6,0,2.9),(0,-2.2,-.05,2.9)],5,14),ell((-2.2,-2.6,.7),(1.6,2.3,1.2)),ell((2.1,-3.1,.5),(1.3,2.5,1.1))]
     for x in X: B_.append(ell((x*.97,-5.7,-.2),(1.04,1.5,1.1),12,8))
     p,f=voxel(B_,.24,4)
     # skaftet trycker in handflatan
     q=p-A([0,-4.6,0]); u=q@BX; inne=(np.abs(u)<w+.1)&(p[:,2]>top); p[inne,2]=top
     n=normaler(p,f); dd=np.zeros(len(p))
-    for x in X: dd+=bula(p,(x*.97,-5.8,-1.25),(.6,.7,.8),.17)
+    for x in X: dd+=bula(p,(x*.97,-5.8,-1.25),(.7,.75,.8),.1)
     for x in(-1.8,0,1.8): dd+=veck(p,[(x,-3.4,-1.5),(x,-5.2,-1.5),(x,-6.6,-1.05)],.34,.25,.1)
     p=p+n*dd[:,None]; p,f=glesa(p,f,520)
     def fa_(P):
@@ -96,16 +100,16 @@ def taghand(namn,w,t):
         return h
     stycke(namn,p,f,fa_,1)
     for i,x in enumerate(X):
-        r=[.91,.93,.91,.82][i]; L=[6.9,7.5,7.1,5.9][i]; ux=.57*x; yk=-4.6-(w+.1-ux)/.82
+        r=[1.12,1.16,1.12,1.02][i]; L=[5.9,6.3,6.0,5.1][i]; ux=.57*x; yk=-4.6-(w+.1-ux)/.82
         V=[(x*.97,-5.8,-.3)]
         if yk<-6.6: V.append((x,(yk-5.8)/2,-.45))
         y1=min(yk,-6.6); V+=[(x,y1-.35,.15),(x+.1,y1-1.25,top+.5),(x+.12,y1-1.3,top+t*1.1+.6),(x+.1,y1-.5,top+2*t+1.0),(x,y1+1.1,top+2*t+1.15),(x,y1+2.6,top+2*t+1.0)]
         V=A(V); l=np.r_[0,np.cumsum(np.linalg.norm(np.diff(V,axis=0),axis=1))]; L=min(L,l[-1])
-        K=[(x*.93,-4.3,-.25,r*.8)]+[(*[np.interp(v,l,V[:,j]) for j in range(3)],r*(1.07-.17*v/L)) for v in np.linspace(0,L,6)]
+        K=[(x*.96,-4.3,-.3,r*.98)]+[(*[np.interp(v,l,V[:,j]) for j in range(3)],r*(1.07-.17*v/L)) for v in np.linspace(0,L,6)]
         e=A(K[-1][:3])-A(K[-2][:3]); nag=np.cross(A([1,0,0]),e); nag=nag if nag@(A(K[-1][:3])-A([x,yk+1.5,zc]))>0 else -nag
         finger(namn,K,tuple(nag/np.linalg.norm(nag)),10,12)
     ut=w+.72
-    K=[(-1.5,-2.0,.5,1.0),(*PU(.2,-ut+.1,1.0),1.2),(*PU(1.9,-ut-.15,zc-.25),1.12),(*PU(3.7,-ut-.05,zc+.1),1.0),(*PU(5.3,-ut+.12,zc+.1),.86)]
+    K=[(-1.3,-2.0,.4,1.35),(*PU(.3,-ut+.1,.9),1.4),(*PU(1.8,-ut-.2,zc-.3),1.28),(*PU(3.2,-ut-.15,zc),1.18),(*PU(4.5,-ut-.05,zc),1.04)]
     finger(namn,K,tuple(-BX),10,11)
 taghand('tag_t',2.45,1.15); taghand('tag_s',1.05,.72)
 def uppstall(satt):
