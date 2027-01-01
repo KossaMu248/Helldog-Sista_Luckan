@@ -32,6 +32,8 @@ arne:{n:"Arne",w:1.12,skin:"#d29a78",coat:"#4c5a3a",kind:"shirt",leg:"#3b4a63",h
  benny:{bl:"benny",n:"Benny",w:1.02,skin:"#dba284",coat:"#e0d8c4",kind:"shirt",leg:"#23262c",hair:"#6b4a2c",hs:"side",v:165,b:3,sc:1.02,ax:.96,sk:"gympa",ac:[["handduk","#8c2f26"]]},
 /* bara i de stora filmscenerna (bio.js) */
  polis2:{n:"Polisen",w:.96,skin:"#d8a585",coat:"#1f2d4a",kind:"zip",leg:"#171e2d",hair:"#7a4a2c",hs:"bun",txt:"POLIS",v:215,sc:.98,ax:.92,ac:[["balte","#17171a"]],bx:"cargo",sk:"kanga",skf:"#1f1d1e"},
+ /* prästen på Kyrkbacken: en äldre man med rundkrage */prast:{bl:"prast",n:"Prästen",w:.98,skin:"#dcab90",coat:"#1a191d",kind:"long",leg:"#1b1a1e",hair:"#b4ada0",hs:"bald",gl:"#2a2a2a",v:118,b:3,gam:1,hk:.08,ax:.9,sc:1,sk:"fin"},
+ /* läkaren som tar emot blodet (sjukhuset.js). Vem han påminner om sägs aldrig */tand:{bl:"tand",n:"Doktor Tandberg",w:.94,h:6,skin:"#d5d2d4",coat:"#d9d7cb",kind:"long",leg:"#141317",hair:"#0e0d11",hs:"slick",v:84,hk:-.03,ax:.92,sc:1.07,eye:"#6e2a22",krg:["#d9d7cb","#7a1518"],sk:"fin",skf:"#0d0c0e"},
  skot:{n:"Sjuksköterskan",w:1,skin:"#b98462",coat:"#7fa3a8",kind:"tee",leg:"#6f9398",hair:"#2a2019",hs:"short",v:190,sc:1,sk:"gympa",ac:[["bricka","#e2ddcb"]]},
  sjukroffe:{n:"Roffe",w:1.2,b:8,h:-105,hy:59.5,short:1,skin:"#dfa68c",coat:"#b9c9c6",kind:"tee",leg:"#b9c9c6",hair:"#6f6259",hs:"shaved",goat:["#9c9085","#d8d2c6"],eye:"#3f5a70",v:120},
  /* den äldre mannen med tidningen (gubben.js, GUBBEN_SYSTEM.md). Samma figur på gatan, i kyrkan och i sluten. slit: trasigt blixtlås med tröjan under, skagg: helskägg, vante: vantar utan fingrar, rodn: röd om näsa och kinder */
