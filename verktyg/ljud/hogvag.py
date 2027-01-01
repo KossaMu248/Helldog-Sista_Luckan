@@ -1,4 +1,4 @@
-"""Spelar in bilens låt (slut A) med riktiga instrument: inspelade strängar, bas, trummor och kör ur FluidR3 GM (Frank Wen, MIT), gitarren genom en förstärkare och en högtalarlåda som räknas ut här.
+"""Spelar in bilens låt (slut A) med riktiga instrument: inspelad bas och trummor ur FluidR3 GM (Frank Wen, MIT), och gitarrsträngar som räknas ut en och en genom en förstärkare och en högtalarlåda som räknas ut här.
    python3 verktyg/ljud/hogvag.py <mapp>   kräver: apt install fluidsynth fluid-soundfont-gm, ffmpeg, numpy
    Skriver <mapp>/hogvag.wav (att lyssna på) och src/hogvagljud.js (mp3 i base64, det spelet använder). Noterna är desamma som ägaren godkände: ändra dem inte."""
 import sys,os,subprocess,struct,wave,base64,math
@@ -97,11 +97,48 @@ def amp(x,gain,sag=.25):
     x=falt(x,PRE); x/=np.abs(x).max()+1e-9; n=len(x); X=np.fft.rfft(x); y=np.fft.irfft(np.pad(X,(0,n*4//2+1-len(X))),n*4)*4        # fyra gånger översamplat: annars viner det
     e=np.sqrt(np.convolve(y[::64]**2,np.ones(40)/40,'same')); e=np.interp(np.arange(len(y)),np.arange(len(e))*64,e); y=y*gain/(1+e*gain*sag); y=np.tanh(y+.18)-np.tanh(.18); y=np.tanh(y*1.35-.05); Y=np.fft.rfft(y); y=np.fft.irfft(Y[:n//2+1],n)/4; y-=y.mean(); y=falt(y,LADA); return y/np.sqrt((y**2).mean())*.1
 N=int(TOT*SR); mix=np.zeros((2,N)); pan=lambda x,p:np.vstack((x*math.cos((p+1)*math.pi/4),x*math.sin((p+1)*math.pi/4)))
-for prog,p,sl,sd,g in((27,-.82,0,1,7.5),(26,.82,.011,2,6.5)): y=amp(midi(f'git{sd}',prog,gitarr(sl)).mean(0),g); mix+=pan(rum(y,.5,.16,sd),p)*1.0                                       # två tagningar, en i varje öra
-y=amp(midi('solo',27,lead()).mean(0),15,.12); e=np.zeros(N); dl=int(S16*3*SR); e[dl:]=y[:-dl]*.26; mix+=pan(rum(y,1.0,.3,5),.08)*.62+pan(e,-.5)
+# ---------- gitarren: varje sträng räknas ut för sig. Inspelade enstaka toner lät som en keyboard, för varje anslag var likadant ----------
+def strang(ton,sek,styrka,lage,damp,g):
+    """en stålsträng över en pickup: plektrumets slag, var på strängen det tar, och hur den klingar ut"""
+    f=440*2**((ton-69)/12); P=SR/f-.38; N=int(P); fr=P-N; n=int(sek*SR)+N+2; e=g.normal(0,1,N+1); k=np.fft.rfft(e); q=np.fft.rfftfreq(N+1,1/SR); k*=1/(1+(q/(1500+3600*styrka))**2)**.5; e=np.fft.irfft(k,N+1); a=max(1,int(N*lage)); e=e-np.roll(e,a)
+    y=np.zeros(n+N+2); y[:N+1]=e/(np.abs(e).max()+1e-9)*styrka; i=N+1; r=damp**(1/f*110)
+    while i<n:                                                      # en period i taget
+        m=min(N-1,n-i); s=y[i-N-1:i-N-1+m+1]; A_=y[i-N:i-N+m]; B_=s[:m]; C_=y[i-N-2:i-N-2+m] if i-N-2>=0 else B_; x=(1-fr)*A_+fr*B_; z=(1-fr)*B_+fr*C_; y[i:i+m]=r*(.62*x+.38*z); i+=m
+    y=y[:int(sek*SR)]; d=max(1,int(N*.13)); y=y-.75*np.concatenate((np.zeros(d),y[:-d])); u=int(.004*SR); y[:u]+=g.normal(0,1,u)*np.linspace(.5,0,u)*styrka; return y
+def lagg(ut,t,y,slapp=.03):
+    i=int(t*SR); 
+    if i<0 or i>=len(ut): return
+    m=min(len(y),len(ut)-i); y=y[:m].copy(); s=min(m,int(slapp*SR)); y[-s:]*=np.linspace(1,0,s); ut[i:i+m]+=y
+GREPP=dict(A=[45,52,57,61,64],Ah=[45,52,57,61,64,69],C=[48,52,55,60,64],D=[50,57,62,66],G=[43,47,50,55,59,67],E=[40,47,52,56,59,64],Fs=[42,50,57,62,66])
+def kompet(sd):
+    g=np.random.default_rng(sd); ut=np.zeros(int(TOT*SR)); nr=lambda s:float(g.normal(0,s)); stam=[nr(.035) for _ in range(6)]
+    for t,(d,b) in enumerate(PLAN):
+        if b%2: continue
+        L=(REF if d=='r' else RIFF)[(b//2)%2]; T0=t*TAKT; upp={x for x,_,_ in L}
+        for x,k,l in L:
+            ned=x%2==0; t0=T0+x*S16+nr(.0055)+(.002 if d=='r' else 0); G_=GREPP[k]; ix=list(range(len(G_))) if ned else list(range(len(G_)))[::-1][:3+int(g.integers(0,2))]; v=(.92 if ned else .7)*(1+nr(.07)); tempo=.0045+abs(nr(.002))+(.004 if l>5 else 0); kort=l<2
+            for o,i in enumerate(ix): lagg(ut,t0+o*tempo,strang(G_[i]+stam[i]+nr(.02),max(.06,l*S16*(.78 if kort else .985)-o*tempo),v*(1-.05*o)*(1+nr(.09)),.11+.05*g.random(),.55 if kort else .80,g)*(.8 if i>3 else 1),.018 if kort else .05)
+        for s in range(32):                                          # det dämpade skrapet mellan ackorden, där handen ändå rör sig
+            if s in upp or any(x<s<x+l-.4 for x,_,l in L) or g.random()<.35 or d=='in' and b<2 and g.random()<.5: continue
+            for o,m in enumerate((45,50,55)[:2+int(g.integers(0,2))]): lagg(ut,T0+s*S16+nr(.006)+o*.003,strang(m+nr(.1),.045,.5*(1+nr(.2)),.2,.02,g),.02)
+    return ut
+def solot():
+    g=np.random.default_rng(77); ut=np.zeros(int(TOT*SR)); nr=lambda s:float(g.normal(0,s))
+    for t,(d,b) in enumerate(PLAN):
+        if d!='s': continue
+        for q in SOLO:
+            x,m,l=q[:3]; bo=q[3] if len(q)>3 else 0; vi=q[4] if len(q)>4 else 0
+            if x//16!=b: continue
+            sek=l*S16*.99; y=strang(m,sek*1.3+.1,.95*(1+nr(.06)),.09+.06*g.random(),.93,g); n=int(sek*SR); tt=np.arange(n)/SR; h=nr(.03)+np.zeros(n); h-=bo*np.clip(1-tt/(.13+.05*g.random()),0,1)**1.6
+            if vi: h+=.33*np.sin(6.283*(5.1+nr(.3))*(tt-.25))*np.clip((tt-.25)/.35,0,1)
+            p=np.cumsum(2**(h/12)); y=np.interp(p,np.arange(len(y)),y); lagg(ut,t*TAKT+(x%16)*S16+nr(.007)+.004,y,.012)
+            if bo and l>2: lagg(ut,t*TAKT+(x%16)*S16+.004,np.interp(np.cumsum(2**((h*0+nr(.02))/12)),np.arange(len(y)),strang(m-5,sek*1.1+.1,.3,.15,.7,g)[:len(y)] if 0 else y*0),.02)
+    return ut
+for p,sd,g in((-.85,101,11.),(.85,202,9.)): y=amp(kompet(sd),g,.18); mix+=pan(rum(y,.45,.2,sd),p)*1.15
+y=amp(solot(),26.,.10); e=np.zeros(N); dl=int(S16*3*SR); e[dl:]=y[:-dl]*.22; mix+=pan(rum(y,1.1,.32,5),.06)*.72+pan(e,-.5)
 y=midi('bas',34,bas()).mean(0); y=y/np.abs(y).max(); y=.75*y+.35*np.tanh(falt(y,PRE)*5)*.3; y=falt(y,fir([(20,-30),(45,-4),(80,2),(200,0),(800,1),(2500,-2),(5000,-20),(22000,-50)])); mix+=pan(y/np.sqrt((y**2).mean())*.085,0)
 d=midi('tru',0,trummor(),9); d/=np.abs(d).max(); d=np.vstack([rum(np.tanh(falt(c,fir([(20,-20),(60,3),(120,0),(400,-3),(3000,2),(9000,2),(22000,-4)]))*2.1)*.5,.65,.28,20+i) for i,c in enumerate(d)]); mix+=d/np.sqrt((d**2).mean())*.088
-for o,p in((0,-.45),(0,.5),(-12,0)): y=midi(f'kor{o}{p}',52,kor(o)).mean(0); y=np.tanh(y/np.abs(y).max()*2.6); y=falt(y,fir([(20,-40),(250,0),(900,4),(3000,2),(7000,-14),(22000,-50)])); mix+=pan(rum(y,.8,.35,40+o),p)*.030/np.sqrt((y**2).mean()+1e-9)*np.sqrt((y**2).mean())*1.6
+# ingen kör: den lät som en keyboard (ägaren)
 # ---------- mastern ----------
 m=mix.mean(0); e=np.sqrt(np.convolve(m[::32]**2,np.ones(120)/120,'same')); e=np.interp(np.arange(N),np.arange(len(e))*32,e); g=1/np.maximum(1,(e/.16))**.5; mix*=g; mix=np.tanh(mix/np.abs(mix).max()*1.9)*.89; mix[:,-int(.4*SR):]*=np.linspace(1,0,int(.4*SR))
 w=wave.open(f'{UT}/hogvag.wav','wb'); w.setparams((2,2,SR,0,'NONE','')); w.writeframes((mix.T*32767).astype('<i2').tobytes()); w.close()
