@@ -682,3 +682,9 @@ Inte provat: riktig telefon, ljudet.
 - Kyrkogården förändras i fem steg, ett per kapitel.
 - Fel som rättades: kyrkans framsida och alla gravstenar var gömda för den som kom med bussen innan byn var öppnad. Väder kunde ritas i filmbilder under tak. Snöskorna gick att snava i inomhus.
 - Test: `tests/banksits.py`, `tests/sjukhus.py`, `tests/gravsteg.py`. Kollat i simulerad webbläsare, inte på riktig dator eller telefon. Ljudet är inte avlyssnat.
+
+## Det som var gjort men aldrig syntes (1 januari 2027, kväll)
+- De tolv märkena på pubens hylla har riktiga etiketter, i spelet och i filmerna. Roffe kan läsa dem vid disken, ett i taget.
+- Ferms korsord visas två gånger i fyllecellen: först med tomma rutor, sist ifyllt.
+- Roffe pekar på Ferm med båda händerna i bojor i polisbilen.
+- Sirenen långt bort hörs i slut A när staden brinner ut och i slut B på avdelningen. Ljudet är inte avlyssnat.
