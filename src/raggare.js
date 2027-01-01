@@ -4,7 +4,7 @@
    På gården: bilen står vid vägen hela natten, med dem bredvid. På dagen är de inte där.
    Bilen är ett hinder (i, nara) precis som polisbilen, men den kör aldrig på någon: den stannar och tutar. */
 const RAGM={L:172,B:59,HJ:[[-106,47],[98,46]],FIL:104,
- stad:{X:566,Z:-12},/* på gården nära stängslet: Rosas gömmor ligger på båda sidor */skog:{X:-985,Z:-78},
+ /* i stan till höger om containern: gömstället bakom den och polisbilens körfält är fria */stad:{X:842,Z:-12},/* på gården nära stängslet: Rosas gömmor ligger på båda sidor */skog:{X:-985,Z:-78},
  /* var de står, räknat från bilens mitt. Nosen pekar åt -X */
  pl:{mona:[-112,80],conny:[-34,86],tompa:[46,80]},
  sits:[["mona",-4,20],["conny",-2,-19],["tompa",60,3]],
@@ -57,7 +57,7 @@ const RAGG=(()=>{const K3=["mona","conny","tompa"],NAMN={lMona:"mona",lConny:"co
  /* Roffe översätter: alltid första gången på kvällen, sedan ibland. Lappen visar bilder som vanligt */
  function*tolk(c,O){if(tolkad===S.night&&Math.random()<.5)return;tolkad=S.night;const t0=T;yield()=>!(c.sayT>0)||T-t0>6;yield .3;if(c.gone||!P.in||P.say&&P.sayT>0)return;const n=O.n||1,v=O.k==="korv"?(n>1?"korvar":"korv"):"hamburgare",b=O.bread?" med bröd":" utan bröd";roffe(pick([`${TAL[n]} ${v}${b}. På svenska.`,`${TAL[n]} ${v}${b}, alltså.`,`Han menar ${TAL[n].toLowerCase()} ${v}${b}.`.replace("Han",NAMN[c.id]==="mona"?"Hon":"Han")]))}
  /* ===== FÖRSTA MÖTET MED MONA ===== en gång per spel. Ögonen far ut som i gamla tecknade filmer */
- function mote(){if(S.flagg.mona||mode!=="spel"||FILM||G.ask||P.lock||G.hold||G.gral||G.combo||G.kok||G.strid||G.slakt||G.lag||G.nem||P.beast>0||P.dold)return;const a=LANT.nu.mona||B.kund.mona;if(!a||a.gone||a.pavag&&T-a.pt<1.2)return;const d=Math.hypot(P.x-a.x,(P.y-a.y)*KZ);if(d>(P.in?780:250))return;S.flagg.mona=1;
+ function mote(){if(S.flagg.mona||mode!=="spel"||FILM||G.ask||P.lock||G.hold||G.gral||G.combo||G.kok||G.strid||G.slakt||G.lag||G.nem||P.beast>0||P.dold)return;const a=LANT.nu.mona||B.kund.mona;if(!a||a.gone||a.pavag&&T-a.pt<1.2)return;const d=Math.hypot(P.x-a.x,(P.y-a.y)*KZ);if(d>(P.in?900:250))return;S.flagg.mona=1;
   film([{w:"mona",z:118,dy:-26,bg:"gata",ry:.35,arm:"hips",arm2:"down",vand:-.25,push:2.4,t:"Hej, korven.",d:2.5},{w:"roffe",z:84,dy:-6,cx:10,bg:"gata",ry:.72,mood:"lugn",pop:POPKURVA,push:.6,ljud:1,d:3.9,gor(){popLjud()}},{w:"mona",z:60,dy:-4,bg:"gata",ry:-.25,mood:"glad",t:"Du tappade något.",d:2.4},{w:"roffe",z:50,dy:-3,bg:"gata",ry:.25,mood:"irr",t:"Det är röken.",d:2.3}],()=>{P.glad=3})}
  return{ar,far,tick,tillVagn,efter,slang,antal,tolk,bil:()=>B,i:(X,Z,r)=>!!B&&Math.abs(X-B.X)<RAGM.L+r&&Math.abs(Z-B.Z)<RAGM.B+r,
   /* den bil man ska väja för: polisens om den är nära, annars raggarnas */nara:(X,p)=>p&&(!B||Math.abs(X-p.X)<=Math.abs(X-B.X))?p:B&&Math.abs(X-B.X)<520?B:p,
