@@ -42,7 +42,7 @@ const SLFALT=["sikt","rek","pump","hoj","bet","oga","kind","flin","hem","ving","
 const VAGL={v:0,tand:1};
 const TRO=6.5,markH=(X,Z)=>iKBx(X)?kbH(X,Z):iSkog()?skH(X,Z):iPub(X,Z)?PB.golv:Z<=PB.z1+27&&Z>=PB.z1-3&&Math.abs(X-PB.dX)<34?PB.golv*.5:Z>-142||Z<-236||GRAND.some(g=>X+WX>g[0]&&X+WX<g[1])?0:TRO*Math.min(1,(-142-Z)/9);
 /* bilarna: halva längden och halva bredden. BILZ är polisbilens körfält. Roffes egen bil ligger i desoto.js */
-const BILM=[150,54],BILZ=92;
+const BILM=[150,54],BILZ=104;
 /* husens portar mot gatan: fylls i när fasaderna målas (gfx.js), används av folket (folk.js). o är hur öppen den är */
 const PORTAR=[];/* containrarna och bajamajan på trottoaren står mellan portarna, aldrig framför en. tests/dorrar.py går ut genom varje dörr */const KONT=[-1057,640],BAJA=[-1540,-66],KORG=778;
 /* torget i öster: ytan, statyn, träden, tidningskiosken, busskuren, kaffeautomaten och färjan vid kajen. H är hindren [X, Z, halva bredden, halva djupet]. Se torget.js */

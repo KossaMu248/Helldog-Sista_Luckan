@@ -527,7 +527,7 @@ function init3(){
   mk(G3.CYL,"#2c3632",o,0,5,0,17,10,17);mk(G3.CYL,mat({map:kol}),o,0,53,0,15,88,15);mk(G3.CYL,"#2c3632",o,0,99,0,18,5,18);mk(G3.CONE,"#24302b",o,0,111,0,17,20,17);
   const rt=tex(40,56,5,c=>{c.fillStyle="#e8d9a8";c.fillRect(0,0,40,56);c.fillStyle="#b3261a";c.textAlign="center";c.font=`400 13px ${BW}`;c.fillText("KORV",20,19);c.fillStyle="#1b1815";c.font=`700 8px ${FN}`;c.fillText("ROFFES",20,32);c.fillText("LÄS MENYN",20,46)}),af=mk(new THREE.CylinderGeometry(15.5,15.5,54,12,1,true,AZ-1.1,2),mat({map:rt,side:2,emissive:0x2a2416}),o,0,56,0);af.castShadow=false;
   const ran=tex(110,12,4,c=>{for(let i=-1;i<9;i++){c.fillStyle=i%2?"#b9b2a2":"#a3281c";c.beginPath();c.moveTo(i*14,12);c.lineTo(i*14+14,12);c.lineTo(i*14+22,0);c.lineTo(i*14+8,0);c.fill()}speck(c,110,12,60,"#0005",2)}),ranM=mat({map:ran});
-  for(const[X,L]of[[GA0-WX-34,[-130,-18,206,318,430,512,-625,-735]],[GA1-WX+34,[-110,206,318,430,512,-735]]])for(const z of L){for(const y of[22,42])mk(G3.BOX,ranM,sc,X,y,z,104,11,3).rotation.y=Math.PI/2;for(const k of[-44,44]){mk(G3.BOX,"#2a2d2f",sc,X,25,z+k,4,50,4);mk(G3.BOX,"#1b1d1f",sc,X,2,z+k,28,4,6)}mk(G3.SPH,new THREE.MeshBasicMaterial({color:"#d9861f"}),sc,X,53,z-44,4).castShadow=false}
+  for(const[X,L]of[[GA0-WX-34,[-130,-18,222,334,446,512,-625,-735]],[GA1-WX+34,[-110,222,334,446,512,-735]]])for(const z of L){for(const y of[22,42])mk(G3.BOX,ranM,sc,X,y,z,104,11,3).rotation.y=Math.PI/2;for(const k of[-44,44]){mk(G3.BOX,"#2a2d2f",sc,X,25,z+k,4,50,4);mk(G3.BOX,"#1b1d1f",sc,X,2,z+k,28,4,6)}mk(G3.SPH,new THREE.MeshBasicMaterial({color:"#d9861f"}),sc,X,53,z-44,4).castShadow=false}
   return af})();
  /* puben */
  GARAGEG({sc,husG,GAR,halV,H3,tak,mk,ms,mat,tm,toon,tex,speck,q,G3,BW,FN,steel,lampAt,smT});stB();
