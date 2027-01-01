@@ -97,13 +97,13 @@ const KYBL=(()=>{
  const LIGG={golv:1,pos3:null,h:38,lean:-.6,nick:.28,ry3:0,arm:"down",arm2:"down",ligg:1};
  function lagg(a){if(a&&a.ligg)a.pos3=[a.x-WX,38,Z0(a.y)]}
  /* ===== RESAN ===== */
- const kanAka=()=>P.in||iSkog()?"Inte härifrån.":S.night<KYBK.fran&&!test?"Bussen gick förbi. Föraren vinkade. Kanske i morgon.":koStopp()?koStopp():G.time>EKO.stanger-90?"Det är för sent. Sista bussen har gått.":G.closing||G.slutar||G.over||incident()||P.boja||P.beast>0||G.hold>0||G.evB||G.ask||SAT.prat()||P.item?"Inte just nu.":S.cash<KYBK.biljett?"Du har inte råd med biljetten.":"";
+ const kanAka=()=>P.in||iSkog()?"Inte härifrån.":S.night<KYBK.fran&&!test?"Bussen gick förbi. Föraren vinkade. Kanske i morgon.":koStopp()?koStopp():G.time>EKO.stanger-90?"Det är för sent. Sista bussen har gått.":G.closing||G.slutar||G.over||incident()||P.boja||P.beast>0||G.hold>0||G.evB||G.ask||SAT.prat()||P.item?"Inte just nu.":!G.lockB&&S.cash<KYBK.biljett?"Du har inte råd med biljetten.":"";
  function bygg(){if(byggd||!R3)return;byggd=1;R3.kyrka();for(const sp of[SP.prast,SP.skot])if(!R3.har(sp))R3.extra(sp,1)}
  const korRum=(v)=>{folkIn(v);for(const k in F)lagg(F[k]);sagt=0};
  function framme(){bygg();const s=s_();s.besok++;stall(KYB.X+150,188,Math.PI);P.in=false;renderCook();/* annars ligger knapparna från vagnen kvar */B={X:KYB.X+90,Z:110,t:0};mis_=G.mis;G.mis="Titta dig omkring. Bussen hem går från muren.";korRum("ute");tid(KYBK.resa);nyKlipp();save()}
  const nyKlipp=()=>{if(R3)R3.klipp()};
  /* gratis: han somnade i kuren och åkte med (utur.js) */function somna(){return ak_("Roffe satte sig i busskuren. Bara en minut. Han vaknade av att motorn stängdes av.",3.4)}
- function ak(){const h=kanAka();if(h){toast(h);return false}if(!lamnaKo_())return false;if(G.open){P.in=true;hatch();P.in=false;renderCook()}bokfor("ovrigt",-KYBK.biljett);kassa();return ak_()}
+ function ak(){const h=kanAka();if(h){toast(h);return false}if(!lamnaKo_())return false;if(G.open){P.in=true;hatch();P.in=false;renderCook()}if(G.lockB)G.lockB=0;else{bokfor("ovrigt",-KYBK.biljett);kassa()}return ak_()}
  function ak_(t_,d_){for(const k in K)K[k]=false;P.goal=null;NEM.natt();
   noise(2.4,170,.12);tone(52,2.2,"sawtooth",.07,80);const t=t_||"Föraren säger ingenting. Det är det bästa med honom.";
   film([{svart:1,r:"Nattbuss 0",r2:t,d:.7},{svart:1,r:"Nattbuss 0",r2:t,d:d_||2,gor(){try{bygg();stall(KYB.X+150,188,Math.PI);korRum("ute");nyKlipp()}catch(e){DG.felet("kyrkbacken",e)}}},{gata:1,bg:"gata",djup:9000,foll:[0,-900,0,0],ps:300,smal:1,tj:1.15,fov:50,kam:[[KYB.X+272,44,486,KYB.X+770,236,-240],[KYB.X+246,40,410,KYB.X+806,322,-240]],kd:6.5,r:"Kyrkbacken",r2:"Här väntar man också. Fast lugnare.",liten:1,d:4.2,gor(){tone(196,3.4,"sine",.09);tone(294,3,"sine",.04);tone(392,2.6,"sine",.02)}}],()=>{framme();if(t_){G.iz=1;G.mis="Det lyser i församlingshemmet. Bussen hem går från muren."}},1);return true}
@@ -232,4 +232,4 @@ const KYBL=(()=>{
  const kam=()=>M&&M.kam?M.kam():null;
  return{ny,/* för testerna: avbryt det som pågår */avbryt(){G.tasks=[];if(M)slut()},folkNagra:folk,rep,val,stall,borja,kanAka,ak,somna,hem,fots,hemFots,framme,bygg,tick,nara,kam,dorr,massan,massa,bonVal,bikt_:bikt,prast,ljus,gosta,tomGrav,rosa,gava,pass,utrust,skot,offer,blod_:blod,vaka,natt,folkIn:korRum,tomma,osams,skadade,evertKan,evertBorta,rosaKan,PLK,var_,ax,tid,buss:()=>B,bikt:()=>!!M&&M.k==="bikt",blod:()=>blodPa,vakan:()=>VAK,ljusN:()=>Math.min(9,s_().ljus+ljN),get M(){return M},get F(){return F},set test(v){test=v},get byggd(){return byggd}}})();
 /* bussen i kuren vid torget */
-TORGPL.push({x:WX+TORG.kur[0]-34,y:412-196/2.2,b:[TORG.kur[0]-56,TORG.kur[0]-14,-206,-204],r:44,get n(){return`Ta nattbussen till Kyrkbacken, ${KYBK.biljett} kr`},f:()=>KYBL.ak(),omr:"stad",torg:1});PL.push(TORGPL[TORGPL.length-1]);
+TORGPL.push({x:WX+TORG.kur[0]-34,y:412-196/2.2,b:[TORG.kur[0]-56,TORG.kur[0]-14,-206,-204],r:44,get n(){return G.lockB?"Kliv på bussen":`Ta nattbussen till Kyrkbacken, ${KYBK.biljett} kr`},f:()=>KYBL.ak(),omr:"stad",torg:1});PL.push(TORGPL[TORGPL.length-1]);
