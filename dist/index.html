@@ -209,7 +209,7 @@ let hist=[];try{hist=JSON.parse(las(D))||[]}catch(e){}if(!Array.isArray(hist))hi
 /* en start som varken blev lämnad eller gömd avbröts av webbläsaren, oftast för att minnet tog slut */
 let kraschar=0;for(let i=hist.length-1;i>=0;i--){const h=hist[i];if(h.ut||Date.now()-h.t>6e5)break;kraschar++}
 const rec={id:Math.random().toString(36).slice(2,8),t:Date.now(),steg:"start",g:namn,ut:0,klar:0,fel:""};hist.push(rec);hist=hist.slice(-5);const spara=()=>skriv(D,JSON.stringify(hist));spara();
-const t0=performance.now(),DG=window.DG={v:"ded3d2cd",id:rec.id,kraschar,boot:0,tider:[],fel:[],nfel:0,forlorad:0,omstart:0,trad:0,klara:0,alla:0,sist:"",nu:"",misslyckade:[],bild:0,fps:0,kv:[],
+const t0=performance.now(),DG=window.DG={v:"74b67a55",id:rec.id,kraschar,boot:0,tider:[],fel:[],nfel:0,forlorad:0,omstart:0,trad:0,klara:0,alla:0,sist:"",nu:"",misslyckade:[],bild:0,fps:0,kv:[],
  /* när bildens storlek ändras under spelet, och varför */kval(t){DG.kv.push(Math.round((performance.now()-t0)/1000)+" s: "+t);if(DG.kv.length>8)DG.kv.shift()},
  steg(n){const t=performance.now()-t0;DG.tider.push([n,Math.round(t)]);if(DG.tider.length>40)DG.tider.shift();rec.steg=n;spara()},
  klar(){rec.klar=1;spara()},
@@ -235,7 +235,7 @@ addEventListener("pagehide",()=>{rec.ut=1;spara()});addEventListener("pageshow",
 DG.hindra=kraschar>=2&&GP.id!=="saker"&&!window.TEST;
 })();
 </script>
-<script src="three.min.js?v=ded3d2cd" onerror="DG.felet('three.js','filen three.min.js gick inte att hämta')"></script>
+<script src="three.min.js?v=74b67a55" onerror="DG.felet('three.js','filen three.min.js gick inte att hämta')"></script>
 <script>
 "use strict";
 /* ===== FIGURER ===== */
@@ -9937,8 +9937,8 @@ function SLUTRUM(V){const{RI,RUM,G,bx,rb,cy,pl,plL,lys,slitT,vagg4,rad,mk,ms,mat
     /* den rosa som ler, mannen i rutig väst, en gammal man på en bänk */gubbe(61,"#ef7fae",45,1);gubbe(75,"#8a5a2a",51,0);for(let i=0;i<3;i++)L("#d9b01c",.8,[[71.6+i*3,47],[71.6+i*3,56]]);C("#3a3430",1,90,50,3);F("#7d8588",87,54,6,6);L("#6a4a2a",1.5,[[83,61],[98,61]]);L("#6a4a2a",1.2,[[85,61],[85,66]]);L("#6a4a2a",1.2,[[96,61],[96,66]]);
     /* blommorna slutar vid staketet. Innanför är det tomt */for(let i=0;i<13;i++){const x=6+i*6.6;if(x>88)break;L("#3f9a45",.9,[[x,75],[x,70]]);C(["#d8362f","#e07a1f","#8a5cc9","#e05a9a"][i%4],1.3,x,68.6,1.7)}
     /* stugan vid det stora stenblocket, uppe till höger */F("#8a8d8c",84,14,9,14);C("#6d7170",1.4,89,20,8);F("#5a3a22",97,18,13,9);L("#3a2a1a",1.5,[[95,18],[104,11],[113,18]]);L("#1a1614",1.4,[[103,27],[103,21],[106,21],[106,27]]);for(let i=0;i<7;i++)L("#6a4a2a",1,[[79+i*6.2,35],[79+i*6.2,30]]);L("#6a4a2a",.9,[[78,32.4],[118,32.4]])}),-48,106,-81,58,38);te.rotation.z=-.025;for(const[x,y]of[[-75,123],[-21,122]])bx(g,"#d9cfae",x,y,-80.4,7,3,.4).rotation.z=.4;
-  /* slut A: ett inramat tryck på samma plats. Det är gläntan med stugan, samma bild som i boken. Ingen säger något om den */const ta_=G();{g.add(ta_);ta_.position.set(-48,106,-81);ta_.rotation.z=.018;const im=new Image(),t=new THREE.Texture(im);im.onload=()=>{t.needsUpdate=true;imK=1};im.onerror=()=>imK=1;im.src=STYGGPL.mark;/* utan den trasiga kanten */t.repeat.set(.93,.88);t.offset.set(.035,.06);t.minFilter=THREE.LinearFilter;t.generateMipmaps=false;bx(ta_,"#4a3626",0,0,0,64,38,2.4);bx(ta_,"#cfc6ae",0,0,1,58,32,1.4);const o=mk(G3.PL,mat({map:t}),ta_,0,0,2,52,27.4,1);o.castShadow=false}
-  return{g,/* filmen väntar tills bilden är avkodad, annars hänger en svart ruta på väggen */redo:()=>!!imK,rita(s,t){te.visible=!!s.teck;ta_.visible=!s.teck;AV.rita(s,t)},ljus:AV.ljus}};
+  /* slut A: ett inramat tryck på samma plats. Det är gläntan med stugan, samma bild som i boken. Ingen säger något om den */const ta_=G();let bi_=null;{g.add(ta_);ta_.position.set(-48,106,-81);ta_.rotation.z=.018;const im=new Image(),t=new THREE.Texture(im);im.onload=()=>{t.needsUpdate=true;imK=1};im.onerror=()=>imK=1;im.src=STYGGPL.mark;/* utan den trasiga kanten */t.repeat.set(.93,.88);t.offset.set(.035,.06);t.minFilter=THREE.LinearFilter;t.generateMipmaps=false;bx(ta_,"#4a3626",0,0,0,64,38,2.4);bx(ta_,"#cfc6ae",0,0,1,58,32,1.4);const o=mk(G3.PL,mat({map:t}),ta_,0,0,2,52,27.4,1);o.castShadow=false;bi_=o}
+  return{g,/* filmen väntar tills bilden är avkodad, annars hänger en svart ruta på väggen */redo:()=>!!imK,rita(s,t){te.visible=!!s.teck;ta_.visible=!s.teck;/* aldrig en svart ruta: den såg ut som en avstängd tv */bi_.visible=imK===2;if(imK===1)imK=2;AV.rita(s,t)},ljus:AV.ljus}};
  /* insidan av DeSoton: samma kupé som taxin i formen, med röd galon, senap i dörrfacket och ett märke på ratten. bet lägger Bettan på framsätet, blom gör det till bilen i slut B. miljo är vad som syns utanför (VAGL i draw.js) */
  RUM.desoto=()=>{let be=null,bl;const B=bil({sate:"#5e2620",som:"#3f1813",panel:"#1b1c20",tak:"#6b6252",matT,radT:tex(44,32,6,c=>{c.fillStyle="#14100a";c.fillRect(0,0,44,32);c.fillStyle="#d9a94a";c.fillRect(3,12,38,8);c.fillStyle="#17120a";c.font=`700 5px ${FN}`;for(let i=0;i<5;i++)c.fillText(String(54+i*11),4+i*7.6,18);c.fillStyle="#c22a18";c.fillRect(25,10,1.2,12)}),
    extra(g,d){/* kromlist, senapsflaska, kvitton i rutan */bx(d,"#b9bfbd",0,57,107,128,1.6,1);cy(d,tm("#f0b01e",70),-52,72,116,4,15);mk(G3.CONE,"#c22a18",d,-52,83,116,2,7,2);for(let i=0;i<4;i++){const k=bx(d,"#ded6c2",-22+i*7,66.4+i*.2,112,6,.4,16);k.rotation.y=i*.35}const m=mk(G3.CYL,tm("#8d2018",60),d,32,60.6,98.6,5,1.4,5);m.rotation.x=Math.PI/2-.35;
