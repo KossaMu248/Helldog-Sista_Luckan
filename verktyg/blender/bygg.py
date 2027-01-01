@@ -1,5 +1,5 @@
 """Steg 2 av 2: figurerna byggs i Blender. Körs med Blenders egen python (pip install bpy) eller blender -b -P.
-   python verktyg/blender/bygg.py roffe|hund|land|raggarbil|kvast <mapp med bas_*.json> [--bild]
+   python verktyg/blender/bygg.py roffe|hund|land|raggarbil|kvast|flaskor <mapp med bas_*.json> [--bild]
    Skriver src/<figur>modell.js (det spelet använder) och <mapp>/<figur>.blend (att titta på). Formerna står i roffe.py och hund.py.
    Varje del har samma nollpunkt som i spelet (build() i gfx.js): huvudet, bålen, överarm, underarm, händer, lår, smalben, sko.
    Spelets mått: x höger, y upp, z framåt. Delarna är byggda av egna stycken (krage, muddar, tofsar, naglar), så att färggränser följer formen.
@@ -131,7 +131,7 @@ def bula(P,c,r,h): return h*np.exp(-(((P-A(c))/A(r))**2).sum(1))
 DEL={}
 def stycke(d,P,F,farg,mt):
     P=A(P,float);F=A(F); c=farg(P) if callable(farg) else np.broadcast_to(A(farg),(len(P),3)); DEL.setdefault(d,[]).append((P,F,A(c,float).copy(),np.full(len(P),float(mt)) if np.ndim(mt)==0 else A(mt,float)))
-B=json.load(open(f'{MAPP}/bas_{FIG}.json')) if FIG not in('raggarbil','kvast') else {}; SPK=B.pop('sp',None); BAS={k:(A(v['p'],float).reshape(-1,3),A(v['i']).reshape(-1,3),A(v['c'],float).reshape(-1,3),A(v['m'],float)) for k,v in B.items()}
+B=json.load(open(f'{MAPP}/bas_{FIG}.json')) if FIG not in('raggarbil','kvast','flaskor') else {}; SPK=B.pop('sp',None); BAS={k:(A(v['p'],float).reshape(-1,3),A(v['i']).reshape(-1,3),A(v['c'],float).reshape(-1,3),A(v['m'],float)) for k,v in B.items()}
 for k,v in (BAS.items() if FIG!='land' else ()): print(k,len(v[0]),v[0].min(0).round(1),v[0].max(0).round(1))
 exec(compile(open(f'{HAR}/{FIG}.py',encoding='utf-8').read(),f'{HAR}/{FIG}.py','exec'))
 exec(compile(open(HAR+'/ut.py',encoding='utf-8').read(),HAR+'/ut.py','exec'))

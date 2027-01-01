@@ -38,7 +38,7 @@ const PUBD=348,NORR=-1290-PUBD,DGOLV=[449,740,-1492,-1290],JUKE=[752,-1290-PUBD+
 /* sluttningen ner mot sjön på gården. SJO är strandlinjen, skM markens höjd, skH även bryggans däck */
 const SJO=X=>812+46*Math.sin(X*.006+1)+24*Math.sin(X*.017),skM=(X,Z)=>{if(Z<455)return Z<-1500&&X<-1400?STIG.kulle(X,Z):0;const u=cl((Z-455)/150,0,1),s=Z-(SJO(X)-34);return-44*u*u*(3-2*u)-(s>0?s*.32:0)},skH=(X,Z)=>Z>764&&Math.abs(X-SYD.brygga.X)<34?-35:X<-1560&&Z<-1700?Math.max(skM(X,Z),STIG.takY(X,Z)):skM(X,Z);
 /* fälten på en figur som bara finns i sluten, se fig() i slutgfx.js */
-const SLFALT=["sikt","rek","pump","hoj","bet","oga","kind","flin","hem","ving","gloria","krita","tar","tom","smuts","hop","hjart","amb","stor","blink","fjaril","pocka","gnist","lyft","av","hl","fal","ben","gles","B","dy","shake"],SLHIN=[];/* rasmassorna i slut A: [X, Z, halva bredden, halva djupet] */
+const SLFALT=["vip","niv","kork","sikt","rek","pump","hoj","bet","oga","kind","flin","hem","ving","gloria","krita","tar","tom","smuts","hop","hjart","amb","stor","blink","fjaril","pocka","gnist","lyft","av","hl","fal","ben","gles","B","dy","shake"],SLHIN=[];/* rasmassorna i slut A: [X, Z, halva bredden, halva djupet] */
 /* vad som syns utanför bilrutorna i film: 0 staden i natt, 1 landet i mörker, 2 landet i glädje, 3 staden i glädje. tand är hur många fönster som lyser */
 const VAGL={v:0,tand:1};
 const TRO=6.5,markH=(X,Z)=>iKBx(X)?kbH(X,Z):iSkog()?skH(X,Z):iPub(X,Z)?PB.golv:UTE.inne(X,Z)?TRO:Z<=PB.z1+27&&Z>=PB.z1-3&&Math.abs(X-PB.dX)<34?PB.golv*.5:Z>-142||Z<-236||GRAND.some(g=>X+WX>g[0]&&X+WX<g[1])?0:TRO*Math.min(1,(-142-Z)/9);
