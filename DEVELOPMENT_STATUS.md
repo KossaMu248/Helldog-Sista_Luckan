@@ -636,3 +636,15 @@ Inte provat: riktig telefon, ljudet.
 - Kylan: Roffe blir kallare och kallare i snö utan vinterkläder, och stelnar till slut.
 - Containern utanför Kebabkompaniet står vid kajen.
 - Test: `tests/servering.py`, `tests/kyla.py`. Kollat i simulerad webbläsare, inte på riktig dator eller telefon.
+
+## Polisbilen, sjukhuset, taken och det som lockar (1 januari 2027)
+- Ny polisbil och ambulans med genomskinliga rutor. De kör alltid framåt och försvinner i en tunnel. Ambulansen syns nu ungefär varje kväll.
+- Filmen när Roffe grips: fasta platser, Ferm sitter kvar, ny replik från polisen, tystnad efter svaret, och kameran lyfter över hela staden innan dagen är slut.
+- Avdelningen ombyggd utan tv. Sjukrummet har fått färg.
+- Tak i närbilderna i alla hus man kan gå in i, och ingen snö inne.
+- Bråket om vem som stod först: den man väljer stannar.
+- Skylten "Strax tillbaka" (V) håller kvar kön medan man handlar.
+- Tolv lockelser som drar Roffe från vagnen och ställer honom precis före något annat.
+- Roffe sitter på en tunna på puben i filmerna, inte genom en stol.
+- Roffe och Helveteshunden gjorda i Blender kom in från ägarens andra arbetspass och är ihopslagna med det här.
+- Test: `tests/fordon.py`, `tests/lockelser.py`. Kollat i simulerad webbläsare, inte på riktig dator eller telefon. Ljudet är inte avlyssnat.
