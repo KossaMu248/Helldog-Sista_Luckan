@@ -1,6 +1,6 @@
 """Spelar in bilens låt (slut A) med riktiga instrument: inspelad bas och trummor ur FluidR3 GM (Frank Wen, MIT), och gitarrsträngar som räknas ut en och en genom en förstärkare och en högtalarlåda som räknas ut här.
    python3 verktyg/ljud/hogvag.py <mapp>   kräver: apt install fluidsynth fluid-soundfont-gm, ffmpeg, numpy
-   Skriver <mapp>/hogvag.wav (att lyssna på) och src/hogvagljud.js (mp3 i base64, det spelet använder). Noterna är desamma som ägaren godkände: ändra dem inte."""
+   Skriver bara <mapp>/hogvag.wav och .mp3. ANVÄNDS INTE I SPELET: ägarens egen inspelning tog över (billat.py). Kvar för riffet och solots skull."""
 import sys,os,subprocess,struct,wave,base64,math
 import numpy as np
 UT=sys.argv[1]; os.makedirs(UT,exist_ok=True); SR=44100; BPM=116; S16=60/BPM/4; TAKT=S16*16; SF='/usr/share/sounds/sf2/FluidR3_GM.sf2'; rng=np.random.default_rng(66)
@@ -143,8 +143,6 @@ d=midi('tru',0,trummor(),9); d/=np.abs(d).max(); d=np.vstack([rum(np.tanh(falt(c
 m=mix.mean(0); e=np.sqrt(np.convolve(m[::32]**2,np.ones(120)/120,'same')); e=np.interp(np.arange(N),np.arange(len(e))*32,e); g=1/np.maximum(1,(e/.16))**.5; mix*=g; mix=np.tanh(mix/np.abs(mix).max()*1.9)*.89; mix[:,-int(.4*SR):]*=np.linspace(1,0,int(.4*SR))
 w=wave.open(f'{UT}/hogvag.wav','wb'); w.setparams((2,2,SR,0,'NONE','')); w.writeframes((mix.T*32767).astype('<i2').tobytes()); w.close()
 subprocess.run(['ffmpeg','-y','-loglevel','error','-i',f'{UT}/hogvag.wav','-codec:a','libmp3lame','-b:a','112k',f'{UT}/hogvag.mp3'],check=True); b=base64.b64encode(open(f'{UT}/hogvag.mp3','rb').read()).decode()
-ROT=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-open(f'{ROT}/src/hogvagljud.js','w').write(f'/* Bilens låt i slut A, inspelad med verktyg/ljud/hogvag.py. Instrumenten är ur FluidR3 GM, Copyright (c) 2000-2002, 2008 Frank Wen, MIT-licens. Ändra aldrig här: kör om verktyget */\nconst HOGVLJ={{in:{4*TAKT:.5f},ut:{36*TAKT:.5f},mp3:"{b}"}};\n')
 print('sek',round(TOT,1),'mp3 kB',len(b)*3//4//1024)
 for a,b_,n in((0,2,'intro'),(4,12,'vers'),(12,20,'ref'),(20,28,'solo')):
     y=m[int(a*TAKT*SR):int(b_*TAKT*SR)]; P=np.abs(np.fft.rfft(y))**2; f=np.fft.rfftfreq(len(y),1/SR); print(n,[round(float(P[(f>=l)&(f<h)].sum()/P.sum()),2) for l,h in((0,100),(100,400),(400,1000),(1000,3000),(3000,20000))])

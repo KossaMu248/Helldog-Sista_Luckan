@@ -16,5 +16,4 @@ out="".join(delar).replace("/*START*/",start.replace("__BYGGE__",bygge)).replace
 (R/"dist/handstil-LICENSE.txt").write_bytes((R/"vendor/handstil-LICENSE.txt").read_bytes())
 (R/"dist/skyltar-LICENSE.txt").write_bytes((R/"vendor/skyltar-LICENSE.txt").read_bytes())
 (R/"dist/three-LICENSE.txt").write_bytes((R/"vendor/three-LICENSE.txt").read_bytes())
-(R/"dist/musik-LICENSE.txt").write_bytes((R/"vendor/musik-LICENSE.txt").read_bytes())
 print("dist/index.html",len(out),"tecken, version",bygge)

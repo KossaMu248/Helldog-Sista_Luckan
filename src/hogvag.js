@@ -1,6 +1,6 @@
 /* ===== LÅTEN I BILEN (HOGV): hemresan från gården i slut A =====
-   En inspelning med riktiga instrument (hogvagljud.js), gjord med verktyg/ljud/hogvag.py där noterna står. Rak hårdrock i A, 116 slag i minuten: gitarren ensam fyra takter, sedan vers, refräng, solo och refräng som går runt.
-   Ägaren har godkänt låten och vill att den låter som riktiga instrument: byt aldrig tillbaka till uträknade toner.
+   Ägarens egen inspelning (hogvagljud.js), klippt med verktyg/ljud/billat.py: 116 slag i minuten, fyra takter genom den gamla bilradion, sedan slår den till och går runt.
+   Ägaren har valt låten: byt aldrig tillbaka till uträknade toner.
    varm() packar upp den medan man är på gården. spela(M,pa) startar och stannar den i bussen M.ren, anropas varje bild av SLA.ljud() */
 const HOGV=(()=>{let B=null,kAC=null,vantar=0,S_=null;
  const varm=()=>{if(!AC||kAC===AC&&(B||vantar))return;if(!AC.decodeAudioData)return;kAC=AC;B=null;vantar=1;const s=atob(HOGVLJ.mp3),u=new Uint8Array(s.length);for(let i=0;i<u.length;i++)u[i]=s.charCodeAt(i);const ac=AC;AC.decodeAudioData(u.buffer,b=>{if(kAC===ac){B=b;vantar=0}},()=>{vantar=0})};
