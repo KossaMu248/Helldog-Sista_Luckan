@@ -38,7 +38,8 @@ function gomdig(s){G.jakt.sett=ser();P.gomd=s;P.x=s.x;P.y=s.y;P.mov=false;for(co
 const dorr=(X,bak)=>({x:WX+X+(bak?50:-20),y:412+(BILZ+BILM[1]+29)/KZ});
 function*gaRunt(k,x,y,nara=5,max=22){for(let t=0;t<max&&Math.hypot(x-k.x,(y-k.y)*KZ)>nara;t+=.05){const w=NEM.vag(k,{x,y});k.tx=w.x;k.ty=w.y;yield .05}k.tx=k.x;k.ty=k.y}
 function*bilIn(X){G.bil={X:oX(1150,2050),mal:X,Z:BILZ};chat("polis",3);for(let i=0;i<6;i++)tone(i%2?620:830,.36,"triangle",.07,undefined,i*.38);yield()=>!G.bil||Math.abs(G.bil.X-G.bil.mal)<4;noise(.2,300,.3)}
-function*bilUt(){if(!G.bil)return;G.bil.mal=oX(1250,2250);for(let i=0;i<5;i++)tone(980,.22,"square",.03,undefined,.3+i*.5);yield()=>!G.bil||G.bil.X>G.bil.mal-250;G.bil=null}
+/* den kör ut åt det håll nosen pekar, längs hela gatan. Den backar aldrig härifrån: filmen efteråt fortsätter åt samma håll */function*bilUt(){const B=G.bil;if(!B)return;B.stopp=0;B.mal=bilBort(B);noise(.5,140,.16);for(let i=0;i<4;i++)tone(i%2?620:830,.3,"triangle",.05,undefined,.5+i*.4);const t=T;yield()=>G.bil!==B||Math.abs(B.X-B.mal)<8||T-t>14;if(G.bil===B)G.bil=null}
+/* västerut genom valvet i viadukten (gfx.js), helt ur sikte */const bilBort=B=>B.v0>0?vX(-2050):vX(-2300);
 function*polis(nu){G.pvag=1;if(!nu)yield rnd(7,14);const ok=()=>mode==="spel"&&!G.hold&&!G.ask&&!G.combo&&!G.kok&&!G.vild&&!G.slakt&&!(G.hell>0)&&!G.lag&&!G.meter&&(G.open||!P.in)&&!PUB.inne(P)&&!GRO.inne(P)&&!G.supt;yield()=>G.over||G.closing||ok();if(G.over||G.closing){G.pvag=0;return}
  G.hold++;yield*bilIn(370);const d0=dorr(370),k=act("polis",d0.x,d0.y,{sd:120});noise(.12,500,.4);
  const vid=()=>P.in?[WX+128,438]:[P.x+(k.x>P.x?64:-64),P.y];for(let i=0;i<600;i++){const m=vid(),w=NEM.vag(k,{x:m[0],y:m[1]});k.tx=w.x;k.ty=w.y;if((Math.hypot(k.x-m[0],(k.y-m[1])*KZ)<6||!P.in&&Math.hypot(k.x-P.x,(k.y-P.y)*KZ)<75)&&!P.sop)break;yield .1}k.tx=k.x;k.ty=k.y;k.dir=k.x>P.x?-1:1;k.arm=k.arm2="hips";
@@ -78,7 +79,7 @@ function undan(B,s,dt){for(const a of[...G.actors,P]){if(flyg(a)||a===P&&(P.in||
 /* ===== VARJE BILDRUTA ===== */
 function lagTick(dt){if(P.sop>0)P.sop-=dt;const F=G.fh;if(F&&F.on&&!F.kl){F.t+=dt;const inn=(K.right?1:0)-(K.left?1:0);F.v+=(F.x*1.5+Math.sin(F.t*1.7+1)*.5+Math.sin(F.t*3.1)*.35+inn*3.4)*dt;F.v*=Math.exp(-1.25*dt);F.x+=F.v*dt;if(Math.abs(F.x)>1){F.x=Math.sign(F.x);F.v*=-.25}F.ute=Math.abs(F.x)>.42;F.m+=dt*(F.ute?G.lag==="jakt"?26:13:-3);F.m=cl(F.m,0,100);if(F.ute&&(F.t*6|0)!==F.p){F.p=F.t*6|0;tone(180,.05,"square",.04)}if(F.m>=100&&G.ask&&G.ask.res===null)G.ask.res=-1;fhRita(F)}
  if(P.led){const l=P.led,sk=iSkugga(P),w=NEM.vag(P,l),dx=w.x-P.x,dy=w.y-P.y,d=Math.hypot(dx,dy)||1;if(Math.hypot(l.x-P.x,l.y-P.y)<4){P.led=null;P.mov=false}else{const v=Math.min(d,(l.v||(sk?170:78))*dt);P.x+=dx/d*v;P.y+=dy/d*v;P.dir=dx>0?1:-1;P.mov=true;P.ph+=dt*8}}
- const B=G.bil;if(B){const d=B.mal-B.X,v=Math.min(620,Math.abs(d)*1.9+26)*dt;B.v=d;B.X+=Math.abs(d)<v?d:Math.sign(d)*v;if(Math.abs(d)>3&&!B.stopp)undan(B,Math.sign(d),dt)}
+ const B=G.bil;if(B){const d=B.mal-B.X,v=Math.min(B.fb?760:620,Math.abs(d)*1.9+26,(B.fart=(B.fart||(B.fb?700:0))+420*dt)+40)*dt;if(Math.abs(d)<4)B.fart=0;B.v=d;B.X+=Math.abs(d)<v?d:Math.sign(d)*v;if(Math.abs(d)>3&&!B.stopp)undan(B,Math.sign(d),dt)}
  for(const k of G.kol){k.t+=dt;k.k-=dt;const c=G.queue[0];if(k.k<=0&&k.t>12&&c&&at(c)&&!G.ask&&!G.lag&&!(c.sayT>0)&&dist(c.x,k.x)<140){k.k=28;say(c,pick(["Vad är det jag står i?","Högen har glasögon.","Är det där gratis?"]));S.rep--}
   if(k.t>60&&!k.anm&&!G.pvag&&!G.lag&&!G.closing&&!G.slakt){k.anm=1;toast("Någon har anmält kolhögen till polisen.");run(polis())}}}
 function fhVisa(v){$("fh").hidden=!v;$("fh").classList.remove("nu");if(v){$("fhT").textContent=G.fh.n;$("fhL").textContent=G.fh.kl?"Grepp":"Misstanke";$("fh").classList.toggle("brott",!!G.fh.kl)}}

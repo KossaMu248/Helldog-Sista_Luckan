@@ -77,3 +77,8 @@ Spelas i den vanliga världen, inte i filmvisaren: `scen()` i `stugminne.js`. Ka
 
 ## Rummen
 `RUM.sovrum` och `RUM.sjukhus` ligger i `biogfx.js`, `RUM.kok` och `RUM.avdelning` i `slutgfx.js`. Fönster, utsikt, gardiner, lister, element och allt smått kommer ur `ruminre.js` (`RI.rum(g,namn)`), puben ur `pubinre.js`. Utsikten är tre plan bakom hålet i väggen, så att den rör sig när kameran åker. `PUB_FLASKAN` spelas i den riktiga puben med taket på (`pubb:1`) och startas av `FLASKAN()` i `fest.js`.
+
+## Bilen som åker (1 januari 2027)
+`POLUT(med)` är bilderna från gatan: bilen kör framåt förbi kön och in i tunneln. `POLNATT(med)` är rummet `natten`: kameran lyfter medan bilen blir en prick. `s.bil` är bilens X, ett tal eller en funktion av tiden, `bilmed` de som syns genom rutorna. `BIOX` är scener utan Ferm som ändå spelas av samma motor (`BIO.extra("GRIPEN",klar,c)`).
+
+Rummen på sjukhuset: `RUM.sjukhus` i `biogfx.js` och `RUM.avdelning` i `avdelning.js`. Där är ytorna rena (`RENT.pa`), och trycket på väggen ritas först när bilden är avkodad, annars blir det en svart ruta som ser ut som en tv.

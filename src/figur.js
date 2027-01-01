@@ -4,14 +4,16 @@
 const figur=u=>s=>{Object.assign(s.uniforms,u);
  s.vertexShader=s.vertexShader.replace("#include <common>","#include <common>\nattribute float mt;varying vec3 vP,vO,vS;varying float vT;").replace("#include <begin_vertex>","#include <begin_vertex>\nvP=position;vO=normal;vT=mt;vS=normalize(normalMatrix*vec3(position.x,position.y*.62,position.z+2.));");
  s.fragmentShader=s.fragmentShader.replace("#include <common>",`#include <common>
-varying vec3 vP,vO,vS;varying float vT;uniform sampler2D fm;uniform vec4 fr;uniform float fk,hem,fold,sot,glod,vat,pn,rx;uniform vec3 pf[6],pt[6];float fW;float fG;uniform vec3 hc;float fH,fV;`+NOISE)
+varying vec3 vP,vO,vS;varying float vT;uniform sampler2D fm;uniform vec4 fr;uniform float fk,hem,fold,sot,glod,vat,pn,rx,puls;uniform vec3 pf[6],pt[6];float fW;float fG;uniform vec3 hc;float fH,fV,fP;`+NOISE)
  .replace("#include <color_fragment>",`#include <color_fragment>
  float fine=clamp(1.5-fwidth(vP.y)*2.6,0.,1.);bool hud=vT>.5&&vT<1.5,har=vT>=1.5&&vT<2.5,lad=vT>=2.5&&vT<3.5,byx=vT>=3.5;
  if(hem>-90.&&vP.y<hem){diffuseColor.rgb=hc*(vP.y>hem-.5?.35:1.);byx=true;}
- fV=1.;bool rit=vat>0.;
+ fV=1.;bool rit=vat>0.;/* stycken gjorda i Blender har decimaler i mt (blmodell.js): rena färgytor utan brus. 5 och uppåt är hundens glödande märken */bool ren=!rit&&fract(vT+.05)>.2;fP=0.;
+ if(!rit&&vT>4.9){ren=true;/* två slag som ett hjärta, och ljuset vandrar från axeln ut i näven */float pu=puls<0.?.25:fract(puls-(-vP.y+(vT-5.)*110.)*.0065),s1=(pu-.12)/.075,s2=(pu-.34)/.1;fP=puls<0.?.5:.16+exp(-s1*s1)+.6*exp(-s2*s2);}
  if(rit){/* människorna är tecknade: rena färgytor. Hår med några få ljusa drag, tyg med tuschade veck */fH=0.;
-  if(har){float a=vn(vP*vec3(1.7,.15,.13)+4.);diffuseColor.rgb*=mix(.4,1.15,step(.74,a));}
+  if(har){/* 2.4: tofsar med egen färg (Roffes skägg, roffemodell.js) */if(vT<2.2){float a=vn(vP*vec3(1.7,.15,.13)+4.);diffuseColor.rgb*=mix(.4,1.15,step(.74,a));}}
   else if(!hud&&!lad){float w=vn(vP*vec3(.1,.07,.1)+7.)*6.,q=abs(sin(vP.y*(byx?.2:.17)+w*.8+vP.x*.16)),mk=smoothstep(.58,.74,vn(vP*vec3(.1,.13,.1)+21.));if(fk<.5&&!byx)mk*=smoothstep(-9.,-14.,vP.y);fV=1.-.72*fold*mk*(1.-smoothstep(.05,.05+.06*mk,q));diffuseColor.rgb*=fV;}}
+ else if(ren){fH=0.;diffuseColor.rgb*=.95+.1*vn(vP*.3);}
  else if(hud){float a=vn(vP*3.1),b=vn(vP*7.3);fH=(a*.035+b*.022)*fine;diffuseColor.rgb*=.93+.09*vn(vP*.8)+.05*b*fine;}
  else if(har){float a=vn(vP*vec3(2.4,.34,2.)),b=vn(vP*vec3(5.6,.7,5.));fH=a*.55+b*.25*fine;diffuseColor.rgb*=.58+.55*a+.3*b*fine;}
  else if(lad){fH=vn(vP*2.2)*.12;diffuseColor.rgb*=.85+.3*vn(vP*.9);}
@@ -32,13 +34,13 @@ varying vec3 vP,vO,vS;varying float vT;uniform sampler2D fm;uniform vec4 fr;unif
  fW=0.;if(rit)specularStrength=lad?1.:0.;else if(vat>0.){float up=smoothstep(.1,.85,vO.y),q=smoothstep(.42,.72,vn(vP*.3+11.)*.7+vn(vP*.9+4.)*.3);if(!hud&&!har&&!lad)fW=(.18+.82*up)*q*vat*(1.-min(sot*2.,1.));diffuseColor.rgb*=1.-.3*fW;
   float dr=smoothstep(.8,.88,vn(vP*2.3+2.))*fine*(.25+.75*up)*(hud?.35:har?0.:1.)*vat;specularStrength=(hud?1.1:har?1.8:lad?3.2:.55)+fW*1.6+dr*1.5;fH+=dr*.035;}`)
  .replace("#include <normal_fragment_maps>",`#include <normal_fragment_maps>
- if(rit&&hud&&fk>.5&&fk<1.5)normal=normalize(mix(normal,normalize(vS),.72));
+ if(rit&&hud&&vT<1.1/* öronen behåller sin form */&&fk>.5&&fk<1.5)normal=normalize(mix(normal,normalize(vS),.72));
  {vec3 sx=dFdx(-vViewPosition),sy=dFdy(-vViewPosition),R1=cross(sy,normal),R2=cross(normal,sx);float dt_=dot(sx,R1);vec3 gr=sign(dt_)*(dFdx(fH)*R1+dFdy(fH)*R2);normal=normalize(abs(dt_)*normal-clamp(length(gr)>abs(dt_)*1.1?abs(dt_)*1.1/length(gr):1.,0.,1.)*gr);}`)
  .replace("#include <envmap_fragment>",`#include <envmap_fragment>
  {/* hårda toner som i en tecknad serie: ljuset delas i steg, huden går från varm dager till mörkbrun skugga */
  vec3 lj=reflectedLight.directDiffuse+reflectedLight.indirectDiffuse;const vec3 LU=vec3(.3,.59,.11);float al=max(dot(diffuseColor.rgb,LU),.003),li=dot(lj,LU)/al,x=sqrt(max(li,0.))*3.3,f=fwidth(x)*.8+.02,b=floor(x)+smoothstep(.5-f,.5+f,fract(x)),n=(b+.32)*(b+.32)/10.9;
  vec3 lc=lj/max(diffuseColor.rgb,vec3(.003));lc/=max(dot(lc,LU),.003);lc=mix(vec3(1.),lc,.8);float tn=clamp(b/2.6,0.,1.);
- vec3 a_=diffuseColor.rgb*(hud&&rit?mix(vec3(.86,.62,.5),vec3(1.14,1.04,.86),tn):vec3(1.));outgoingLight=a_*lc*n+a_*.03+totalEmissiveRadiance+fG*vec3(1.7,.42,.05)+(lad?.25:0.)*step(.12,dot(reflectedLight.directSpecular,LU))*vec3(.8);}
+ vec3 a_=diffuseColor.rgb*(hud&&rit?mix(vec3(.86,.62,.5),vec3(1.14,1.04,.86),tn):vec3(1.));outgoingLight=a_*lc*n+a_*.03+totalEmissiveRadiance+fG*vec3(1.7,.42,.05)+fP*vec3(.95,.13,.05)*(.6+.5*fP)+(lad?.25:0.)*step(.12,dot(reflectedLight.directSpecular,LU))*vec3(.8);}
 `)};
 const RG=(c,a=1)=>`rgba(${c.map(v=>Math.round(cl(v,0,1)*255)).join(",")},${a})`;
 /* mjuk fläck */
@@ -109,6 +111,8 @@ function malaPlagg(sp,sk_=1){const U=8*sk_,W=PLR[2]*U,cv=document.createElement(
   sida(0,()=>{rut();flack(x,0,20,16,16,[1,.9,.7],.1);for(const k of[-1,1])pol(RG(C),k*13.6*w,54,k*24,54,k*24,27,k*22.6*w,27,k*22.6*w,30,k*13.6*w,30);const yv=25,v=(54-yv)*.36;pol(RG(C),-v-1,54,v+1,54,0,yv-1.6);pol(RG(sn),-6.4,54,6.4,54,0,35);flack(x,0,48,5,7,mulc(sn,.45),.6);flack(x,0,40,1.4,5,mulc(sn,.5),.5);for(const k of[-1,1]){pol(ljus(.1),k*.2,35,k*6.2,52,k*9.6,49,k*6,39.4);lin("#000a",.35,k*.2,35,k*6,39.4,k*9.6,49);sy(k*.8,35.6,k*5.8,40);lin(RG(mulc(hx3(sp.vest[1]),.7)),.85,k*(v+.5),54,0,yv-1.4)}lin("#0008",.4,0,35,0,yv);lin(RG(mulc(hx3(sp.vest[1]),.6)),.5,.9,yv-1,.9,-8);for(const y of[20.5,14,7.5])knapp(-.2,y,1.15,"#2a1a10");for(const k of[-1,1]){x.fillStyle=RG(mulc(hx3(sp.vest[1]),.75));x.fillRect(k*9-3.6,11,7.2,1.3);lin("#0008",.3,k*9-3.6,10.9,k*9+3.6,10.9)}});
   sida(1,()=>{pol("#0000",0,0,1,0,1,1)})}
  else if(ty==="rock"){/* badlakanet: vikningen fram och veck, helt vitt utan märke */const vk=L=>{for(const[a,b,y0,y1]of L)lin(mörk(.62,.6),.45,a,y0,b,y1)};sida(0,()=>{lin(mörk(.4),.6,15,36,13.4,14,16,-24);vk([[-15,-12,6,-14],[-9,-8,4,-18],[-2,-3,3,-12],[5,4,4,-20],[-16,-12,33,24],[17,18,30,12]])});sida(1,()=>{vk([[-14,-12,28,4],[-5,-6,30,-10],[4,3,26,-14],[12,12,30,6]])})}
+ else if(ty==="shirt"||ty==="quilt"){const ru=()=>{if(ty==="quilt"){for(let i=-90;i<90;i+=7){lin(mörk(.42,.85),.42,i-41,-28,i+41,54);lin(mörk(.42,.85),.42,i+41,-28,i-41,54);lin(ljus(.3,.35),.18,i-40.4,-28,i+41.6,54)}}else{/* rutig skjorta: breda ränder, mörkast där de möts, och en tunn ljus tråd */x.fillStyle=mörk(.62,.5);for(let i=-91;i<60;i+=7)x.fillRect(i-1.15,-28,2.3,82);for(let j=-28;j<54;j+=7)x.fillRect(-24,j-1.15,48,2.3);for(let i=-87.5;i<60;i+=7)lin(ljus(.45,.45),.22,i,-28,i,54);for(let j=-24.5;j<54;j+=7)lin(ljus(.45,.45),.22,-24,j,24,j)}};
+  sida(0,()=>{if(!sp.slat)ru();nyans();if(ty==="quilt"){zip(3,46);mudd(-3,3.4);for(const k of[-1,1])lin("#0009",1,k*6.4,19,k*10.4*w,10)}else{lin(mörk(.35,.8),.35,1.6,47,1.6,-5);for(const k of[-1,1])som(k*9.5*w,24,k*8.6*w,2)}});sida(1,()=>{if(!sp.slat)ru();nyans();if(ty==="quilt")mudd(-3,3.4);else{som(-24,40.5,24,40.5);som(-1.6,40.5,-1.6,-4);som(1.6,40.5,1.6,-4)}})}
  else if(ty==="sweat"){sida(0,()=>{for(const k of[-1,1])flack(x,k*17,22,5,24,[0,0,0],.25);flack(x,0,30,13,12,[1,.95,.85],.05);x.strokeStyle=mörk(.5);x.lineWidth=.4;x.beginPath();x.moveTo(-8.6,51);x.quadraticCurveTo(0,43.2,8.6,51);x.stroke()});sida(1,()=>{som(-24,40,24,40)})}
  else if(ty==="tee"){const sn=hx3(sp.skin);sida(0,()=>{nyans();for(const k of[-1,1])flack(x,k*7,33,6,3.4,[1,.85,.95],.12);for(const k of[-1,1])lin(mörk(.55,.35),.6,k*13,40,k*8,30);lin(mörk(.55,.3),.6,-11,12,0,9,11,12);pol(RG(sn),-8,54,8,54,0,39.5);flack(x,0,50,7,6,mulc(sn,.5),.55);for(const k of[-1,1]){lin(mörk(.68),1.3,k*8.3,54,0,39);lin(mörk(.4,.8),.25,k*8.9,53.6,0,37.9)}});sida(1,()=>{nyans();lin(mörk(.6),1.2,-9,50,0,48.4,9,50);som(-24,40,24,40)})}
  if(sp.txt)for(const b_ of[0,1])sida(b_,()=>{const f=b_?7.6:3;x.save();x.translate(b_?0:6.6,b_?31:29);x.scale(1,-1);x.font=`900 ${f}px Arial,sans-serif`;x.textAlign="center";x.fillStyle="#dfe6ea";x.fillText(sp.txt,0,0);x.fillStyle="#c9d24a";x.fillRect(-24,b_?12:20,48,2.2);x.restore()});

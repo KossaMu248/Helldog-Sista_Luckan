@@ -419,3 +419,26 @@ Kapitlen: 1 (35 kunder), 2 (35, och köp bilen), 3 (45), 4 "Ut ur stan" (50), 5 
 
 ## Kläder och fickor (`src/klader.js`)
 Öppnas med I på gatan eller från pausmenyn. Kängor med broddar (gränden till vänster om vagnen) och snöskor (timmerbodens vägg) gör att han inte halkar, halsduken (en stolpe vid gården) ger lite tålamod i kylan, jackan kan vara på, av eller på vid behov. Fickorna visar det han bär på.
+
+## Skylten "Strax tillbaka" (`SNART` i `src/skylten.js`)
+V i vagnen, eller knappen Strax. Roffe hänger ut skylten och kliver ut. Medan den hänger väntar kön (`SNART.fart()` bromsar väntan, beställningen och irritationen) i 170, 125, 90 och 60 sekunder, mindre för varje gång samma dag. Kommer han tillbaka i god tid stiger ryktet med ett. Går tiden ut blir skylten en lögn: de tröttnar fortare än utan den. Den tas ner av sig själv när han går in. Den sparas inte. Rutan `FORSTA.snart` förklarar den när maten nästan är slut och någon väntar.
+
+## Lockelserna (`LOCKA` i `src/lockelser.js`)
+Har Roffe stått 150 sekunder i vagnen, och det är lugnt, ringer eller kommer någon. Vid ja hängs skylten ut, det blir svart i tre sekunder med en torr rad, och sedan står han precis intill det. Sista steget är spelarens.
+
+| id | Vem | Var han hamnar | Sista steget |
+|---|---|---|---|
+| dans | Maggan ringer | kanten av dansgolvet, lagom full | Dansa |
+| skal | någon på gatan | mitt på puben, en gäst kommer med glas | svara (flaskan eller en runda) |
+| bord | telefonen | bredvid en tom stol på puben | Sätt dig |
+| gransd | någon på gatan | gränden, Ferm väntar | Prata |
+| buss | någon på gatan | busskuren, biljetten är betald (`G.lockB`) | Kliv på bussen |
+| garage | någon på gatan | garaget, om bilen inte är köpt | Titta på bilen |
+| gard | Arne ringer | vid bilen, om den är köpt | Bilen |
+| bas | Siv | tjugo steg från rejvet | gå mot ljuset |
+| stugan | Arne | öppningen till Styggens tomt, om han aldrig varit där | gå in |
+| fiske | Arne | bryggan | Fiska |
+| bastu | Siv | bastudörren | Basta |
+| torn | Siv | jakttornets stege | Klättra |
+
+Det han inte har sett går först. Högst tre om dagen, 150 till 230 sekunder emellan. Två nej i rad, sedan tar nästa med honom utan att fråga. Händelsen `LURED` skickas på bussen. Alla går att prova i testmenyn under Roffe och vagnen, "Det som drar honom från vagnen".
