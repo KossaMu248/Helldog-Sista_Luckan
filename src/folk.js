@@ -79,7 +79,7 @@ const FOLK=(()=>{
  const ledig=(k,p,max=900)=>{const l=PLA.filter(q=>q.k===k&&!q.av&&av(p,q.X,q.Z)<max&&fri(q.X,q.sitt?q.Zf:q.Z,10)&&!(Math.hypot(px()-q.X,pz()-q.Z)<40));return l.length?pick(l):null},ta=(p,q)=>{if(q.av&&q.av!==p)return false;q.av=p;return true};
  const portar=()=>{if(!inneL||inneL.n!==PORTAR.length){inneL=PORTAR.filter(d=>d.butik!=="Grossen"&&fri(d.X,-196,12)&&(()=>{const a={X:0,Z:220},b={X:d.X,Z:-196};return!ingen(a,b,NEM.hitta(a,b))})());inneL.n=PORTAR.length}return inneL};
  const port=(p,max=1e9)=>{const l=portar().filter(d=>Math.abs(d.X-p.X)<max&&!d.butik&&!(Math.abs(d.X-px())<40&&pz()<-150));return l.length?l.sort((a,b)=>Math.abs(a.X-p.X)-Math.abs(b.X-p.X))[Math.min(l.length-1,Math.random()*2.6|0)]:null};
- /* där folk kommer in och går ut, och bredden där det händer något: runt Roffe, så att det är lika mycket folk var han än är */const ENDA=()=>[[vX(-1560),-186],[vX(-1560),220],[oX(1000,1700),-180],[oX(1000,1700),220],[vX(-1540),-690],[oX(1000,1680),-690]],bredd=(a=-1300,b=1450)=>[vX(a),oX(1300,b)];
+ /* där folk kommer in och går ut, och bredden där det händer något: runt Roffe, så att det är lika mycket folk var han än är */const ENDA=()=>[/* öster om anslagstavlan: vid -1560 stod man i den och kom aldrig fram */[vX(-1535),-190],[vX(-1560),220],[oX(1000,1700),-180],[oX(1000,1700),220],[vX(-1540),-690],[oX(1000,1680),-690]],bredd=(a=-1300,b=1450)=>[vX(a),oX(1300,b)];
  /* --- in och ut ur husen --- */
  function inPort(p,d,till,o={}){uppdrag(p,{k:o.k||"port",X:d.X,Z:d.Z+28,ry:HV_,t:0,slut(){p.nu={k:"port",X:d.X,Z:d.Z-12,t:4,d};p.st="in";p.till=till;p.o=o}})}
  function inTick(p,dt){const d=p.nu.d;d.ut=.9;p.nu.t-=dt;const a=p.a;if(a){a.ry3=null;if(d.o>.7||p.nu.t<2){a.tx=WX+d.X;a.ty=412+(d.Z-14)/KZ;a.sd=60}if(Z_(a)>d.Z-8&&p.nu.t>0)return}else if(p.nu.t>2.6)return;
@@ -131,7 +131,7 @@ const FOLK=(()=>{
  const HV2=Math.PI,POSTER=[
   {id:"gitarr",typ:"musik",X:3040,Z:-276,ry:0,tak:[2664,-197]},
   {id:"turist",typ:"turist",X:3110,Z:-236,ry:HV2-.35,pose:()=>({arm:"phone",arm2:"phone",item:"kamera"})},
-  {id:"kaffe",typ:"gast",X:2486,Z:-182,ry:.4,pose:()=>({arm:Math.random()<.5?"hold":"phone",item:"cup",arm2:"ficka"})},
+  {id:"kaffe",typ:"gast",X:2436,Z:-124,ry:.4,pose:()=>({arm:Math.random()<.5?"hold":"phone",item:"cup",arm2:"ficka"})},
   {id:"bion",typ:"gast",X:2718,Z:-196,ry:-.35,tak:1,pose:()=>({arm:"hold",item:"cigg",lean:-.05})},
   {id:"buss",typ:"gast",X:2262,Z:-176,ry:.5,pose:()=>pick([{arm:"klocka",arm2:"ficka"},{arm:"hips",arm2:"ficka"},{arm:"phone",item:"phone",hdx:.26}])},
   {id:"vast",typ:"gast",X:-930,Z:-190,ry:.3,pose:()=>pick([{arm:"ear",item:"phone"},{arm:"hold",item:"cigg"}])},

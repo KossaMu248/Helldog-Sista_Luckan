@@ -101,7 +101,7 @@ EARLY_CLOSURE har även `under` (`strid`, `gral` eller tomt). Livestreamen skick
 Ketchup, senap och stark sås ligger i `S.sas` som `[portioner i flaskan, flaskor i reserv]` och sparas mellan kvällarna. En flaska är 8 portioner (16 för ketchup med Industriketchup). Nytt spel: en flaska av varje och en i reserv av ketchup och senap. Nya köps hos Grossen (15, 15 och 20 kr, bokförs som råvaror). Senap och stark sås byts av sig själva när flaskan är tom, ketchupen byts för hand. När allt är slut betalar kunden 10 kr mindre och beställningen går vidare utan. Ketchuptanten tömmer flaskan men en ny följer med, så hon kan alltid serveras. Dagsavslutet visar vad som är kvar, och är något under 5 portioner påminner spelet när dagen börjar.
 
 ### Tillbehören
-Varje köp under "Rusta vagnen" syns: köskylt vid vagnens vänstra gavel, kaffebryggare på bakre skåpet, kromad ram och gasolflaska för grillen, större ketchupflaska, mikrofon vid streamingmobilen och telefonsvarare med blinkande lampa på disken. Rastborden (350 kr) och parasollerna (200 kr, kräver borden) ställs mitt emot vagnen och finns bara i stan: kunderna sitter där och äter (`SERV.efter()`), och `dragning()` stiger med 0,07 och 0,05. Utan parasoll är borden tomma när det regnar eller snöar.
+Varje köp under "Rusta vagnen" syns: köskylt vid vagnens vänstra gavel, kaffebryggare på bakre skåpet, kromad ram och gasolflaska för grillen, större ketchupflaska, mikrofon vid streamingmobilen och telefonsvarare med blinkande lampa på disken. Rastborden (350 kr) och parasollerna (200 kr, kräver borden) ställs till vänster om vagnen och finns bara i stan: kunderna sitter där och äter (`SERV.efter()`), och `dragning()` stiger med 0,07 och 0,05. Utan parasoll är borden tomma när det regnar eller snöar.
 
 ## Affischer och kundflöde
 
@@ -420,7 +420,7 @@ Kapitlen: 1 (35 kunder), 2 (35, och köp bilen), 3 (45), 4 "Ut ur stan" (50), 5 
 ## Uteserveringarna (`src/servering.js`, `SERV`, mått `UTE` i `src/draw.js`)
 - **Bennys däck**: X 300 till 714, Z -146 till 22. Öppet mot trottoaren, staket mot gatan. Disk med plats för tre i kön (`SERV.KO`), två bänkbord med fyra platser var, parasoller med värme, ljusslinga. Den som är hungrig (`AKT.kebab`) går in genom dörren (`SERV.inKebab()`), kommer ut med rullen och sätter sig. Den som är törstig (`AKT.bar`, en gång per kväll) går till disken, Benny tappar i `SERVK.tapp` sekunder. Utan ledig plats säljs inget glas, och glaset lämnar aldrig däcket. Varje glas räknas en gång i berusningen (`tomt()`). Är det glest går någon som ändå är ute dit (`locka()`, `SERVK.minst`). Är det fullt eller oväder tar de med sig kebaben därifrån.
 - **Skyltarna**: "VI HAR FULLSTÄNDIGA RÄTTIGHETER" på staketet och i ljuslådan bakom baren. Uttrycket är det riktiga, från små krogar och pizzerior: tillstånd att servera öl, vin och sprit. E vid staketet läser skylten. Roffe kan köpa en stor stark av Benny (`BENK.ol`), som säger nej i samma läge som Maggan varnar (`FYLT.varn`).
-- **Roffes rastbord** (`S.up.bord`, `S.up.parasoll`): X 150 och 300, Z 206. Den som har handlat sätter sig där.
+- **Roffes rastbord** (`S.up.bord`, `S.up.parasoll`): till vänster om vagnen, X -420 och -560, Z -80. Den som har handlat sätter sig där.
 - **Roffe** kan sätta sig vid båda (`SERV.sittR()`, `DAGS.vid()`), första steget reser honom.
 - Platserna ligger i `FOLK.PLA` med `k:"kebab"` och `k:"korvb"`. I åska och storm reser sig alla.
 - Hindren (`UTE.hin()`) gäller bara i stan och aldrig i sluten, där däcket inte finns.

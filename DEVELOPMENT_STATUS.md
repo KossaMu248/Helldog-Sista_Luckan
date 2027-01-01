@@ -648,3 +648,12 @@ Inte provat: riktig telefon, ljudet.
 - Roffe sitter på en tunna på puben i filmerna, inte genom en stol.
 - Roffe och Helveteshunden gjorda i Blender kom in från ägarens andra arbetspass och är ihopslagna med det här.
 - Test: `tests/fordon.py`, `tests/lockelser.py`. Kollat i simulerad webbläsare, inte på riktig dator eller telefon. Ljudet är inte avlyssnat.
+
+## Genomgången av stan (1 januari 2027)
+- Rastborden står till vänster om vagnen, bilen är parkerad vid kajen i väster.
+- Containern och bajamajan hör till ett vägarbete i hörnet mot kajen.
+- Plankorna med gula lådor på bakgatan är borta. De var bakdörrar som hamnat framför fasaderna.
+- Muren mot bakgården är hel. Grossens rum syns inte från bakgatan. Snön har inga svarta streck.
+- Toaletten syns som en del av huset så fort man är på puben, och dörren går av sig själv åt båda hållen.
+- Sällskap står glesare och aldrig i gångstråken.
+- Test: `tests/omradet.py`. Kollat i simulerad webbläsare, inte på riktig dator eller telefon.
