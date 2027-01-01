@@ -2,7 +2,7 @@
    Långt inne i skogen, på andra sidan bäcken: ljust sågspån på marken, en skivvändare bakom ormbunkar, högtalare spända mot stammarna, granar som lyser rosa nerifrån och violetta lasrar från hyllor i träden.
    Bara på natten (pa()). På dagen står bordet kvar under en presenning och ingen är där. Kommer hunden springer alla, och då är det slut för den natten (S.dag.rejvS).
    REJV.tick() håller folket, musik() skivorna (SKIVOR, fem stycken i blandad ordning, hörs svagt genom skogen, bara basen), REJVG() utseendet. Lamporna är vagnens fyra som lånas ut, granarnas ljus ligger i trädens shader (REJVF). Tänd aldrig egna lampor här */
-/* uTr är svampen (svampen.js): styrka, slag, tid. Träden dansar i sin egen shader (SVAV, i tona() och nmT), bara kring rejvet */const REJVU={uRk:{value:0},uRv:{value:[]},uTr:{value:new THREE.Vector4()}};
+/* uTr är svampen (svampen.js): styrka, slag, tid. Träden dansar i sin egen shader (SVAV, i tona() och nmT), bara kring rejvet. Vektorerna skapas i REJVG(): här uppe finns kanske inte THREE, och då ska felrutan ändå komma */const REJVU={uRk:{value:0},uRv:{value:[]},uTr:{value:null}};
 const SVAV="float sr_=uTr.x*(1.-smoothstep(900.,1350.,length(rot_.xy-vec2(330.,-1868.))));if(sr_>.002){float f_=rot_.x*.011+rot_.y*.017,b_=uTr.y*3.14159,h_=max(0.,wv_.y),m_=min(h_*h_*.0009,h_*.24);wv_.x+=sr_*(sin(b_*.5+f_)*m_+sin(b_*.25+f_)*22.);wv_.z+=sr_*cos(b_*.5+f_)*m_*.35;wv_.y+=sr_*(max(0.,sin(b_+f_))*10.-h_*.05*sin(b_+f_));}";
 const REJVF="if(uRk>.01){for(int i=0;i<5;i++){float dr_=length(vWp.xz-uRv[i].xy),qr_=uRk*uRv[i].z*(1.-smoothstep(20.,150.+vWp.y*.25,dr_))*exp(-vWp.y*.0016);qr_=floor(qr_*5.+.3)/5.;gl_FragColor.rgb=mix(gl_FragColor.rgb,(i==1||i==3?vec3(.42,.1,1.):vec3(1.,.02,.8))*(.14+dot(diffuseColor.rgb,vec3(.4,.5,.1))*3.4),min(.9,qr_*.95));}}";
 const REJV=(()=>{
@@ -72,7 +72,7 @@ stigPL(STIG.kiosk[0]-20,STIG.kiosk[1],[STIG.kiosk[0]-26,STIG.kiosk[0]-20,STIG.ki
 
 /* ===== utseendet ===== */
 function REJVG(K_,g,f,h_){const{mk,tm,tmN,tex,G3,skylt}=K_,{bx,cy,kr,mob,stolpe}=h_,q=sr(1996),G=(p=g)=>{const o=new THREE.Group();p.add(o);return o},R_=STIG.rejv,ad=(c,o)=>new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:o,blending:THREE.AdditiveBlending,depthWrite:false,side:2});
- REJVU.uRv.value=Array.from({length:5},()=>new THREE.Vector3(0,0,0));
+ REJVU.uTr.value=new THREE.Vector4();REJVU.uRv.value=Array.from({length:5},()=>new THREE.Vector3(0,0,0));
  /* --- bordet: plankor på bockar, två skivspelare, mixer och lampor som lyser orange --- */
  const X=R_.X,rig=G(),tack=G(),svart="#17181b";for(const s of[-1,1]){bx(f,"#4a3c2e",X+s*52,20,-1994,5,40,30);bx(f,"#4a3c2e",X+s*52,4,-1994,8,4,40)}bx(f,"#5d4a36",X,41,-1994,142,5,40);
  {const p=G(rig);for(const s of[-1,1]){bx(p,svart,X+s*42,47,-1994,40,7,32);cy(p,"#2c2e33",X+s*42-3,51.4,-1994,13,1.6);cy(p,"#c8c3b2",X+s*42-3,52.6,-1994,4,1)}bx(p,"#22242a",X,48,-1994,34,9,32);const l=new THREE.MeshBasicMaterial({color:"#ff8a30"}),v=new THREE.MeshBasicMaterial({color:"#b45cff"});for(let i=0;i<18;i++)mk(G3.BOX,i%5?l:v,p,X-13+i%6*5.2,53,-2003+(i/6|0)*8,2.4,1,2.4).castShadow=false;for(let i=0;i<8;i++)mk(G3.BOX,l,p,X+(i<4?-58:28)+i%4*7,51,-1981,3,1,2).castShadow=false}
