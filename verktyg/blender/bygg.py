@@ -131,7 +131,7 @@ def bula(P,c,r,h): return h*np.exp(-(((P-A(c))/A(r))**2).sum(1))
 DEL={}
 def stycke(d,P,F,farg,mt):
     P=A(P,float);F=A(F); c=farg(P) if callable(farg) else np.broadcast_to(A(farg),(len(P),3)); DEL.setdefault(d,[]).append((P,F,A(c,float).copy(),np.full(len(P),float(mt)) if np.ndim(mt)==0 else A(mt,float)))
-B=json.load(open(f'{MAPP}/bas_{"roffe" if FIG=="mask" else FIG}.json')) if FIG not in('raggarbil','kvast') else {}; SPK=B.pop('sp',None); BAS={k:(A(v['p'],float).reshape(-1,3),A(v['i']).reshape(-1,3),A(v['c'],float).reshape(-1,3),A(v['m'],float)) for k,v in B.items()}
+B=json.load(open(f'{MAPP}/bas_{"roffe" if FIG=="mask" else FIG}.json')) if FIG not in('raggarbil','kvast','sar') else {}; SPK=B.pop('sp',None); BAS={k:(A(v['p'],float).reshape(-1,3),A(v['i']).reshape(-1,3),A(v['c'],float).reshape(-1,3),A(v['m'],float)) for k,v in B.items()}
 for k,v in (BAS.items() if FIG!='land' else ()): print(k,len(v[0]),v[0].min(0).round(1),v[0].max(0).round(1))
 exec(compile(open(f'{HAR}/{FIG}.py',encoding='utf-8').read(),f'{HAR}/{FIG}.py','exec'))
 exec(compile(open(HAR+'/ut.py',encoding='utf-8').read(),HAR+'/ut.py','exec'))

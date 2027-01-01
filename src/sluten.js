@@ -91,7 +91,7 @@ const SLUT=(()=>{
  /* närmaste fria punkt */
  function fri_(X,Z,r=16){if(NEM.fri(X,Z,r))return[X,Z];for(let d=20;d<520;d+=20)for(let i=0;i<12;i++){const a=i*.5236,x=X+Math.cos(a)*d,z=Z+Math.sin(a)*d*.8;if(NEM.fri(x,z,r))return[x,z]}return[90,130]}
  /* resan mellan kartorna. Hela filmen första gången åt varje håll */
- function res(o,vagn,genom){const F=G.final,n=F.k+"R"+o,kort=E.completedCinematics.includes(n);SLUTS.RES.bild=()=>SLRESA(F.k,o,kort,genom);filmer(["RES"],()=>{F.film_=null;ny(E.completedCinematics,n);E.completedCinematics=E.completedCinematics.filter(q=>q!=="RES");if(vagn)E.vehicleState.X=E.vehicleState.Z=0;E.currentEndingMap=o;E.pos=vagn?[120,150]:[-592,30];varld();cp()})}
+ function res(o,vagn,genom){const F=G.final,n=F.k+"R"+o,kort=E.completedCinematics.includes(n);SLUTS.RES.bild=()=>SLRESA(F.k,o,kort,genom);filmer(["RES"],()=>{if(F.film_==="vag")F.latT=95;F.film_=null;ny(E.completedCinematics,n);E.completedCinematics=E.completedCinematics.filter(q=>q!=="RES");if(vagn)E.vehicleState.X=E.vehicleState.Z=0;E.currentEndingMap=o;E.pos=vagn?[120,150]:[-592,30];varld();cp()})}
  /* ---- det gemensamma i världen ---- */
  function mal(t,u,d=5){const F=G.final;$("slT").textContent=t||"";$("slU").textContent=u||"";if(F)F.malT=d}
  const gnist=(n,X,Y,Z,v,c,z=9,upp=60,damm)=>{const g=G.final.gn;for(let i=0;i<n&&g.length<86;i++){const a=Math.random()*6.283,s=v*(.3+Math.random());g.push({X,Y,Z,vx:Math.cos(a)*s,vy:upp*(.3+Math.random()),vz:Math.sin(a)*s,t:0,T:(damm?1.1:.45)+Math.random()*.6,c,damm,z:z*(.6+Math.random()*.8)})}};
