@@ -37,7 +37,7 @@ function filmHoppa(){const F=FILM;if(!F)return;if(!F.bio){/* en film kan ha ett 
 /* undertexten skrivs ut bokstav för bokstav. Resten ligger osynlig, så att raden inte hoppar */
 function skriv(){const F=FILM,s=F&&F.L[F.i],e=$("fiT");if(!s||!s.t)return;const n=s.bio?F.t<s.fore?0:RM?s.t.length:Math.min(s.t.length,Math.ceil((F.t-s.fore)*38)):RM?s.t.length:Math.min(s.t.length,Math.ceil(Math.max(0,F.t-(s.kl?.25:.05))*Math.max(30,s.t.length/Math.max(.5,F.d-1))));if(F.n===n&&F.ni===F.i)return;F.n=n;F.ni=F.i;const a=document.createElement("span"),b=document.createElement("span");a.textContent=s.t.slice(0,n);b.textContent=s.t.slice(n);b.style.opacity=0;e.replaceChildren(a,b)}
 function filmTick(dt){const F=FILM;if(F.still)return;T+=dt;if(F.avt){if(!$("avJ"))avtalKlar();return}F.t+=dt;F.u+=dt;const s=F.L[F.i];if(s&&s.saga)sagaPapper();if(s&&s.ladda&&!s.klar&&F.u<20&&!window.TEST)F.t=0;if(s&&s.bio)bioLjud(F,s);skriv();if(F.t>F.d&&!s.val)filmNext()}
-function bioLjud(F,s){if(s.ljud)for(const l of s.ljud)if(!l[2]&&F.t>=l[0]){l[2]=1;BIOL[l[1]]&&BIOL[l[1]]()}if(s.t&&!s.sagt&&F.t>=s.fore){s.sagt=1;if(s.sp)voice(s.sp,s.t,s.lv||1)}}
+/* vad som har låtit minns bilden själv, inte ljudraden: raderna delas mellan bilder (SK_ i avratt.js), och då blev alla skott efter det första tysta */function bioLjud(F,s){if(s.ljud){if(s.ljF!==F){s.ljF=F;s.ljN=new Set()}s.ljud.forEach((l,i)=>{if(!s.ljN.has(i)&&F.t>=l[0]){s.ljN.add(i);BIOL[l[1]]&&BIOL[l[1]]()}})}if(s.t&&!s.sagt&&F.t>=s.fore){s.sagt=1;if(s.sp)voice(s.sp,s.t,s.lv||1)}}
 function filmTryck(){const F=FILM,s=F&&F.L[F.i];if(!F||F.avt||s&&(s.val||s.ladda))return;if(F.u>.6&&F.t>.2)filmNext()}
 const SP_=w=>SP[w]||TY[w].sp;
 function*scen(L){film(L);if(FILM)yield()=>!FILM}
