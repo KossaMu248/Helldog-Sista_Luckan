@@ -95,6 +95,9 @@ EARLY_CLOSURE har även `under` (`strid`, `gral` eller tomt). Livestreamen skick
 - Byte sker på dagsavslutet med `kopVagn(k)`: inbytet bokförs in och priset ut under "utrustning". Det går aldrig att tjäna på att byta fram och tillbaka.
 - "Större grill" ger två platser till, högst `max` för vagnen (`platserN()`).
 - Nytt spel börjar på vagn 1. Sparningar från före vagnhandeln får vagn 3 (`flytta()`).
+- Sakerna på vagnarna: `vagnprylar.js`. De visar läget i spelet: såsens nivå och reserven (`S.sas`), bröden (`S.stock.brod`), kaffet (`G.cups`), trasig grill och kortläsare (`S.dag.smuts`).
+- Händerna vid grillen: `grillhand.js`. En bit som tas upp är genast flyttad i spelet (`G.warm`, `G.tray`), `G.lyft` är bara bilden av den på väg dit.
+- Utan tång (korv) eller stekspade (burgare) vänder Roffe med fingrarna: en bit var 2,4 sekunder, och tålamodet sjunker (`fingrar()`).
 - Grafiken: `vG[nr]` i `gfx.js` är det fasta, `vagnVisa(nr)` byter och flyttar det lösa, `vagnbild()` ritar bilderna i handeln. Alla vagnar har Helldogs dekor (`eld()`, `marke()`, `namn()`).
 
 ### Såserna

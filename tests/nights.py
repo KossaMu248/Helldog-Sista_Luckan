@@ -1,4 +1,4 @@
-"""Automatspelare: spelar tre hela kvällar och skriver ut resultatet."""
+"""Automatspelare: spelar tre hela kvällar och skriver ut resultatet. Väntar tills alla figurer är byggda (alla=True): utan figur kommer ingen kund, och då blir kvällarna nästan tomma."""
 from common import *
 BOT='''(nights)=>{const out=[];let stuck=[];for(let N=0;N<nights;N++){let i=0,ls=0,li=0;const st=S.night;while(mode==="spel"&&i<60000){update(.05);i++;if(i%200===0){hud();}
   if(G.sN!==ls){ls=G.sN;li=i}if(i-li>2600&&!stuck[N]&&!G.closing)stuck[N]=JSON.stringify([st,G.time/60,G.queue.map(c=>[c.id,c.say]),G.hold,G.ask&&G.ask.who]);
@@ -12,4 +12,4 @@ BOT='''(nights)=>{const out=[];let stuck=[];for(let N=0;N<nights;N++){let i=0,ls
   out.push([st,mode,i,"serv",G.sN,"fel",G.wN,"kr",S.cash,"kvar",G.tl.length]);if(mode!=="slut")break;if(N<nights-1)document.getElementById("nk").click()}
  return JSON.stringify([out,stuck,Object.keys(S.ach).length])}'''
 with sync_playwright() as p:
-    b,pg=page(p,{'width':1280,'height':720});pg.evaluate("window.TEST=1;requestAnimationFrame=()=>0");pg.evaluate("document.getElementById('nytt').click()");print(pg.evaluate(BOT,3));b.close()
+    b,pg=page(p,{'width':1280,'height':720},alla=True);pg.evaluate("window.TEST=1;requestAnimationFrame=()=>0");pg.evaluate("document.getElementById('nytt').click()");print(pg.evaluate(BOT,3));b.close()

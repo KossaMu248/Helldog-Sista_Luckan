@@ -4,15 +4,16 @@
    kol färdiga bitar per rad, st platserna som i ST, sak var stöldsakerna ligger, skylt menytavlans x, syn hur många kunder vagnen drar av sig själv, ro hur mycket väntan retar, sm hur långt han får stå åt sidan i kaststriden */
 const VAGN=[0,
  {n:"Rishögen",t:"Plywood, röd färg så långt den räckte och två barnvagnshjul. Grillen värmer på ena sidan.",pris:200,varde:100,slots:3,max:4,varm:2,kall:0,fart:.8,takt:1.1,ko:-1,hyra:15,syn:0,ro:.9,dricks:[0,0,0,5],lager:{korv:20,burgare:10,brod:25},
-  x0:-78,x1:72,r0:-58,r1:44,klart:[-60,28],brod:[-28,30],sas:-7,GX:34,GW:60,kol:2,st:[[-54,-200,-46],[-32,-50,-14],[-8,-26,12],[32,-2,200]],sak:{spade:22,korv:40,mobil:4,kassa:59,strom:[69,-56],kaffe:-72,servett:-71,tang:-24},skylt:112,sm:[-12,0]},
+  x0:-78,x1:72,r0:-58,r1:44,klart:[-60,28],brod:[-28,30],sas:-7,GX:34,GW:60,kol:2,st:[[-54,-200,-46],[-32,-50,-14],[-8,-26,12],[32,-2,200]],sak:{spade:24.5,korv:49.5,mobil:3.5,kassa:68.2,strom:[72,-32],mick:[71.5,-48],kaffe:-72,servett:-71,tang:-14},skylt:112,sm:[-12,0]},
  {n:"Släpkärran",t:"En gammal mintgrön glassvagn med Helldog sprejat i svart ovanpå. Fyra platser på grillen och plats för fyra färdiga.",pris:450,varde:225,slots:4,max:6,varm:4,kall:2,fart:.9,takt:1.05,ko:0,hyra:35,syn:.07,ro:.75,dricks:[0,0,5,10],lager:{korv:24,burgare:14,brod:30},
-  x0:-114,x1:98,r0:-90,r1:70,klart:[-86,46],brod:[-41,40],sas:-10,GX:46,GW:92,kol:4,st:[[-84,-200,-58],[-42,-68,-18],[-8,-32,14],[46,0,200]],sak:{spade:30,korv:50,mobil:14,kassa:70,strom:[90,-6],kaffe:-104,servett:-101,tang:-16},skylt:136,sm:[-36,4]},
+  x0:-114,x1:98,r0:-90,r1:70,klart:[-86,46],brod:[-41,40],sas:-10,GX:46,GW:92,kol:4,st:[[-84,-200,-58],[-42,-68,-18],[-8,-32,14],[46,0,200]],sak:{spade:25.5,korv:51.4,mobil:4,kassa:70.5,strom:[100,-25],mick:[87.5,-1.5],kaffe:-104,servett:-101,tang:-16},skylt:136,sm:[-36,4]},
  {n:"Helldog-vagnen",t:"Riktig plåt, sex platser på grillen och varmhållare för åtta. Fem bitar är klara när du öppnar.",pris:1400,varde:700,slots:6,max:8,varm:8,kall:5,fart:1,takt:1,ko:0,hyra:60,syn:.16,ro:.6,dricks:[0,5,5,10],lager:{korv:24,burgare:14,brod:30},
-  x0:-125,x1:125,r0:-102,r1:96,klart:[-98,50],brod:[-44,50],sas:-10,GX:52,GW:126,kol:4,st:[[-98,-200,-68],[-46,-78,-18],[-8,-38,20],[52,4,200]],sak:{spade:34,korv:66,mobil:20,kassa:84,strom:[108,-6],kaffe:-116,servett:-114,tang:-14},skylt:158,sm:[-46,8]},
+  x0:-125,x1:125,r0:-102,r1:96,klart:[-98,50],brod:[-44,50],sas:-12,GX:52,GW:126,kol:4,st:[[-98,-200,-68],[-46,-78,-18],[-8,-38,20],[52,4,200]],sak:{spade:27,korv:60.3,mobil:5,kassa:79.2,strom:[107.5,-1.5],mick:[95,-1.5],kaffe:-116,servett:-114,tang:-14},skylt:158,sm:[-46,8]},
  {n:"Helldog XL",t:"Rundad foodtruck med dubbla hjul, eld på sidorna och kylskåp. Åtta snabba platser, varmhållare för tolv, längre kö och bättre dricks.",pris:3600,varde:1800,slots:8,max:8,varm:12,kall:8,fart:1.25,takt:.85,ko:1,hyra:110,syn:.26,ro:.45,dricks:[0,5,10,20],lager:{korv:36,burgare:24,brod:50},
-  x0:-125,x1:172,r0:-102,r1:96,klart:[-98,50],brod:[-44,50],sas:-10,GX:52,GW:126,kol:4,st:[[-98,-200,-68],[-46,-78,-18],[-8,-38,20],[52,4,200]],sak:{spade:34,korv:66,mobil:20,kassa:84,strom:[108,-6],kaffe:-116,servett:-114,tang:-14},skylt:212,sm:[-46,8]}];
+  x0:-125,x1:172,r0:-102,r1:96,klart:[-98,50],brod:[-44,50],sas:-12,GX:52,GW:126,kol:4,st:[[-98,-200,-68],[-46,-78,-18],[-8,-38,20],[52,4,200]],sak:{spade:27,korv:60.3,mobil:5,kassa:79.2,strom:[107.5,-1.5],mick:[95,-1.5],kaffe:-116,servett:-114,tang:-14},skylt:212,sm:[-46,8]}];
 let LA=VAGN[3],WMAX=8;
 const vagnT=()=>VAGN[S.vagn]?S.vagn:3,platserN=()=>Math.min(LA.max,LA.slots+(S.up.grill?2:0));
+/* grillådans bredd. På de stora vagnarna är den lite smalare än ytan GW, så att såserna får plats mellan bröden och grillen */const GRB=L=>L.GW>100?L.GW-14:L.GW;
 /* platsen för färdig bit nummer i */
 const varmPos=(L,i)=>{const l=i/L.kol|0;return[L.klart[0]-(L.kol-1)*5.5+(i%L.kol)*11+l%2*3,102+l*5.4,-34+(i%2)*2]};
 /* flyttar allt som beror på vagnens mått: platserna, disken, stöldsakerna och hindren på gatan */
