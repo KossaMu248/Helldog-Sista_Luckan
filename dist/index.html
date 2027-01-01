@@ -206,7 +206,7 @@ let hist=[];try{hist=JSON.parse(las(D))||[]}catch(e){}if(!Array.isArray(hist))hi
 /* en start som varken blev lämnad eller gömd avbröts av webbläsaren, oftast för att minnet tog slut */
 let kraschar=0;for(let i=hist.length-1;i>=0;i--){const h=hist[i];if(h.ut||Date.now()-h.t>6e5)break;kraschar++}
 const rec={id:Math.random().toString(36).slice(2,8),t:Date.now(),steg:"start",g:namn,ut:0,klar:0,fel:""};hist.push(rec);hist=hist.slice(-5);const spara=()=>skriv(D,JSON.stringify(hist));spara();
-const t0=performance.now(),DG=window.DG={v:"edb7bb97",id:rec.id,kraschar,boot:0,tider:[],fel:[],nfel:0,forlorad:0,omstart:0,trad:0,klara:0,alla:0,sist:"",nu:"",misslyckade:[],bild:0,fps:0,kv:[],
+const t0=performance.now(),DG=window.DG={v:"34d8cd32",id:rec.id,kraschar,boot:0,tider:[],fel:[],nfel:0,forlorad:0,omstart:0,trad:0,klara:0,alla:0,sist:"",nu:"",misslyckade:[],bild:0,fps:0,kv:[],
  /* när bildens storlek ändras under spelet, och varför */kval(t){DG.kv.push(Math.round((performance.now()-t0)/1000)+" s: "+t);if(DG.kv.length>8)DG.kv.shift()},
  steg(n){const t=performance.now()-t0;DG.tider.push([n,Math.round(t)]);if(DG.tider.length>40)DG.tider.shift();rec.steg=n;spara()},
  klar(){rec.klar=1;spara()},
@@ -232,7 +232,7 @@ addEventListener("pagehide",()=>{rec.ut=1;spara()});addEventListener("pageshow",
 DG.hindra=kraschar>=2&&GP.id!=="saker"&&!window.TEST;
 })();
 </script>
-<script src="three.min.js?v=edb7bb97" onerror="DG.felet('three.js','filen three.min.js gick inte att hämta')"></script>
+<script src="three.min.js?v=34d8cd32" onerror="DG.felet('three.js','filen three.min.js gick inte att hämta')"></script>
 <script>
 "use strict";
 /* ===== FIGURER ===== */
@@ -8062,7 +8062,7 @@ const KYLA=(()=>{
   FILMEN={stad:n=>[...stel(),{w:"benny",z:50,dy:-6,bg:"gata",ry:-.2,arm:"cross",arm2:"cross",t:n>1?"Igen, Roffe? Jag har bara två armar.":"Du stod som en staty. Folk tog bilder."},{w:"roffe",z:50,dy:-4,bg:"gata",ry:.15,arm:"cross",arm2:"cross",mood:"ledsen",t:n>1?"Jag ville se om det var lika kallt.":"Var de bra?"},{w:"benny",z:46,dy:-6,bg:"gata",ry:-.1,arm:"offer",arm2:"down",item:"kopp",t:`Te. ${KYLK.te} kronor. Köp en jacka. Eller ha den på dig.`}],
    skog:()=>[...stel(),{w:"roffe",z:50,dy:-4,bg:"gata",ry:.1,arm:"cross",arm2:"cross",mood:"lugn",t:"Tre hundar. Ovanpå mig. Säg inget till någon."}]};
  function frys(){if(fr)return;const min=fr={t:0},skog=iSkog();P.lock=true;P.mov=false;P.goal=null;for(const k in K)K[k]=k==="ax"||k==="ay"?0:false;const n=S.dag.frusen=(S.dag.frusen||0)+1;roffe("Jag ska bara... stå... still...");
-  run((function*(){for(let i=0;i<9;i++)noise(.05,5200-i*260,.16,i*.13);tone(2600,1.4,"sine",.03,900);yield 1.9;document.body.classList.add("svimma");yield 1.7;film(FILMEN[skog?"skog":"stad"](n),()=>vakna(min,skog,n),1)})())}
+  run((function*(){for(let i=0;i<9;i++)noise(.05,5200-i*260,.16,i*.13);tone(2600,1.4,"sine",.03,900);yield 1.9;document.body.classList.add("svimma");yield 1.7;/* filmen börjar själv med svart. Mörkret måste bort först, annars ligger det över hela filmen */document.body.classList.remove("svimma");film(FILMEN[skog?"skog":"stad"](n),()=>vakna(min,skog,n),1)})())}
  function vakna(min,skog,n){document.body.classList.remove("svimma");if(fr!==min)return;fr=null;P.lock=false;S.dag.kyla=KYLK.kvar;sN=steg();G.time=Math.min(G.time+KYLK.min,Math.max(G.time,EKO.stanger-8));G.pat=cl(G.pat,30,55);S.rep-=n;head(skog?"Korvgubbe hittad under tre hundar. Mår efter omständigheterna bra.":"Korvgubbe stelfrös på öppen gata. Tinades upp på kebab.");
   /* de som stod i kön har väntat hela tiden */for(const c of G.queue)if(c.wait>0)c.wait+=30;
   let X=skog?SYD.eld.X+46:538,Z=skog?SYD.eld.Z-44:-130;if(!skog){const kr=Math.min(KYLK.te,Math.max(0,S.cash));if(kr){bokfor("ovrigt",-kr);kassa()}const k=BENNY.K();k.rel+=5;P.x=WX+X;P.y=412+Z/KZ;if(SERV.sittR("kebab"))toast(`Benny bar in dig i värmen. Te: ${kr} kr. ${KYLK.min} minuter har gått.`);else fri_(X,Z)}else{fri_(X,Z);toast(`Hundarna låg på dig tills du tinade. ${KYLK.min} minuter har gått.`)}

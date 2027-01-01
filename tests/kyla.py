@@ -12,6 +12,8 @@ T='''()=>{const F=[],ut={},ok=(v,t)=>{if(!v&&F.length<30)F.push(t)};window.TEST=
  borja();kla(0,0,0);S.dag.kyla=80;vant(.1);ok(KYLA.steg()===3&&KYLA.fart()<.8&&KYLA.rad()>=80,"steget "+KYLA.steg());hud();ok(!$("hKy").hidden&&+$("hKv").textContent>=80,"syns inte i panelen");S.dag.kyla=0;hud();ok($("hKy").hidden,"syns när det är varmt");
  /* stelfrusen: kvällen går vidare, han sitter i värmen, och det kostar lite */
  borja();kla(0,0,0);const t0=G.time,k0=S.cash;S.dag.kyla=99.5;vant(1);ok(KYLA.stel&&P.lock,"stelnar inte");ok(vant(12,()=>!KYLA.stel),"tinar aldrig");ok(mode==="spel"&&!P.lock&&KYLA.v<50,"fast efteråt "+[mode,P.lock,KYLA.v]);ok(G.time>=t0+KYLK.min,"klockan");ok(S.cash===k0-KYLK.te,"teet kostade "+(k0-S.cash));ok(P.gor&&P.gor.p.q,"sitter inte hos Benny");K.left=true;vant(1.5);K.left=false;vant(.2);ok(!P.gor&&NEM.fri(P.x-WX,Z0(P.y)),"kommer inte upp");ok(!document.body.classList.contains("svimma"),"skärmen är svart");
+ /* filmen syns: mörkret ligger inte kvar över den */
+ borja();kla(0,0,0);window.FILMTEST=1;S.dag.kyla=99.5;ok(vant(8,()=>!!FILM),"ingen film");ok(!document.body.classList.contains("svimma"),"filmen är svart");for(let i=0;i<2000&&FILM;i++)filmTick(.05);window.FILMTEST=0;ok(!FILM&&mode==="spel"&&!KYLA.stel,"filmen tar inte slut");
  /* pank, och samma kväll igen */
  S.cash=12;st(0,300);S.dag.kyla=99.5;vant(1);ok(vant(12,()=>!KYLA.stel),"tinar inte andra gången");ok(S.cash===0,"kassan "+S.cash);
  /* mitt i något annat väntar det */
