@@ -46,7 +46,8 @@ function lapp(O,t){const v=(i,k,n="")=>`<span class="v ${k}">${i}${n}</span>`,ut
 /* vad som ska göras står på köttbiten: ord på dator, ett litet tecken på pekskärm. Tecknet tar inga tryck, klickMat() tar närmaste bit */
 function grillKn(w,h){const pk=document.body.classList.contains("touch"),n=G.slots.length;[...$("slots").children].forEach((b,i)=>{if(!G.slots[i]||!b.firstChild)return;const p=R3.slotPos(i,n);if(pk)b.style.transform=`translate(${(p[0]*w).toFixed(1)}px,${(p[1]*h-9).toFixed(1)}px)`;else{b.style.left=p[0]*100+"%";b.style.top=p[1]*100+"%"}})}
 function leave(){if(G.hell>0||G.combo||P.lock||G.lag)return;/* bara den som är i vagnen kan kliva ur den */if(!P.in)return renderCook();P.in=false;/* kliver ut vid gaveln, så nära att han kan gå in igen */P.x=WX+LA.x1+34;P.y=412+30/KZ;renderCook();hud()}
-function pact(n,t,i){P.act=n;P.actT=P.act0=t;P.actI=i}
+/* mal är det handen ska nå (grillhand.js) */
+function pact(n,t,i,mal){P.act=n;P.actT=P.act0=t;P.actI=i;P.mal=mal||null}
 let uT=0,misOld="",misT=0,keyOld="";
 const MS=[["Gå till","Öppna korvvagnen"],["Ta hand","Servera kön"],["Lägg på","Laga beställningen"],["Byt ketchup","Byt ketchupflaska"],["Klockan är","Stäng för kvällen"],["Stäng luckan","Stäng luckan nu"]];
 function upd(){const pk=document.body.classList.contains("touch");[...$("slots").children].forEach((b,i)=>{const s=G.slots[i];if(!s||!b.firstChild)return;const v=s.f?s.b:s.a,z=q1(v),kl_=pk?"slot"+(z===1?s.f?" upp":" vand":z===2?" brand":""):"slot"+(z===1?" klar":z===2?" brand":"");

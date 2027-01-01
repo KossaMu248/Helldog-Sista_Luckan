@@ -1,5 +1,11 @@
 # Nästa steg
 
+## Efter vagnarnas saker och handen vid grillen (klar)
+- Provspela: är det lagom tempo när Roffe vänder (`GRH.vand`), tar upp (`GRH.upp`) och lägger på (`GRH.lagg`), också när man klickar fort?
+- Att sakna tången märks nu på riktigt (det gjorde det inte förut, `fingrar()` frågade fel). Är 2,4 sekunder och två i tålamod lagom?
+- Prova på telefonen: flyter det med de nya sakerna? Det är färre ritanrop än förut.
+- `tests/nights.py` faller ibland på att en kund saknar figur (`act()`, fanns före det här).
+
 ## Sparat till telefonen (ägaren jobbar på datorn just nu, 30 december)
 - Kör `python3 tests/start.py 10` på den senaste versionen. Den hoppades över när taket pushades.
 - Prova på telefonen: tar det tid när taket, byn och utsikten från jakttornet byggs bakom den svarta skärmen, och flyter det sedan?
