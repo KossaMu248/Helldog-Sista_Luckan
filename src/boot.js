@@ -4,10 +4,13 @@
    window.REDO: de första som behövs är klara (introt väntar på dem). window.ALLA: varje uppdrag har fått ett slut */
 const KO={L:[],max:25000,nedre:0};
 function boot(){if(boot.d)return;boot.d=1;setTimeout(()=>{DG.boot++;const t=performance.now();if(matchMedia("(hover:none)").matches)document.body.classList.add("touch");
- if(DG.hindra)return DG.visa("Spelet stängdes av","Webbläsaren har stängt sidan två gånger i rad, oftast för att minnet tog slut. Stäng gärna andra flikar, eller starta i säkert läge.",{g(){DG.hindra=false;startaSpel(t)}});startaSpel(t)},60)}
+ if(DG.hindra)return DG.visa("Spelet stängdes av","Spelet hann inte starta två gånger i rad. Första gången efter en ny version kan grafikkortet behöva en minut: tryck Försök igen och låt sidan vara. Händer det igen är minnet oftast slut. Stäng då andra flikar, eller starta i säkert läge.",{g(){DG.hindra=false;startaSpel(t)}});startaSpel(t)},60)}
 function startaSpel(t){if(R3)return;DG.steg("scenen");let fel=null;try{R3=window.THREE&&init3()}catch(e){console.error(e);fel=e;R3=null;DG.felet("scenen",e)}
  if(!R3){$("mb").textContent="";return DG.visa("Spelet kunde inte starta",!window.THREE?"Filen med grafikmotorn gick inte att hämta. Kontrollera nätet och försök igen.":fel&&(fel.minne||/minne|memory/i.test(fel.message))?"Bildminnet tog slut. Stäng andra flikar, eller starta i säkert läge.":fel?"Grafiken kunde inte laddas korrekt.":"Webbläsaren gav ingen 3D-grafik (WebGL). Den kan vara avstängd, eller upptagen av andra flikar.")}
  window.R3_INFO=()=>R3.minne();DG.steg("Roffe");new ResizeObserver(size).observe($("stage"));size();try{R3.parts(SP.roffe)}catch(e){DG.felet("Roffe",e);DG.misslyckade.push("Roffe");return DG.visa("Spelet kunde inte starta","Roffe gick inte att bygga. Utan honom blir det inget spel.")}
+ /* grafikkortet gör sitt i bakgrunden medan mätaren går. Högst 90 sekunder, sedan fortsätter starten ändå */let f=null;try{f=R3.forvarm(SP.roffe)}catch(e){DG.felet("bakgrund",e)}if(!f)return startaKlar(t);
+ DG.steg("grafikkortet");const t1=performance.now(),l=$("ladd");l.hidden=false;let forra=-1;(function vanta(){let q=[1,1];try{q=f(performance.now()-t1>9e4)}catch(e){DG.felet("bakgrund",e)}if(q[0]!==forra){forra=q[0];$("laddt").textContent=`Grafikkortet förbereder gatan: ${q[0]} av ${q[1]}`;$("laddb").style.width=q[0]/q[1]*100+"%"}if(q[0]<q[1])return setTimeout(vanta,60);$("laddb").style.width="0%";setTimeout(()=>startaKlar(t),30)})()}
+function startaKlar(t){DG.steg("gatan");
  try{R3.varma(SP.roffe)}catch(e){console.error(e);DG.felet("förvärmning",e)}try{R3.kollaShader()}catch(e){DG.felet("shader",e)}menu();drift();window.BT=performance.now()-t;DG.steg("menyn");
  kon()}
 function kon(){const ty=Object.values(TY).map(q=>q.sp),forst=[...ty.slice(0,5),SP.hund],sen=[SP.borje,SP.pant,SP.krister,...ty.slice(5),SP.kent,SP.ketch,SP.stefan,SP.kalle,SP.satan,SP.polis,SP.sista],
