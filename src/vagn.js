@@ -1,16 +1,16 @@
 /* ===== VAGNARNA: man börjar med den sämsta och byter upp sig =====
    Vagnens mått ligger här, i vagnens x (0 är WX). LA är den som används nu, satVagn() byter. Höjd och djup är lika för alla.
    x0/x1 kanterna, r0/r1 hur långt Roffe kan gå, klart/brod brickorna [mitt, bredd], sas flaskornas x, GX/GW grillens mitt och bredd,
-   kol färdiga bitar per rad, st platserna som i ST, sak var stöldsakerna ligger, skylt menytavlans x, syn hur många kunder vagnen drar av sig själv, ro hur mycket väntan retar, sm hur långt han får stå åt sidan i kaststriden */
+   kol färdiga bitar per rad, st platserna som i ST, sak var stöldsakerna ligger, skylt menytavlans x (till vänster, så att gränden till höger är fri), syn hur många kunder vagnen drar av sig själv, ro hur mycket väntan retar, sm hur långt han får stå åt sidan i kaststriden */
 const VAGN=[0,
  {n:"Rishögen",t:"Plywood, röd färg så långt den räckte och två barnvagnshjul. Grillen värmer på ena sidan.",pris:200,varde:100,slots:4,max:4,varm:4,kall:0,fart:.8,takt:1.1,ko:-1,hyra:15,syn:0,ro:.9,dricks:[0,0,0,5],lager:{korv:20,burgare:10,brod:25},
-  x0:-78,x1:72,r0:-58,r1:44,klart:[-60,28],brod:[-28,30],sas:-7,GX:34,GW:60,kol:2,st:[[-54,-200,-46],[-32,-50,-14],[-8,-26,12],[32,-2,200]],sak:{spade:24.5,korv:49.5,mobil:3.5,kassa:68.2,strom:[72,-32],mick:[71.5,-48],kaffe:-72,servett:-71,tang:-14},skylt:112,sm:[-12,0]},
+  x0:-78,x1:72,r0:-58,r1:44,klart:[-60,28],brod:[-28,30],sas:-7,GX:34,GW:60,kol:2,st:[[-54,-200,-46],[-32,-50,-14],[-8,-26,12],[32,-2,200]],sak:{spade:24.5,korv:49.5,mobil:3.5,kassa:68.2,strom:[72,-32],mick:[71.5,-48],kaffe:-72,servett:-71,tang:-14},skylt:-153,sm:[-12,0]},
  {n:"Släpkärran",t:"En gammal mintgrön glassvagn med Helldog sprejat i svart ovanpå. Fyra platser på grillen och plats för sex färdiga.",pris:450,varde:225,slots:4,max:6,varm:6,kall:2,fart:.9,takt:1.05,ko:0,hyra:35,syn:.07,ro:.75,dricks:[0,0,5,10],lager:{korv:24,burgare:14,brod:30},
-  x0:-114,x1:98,r0:-90,r1:70,klart:[-86,46],brod:[-41,40],sas:-10,GX:46,GW:92,kol:4,st:[[-84,-200,-58],[-42,-68,-18],[-8,-32,14],[46,0,200]],sak:{spade:25.5,korv:51.4,mobil:4,kassa:70.5,strom:[100,-25],mick:[87.5,-1.5],kaffe:-104,servett:-101,tang:-16},skylt:136,sm:[-36,4]},
+  x0:-114,x1:98,r0:-90,r1:70,klart:[-86,46],brod:[-41,40],sas:-10,GX:46,GW:92,kol:4,st:[[-84,-200,-58],[-42,-68,-18],[-8,-32,14],[46,0,200]],sak:{spade:25.5,korv:51.4,mobil:4,kassa:70.5,strom:[100,-25],mick:[87.5,-1.5],kaffe:-104,servett:-101,tang:-16},skylt:-189,sm:[-36,4]},
  {n:"Helldog-vagnen",t:"Riktig plåt, sex platser på grillen och varmhållare för åtta. Fem bitar är klara när du öppnar.",pris:1400,varde:700,slots:6,max:8,varm:8,kall:5,fart:1,takt:1,ko:0,hyra:60,syn:.16,ro:.6,dricks:[0,5,5,10],lager:{korv:24,burgare:14,brod:30},
-  x0:-125,x1:125,r0:-102,r1:96,klart:[-98,50],brod:[-44,50],sas:-12,GX:52,GW:126,kol:4,st:[[-98,-200,-68],[-46,-78,-18],[-8,-38,20],[52,4,200]],sak:{spade:27,korv:60.3,mobil:5,kassa:79.2,strom:[107.5,-1.5],mick:[95,-1.5],kaffe:-116,servett:-114,tang:-14},skylt:158,sm:[-46,8]},
+  x0:-125,x1:125,r0:-102,r1:96,klart:[-98,50],brod:[-44,50],sas:-12,GX:52,GW:126,kol:4,st:[[-98,-200,-68],[-46,-78,-18],[-8,-38,20],[52,4,200]],sak:{spade:27,korv:60.3,mobil:5,kassa:79.2,strom:[107.5,-1.5],mick:[95,-1.5],kaffe:-116,servett:-114,tang:-14},skylt:-200,sm:[-46,8]},
  {n:"Helldog XL",t:"Rundad foodtruck med dubbla hjul, eld på sidorna och kylskåp. Åtta snabba platser, varmhållare för tolv, längre kö och bättre dricks.",pris:3600,varde:1800,slots:8,max:8,varm:12,kall:8,fart:1.25,takt:.85,ko:1,hyra:110,syn:.26,ro:.45,dricks:[0,5,10,20],lager:{korv:36,burgare:24,brod:50},
-  x0:-125,x1:172,r0:-102,r1:96,klart:[-98,50],brod:[-44,50],sas:-12,GX:52,GW:126,kol:4,st:[[-98,-200,-68],[-46,-78,-18],[-8,-38,20],[52,4,200]],sak:{spade:27,korv:60.3,mobil:5,kassa:79.2,strom:[107.5,-1.5],mick:[95,-1.5],kaffe:-116,servett:-114,tang:-14},skylt:212,sm:[-46,8]}];
+  x0:-125,x1:172,r0:-102,r1:96,klart:[-98,50],brod:[-44,50],sas:-12,GX:52,GW:126,kol:4,st:[[-98,-200,-68],[-46,-78,-18],[-8,-38,20],[52,4,200]],sak:{spade:27,korv:60.3,mobil:5,kassa:79.2,strom:[107.5,-1.5],mick:[95,-1.5],kaffe:-116,servett:-114,tang:-14},skylt:-200,sm:[-46,8]}];
 let LA=VAGN[3],WMAX=8;
 const vagnT=()=>VAGN[S.vagn]?S.vagn:3,platserN=()=>Math.min(LA.max,LA.slots+(S.up.grill?2:0));
 /* grillådans bredd. På de stora vagnarna är den lite smalare än ytan GW, så att såserna får plats mellan bröden och grillen */const GRB=L=>L.GW>100?L.GW-14:L.GW;
@@ -19,7 +19,7 @@ const varmPos=(L,i)=>{const l=i/L.kol|0;return[L.klart[0]-(L.kol-1)*5.5+(i%L.kol
 /* flyttar allt som beror på vagnens mått: platserna, disken, stöldsakerna och hindren på gatan */
 function satVagn(){LA=VAGN[vagnT()];WMAX=LA.varm;["klart","brod","sas","grill"].forEach((k,i)=>{for(let j=0;j<3;j++)ST[k][j]=LA.st[i][j]});
  const X=(k,x)=>DISK[k][0]=x,Q=LA.sak;X("stor",LA.brod[0]-8);X("ketchup",LA.sas);X("korv",LA.klart[0]);X("burgare",LA.klart[0]+(LA.kol>2?14:5));X("brod",LA.brod[0]);X("servett",Q.servett);X("grill",LA.GX);
- const N=NEM.SAK,s={ketchup:LA.sas,senap:LA.sas+4,tang:Q.tang-4,spade:Q.spade,kaffe:Q.kaffe+4,burgare:LA.klart[0]-2,korv:Q.korv,mobil:Q.mobil,strom:Q.strom[0],kassa:Q.kassa,meny:LA.skylt+10,skylt:LA.x0+59};for(const k in s)N[k].X=s[k];STOLP[0]=LA.x1+48;{const p=PL.find(p=>p.stolp);if(p){p.x=WX+STOLP[0];p.b=[STOLP[0]-13,STOLP[0]+13,STOLP[1]-13,STOLP[1]+15]}}NEM.vagnMatt((LA.x0+LA.x1)/2,(LA.x1-LA.x0)/2+8,LA.skylt,S.up.skylt?koX(LA):null,S.up.grill?LA.x1+15:null)}
+ const N=NEM.SAK,s={ketchup:LA.sas,senap:LA.sas+4,tang:Q.tang-4,spade:Q.spade,kaffe:Q.kaffe+4,burgare:LA.klart[0]-2,korv:Q.korv,mobil:Q.mobil,strom:Q.strom[0],kassa:Q.kassa,meny:LA.skylt+10,skylt:LA.x0+59};for(const k in s)N[k].X=s[k];/* hans hörna ligger till vänster om vagnen: till höger går folk in i gränden */STOLP[0]=LA.x0-165;{const p=PL.find(p=>p.stolp);if(p){p.x=WX+STOLP[0];p.b=[STOLP[0]-13,STOLP[0]+13,STOLP[1]-13,STOLP[1]+15]}}NEM.vagnMatt((LA.x0+LA.x1)/2,(LA.x1-LA.x0)/2+8,LA.skylt,S.up.skylt?koX(LA):null,S.up.grill?LA.x1+15:null)}
 /* inom vagnens bredd, med marginal */
 const iVagn=(x,m=0)=>x>LA.x0-m&&x<LA.x1+m,paGrill=(x,z)=>Math.abs(x-LA.GX)<LA.GW/2&&z<-9,paMat=(x,z)=>x>LA.klart[0]-LA.klart[1]/2&&x<LA.klart[0]+LA.klart[1]/2+4&&z<-9;
 /* --- såserna: S.sas[k] är [portioner kvar i flaskan, flaskor i reserv]. De fylls aldrig på av sig själva, nya köps hos Grossen --- */
@@ -28,7 +28,7 @@ const SAS={ketchup:{n:"Ketchup",b:"Ketchupen",p:15,r:1},senap:{n:"Senap",b:"Sena
  sasTxt=k=>k!=="stark"&&!NEM.finns(k)?"Stulen":S.sas[k][0]||(S.sas[k][1]?"Byt":"Slut"),sasSkal=k=>`${SAS[k].b} är slut. Köp ny hos Grossen.`,
  sasByt=k=>{const s=S.sas[k];if(s[1]<1)return false;s[1]--;s[0]=sasMax(k);return true},
  sasLag=()=>Object.keys(SAS).filter(k=>sasKvar(k)<5);
-/* köskyltens plats: längre ut på vagnar med gavel, annars skyms den */const koX=L=>L.x0-(L===VAGN[4]?62:26);
+/* köskyltens plats: längre ut på vagnar med gavel, annars skyms den */const koX=L=>L.x0-222;
 const sasHtml=()=>`<h3>Såserna</h3><p>${Object.keys(SAS).map(k=>`${SAS[k].n}: ${sasKvar(k)||"slut"}${sasKvar(k)?" portioner":""}`).join(". ")}. ${sasLag().length?"<b>Köp mer hos Grossen innan du öppnar.</b>":"Nya flaskor finns hos Grossen."}</p>`;
 /* --- köpa och sälja --- */
 const vagnPris=k=>VAGN[k].pris-VAGN[vagnT()].varde;

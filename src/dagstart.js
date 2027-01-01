@@ -12,7 +12,7 @@
  ["*andas tungt*",["Du borde sluta röka.","Jag andas också. Vi kan turas om."],["Förlåt. Jag sprang till telefonen.","*lägger på*"]]];
 const DAGS=(()=>{
  let q=null,BORDQ=null;const hemma=()=>P.gor===q&&!!q,ton=()=>{for(let i=0;i<10;i++)tone(i%2?1050:840,.05,"square",.045,undefined,i*.05)};
- const PLATS={stol:()=>({X:STOLP[0],Z:STOLP[1]+3,ry:.25,ut:[STOLP[0]+43,STOLP[1]+4],sitt:1}),bank:()=>{const b=BANKAR[1];return{X:b[0]-22,Z:b[1],ry:b[2],ut:[b[0]-22,b[1]-34],sitt:1}},bordet:()=>({X:BORDQ.X,Z:BORDQ.Z,q:BORDQ,ry:BORDQ.ry,/* en bit från kanten: precis på gränsen kan avrundningen ställa honom i bordet */ut:[BORDQ.X,BORDQ.Zf+4*Math.sign(BORDQ.Zf-BORDQ.Z)],sitt:1}),sta:()=>({X:232,Z:74,ry:.5,ut:[232,74],sitt:0})};
+ const PLATS={stol:()=>({X:STOLP[0],Z:STOLP[1]+3,ry:.25,ut:[STOLP[0]-43,STOLP[1]+4],sitt:1}),bank:()=>{const b=BANKAR[1];return{X:b[0]-22,Z:b[1],ry:b[2],ut:[b[0]-22,b[1]-34],sitt:1}},bordet:()=>({X:BORDQ.X,Z:BORDQ.Z,q:BORDQ,ry:BORDQ.ry,/* en bit från kanten: precis på gränsen kan avrundningen ställa honom i bordet */ut:[BORDQ.Xf+4*Math.sign(BORDQ.Xf-BORDQ.X),BORDQ.Zf+4*Math.sign(BORDQ.Zf-BORDQ.Z)],sitt:1}),sta:()=>({X:232,Z:74,ry:.5,ut:[232,74],sitt:0})};
  /* vad händerna gör */
  const POSE={rok:()=>({arm:"hold",item:"cigg",arm2:q.p.sitt?"belly":"ficka"}),lur:()=>({arm:"ear",item:"phone",arm2:q.p.sitt?"belly":"hips"}),las:()=>({arm:"phone",item:"phone",arm2:q.p.sitt?"belly":"ficka",hdx:.18}),
   kaffe:()=>{const u=T*.13%1;return{arm:u<.22?"phone":"hold",item:"cup",arm2:q.p.sitt?"belly":"ficka"}},sover:()=>({arm:"belly",arm2:"belly",sover:1,hdx:.38+.03*Math.sin(T*1.1)}),vila:()=>({arm:"belly",arm2:"belly"})};

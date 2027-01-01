@@ -51,7 +51,7 @@ const BENNY=(()=>{
  /* ===== DET HAN GÖR ===== [nyckel, vikt, sekunder] */
  const DO={kors:[3,[8,16]],sopa:[3,[14,24]],rok:[2,[12,20]],rakna:[2,[8,14]],ropa:[3,[7,11]],tavla:[2,[6,9]],mobil:[1.5,[8,14]],kaffe:[1.5,[10,16]],torka:[1.5,[7,12]],titta:[2,[7,12]]};
  /* bakom disken: kors, rakna, mobil, kaffe och rok. På pallen sitter han (PALL). Resten är på däcket, aldrig ute på trottoaren */
- const PL_={kors:[320,-62],sopa:[500,-130],rok:UTE.pall,rakna:[320,-88],ropa:[396,-130],tavla:[426,4],mobil:UTE.pall,kaffe:UTE.pall,torka:[538,-72],titta:[406,-8]},PALL=/^(rok|mobil|kaffe)$/,
+ const PL_={kors:UTE.B,sopa:[UTE.x0+200,-130],rok:UTE.pall,rakna:[UTE.B[0],-88],ropa:[UTE.x0+96,-130],tavla:[BENTAV[0]+34,4],mobil:UTE.pall,kaffe:UTE.pall,torka:[UTE.x0+238,-72],titta:[UTE.x0+106,-8]},PALL=/^(rok|mobil|kaffe)$/,
   gaTill=(X,Z)=>{vag=NEM.hitta({X:B.x-WX,Z:Z0(B.y)},{X,Z})},/* upp från pallen innan han går */upp_=()=>{if(B.pos3){B.pos3=null;B.sitt=0}};
  const ROPA=["Kebab! Varm! Nästan billig!","Falafel! För er som har ångrat er!","Vi har tak! Vi har stolar! Vi har mig!","Kebab i bröd! Kebab utan bröd! Bröd utan kebab!","Kom in, det är varmare än det ser ut!","Mer gurka än ni förtjänar!","Vi har fullständiga rättigheter! Öl! Vin! Sprit!","Läs skylten! Fullständiga! Inte halva!"];
  function valj(){const vat=VAD.nu.regn+VAD.nu.sno*.6>.45,l=Object.entries(DO).filter(([k])=>k!==nu&&(!vat||/kors|rakna|mobil|kaffe|rok/.test(k)||Math.random()<.2)&&(k!=="tavla"||vad()||Math.random()<.3));let s=l.reduce((a,[,d])=>a+d[0],0)*Math.random();const[k,d]=l.find(([,d])=>(s-=d[0])<0)||l[0];nu=k;nuT=rnd(...d[1]);const[X,Z]=PL_[k];gaTill(PALL.test(k)?X:X+(k==="sopa"?rnd(-60,60):0),Z);B.item=B.item2=null}

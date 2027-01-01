@@ -390,7 +390,8 @@ En barrstig går in genom stängslet vid X -690, förbi dasset, och ut vid timme
   - Första gången boken om stugan öppnas (`SAGA.natt()` i `sagan.js`): sidorna blir filmscener på gammalt papper, Roffe somnar och arbetsdagen slutar (`endNight("saga")`, halva svinnet, inget tapp i rykte). Nästa dag vaknar han vid bordet med fullt tålamod (`S.sov`), om han inte valde stan. Pågår något annat (`SAGA.kan()`) är det en vanlig bok och sagan väntar. `S.saga` är 1 när det har hänt. Knapp i testmenyn: "Skogen: läs boken och somna".
   - Järngrytan: locket av och man ser ner i den. Brevet läser man genom att klicka på det (`S.styggen` 2). Man kan ge 10 kr (+22 tålamod) eller 20 kr (+30), men tålamodet stiger högst en gång i minuten. Det man gett ligger kvar (`S.gryt`).
   - Tavlan vid öppningen berättar sägnen. Man kan aldrig ta något därifrån.
-- **Skjulet, dasset, stubben**: lite tålamod och en replik.
+- **Skjulet, stubben**: lite tålamod och en replik.
+- **Dassen** (`dass.js`): de två vid vägen och det röda i skogen. Roffe går in och stänger om sig, det hörs, och han kommer ut lugnare. Hjälper en gång i 45 sekunder.
 - **Timmerboden**: högst en gång per dag en flaska senap (`S.dag.tbod`).
 - **Blåbär**: fem ställen, en gång per dag (`S.dag.blabar`), +12 tålamod.
 - Inget här ger pengar. Klockan går under tiden. Hundarna följer med på promenaden.
@@ -424,11 +425,11 @@ Kapitlen: 1 (35 kunder), 2 (35, och köp bilen), 3 (45), 4 "Ut ur stan" (50), 5 
 ## Uteserveringarna (`src/servering.js`, `SERV`, mått `UTE` i `src/draw.js`)
 - **Bennys däck**: X 300 till 714, Z -146 till 22. Öppet mot trottoaren, staket mot gatan. Disk med plats för tre i kön (`SERV.KO`), två bänkbord med fyra platser var, parasoller med värme, ljusslinga. Den som är hungrig (`AKT.kebab`) går in genom dörren (`SERV.inKebab()`), kommer ut med rullen och sätter sig. Den som är törstig (`AKT.bar`, en gång per kväll) går till disken, Benny tappar i `SERVK.tapp` sekunder. Utan ledig plats säljs inget glas, och glaset lämnar aldrig däcket. Varje glas räknas en gång i berusningen (`tomt()`). Är det glest går någon som ändå är ute dit (`locka()`, `SERVK.minst`). Är det fullt eller oväder tar de med sig kebaben därifrån.
 - **Skyltarna**: "VI HAR FULLSTÄNDIGA RÄTTIGHETER" på staketet och i ljuslådan bakom baren. Uttrycket är det riktiga, från små krogar och pizzerior: tillstånd att servera öl, vin och sprit. E vid staketet läser skylten. Roffe kan köpa en stor stark av Benny (`BENK.ol`), som säger nej i samma läge som Maggan varnar (`FYLT.varn`).
-- **Roffes rastbord** (`S.up.bord`, `S.up.parasoll`): till vänster om vagnen, X -420 och -560, Z -80. Den som har handlat sätter sig där.
+- **Roffes rastbord** (`S.up.bord`, `S.up.parasoll`): ute på gatan till vänster om vagnen (`UTE.korv`), vridna så att bänkarna står åt sidorna. Den som har handlat sätter sig där.
 - **Roffe** kan sätta sig vid båda (`SERV.sittR()`, `DAGS.vid()`), första steget reser honom.
 - Platserna ligger i `FOLK.PLA` med `k:"kebab"` och `k:"korvb"`. I åska och storm reser sig alla.
 - Hindren (`UTE.hin()`) gäller bara i stan och aldrig i sluten, där däcket inte finns.
-- **Hörnan vid vagnen**: fällstolen (`STOLP`) följer vagnens gavel, flyttas av `satVagn()`.
+- **Hörnan vid vagnen**: fällstolen (`STOLP`) står till vänster om vagnen, bakom menytavlan, och flyttas av `satVagn()`. Till höger är gränden fri.
 - Test: `tests/servering.py`.
 
 ## Kylan (`src/kyla.js`, `KYLA`, inställningar i `KYLK`)

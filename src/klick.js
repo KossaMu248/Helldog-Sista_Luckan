@@ -19,7 +19,7 @@ const KLICK=(()=>{const nog=62,/* så nära går han */lang=16;/* sekunder innan
  function steg(dt){if(!a)return null;if(K.left||K.right||K.up||K.down||K.ax||K.ay||!kan()||!h&&(a.gone||a.dold||!G.actors.includes(a))||(t+=dt)>lang){slapp();return null}
   /* den man har tryckt på märker att Roffe kommer och väntar in honom */if(a.folk&&!a.folk.han&&!a.folk.cyk&&a.folk.st==="ga"&&av(a)<240)a.folk.vanta=Math.max(a.folk.vanta||0,.3);
   const d=av(a);if(d<(a.sak?Math.min(nog,a.sak.r-4):nog)){prata();return null}
-  /* den som sitter vid ett bord: gå till den fria platsen bredvid, inte in i bänken */const q_=!h&&a.pos3&&a.folk&&a.folk.nu&&a.folk.nu.sitt,[x,z]=q_&&q_.Zf!=null?[q_.X,q_.Zf]:pos(a),f={X:X(),Z:Z()};
+  /* den som sitter vid ett bord: gå till den fria platsen bredvid, inte in i bänken */const q_=!h&&a.pos3&&a.folk&&a.folk.nu&&a.folk.nu.sitt,[x,z]=q_&&q_.Zf!=null?[q_.Xf??q_.X,q_.Zf]:pos(a),f={X:X(),Z:Z()};
   /* vägen gäller en stund, som för alla andra: räknas den om i varje bild kan han vela mellan två lika långa vägar runt en lyktstolpe */
   if(!V||(vT-=dt)<0||Math.hypot(V[V.length-1].X-x,V[V.length-1].Z-z)>40){V=iKB()?[{X:x,Z:z}]:NEM.hitta(f,{X:x,Z:z});if(!V.length)V=[{X:x,Z:z}];vT=1.2}
   while(V.length>1&&Math.hypot(V[0].X-f.X,V[0].Z-f.Z)<14)V.shift();

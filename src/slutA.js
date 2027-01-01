@@ -5,7 +5,7 @@
    När han har varit överallt väntar en till bakom disken: samma figur, samma kläder. Fem ronder med var sitt sätt (ROND). Man kan inte förlora, och varje rond tar slut av sig själv.
    Musiken är hela ljudbilden: inget regn, ingen vind (ljud(), SPAR) */
 const SLA=(()=>{
- const HUSA={kebab:[320,510],grossen:[590+GDX,760+GDX],kommunen:[900+KDX,1130+KDX],natkafe:[-490,-320],rundan:[-1120,-930]},FILMA={kebab:"AK",puben:"AP",kommunen:"AN"},
+ const HUSA={kebab:[320,510],grossen:[590+GDX,760+GDX],kommunen:[900+KDX,1130+KDX],natkafe:[1740,1950],rundan:[-1120,-930]},FILMA={kebab:"AK",puben:"AP",kommunen:"AN"},
  /* rasmassorna: det som går att gå runt men inte igenom */RAS=Object.fromEntries([...Object.entries(HUSA).map(([k,[a,b]])=>[k,[(a+b)/2,-199,(b-a)/2-10,26]]),["puben",[(PB.x0+PB.x1)/2,PB.z1+15,(PB.x1-PB.x0)/2-10,30]]]),
  /* övergivna bilar: X, Z, vridning. De är hinder, och de går att spränga */VRAK=[[1590,-690,.3],[1000,-745,-.12],[-820,206,.22],[1240,196,-.3]],
  /* de som står och väntar: film, karta, figur, plats, när, hur de ser ut, vad de ropar */MOTE=[["AMrosa","stad","pant",-1180,80,()=>1,{mood:"ledsen"},"Roffe? Är det du?"],["AMkent","stad","kent",1034,-60,E=>E.destroyedBuildingIds.includes("kommunen"),{item:"parm",arm:"hold",arm2:"hold",mood:"irr"},"Vem ska betala det här?"],["AMlena","stad","lena",1200,-635,()=>1,{mood:"ledsen"},"Roffe! Här borta!"],["AMmicke","stad","micke",520,-700,()=>1,{arm:"hips"},"Stopp där, Roffe."],["AMmaggan","stad","maggan",720,280,()=>1,{item:"ol",arm:"hold",mood:"lugn"},"Den vanliga, Roffe?"],["AMborje","stad","borje",-360,280,E=>allt(E),{item:"burger",item2:"burger",arm:"hold",arm2:"hold",mood:"lugn"},"Hallå där."]],
