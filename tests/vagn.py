@@ -11,6 +11,10 @@ T='''()=>{const fel=[],ok=(v,t)=>{if(!v)fel.push(t)},ut={};window.TEST=1;
   for(let i=0;i<L.slots+2;i++)lay("korv");ok(G.slots.every(Boolean),"grillen går inte att fylla "+v);
   let i=0;while(i++<1200&&G.slots.some(s=>s&&!s.f&&s.a<.95))update(.05);ut["tid"+v]=+(i*.05).toFixed(1);
   K.right=true;for(i=0;i<200;i++)update(.05);K.right=false;ok(CK[0]<=L.r1+.01,"går ut till höger "+v);K.left=true;for(i=0;i<200;i++)update(.05);K.left=false;ok(CK[0]>=L.r0-.01,"går ut till vänster "+v)}
+ /* en färdig bit går alltid att rädda, även när det är fullt bland det färdiga */
+ for(let v=1;v<5;v++)for(const g of[0,1]){ny(v,{up:g?{grill:1}:{}});const n=G.slots.length;ok(WMAX>=n,"varmhållaren rymmer inte grillen "+v+" "+g);G.warm=[];G.order=null;G.tray=null;CK[0]=ST.grill[0];for(let i=0;i<n;i++)G.slots[i]={k:"korv",a:1,b:1,f:true};
+  for(let i=0;i<n;i++)slot(i);ok(!G.slots.some(Boolean)&&G.warm.length===n,"alla gick inte att ta upp "+v+" "+g);
+  while(G.warm.length<WMAX)G.warm.push({k:"korv",a:1,b:1,f:true});const s=G.slots[n-1]={k:"korv",a:1,b:1,f:true};slot(n-1);for(let i=0;i<600;i++)update(.05);ok(G.slots[n-1]===s&&s.b===1,"brann fast den räddats "+v+" "+s.b);G.warm.pop();slot(n-1);ok(!G.slots[n-1]&&G.warm.length===WMAX,"kom inte upp när det blev plats "+v)}
  ok(ut.tid1>ut.tid3&&ut.tid3>ut.tid4,"grillarna är lika snabba");
  /* byta */
  ny(1);S.cash=0;ok(!kopVagn(2)&&S.vagn===1,"köp utan pengar");S.cash=VAGN[2].pris-VAGN[1].varde;ok(kopVagn(2)&&S.vagn===2&&S.cash===0,"köpet stämmer inte");const c0=S.cash;ok(kopVagn(1)&&S.cash===c0+VAGN[2].varde-VAGN[1].pris,"försäljningen stämmer inte");
