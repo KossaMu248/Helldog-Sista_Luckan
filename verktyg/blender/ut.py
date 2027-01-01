@@ -1,4 +1,4 @@
-# Skuggning i vecken, färdiga nät, filen till spelet, .blend och provbilder. Läses in av roffe.py.
+# Skuggning i vecken, färdiga nät, filen till spelet, .blend och provbilder. Läses in av bygg.py.
 def ao(P,N,Y,n=40,l=5.):
     """hur öppet det är runt varje punkt (0 i djupa veck, 1 fritt)"""
     g=(1+5**.5)/2; i=np.arange(n); z=1-(i+.5)/n*.92; r=np.sqrt(1-z*z); D=np.c_[r*np.cos(2*math.pi*i/g),r*np.sin(2*math.pi*i/g),z]; ut=np.ones(len(P))
@@ -59,28 +59,24 @@ def sortera(P,F):
                     if not sedd[g.index]: sedd[g.index]=True; st.append(g)
     bm.free(); q=o.data; bpy.data.objects.remove(o); bpy.data.meshes.remove(q); return ut
 ut={d:base64.b64encode(packa(P,sortera(P,F),c,m)).decode() for d,(P,F,c,m,N) in FARDIG.items()}
-mall=open(HAR+'/modell.mall.js',encoding='utf-8').read(); open(ROT+'/src/roffemodell.js','w',encoding='utf-8').write(mall.replace('/*DATA*/',',\n'.join(f' {d}:"{s}"' for d,s in ut.items())))
-print('src/roffemodell.js',os.path.getsize(ROT+'/src/roffemodell.js')//1024,'kB')
+NAMN={'roffe':'ROFDEL','hund':'HELDEL'}[FIG]; ut_=f'{ROT}/src/{FIG}modell.js'
+open(ut_,'w',encoding='utf-8').write(f'/* Formen på {FIG}, gjord i Blender. Skrivs av verktyg/blender/bygg.py: ändra i verktyg/blender/{FIG}.py och gör om den, aldrig här. Packas upp av BLMOD i blmodell.js */\nconst {NAMN}={{\n'+',\n'.join(f' {d}:"{s}"' for d,s in ut.items())+'};\n')
+print(os.path.basename(ut_),os.path.getsize(ut_)//1024,'kB')
 # ---------- .blend: hela Roffe uppställd, en del per objekt, färgerna som "Farg" ----------
-mat=bpy.data.materials.new('Roffe'); mat.use_nodes=True; nt=mat.node_tree; va=nt.nodes.new('ShaderNodeVertexColor'); va.layer_name='Farg'; bs=[x for x in nt.nodes if x.type=='BSDF_PRINCIPLED'][0]; nt.links.new(va.outputs[0],bs.inputs['Base Color']); bs.inputs['Roughness'].default_value=.7
+mat=bpy.data.materials.new(FIG); mat.use_nodes=True; nt=mat.node_tree; va=nt.nodes.new('ShaderNodeVertexColor'); va.layer_name='Farg'; bs=[x for x in nt.nodes if x.type=='BSDF_PRINCIPLED'][0]; nt.links.new(va.outputs[0],bs.inputs['Base Color']); bs.inputs['Roughness'].default_value=.7
 def satt(d,namn,pos,sk=(1,1,1),vr=(0,0,0),par=None):
     P,F,c,m,N=FARDIG[d]; o=obj(P,F,namn); o.data.materials.append(mat); o.data.polygons.foreach_set('use_smooth',[True]*len(F)); C=o.data.color_attributes.new('Farg','FLOAT_COLOR','POINT'); C.data.foreach_set('color',np.c_[c**2.2,np.ones(len(c))].astype(np.float32).ravel()); mm=o.data.attributes.new('mt','FLOAT','POINT'); mm.data.foreach_set('value',m.astype(np.float32))
     o.location=(pos[0],-pos[2],pos[1]); o.scale=(sk[0],sk[2],sk[1]); o.rotation_euler=(vr[0],-vr[2] if 0 else vr[2],vr[1]); 
     if par: o.parent=par
     return o
-H=17+14.5+6.9; SW=17.5*1.2*.94+8*.4
-satt('torso','Bål',(0,H,0)); satt('head','Huvud',(0,H+59.5,2))
-for s,n in((1,'V'),(-1,'H')):
-    u=satt('up','Överarm '+n,(s*SW,H+39.5,-1),(s,1,1),(0,0,0)); u.rotation_euler=(0,-.16*s,0); f=satt('fo','Underarm '+n,(0,-22,0),par=u); f.rotation_euler=(-.25,.0,0); h=satt('ha','Hand '+n,(0,-18,0),(1.4,1.4,1.4),par=f)
-    l=satt('th','Lår '+n,(s*10,H,0),(s,1,1)); k=satt('sh','Smalben '+n,(0,-17,0),par=l); satt('bo','Känga '+n,(0,-14.5,0),par=k)
-for i,d in enumerate(('kn','pe','fi')): satt(d,{'kn':'Knytnäve','pe':'Pekande hand','fi':'Långfinger'}[d],(60+i*22,H+30,0),(1.4,1.4,1.4))
+uppstall(satt)
 sc=bpy.context.scene; sc.render.engine='CYCLES'; sc.cycles.samples=12; sc.cycles.use_denoising=False; w=bpy.data.worlds.new('w'); sc.world=w; w.use_nodes=True; w.node_tree.nodes['Background'].inputs[0].default_value=(.35,.4,.5,1); w.node_tree.nodes['Background'].inputs[1].default_value=.7
 for nm,e,rt in(('Sol',3.2,(.85,.15,-.6)),('Kant',1.6,(-1.1,.2,2.6))): l=bpy.data.lights.new(nm,'SUN'); l.energy=e; l.angle=.1; o=bpy.data.objects.new(nm,l); o.rotation_euler=rt; sc.collection.objects.link(o)
 cam=bpy.data.cameras.new('Kamera'); co=bpy.data.objects.new('Kamera',cam); sc.collection.objects.link(co); sc.camera=co; cam.clip_end=5000
 def sikta(m,d,v,hojd=0,fov=20):
     m=Vector((m[0],-m[2],m[1])); co.location=m+Vector((math.sin(v)*d,-math.cos(v)*d,hojd)); co.rotation_euler=(m-co.location).to_track_quat('-Z','Y').to_euler(); cam.angle=math.radians(fov)
-sikta((0,62,0),430,.5,30); sc.render.film_transparent=False; sc.view_settings.view_transform='Standard'
-bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(MAPP+'/roffe.blend'),compress=True)
+sikta(*BILDER['hel']); sc.render.film_transparent=False; sc.view_settings.view_transform='Standard'
+bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(f'{MAPP}/{FIG}.blend'),compress=True)
 if BILD:
     sc.render.resolution_x=560; sc.render.resolution_y=640; sc.render.resolution_percentage=100
-    for n,a in dict(hel=((0,66,0),430,.5,30,19),bak=((0,66,0),430,2.7,30,19),huvud=((0,96,0),170,.55,10,13),sida=((0,96,0),170,1.5,5,13),nacke=((0,94,0),170,2.6,20,13),hand=((27,26,8),120,.9,15,14),nave=((82,62,0),200,.5,20,20),naveb=((82,62,0),200,2.9,20,20),sko=((8,8,5),150,.7,60,14)).items(): sikta(*a); sc.render.filepath=os.path.abspath(f'{MAPP}/b_{n}.png'); bpy.ops.render.render(write_still=True)
+    for n,a in BILDER.items(): sikta(*a); sc.render.filepath=os.path.abspath(f'{MAPP}/{FIG}_{n}.png'); bpy.ops.render.render(write_still=True)
