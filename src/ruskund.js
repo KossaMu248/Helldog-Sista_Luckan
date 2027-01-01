@@ -55,7 +55,7 @@ const RUSKU=(()=>{
   if(!har(c,"tyst")&&ledigt("ord")&&Math.random()<.55){const x=ny(ORD,"o");if(x){rakna("ord");yield*p_(c,x.t,{lv:x.id==="hog"?3:1});if(x.r)yield*r_(x.r);if(ut(c))return"slut"}}
   if(s>=2&&(har(c,"grat")||har(c,"filosof")||har(c,"social")||Math.random()<.15)&&ledigt("prat")&&Math.random()<.45){const x=ny(MONO,"m");yield*mono(c,x);if(ut(c))return"slut"}
   const r={sagt:0,forsk:0};if(s>=2&&ledigt("best")&&Math.random()<.4+.5*c.rd.v){const x=ny(BEST,"b");rakna("best");const v=yield*x.f(c,O);c.hdx=c.lean=c.look=0;if(v==="slut"||ut(c))return"slut";r.sagt=1}
-  if(s>=2&&ledigt("bet")&&Math.random()<.32){if(!r.sagt){yield*p_(c,oText(O)+".");r.sagt=1}yield*betala_(c);if(ut(c))return"slut";r.forsk=1}
+  if(s>=2&&ledigt("bet")&&Math.random()<.32){if(!r.sagt){yield*p_(c,oText(O,c)+".");r.sagt=1}yield*betala_(c);if(ut(c))return"slut";r.forsk=1}
   return r}
  function*betala_(c,id){const x=id?BET.find(b=>b.id===id):ny(BET,"p");rakna("bet");yield*x.f(c);if(ut(c))return;yield .6;c.item=null;c.arm=c.arm2="down";c.hdx=c.lean=0}
  /* --- efter maten. Sant om kunden redan sagt sitt --- */

@@ -150,16 +150,16 @@ const KVAL=(()=>{
  const nya=Object.keys(NYK),kropp=sp=>sp.bas||sp,D=()=>S.dag||{},idag=id=>((D().kund||{})[id])||0,med=id=>{if(!S.dag)return;const k=S.dag.kund||(S.dag.kund={});k[id]=(k[id]||0)+1};
  const spOf=id=>/^f\d+$/.test(id)?FOLK.person(+id.slice(1)).sp:TY[id]&&TY[id].sp;
  /* de som står i kön eller är på väg dit */const nara=()=>G.actors.filter(a=>!a.gone&&!a.amb&&TY[a.id]);
- function ok(){const n=nara(),K=new Set(n.map(a=>kropp(a.sp))),I=new Set(G.actors.filter(a=>!a.gone).map(a=>a.id)),har=sp=>!R3||R3.har(sp);return(id,gata)=>{const sp=spOf(id);return!!sp&&!idag(id)&&id!==G.lastT&&!K.has(kropp(sp))&&(gata||!I.has(id))&&har(sp)}}
+ function ok(){const n=nara(),K=new Set(n.map(a=>kropp(a.sp))),I=new Set(G.actors.filter(a=>!a.gone).map(a=>a.id)),har=sp=>!R3||R3.har(sp);return(id,gata)=>{const sp=spOf(id);return!!sp&&!idag(id)&&LANT.far(id)&&id!==G.lastT&&!K.has(kropp(sp))&&(gata||!I.has(id))&&har(sp)}}
  const vikt=id=>{const m=S.km[id],d=m&&m.n?S.night-m.sist:99;return d<=1?KVALK.igar:d===2?KVALK.forr:1};
  /* någon som inte har varit ute i kväll. De kommer gående från sidan, precis som de andra */
  function okand(f){const l=[];for(let i=0;i<FOLKT.antal;i++){const p=FOLK.person(i),m=S.km[p.id];if(p.ute||p.gr||p.a||p.borta>=S.night||!/^(gast|turist|morgon)$/.test(p.roll)||S.ban[p.id]>=S.night||m&&(m.arg===S.night||m.borta>S.night)||!f(p.id))continue;if(Math.random()<vikt(p.id))l.push(p.id)}return l.length?pick(l):null}
  function namngiven(f){const l=[...Object.keys(TY),...nya].filter(id=>id!=="krister"&&f(id));if(!l.length)return null;const v=l.filter(id=>Math.random()<vikt(id));return valjKund(v.length?v:l)}
  /* ingen ny är redo: figurerna laddas, eller så har alla redan varit här. Hellre ett andrum i serveringen än samma person i ett kör, så den som frågar får null och försöker igen om KVALK.forsok sekunder. Har det varit tomt i KVALK.vila sekunder kommer någon en gång till: den som varit här minst i dag, den senaste först efter dubbla tiden, aldrig någon i kön och aldrig någon utan figur */let v0=null;
- function ater(){if(v0===null||v0>T)v0=T;if(T-v0<KVALK.vila)return null;const K=new Set(nara().map(a=>kropp(a.sp))),l=[...Object.keys(TY),...nya].filter(id=>id!=="krister"&&(id!==G.lastT||T-v0>KVALK.vila*2)&&!K.has(kropp(TY[id].sp))&&!G.queue.some(c=>c.id===id)&&(!R3||R3.har(TY[id].sp)));if(!l.length)return null;v0=null;const m=Math.min(...l.map(idag));return valjKund(l.filter(id=>idag(id)===m))}
+ function ater(){if(v0===null||v0>T)v0=T;if(T-v0<KVALK.vila)return null;const K=new Set(nara().map(a=>kropp(a.sp))),l=[...Object.keys(TY),...nya].filter(id=>id!=="krister"&&LANT.far(id)&&(id!==G.lastT||T-v0>KVALK.vila*2)&&!K.has(kropp(TY[id].sp))&&!G.queue.some(c=>c.id===id)&&(!R3||R3.har(TY[id].sp)));if(!l.length)return null;v0=null;const m=Math.min(...l.map(idag));return valjKund(l.filter(id=>idag(id)===m))}
  function valj(){const id=valj_();if(id)v0=null;return id||null}
  function valj_(){const f=ok();
-  /* den som tillhör något större kommer alltid */const s=S.kap===1&&S.met.goran===1&&G.time>24*60&&!S.ach.goran&&(!R3||R3.har(TY.goran.sp))&&!nara().some(a=>a.id==="goran")?"goran":GRUPP.kund()||LASSE.kund();if(s)return s;
+  /* den som tillhör något större kommer alltid */const s=S.kap===1&&S.met.goran===1&&G.time>24*60&&!S.ach.goran&&(!R3||R3.har(TY.goran.sp))&&!nara().some(a=>a.id==="goran")?"goran":GRUPP.kund()||LASSE.kund();if(s)return s;{/* på gården kommer de som bor på landet först (lantfolk.js) */const l=LANT.valj(f);if(l)return l}
   const p=PUB.kund(Object.keys(TY).filter(id=>f(id,1)));if(p)return p;const g=FOLK.kund();if(g&&f(g,1))return g;
   const ny=(Math.random()<KVALK.namn?namngiven(f)||okand(f):okand(f)||namngiven(f));return ny||ater()}
  /* frågan vid luckan: ingen annan har ställt den i dag, och han gjorde det inte själv sist */
