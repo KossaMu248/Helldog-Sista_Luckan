@@ -209,7 +209,7 @@ let hist=[];try{hist=JSON.parse(las(D))||[]}catch(e){}if(!Array.isArray(hist))hi
 /* en start som varken blev lämnad eller gömd avbröts av webbläsaren, oftast för att minnet tog slut */
 let kraschar=0;for(let i=hist.length-1;i>=0;i--){const h=hist[i];if(h.ut||Date.now()-h.t>6e5)break;kraschar++}
 const rec={id:Math.random().toString(36).slice(2,8),t:Date.now(),steg:"start",g:namn,ut:0,klar:0,fel:""};hist.push(rec);hist=hist.slice(-5);const spara=()=>skriv(D,JSON.stringify(hist));spara();
-const t0=performance.now(),DG=window.DG={v:"8bc1176e",id:rec.id,kraschar,boot:0,tider:[],fel:[],nfel:0,forlorad:0,omstart:0,trad:0,klara:0,alla:0,sist:"",nu:"",misslyckade:[],bild:0,fps:0,kv:[],
+const t0=performance.now(),DG=window.DG={v:"1de645bf",id:rec.id,kraschar,boot:0,tider:[],fel:[],nfel:0,forlorad:0,omstart:0,trad:0,klara:0,alla:0,sist:"",nu:"",misslyckade:[],bild:0,fps:0,kv:[],
  /* när bildens storlek ändras under spelet, och varför */kval(t){DG.kv.push(Math.round((performance.now()-t0)/1000)+" s: "+t);if(DG.kv.length>8)DG.kv.shift()},
  steg(n){const t=performance.now()-t0;DG.tider.push([n,Math.round(t)]);if(DG.tider.length>40)DG.tider.shift();rec.steg=n;spara()},
  klar(){rec.klar=1;spara()},
@@ -235,7 +235,7 @@ addEventListener("pagehide",()=>{rec.ut=1;spara()});addEventListener("pageshow",
 DG.hindra=kraschar>=2&&GP.id!=="saker"&&!window.TEST;
 })();
 </script>
-<script src="three.min.js?v=8bc1176e" onerror="DG.felet('three.js','filen three.min.js gick inte att hämta')"></script>
+<script src="three.min.js?v=1de645bf" onerror="DG.felet('three.js','filen three.min.js gick inte att hämta')"></script>
 <script>
 "use strict";
 /* ===== FIGURER ===== */
@@ -469,7 +469,7 @@ const TRO=6.5,markH=(X,Z)=>iKBx(X)?kbH(X,Z):iSkog()?skH(X,Z):iPub(X,Z)?PB.golv:U
 /* bilarna: halva längden och halva bredden. BILZ är polisbilens körfält. Roffes egen bil ligger i desoto.js */
 const BILM=[150,54],BILZ=104;
 /* husens portar mot gatan: fylls i när fasaderna målas (gfx.js), används av folket (folk.js). o är hur öppen den är */
-const PORTAR=[];/* containrarna och bajamajan på trottoaren står mellan portarna, aldrig framför en. tests/dorrar.py går ut genom varje dörr */const KONT=[-1664,640],/* den högra står vid kajen sedan Benny byggde sitt trädäck */KONTZ=[400,350+KAJ],/* bajamajan och containern i väster hör till vägarbetet i hörnet mot kajen (bygget i gfx.js). De får aldrig stå framför anslagstavlan eller där folk kommer in på gatan (Z -186 och 220). BYGGE är avspärrningen framför och stenhögen: [X, Z, halva bredden, halva djupet] */BAJA=[-1566,400],BYGGE=[[-1690,478,50,4],[-1582,478,50,4],[-1500,440,20,24]],KORG=834;
+const PORTAR=[];/* containrarna och bajamajan på trottoaren står mellan portarna, aldrig framför en. tests/dorrar.py går ut genom varje dörr */const KONT=[-1664,640],/* den högra står vid kajen sedan Benny byggde sitt trädäck */KONTZ=[400,350+KAJ],/* bajamajan och containern i väster hör till vägarbetet i hörnet mot kajen (bygget i gfx.js). De får aldrig stå framför anslagstavlan eller där folk kommer in på gatan (Z -186 och 220). BYGGE är avspärrningen framför och stenhögen: [X, Z, halva bredden, halva djupet] */BAJA=[-1566,400],BYGGE=[[-1690,478,50,4],[-1582,478,50,4],[-1500,440,20,24]],KORG=985;/* mellan två portar */
 /* torget i öster: ytan, statyn, träden, tidningskiosken, busskuren, kaffeautomaten och färjan vid kajen. H är hindren [X, Z, halva bredden, halva djupet]. Se torget.js */
 const TORG={x0:2800,x1:3280,staty:[3040,-392],trad:[[2872,-300],[3208,-300],[2872,-470],[3208,-470]],kiosk:[3222,-388],kur:[2140,-196],kaffe:[2446,-206],tavla:[2520,392+KAJ],farja:[2740,590+KAJ],klocka:[3330,-215],H:[[3040,-392,34,34],[2872,-300,9,9],[3208,-300,9,9],[2872,-470,9,9],[3208,-470,9,9],[3222,-388,44,30],[2520,398+KAJ,7,7]]},iTorg=(X,Z)=>!iSkog()&&X>TORG.x0&&X<TORG.x1&&Z>-556;
 /* kurens och kaffeautomatens hinder räknas från dem själva, så att de följer med om något flyttas */TORG.H.push([TORG.kur[0],-216,58,8],[TORG.kaffe[0],-216,17,12]);
