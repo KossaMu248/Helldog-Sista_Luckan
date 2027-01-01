@@ -86,13 +86,14 @@ EARLY_CLOSURE har även `under` (`strid`, `gral` eller tomt). Livestreamen skick
 
 | Nr | Vagn | Pris | Inbyte | Grill | Varmhållare | Klart vid öppning | Hyra |
 |---|---|---|---|---|---|---|---|
-| 1 | Rishögen | 200 | 100 | 3 | 2 | 0 | 15 |
-| 2 | Släpkärran | 450 | 225 | 4 | 4 | 2 | 35 |
+| 1 | Rishögen | 200 | 100 | 4 | 4 | 0 | 15 |
+| 2 | Släpkärran | 450 | 225 | 4 | 6 | 2 | 35 |
 | 3 | Helldog-vagnen | 1400 | 700 | 6 | 8 | 5 | 60 |
 | 4 | Helldog XL | 3600 | 1800 | 8 | 12 | 8 | 110 |
 
 - Dessutom per vagn: `fart` (grillen), `ko` och `takt` (kön), `syn` (drar kunder), `ro` (hur mycket väntan retar), `dricks`, `lager`.
 - Byte sker på dagsavslutet med `kopVagn(k)`: inbytet bokförs in och priset ut under "utrustning". Det går aldrig att tjäna på att byta fram och tillbaka.
+- Varmhållaren rymmer alltid minst lika mycket som grillen. Är den ändå full ligger den färdiga biten kvar på svag värme (`s.kant`) och bränns aldrig.
 - "Större grill" ger två platser till, högst `max` för vagnen (`platserN()`).
 - Nytt spel börjar på vagn 1. Sparningar från före vagnhandeln får vagn 3 (`flytta()`).
 - Sakerna på vagnarna: `vagnprylar.js`. De visar läget i spelet: såsens nivå och reserven (`S.sas`), bröden (`S.stock.brod`), kaffet (`G.cups`), trasig grill och kortläsare (`S.dag.smuts`).
