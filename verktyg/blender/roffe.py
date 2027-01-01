@@ -195,6 +195,27 @@ U=mix(JEANS,A([.70,.75,.80]),.42)
 p,f=vand(*varv([upp(-10.6,6.9),upp(-10.7,8.05),upp(-11.5,8.35),upp(-14.4,8.3),upp(-15.5,8.1),upp(-15.8,7.4),upp(-12.5,6.7)])); stycke('sh',p,f,U,4)
 for y in(-11.6,-14.7): p,f=ror([(*q,.17) for q in upp(y,8.47)]+[(*upp(y,8.47)[0],.17)],0,5,runda=(0,0)); stycke('sh',p,f,SOM,3.1)
 
+# ================= STRUMPAN (när skon är borta: minnesluckan) =================
+# samma nollpunkt som kängan, foten står på y = -7.4, stortån är på insidan (-x)
+ULL=hx('#a9a595'); ULLM=hx('#6d6a62')
+p,f=voxel([ror([(0,7,-.6,4.9),(0,2.5,-.8,4.7),(0,-1.5,-1.1,4.6)],8,20),ell((0,-4.3,-2.3),(4.3,3.6,4.1),18,12),ror([(0,-1.6,1,4.5),(-.2,-4.2,5,4.3),(-.4,-5.1,9,4.0)],9,20,.86,(0,1,.4)),ell((-.5,-5.2,10),(4.7,2.5,3.6),20,12)],.42,5)
+n_=normaler(p,f); d=np.zeros(len(p))
+for z,y in((1.6,1.6),(3.2,.4),(-4.6,-.6)): d+=veck(p,[(-4.6,y-2.2,z-.6),(0,y+2.6,z+1.4),(4.6,y-2.2,z-.6)],.5,.5)     # hasar ner i veck över vristen
+d+=veck(p,[(-5,-4.6,11.2),(-.5,-2.6,12),(4.2,-4.6,11)],.35,.3)                                # tåsömmen
+p=p+n_*d[:,None]; p[:,1]=np.maximum(p[:,1],-7.4); p,f=glesa(p,f,900)
+def strf(P):
+    c=np.broadcast_to(ULL,(len(P),3)).copy(); c=mix(c,ULLM,sm(10.1,10.7,P[:,2]+.0*P[:,0])); c=mix(c,ULLM,sm(3.9,3.5,np.linalg.norm((P-A([0,-5,-5.4]))/A([1.2,1,1]),axis=1)))
+    return mix(c,ULLM*.72,.8*sm(-6.3,-7.2,P[:,1]))                                          # grå tå och häl, smutsig under
+stycke('st',p,f,strf,2.4)
+def resar(y,r,am): return lambda a:(A([math.sin(a)*r,y,-.5+math.cos(a)*r]),A([math.sin(a),0,math.cos(a)]),am)
+ribb([resar(-2.0,4.2,0),resar(-1.9,5.3,.5),resar(-.9,5.6,1),resar(1.9,5.7,1),resar(2.6,5.3,.5),resar(2.5,4.3,0)],ULL*1.02,'st',20,.2,2.4)
+# hålet: stortån tittar ut
+t=A([-3.0,-4.9,12.6]); p,f=ror([(-2.6,-5.0,10.2,1.75),(-2.95,-4.95,12.4,1.8),(-3.05,-4.9,14.1,1.5)],8,12); stycke('st',p,f,lambda P:mix(HUD*A([.98,.84,.78]),HUD*A([1,.72,.64]),sm(13.2,15.2,P[:,2])),1)
+q=A([-3.05,-3.5,14.3]); G=A([[x,0,z] for z in(-.95,0,.85) for x in(-.85,0,.85)])*A([1,1,1]); G[:,1]=-.32*G[:,0]**2-.3*np.maximum(G[:,2],0)**2; stycke('st',G+q,A([[i*3+j+a,i*3+j+b,i*3+j+c] for i in(0,1) for j in(0,1) for a,b,c in((0,3,4),(0,4,1))]),NAG,1)
+p,f=ror([(t[0]+math.sin(a)*1.95,t[1]+math.cos(a)*1.95,12.35+.35*math.sin(a*3),.36) for a in np.linspace(0,6.2832,17)],0,5,runda=(0,0)); stycke('st',p,f,ULLM*.8,2.4)
+
+DEL['st']=[(np.c_[P[:,0]*1.14,P[:,1],P[:,2]*1.1],F,c,m) for P,F,c,m in DEL['st']]
+
 # ================= KÄNGORNA (+x är utsidan) =================
 def fot(t,ut=0):
     """sulans kontur, t runt"""
@@ -236,27 +257,6 @@ a=pa(-rad[0][0],rad[0][1]);b=pa(rad[0][0],rad[0][1]);c=pa(0,rad[0][1]); stycke('
 
 # hela kängan lite större än den gamla skon, så att han står stadigt
 DEL['bo']=[(P*A([1.17,1,1.1]),F,c,m) for P,F,c,m in DEL['bo']]
-
-# ================= STRUMPAN (när skon är borta: minnesluckan) =================
-# samma nollpunkt som kängan, foten står på y = -7.4, stortån är på insidan (-x)
-ULL=hx('#a9a595'); ULLM=hx('#6d6a62')
-p,f=voxel([ror([(0,7,-.6,4.9),(0,2.5,-.8,4.7),(0,-1.5,-1.1,4.6)],8,20),ell((0,-4.3,-2.3),(4.3,3.6,4.1),18,12),ror([(0,-1.6,1,4.5),(-.2,-4.2,5,4.3),(-.4,-5.1,9,4.0)],9,20,.86,(0,1,.4)),ell((-.5,-5.2,10),(4.7,2.5,3.6),20,12)],.42,5)
-n_=normaler(p,f); d=np.zeros(len(p))
-for z,y in((1.6,1.6),(3.2,.4),(-4.6,-.6)): d+=veck(p,[(-4.6,y-2.2,z-.6),(0,y+2.6,z+1.4),(4.6,y-2.2,z-.6)],.5,.5)     # hasar ner i veck över vristen
-d+=veck(p,[(-5,-4.6,11.2),(-.5,-2.6,12),(4.2,-4.6,11)],.35,.3)                                # tåsömmen
-p=p+n_*d[:,None]; p[:,1]=np.maximum(p[:,1],-7.4); p,f=glesa(p,f,900)
-def strf(P):
-    c=np.broadcast_to(ULL,(len(P),3)).copy(); c=mix(c,ULLM,sm(10.1,10.7,P[:,2]+.0*P[:,0])); c=mix(c,ULLM,sm(3.9,3.5,np.linalg.norm((P-A([0,-5,-5.4]))/A([1.2,1,1]),axis=1)))
-    return mix(c,ULLM*.72,.8*sm(-6.3,-7.2,P[:,1]))                                          # grå tå och häl, smutsig under
-stycke('st',p,f,strf,2.4)
-def resar(y,r,am): return lambda a:(A([math.sin(a)*r,y,-.5+math.cos(a)*r]),A([math.sin(a),0,math.cos(a)]),am)
-ribb([resar(-2.0,4.2,0),resar(-1.9,5.3,.5),resar(-.9,5.6,1),resar(1.9,5.7,1),resar(2.6,5.3,.5),resar(2.5,4.3,0)],ULL*1.02,'st',20,.2,2.4)
-# hålet: stortån tittar ut
-t=A([-3.0,-4.9,12.6]); p,f=ror([(-2.6,-5.0,10.2,1.75),(-2.95,-4.95,12.4,1.8),(-3.05,-4.9,14.1,1.5)],8,12); stycke('st',p,f,lambda P:mix(HUD*A([.98,.84,.78]),HUD*A([1,.72,.64]),sm(13.2,15.2,P[:,2])),1)
-q=A([-3.05,-3.5,14.3]); G=A([[x,0,z] for z in(-.95,0,.85) for x in(-.85,0,.85)])*A([1,1,1]); G[:,1]=-.32*G[:,0]**2-.3*np.maximum(G[:,2],0)**2; stycke('st',G+q,A([[i*3+j+a,i*3+j+b,i*3+j+c] for i in(0,1) for j in(0,1) for a,b,c in((0,3,4),(0,4,1))]),NAG,1)
-p,f=ror([(t[0]+math.sin(a)*1.95,t[1]+math.cos(a)*1.95,12.35+.35*math.sin(a*3),.36) for a in np.linspace(0,6.2832,17)],0,5,runda=(0,0)); stycke('st',p,f,ULLM*.8,2.4)
-
-DEL['st']=[(np.c_[P[:,0]*1.14,P[:,1],P[:,2]*1.1],F,c,m) for P,F,c,m in DEL['st']]
 
 # hela figuren uppställd i .blend-filen
 def uppstall(satt):
