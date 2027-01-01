@@ -412,7 +412,7 @@ Kapitlen: 1 (35 kunder), 2 (35, och köp bilen), 3 (45), 4 "Ut ur stan" (50), 5 
 - Sparfiler före version 3 i kapitel 4 flyttas till kapitel 5. I tester händer inget utan `window.UTURTEST`.
 
 ## Vem som kommer till luckan (`src/kundval.js`)
-`KVAL.valj()` väljer nästa kund: först den som hör till något större (Göran, ett sällskap, Rune), sedan någon från puben eller gatan, sedan namngivna (`KVALK.namn`) eller någon ny ur de 120. Ingen kommer två gånger samma dag, ingen med samma kropp som någon i kön, och den som var här i går kommer mer sällan. Runt 43 kunder på en kväll är 43 olika personer. Finns ingen sådan kvar kommer någon en gång till: helst någon i `TY` som inte är i bild, annars någon av dem som redan är ute eller på puben, aldrig någon som står i kön.
+`KVAL.valj()` väljer nästa kund: först den som hör till något större (Göran, ett sällskap, Rune), sedan någon från puben eller gatan, sedan namngivna (`KVALK.namn`) eller någon ny ur de 120. Ingen kommer två gånger samma dag, ingen med samma kropp som någon i kön, och den som var här i går kommer mer sällan. Runt 43 kunder på en kväll är 43 olika personer.
 
 ## Kläder och fickor (`src/klader.js`)
 Öppnas med I på gatan eller från pausmenyn. Kängor med broddar (gränden till vänster om vagnen) och snöskor (timmerbodens vägg) gör att han inte halkar, halsduken (en stolpe vid gården) ger lite tålamod i kylan, jackan kan vara på, av eller på vid behov. Fickorna visar det han bär på.
