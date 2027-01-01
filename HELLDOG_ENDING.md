@@ -68,3 +68,6 @@ Inställningar: `SLK.A`. Möjliga ändringar: hur mycket som krävs (`kvarStad`,
 ## Siktet och avrättningarna
 Musen styr siktet (`sikte.js`): rött på den som går att träffa, blått på någon Roffe känner (då blir det ett möte), matt om det är för långt. Huvud, mage, armar och ben är olika träffar (`BB.traffa`, `prick()`). Utan mus väljer spelet själv den han är vänd mot.
 En avrättning är en lista med skott (`avratt.js`). Varje skott är en bild med ljud, och kameran räknar själv ut att båda får plats.
+
+## Hemresan (1 januari 2027)
+Första gången de kör från gården till stan står klockan i bilen på 6:66, en egen hårdrockslåt går igång (`vag` i `takt()`), och Ferm får sitt riktiga namn. Vid omresor har det redan hänt.
