@@ -18,6 +18,7 @@ for d,L in DEL.items():
     P,F,c,m,N=map(np.vstack,(Pp,Ff,Cc,[x[:,None] for x in Mm],Nn)); m=m[:,0]; a=ao(P,N,Yta(P,F)); c=np.clip(c*(1-.42*(1-a))[:,None],0,1)
     FARDIG[d]=(P,F,c,m,N); print(f'{d:6s} {len(P):6d} punkter {len(F):6d} ytor')
 print('totalt',sum(len(v[0]) for v in FARDIG.values()))
+import zlib
 # ---------- filen: ordning efter användning, skillnader i varint, base64 ----------
 SK=64
 def vint(b,v):
@@ -58,8 +59,8 @@ def sortera(P,F):
                 for g in e.link_faces:
                     if not sedd[g.index]: sedd[g.index]=True; st.append(g)
     bm.free(); q=o.data; bpy.data.objects.remove(o); bpy.data.meshes.remove(q); return ut
-ut={d:base64.b64encode(packa(P,sortera(P,F),c,m)).decode() for d,(P,F,c,m,N) in FARDIG.items()}
-NAMN={'roffe':'ROFDEL','hund':'HELDEL'}[FIG]; ut_=f'{ROT}/src/{FIG}modell.js'
+ut={d:base64.b64encode(zlib.compress(packa(P,sortera(P,F),c,m),9)[2:-4]).decode() for d,(P,F,c,m,N) in FARDIG.items()}
+NAMN={'roffe':'ROFDEL','hund':'HELDEL','land':'LANDEL','raggarbil':'RAGDEL'}[FIG]; ut_=f'{ROT}/src/{FIG}modell.js'
 open(ut_,'w',encoding='utf-8').write(f'/* Formen på {FIG}, gjord i Blender. Skrivs av verktyg/blender/bygg.py: ändra i verktyg/blender/{FIG}.py och gör om den, aldrig här. Packas upp av BLMOD i blmodell.js */\nconst {NAMN}={{\n'+',\n'.join(f' {d}:"{s}"' for d,s in ut.items())+'};\n')
 print(os.path.basename(ut_),os.path.getsize(ut_)//1024,'kB')
 # ---------- .blend: hela Roffe uppställd, en del per objekt, färgerna som "Farg" ----------
