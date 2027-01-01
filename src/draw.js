@@ -23,7 +23,8 @@ const GRAND=[[330,470],[1290,1450],[2310,2450],[3640,3780],/* torget: räknas so
    NORR är hur långt upp man kan gå. PB är huset: x0-x1, bakvägg z0, fasad z1, dörrens mitt dX, bakdörrens Z bZ, golvets höjd. PUBR är ytorna norr om bakgatan där man får gå */
 /* PUBD är hur mycket djupare lokalen är sedan den byggdes ut norrut (hela rutor, 12 x 29). Baren, hyllorna och Maggan står mot bakväggen och följer med. Dörrarna till toaletten och bakgården står kvar, mitt på väggarna.
    DGOLV är dansgolvet [x0, x1, z0, z1], JUKE jukeboxen */
-const PUBD=348,NORR=-1290-PUBD,DGOLV=[584,768,-1500,-1232],JUKE=[752,-1290-PUBD+15],BILJ=[508,-1404],PB={x0:370,x1:804,z0:-1290-PUBD,z1:-965,dX:700,dB:28,bZ:-1236,bX:804,golv:4,rum:158},
+/* toaletten: bas båsens mitt i Z (det första är gästernas, det andra Roffes), xb hur långt ut de går, pis pissoarerna, ho handfaten */const WCM={bas:[-1247,-1165],xb:278,pis:[-1102,-1060],ho:[314,346]};
+const PUBD=348,NORR=-1290-PUBD,DGOLV=[449,740,-1492,-1290],JUKE=[752,-1290-PUBD+15],PB={x0:370,x1:804,z0:-1290-PUBD,z1:-965,dX:700,dB:28,bZ:-1236,bX:804,golv:4,rum:158},
  /* nischerna i gränden: 48 djupa urtag i husen på var sida */NISCH=[[62,160,-407,-341],[220,318,-509,-443]],
  PUBR=[[370,804,-962,-740],[376,796,-1284-PUBD,-977],/* toaletten */[204,366,-1288,-1032],[812,1018,-1284,-854],[985,1360,-1135,-1042],[1284,1360,-1135,-740]],
  DORRAR={fram:[672,728,-1015,-915],bak:[776,836,-1264,-1208],wc:[328,414,-1266,-1214],gro:[695+GDX,751+GDX,-287,-186]},
@@ -31,7 +32,7 @@ const PUBD=348,NORR=-1290-PUBD,DGOLV=[584,768,-1500,-1232],JUKE=[752,-1290-PUBD+
  iWc=(X,Z)=>X>198&&X<=PB.x0&&Z<-1026&&Z>-1299,iPub=(X,Z)=>!iSkog()&&(X>PB.x0&&X<PB.x1&&Z<PB.z1-3&&Z>PB.z0-9||iWc(X,Z)),
  /* Grossens lokal i huset bakom skylten, och det som står där inne */GROR=[596+GDX,884+GDX,-524,-250],GROH=[[652,-508,40,14],[742,-508,40,14],[834,-508,40,14],[606,-432,9,24],[606,-374,9,24],[606,-316,9,24],[722,-405,30,17],[822,-318,12,56],[846,-367,30,5],[862,-450,18,34]].map(h=>[h[0]+GDX,h[1],h[2],h[3]]),iGro=(X,Z)=>!iSkog()&&iRuta(GROR,X,Z+0,-8)&&Z<-244,
  /* hinder: [X, Z, halva bredden, halva djupet] */
- PUBH=[[593,-1245-PUBD,99,47],[482,-1277-PUBD,12,14],[410,-1045,32,46],[410,-1145,32,46],[410,-1345,32,46],[410,-1455,32,46],[410,-1555,32,46],/* biljardbordet */[BILJ[0],BILJ[1],27,49],[768,-1562,12,12],[JUKE[0],JUKE[1],25,14],[545,-1018,44,17],[560,-1109,44,31],[762,-1085,12,12],[655,-1003,3,27],/* toaletten: båsen, pissoarerna, handfaten, städhinken, skylten */[230,-1210,29,80],[213,-1087,11,40],[337,-1282,14,8],[297,-1282,14,8],[355,-1186,8,8],[338,-1148,8,6],[72,-396,8,8],[306,-502,12,7],[781,-996,9,10],[389,-1270-PUBD,12,10],
+ PUBH=[/* baren går ända in till västra väggen */[533,-1245-PUBD,161,47],[410,-1045,32,46],[410,-1145,32,46],[410,-1345,32,46],[410,-1455,32,46],[768,-1562,12,12],[JUKE[0],JUKE[1],25,14],[545,-1018,44,17],[560,-1109,44,31],[762,-1085,12,12],[655,-1003,3,27],/* toaletten: båsen, pissoarerna, handfaten, städhinken, skylten. WCM är toalettens mått */[240,-1206,38,84],[213,-1081,11,40],...WCM.ho.map(x=>[x,-1282,14,8]),[355,-1186,8,8],[338,-1148,8,6],[72,-396,8,8],[306,-502,12,7],[781,-996,9,10],/* muren mellan uteserveringen och bakgården */[808,-900,5,62],
   [506,-808,136,3],[640,-938,3,23],[640,-831,3,24],[425,-932,42,14],[520,-935,42,14],[605,-944,24,13],[430,-842,42,14],[530,-845,44,14],[788,-828,10,10],[662,-818,11,8],
   [985,-912,32,50],[834,-1090,15,44],[985,-1232,27,32],[832,-945,14,30],[912,-837,108,5],[1290,-582,7,7],...GROH,[116,-272,7,24],[1134,-330,7,24],[-846,-330,7,24]];
 /* sluttningen ner mot sjön på gården. SJO är strandlinjen, skM markens höjd, skH även bryggans däck */
