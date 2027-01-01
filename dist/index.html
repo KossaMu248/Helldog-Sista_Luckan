@@ -209,7 +209,7 @@ let hist=[];try{hist=JSON.parse(las(D))||[]}catch(e){}if(!Array.isArray(hist))hi
 /* en start som varken blev lämnad eller gömd avbröts av webbläsaren, oftast för att minnet tog slut */
 let kraschar=0;for(let i=hist.length-1;i>=0;i--){const h=hist[i];if(h.ut||Date.now()-h.t>6e5)break;kraschar++}
 const rec={id:Math.random().toString(36).slice(2,8),t:Date.now(),steg:"start",g:namn,ut:0,klar:0,fel:""};hist.push(rec);hist=hist.slice(-5);const spara=()=>skriv(D,JSON.stringify(hist));spara();
-const t0=performance.now(),DG=window.DG={v:"72b5113f",id:rec.id,kraschar,boot:0,tider:[],fel:[],nfel:0,forlorad:0,omstart:0,trad:0,klara:0,alla:0,sist:"",nu:"",misslyckade:[],bild:0,fps:0,kv:[],
+const t0=performance.now(),DG=window.DG={v:"1bab6821",id:rec.id,kraschar,boot:0,tider:[],fel:[],nfel:0,forlorad:0,omstart:0,trad:0,klara:0,alla:0,sist:"",nu:"",misslyckade:[],bild:0,fps:0,kv:[],
  /* när bildens storlek ändras under spelet, och varför */kval(t){DG.kv.push(Math.round((performance.now()-t0)/1000)+" s: "+t);if(DG.kv.length>8)DG.kv.shift()},
  steg(n){const t=performance.now()-t0;DG.tider.push([n,Math.round(t)]);if(DG.tider.length>40)DG.tider.shift();rec.steg=n;spara()},
  klar(){rec.klar=1;spara()},
@@ -235,7 +235,7 @@ addEventListener("pagehide",()=>{rec.ut=1;spara()});addEventListener("pageshow",
 DG.hindra=kraschar>=2&&GP.id!=="saker"&&!window.TEST;
 })();
 </script>
-<script src="three.min.js?v=72b5113f" onerror="DG.felet('three.js','filen three.min.js gick inte att hämta')"></script>
+<script src="three.min.js?v=1bab6821" onerror="DG.felet('three.js','filen three.min.js gick inte att hämta')"></script>
 <script>
 "use strict";
 /* ===== FIGURER ===== */
@@ -7991,7 +7991,7 @@ const KVAL=(()=>{
  function valj(){const f=ok();
   /* den som tillhör något större kommer alltid */const s=S.kap===1&&S.met.goran===1&&G.time>24*60&&!S.ach.goran&&!nara().some(a=>a.id==="goran")?"goran":GRUPP.kund()||LASSE.kund();if(s)return s;
   const p=PUB.kund(Object.keys(TY).filter(id=>f(id,1)));if(p)return p;const g=FOLK.kund();if(g&&f(g,1))return g;
-  return(Math.random()<KVALK.namn?namngiven(f)||okand(f):okand(f)||namngiven(f))||/* allt är slut: hellre en gång till än en tom gata */valjKund(Object.keys(TY).filter(id=>!G.actors.some(a=>a.id===id)))}
+  return(Math.random()<KVALK.namn?namngiven(f)||okand(f):okand(f)||namngiven(f))||/* allt är slut: hellre en gång till än en tom gata. Är alla redan ute eller på puben kommer någon av dem gående därifrån (cust()), bara inte någon som redan står i kön */(l=>valjKund(l.length?l:Object.keys(TY).filter(id=>!nara().some(a=>a.id===id)&&!G.queue.some(c=>c.id===id))))(Object.keys(TY).filter(id=>!G.actors.some(a=>a.id===id)))}
  /* frågan vid luckan: ingen annan har ställt den i dag, och han gjorde det inte själv sist */
  const nyc=e=>e.q.slice(0,26);
  function fraga(id){const m=kmin(id),d=S.dag?S.dag.fr||(S.dag.fr=[]):[],egen=TY[id].ex,kan=e=>!e.kan||e.kan(),ny=e=>kan(e)&&!d.includes(nyc(e)),f=m.fr||[],folk=/^f\d+$/.test(id);

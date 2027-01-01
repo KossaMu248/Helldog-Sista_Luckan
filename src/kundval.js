@@ -158,7 +158,7 @@ const KVAL=(()=>{
  function valj(){const f=ok();
   /* den som tillhör något större kommer alltid */const s=S.kap===1&&S.met.goran===1&&G.time>24*60&&!S.ach.goran&&!nara().some(a=>a.id==="goran")?"goran":GRUPP.kund()||LASSE.kund();if(s)return s;
   const p=PUB.kund(Object.keys(TY).filter(id=>f(id,1)));if(p)return p;const g=FOLK.kund();if(g&&f(g,1))return g;
-  return(Math.random()<KVALK.namn?namngiven(f)||okand(f):okand(f)||namngiven(f))||/* allt är slut: hellre en gång till än en tom gata */valjKund(Object.keys(TY).filter(id=>!G.actors.some(a=>a.id===id)))}
+  return(Math.random()<KVALK.namn?namngiven(f)||okand(f):okand(f)||namngiven(f))||/* allt är slut: hellre en gång till än en tom gata. Är alla redan ute eller på puben kommer någon av dem gående därifrån (cust()), bara inte någon som redan står i kön */(l=>valjKund(l.length?l:Object.keys(TY).filter(id=>!nara().some(a=>a.id===id)&&!G.queue.some(c=>c.id===id))))(Object.keys(TY).filter(id=>!G.actors.some(a=>a.id===id)))}
  /* frågan vid luckan: ingen annan har ställt den i dag, och han gjorde det inte själv sist */
  const nyc=e=>e.q.slice(0,26);
  function fraga(id){const m=kmin(id),d=S.dag?S.dag.fr||(S.dag.fr=[]):[],egen=TY[id].ex,kan=e=>!e.kan||e.kan(),ny=e=>kan(e)&&!d.includes(nyc(e)),f=m.fr||[],folk=/^f\d+$/.test(id);
