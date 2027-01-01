@@ -4,7 +4,7 @@ Tekniken beskrivs i `CINEMATIC_SYSTEM.md`. Alla kommer av sig själva i spelet. 
 
 | Scen | När | Följd | Gånger |
 |---|---|---|---|
-| SATAN_POLICE_CAR | Roffe grips | ingen | återkommer med annan text |
+| SATAN_POLICE_CAR | Roffe grips | ingen. Båda sitter kvar på sina platser hela vägen, poliserna frågar vad han pratar om, ingen svarar på "Skattebrott.", och bilen försvinner ut i staden | återkommer med annan text |
 | SATAN_DRUNK_CELL | Roffe grips med fylla över `BIOK.cell` | ingen | fem varianter |
 | SATAN_PUB_BLACKOUT | han dricker tills kvällen tar slut | tatueringen, Benny ser den en gång | två varianter |
 | SATAN_TAXI_RIDE | taxin vid puben med fylla över `BIOK.taxi.full` | betala 79 kr, gentjänst (`KON.skjuts`, +10 ondska) eller gå | två varianter |

@@ -42,7 +42,7 @@ function head(s){if(!G.heads.includes(s))G.heads.push(s)}
 function rev(n,s){if(G.revs.length<9)G.revs.push([n,s])}
 function komm(n){S.komm=cl(S.komm+n,0,6)}
 const KT=["","Någon har mejlat kommunen","Kommunen vill ha komplettering","Oanmäld inspektion väntas","Kommunen har krisgrupp","Extraordinär insats","Nationell korvkris"];
-function say(a,s,o={}){a.say=s;a.tyst=0;a.lv=o.lv||1;a.sayT=o.d||cl(1.3+s.length*.055,1.8,5.5);/* på kyrkbacken hörs inte stan */if(iKB()&&a!==P&&!a.kb){a.tyst=1;return a.sayT}a.say0=a.sayT;/* hos Styggen hörs ingen från vägen */if(a===P||!STIG.iTomt(P.x-WX,Z0(P.y))||P.in||G.final||a.grans)voice(a.sp,s,a.lv);return a.sayT}
+function say(a,s,o={}){/* NYRAD() ger null när alla rader är sagda i dag: då är det tyst */if(s==null||!a)return 0;a.say=s;a.tyst=0;a.lv=o.lv||1;a.sayT=o.d||cl(1.3+s.length*.055,1.8,5.5);/* på kyrkbacken hörs inte stan */if(iKB()&&a!==P&&!a.kb){a.tyst=1;return a.sayT}a.say0=a.sayT;/* hos Styggen hörs ingen från vägen */if(a===P||!STIG.iTomt(P.x-WX,Z0(P.y))||P.in||G.final||a.grans)voice(a.sp,s,a.lv);return a.sayT}
 function act(id,x,y=436,o={}){const a=Object.assign({id,sp:SP[id]||TY[id]?.sp,x,y,tx:x,ty:y,sd:82,dir:1,ph:0,arm:"down"},o);if(a.sp.phone){a.arm="phone";a.item="phone"}G.actors.push(a);return a}
 const at=a=>dist(a.x,a.tx)<2&&dist(a.y,a.ty)<2;
 function*go(a,x,y=a.y,sd){a.tx=x;a.ty=y;if(sd)a.sd=sd;yield()=>at(a)}
