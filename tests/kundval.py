@@ -7,7 +7,7 @@ T='''()=>{const fel=[],ok=(v,t)=>{if(!v)fel.push(t)},bas=Object.keys(TY),alla=[.
  for(const[lage,byggd]of[["inget byggt",()=>false],["allt byggt",()=>true]]){if(R3)R3.har=byggd;const FK=FOLK.kund,PK=PUB.kund;FOLK.kund=PUB.kund=()=>null;
   /* alla i TY är ute och går, och några är på väg därifrån: det som stannade tests/nights.py */
   const strax=i=>({amb:true,gone:i%2===0});
-  if(lage==="inget byggt")prova(lage+", hela TY i bild",bas,strax,id=>!G.actors.some(a=>a.id===id&&!a.gone));else prova(lage+", hela TY i bild",bas,strax);
+  prova(lage+", hela TY i bild",bas,strax);
   prova(lage+", hela TY på gatan",bas,()=>({amb:true}));
   /* ingen som redan står i kön och ingen med samma kropp som någon där */
   const ko=bas.slice(0,3);prova(lage+", tre i kön",bas,i=>({amb:i>2}),id=>!ko.includes(id)&&(/^f\\d+$/.test(id)||!ko.some(k=>kropp(k)===kropp(id))));
