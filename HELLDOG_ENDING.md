@@ -70,4 +70,4 @@ Musen styr siktet (`sikte.js`): rött på den som går att träffa, blått på n
 En avrättning är en lista med skott (`avratt.js`). Varje skott är en bild med ljud, och kameran räknar själv ut att båda får plats.
 
 ## Hemresan (1 januari 2027)
-Första gången de kör från gården till stan står klockan i bilen på 6:66 och en egen låt går igång (`hogvag.js`, `HOGV`): rak hårdrock i A med riktiga gitarrsträngar, 116 slag i minuten, som spelar vidare 95 sekunder i stan (`F.latT`). Båda gungar med huvudet i takt (`bang()`). Han heter Ferm hela vägen.
+Första gången de kör från gården till stan står klockan i bilen på 6:66 och en egen låt går igång (`hogvag.js`, `HOGV`): rak hårdrock i A, inspelad med riktiga instrument (`verktyg/ljud/hogvag.py`), 116 slag i minuten, som spelar vidare 95 sekunder i stan (`F.latT`). Båda gungar med huvudet i takt (`bang()`). Han heter Ferm hela vägen.
