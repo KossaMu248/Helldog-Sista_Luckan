@@ -59,7 +59,7 @@ Filerna slås ihop i en gemensam scope, i den här ordningen:
 - `meddelanden.js`: svaren i telefonen (`MEDD`, svaren i `SMSR`, vanliga kvällars meddelanden i `VARDSMS`) och den röda siffran på telefonknappen
 - `nattliv.js`: berusade gäster, fall, illamående, vänner, gräl, Micke som ingriper och stängningen (`NL`, inställningar i `NATK`). Beskrivs i `GAME_SYSTEMS.md`
 - `folk.js`: folket på gatan (`FOLK`, inställningar i `FOLKT`, replikerna överst): 120 fasta personer, vad de gör (`AKT`, `TYP`), kunder från gatan, borttappade saker, sparning. Beskrivs i `STREET_LIFE_SYSTEM.md`
-- `servering.js`: uteserveringarna (`SERV`, inställningar i `SERVK`, måtten i `UTE` i `draw.js`): platserna vid borden, kön vid Bennys disk, maten, Roffes rastbord, och hur allt ser ut (`UTEG()`). Beskrivs i `GAME_SYSTEMS.md`
+- `servering.js`: uteserveringarna (`SERV`, inställningar i `SERVK`, måtten i `UTE` i `draw.js`): platserna vid borden, kön vid Bennys bar, maten och glasen, Roffes rastbord, och hur allt ser ut (`UTEG()`). Beskrivs i `GAME_SYSTEMS.md`
 - `gatliv.js`: de små händelserna på gatan (`GATL.HEND`, grälen i `GRAL_`). Beskrivs i `AMBIENT_INCIDENTS.md`
 - `svampen.js`: natten med svampen på rejvet (`SVAMP`, inställningar i `SVK`, läget i `S.svamp`): frågan, dansen som inte går att sluta, filmen (`SCEN`), morgonen i fårhuset (`S.sov = 2`). Synen är `REJVU.uTr` (träden i `tona()`, färgen i `pm`), `SVAMPG()` granarna med ögon och de stora svamparna
 - `torget.js`: den nya delen av stan i öster: torget, busskuren med kaffeautomaten, bion, hotellet, tvättomaten, färjan (`TORGPL` det man kan göra, `TORGG()` utseendet). Måtten i `TORG` i `draw.js`, husen i `B_` i `gfx.js`, skyltarna i `SIGNS`. Beskrivs i `CITY_WORLD.md`
@@ -336,6 +336,7 @@ Systemen och deras kopplingar: `GAME_SYSTEMS.md`. Staden: `CITY_WORLD.md`, `STRE
 - Gångtakten: `sd` är hur rask någon är, `gangF()` gör det till fart. Ägaren tyckte att folk gick i slowmotion: sänk den inte. Räkna aldrig fart ur `sd` direkt, använd `gangF(sd)`.
 - Trottoaren är bara en person bred. Ingen får stanna i gångstråket (`FIL` i `folk.js`), och inget nytt får stå där: saker på trottoaren står i linje med lyktorna (Z -160) eller helt intill väggen.
 - Bennys däck och Roffes bord: måtten i `UTE` passar rutnätet i `NEM` (29 enheter). Flyttas något: kör `tests/servering.py`. Däcket slutar före polisbilens körfält. Det finns inte på gården eller i sluten: fråga `UTE.pa()`. Golvet och borden under parasollerna är alltid torra (`torr()`). Parasollerna blir genomskinliga när Roffe skyms (`TAK_`).
+- Kebaben görs inne, aldrig ute: ägaren bestämde det. Ute är det bar. Skylten ska stå kvar med orden "fullständiga rättigheter". Flaskor och öl har aldrig riktiga märken.
 - Roffes stol (`STOLP`) följer vagnens gavel: skriv aldrig ett fast X för den, och ställ den aldrig öppet på gatan igen.
 - Paraply bara i regn. I snö ska folk ha mössa.
 - Kylan: ändra värdet bara genom `KYLA`. Den som har alla vinterkläder på sig ska aldrig frysa, och att stelna får aldrig ta slut på kvällen eller låsa spelaren. Med `window.TEST` är den av om inte `window.KYLTEST` är satt.

@@ -629,7 +629,7 @@ Inte provat: riktig telefon, ljudet.
 
 ## Gångtakten, uteserveringarna och kylan (1 januari 2027)
 - Folk går i normal takt, inte i slowmotion, och fastnar inte längre utanför Kebabkompaniet. De som står blockerar inte trottoaren.
-- Benny har ett trädäck med staket, bänkbord, parasoller med värme, ljusslinga och en egen disk med spett. Folk beställer, sitter och äter där. Han sitter på sin pall däremellan.
+- Benny har ett trädäck med staket, bänkbord, parasoller med värme, ljusslinga och en egen bar. Kebaben görs inne, spettet syns i ett burspråk vid dörren. "Vi har fullständiga rättigheter" står på staketet och bakom baren. Han sitter på sin pall däremellan.
 - Roffes fällstol har flyttat in till vagnens gavel, med vindskydd, ölback och lykta.
 - Nya köp: två rastbord och parasoller. Kunderna sitter där och äter.
 - Paraply bara i regn.

@@ -301,7 +301,7 @@ Roffe går in genom dörren vid X 723, plockar varor från hyllorna (`HYLLA`) ti
 
 ## Kebabkompaniet (`GRO.benny`, `S.keb`)
 
-Benny (`benny.js`) håller till på sitt trädäck utanför huset, bakom en egen disk (`UTE` i `draw.js`, `servering.js`), ur vägen för dem som går på trottoaren. Han skär kebab åt den som står vid disken, och däremellan sopar han, torkar bord, räknar, ropar in folk, skriver på tavlan eller sitter på pallen med kaffe och telefon. Han minns (`S.keb.rel`).
+Benny (`benny.js`) håller till på sitt trädäck utanför huset, bakom en bardisk (`UTE` i `draw.js`, `servering.js`), ur vägen för dem som går på trottoaren. Kebaben görs inne av farbrodern. Ute tappar Benny upp öl åt den som står vid disken, för han har fullständiga rättigheter, och däremellan sopar han, torkar bord, räknar, ropar in folk, skriver på tavlan eller sitter på pallen med kaffe och telefon. Han minns (`S.keb.rel`).
 - Vadet: 100, 200 eller 500 kr på vem som säljer mest fram till klockan två. Insatsen dras direkt, vinsten är dubbla insatsen, lika ger den tillbaka. Han säljer 3,3 till 4,9 i timmen, mindre om hans meny är kopierad eller skylten står där. Ställningen står på griffeltavlan.
 - Handla: kebab 75 kr (+30 tålamod), kryddan 45 kr (+3 kr per portion hela kvällen), låna 8 bröd när det är slut (tillbaka senast dagen efter, annars hämtar han det själv).
 - Jävlas: smygtitta på menyn eller ställa skylten hos honom. Kvällen efter kommer han till kön med lappar, och en eller två kunder följer med honom om ingen kör bort honom.
@@ -418,7 +418,8 @@ Kapitlen: 1 (35 kunder), 2 (35, och köp bilen), 3 (45), 4 "Ut ur stan" (50), 5 
 Öppnas med I på gatan eller från pausmenyn. Kängor med broddar (gränden till vänster om vagnen) och snöskor (timmerbodens vägg) gör att han inte halkar, halsduken (en stolpe vid gården) ger lite tålamod i kylan, jackan kan vara på, av eller på vid behov. Fickorna visar det han bär på.
 
 ## Uteserveringarna (`src/servering.js`, `SERV`, mått `UTE` i `src/draw.js`)
-- **Bennys däck**: X 300 till 714, Z -146 till 22. Öppet mot trottoaren, staket mot gatan. Disk med plats för tre i kön (`SERV.KO`), två bänkbord med fyra platser var, parasoller med värme, ljusslinga. Den som är hungrig (`AKT.kebab`) går till disken, Benny skär i `SERVK.skar` sekunder, kunden sätter sig, äter och går. Är det glest går någon som ändå är ute dit (`locka()`, `SERVK.minst`). Är det fullt eller oväder går de in genom dörren som förut.
+- **Bennys däck**: X 300 till 714, Z -146 till 22. Öppet mot trottoaren, staket mot gatan. Disk med plats för tre i kön (`SERV.KO`), två bänkbord med fyra platser var, parasoller med värme, ljusslinga. Den som är hungrig (`AKT.kebab`) går in genom dörren (`SERV.inKebab()`), kommer ut med rullen och sätter sig. Den som är törstig (`AKT.bar`, en gång per kväll) går till disken, Benny tappar i `SERVK.tapp` sekunder. Utan ledig plats säljs inget glas, och glaset lämnar aldrig däcket. Varje glas räknas en gång i berusningen (`tomt()`). Är det glest går någon som ändå är ute dit (`locka()`, `SERVK.minst`). Är det fullt eller oväder tar de med sig kebaben därifrån.
+- **Skyltarna**: "VI HAR FULLSTÄNDIGA RÄTTIGHETER" på staketet och i ljuslådan bakom baren. Uttrycket är det riktiga, från små krogar och pizzerior: tillstånd att servera öl, vin och sprit. E vid staketet läser skylten. Roffe kan köpa en stor stark av Benny (`BENK.ol`), som säger nej i samma läge som Maggan varnar (`FYLT.varn`).
 - **Roffes rastbord** (`S.up.bord`, `S.up.parasoll`): X 150 och 300, Z 206. Den som har handlat sätter sig där.
 - **Roffe** kan sätta sig vid båda (`SERV.sittR()`, `DAGS.vid()`), första steget reser honom.
 - Platserna ligger i `FOLK.PLA` med `k:"kebab"` och `k:"korvb"`. I åska och storm reser sig alla.
