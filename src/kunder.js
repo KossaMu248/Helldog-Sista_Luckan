@@ -188,5 +188,5 @@ function kundTick(dt){if(!S.km)return;const fryst=!!(G.gral||G.lag||G.slakt||G.c
  for(const c of[...G.queue]){if(!c.psy||c.gone)continue;const i=G.queue.indexOf(c);if(i<0)continue;if(c.st==="ENTERING"&&at(c))kst(c,"QUEUEING");uttryck(c,i,dt);
   if(c.pos!==undefined&&i<c.pos&&c.st!=="ENTERING")reta(c,"framat");else if(c.pos!==undefined&&i>c.pos&&G.queue[i-1]&&!c.forbi){/* någon trängde sig före */c.forbi=1;if(i===1||c.pos===0)reta(c,"forbi",.6)}c.pos=i;
   if(fryst||!at(c)||!vantar(c)||!c.vanlig)continue;const mat=G.order?.c===c;if(mat){c.matT=(c.matT||0)+dt;if(c.matT<PSY.matT)continue}
-  if((c.vT-=dt)<=0){c.vT=PSY.vantT;reta(c,"vanta",(S.up.skylt?.7:1)*LA.ro*VAD.ro()*passLugn())}}
+  if((c.vT-=dt*SNART.fart())<=0){c.vT=PSY.vantT;reta(c,"vanta",(S.up.skylt?.7:1)*LA.ro*VAD.ro()*passLugn())}}
 }
