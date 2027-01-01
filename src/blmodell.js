@@ -19,3 +19,4 @@ const BLMOD=L=>{const K={},SK=1/64;
 const ROFM=(()=>{const del=BLMOD(ROFDEL);return(sp,R,D)=>{for(const d of sp===SP.roffe?Object.keys(ROFDEL).filter(k=>k!=="st"):["head","ha","fi","pe","kn"]){const g=del(d);if(sp===SP.roffe)blD(g,d,D);R[d]=g}return R}})();
 const HELM=(()=>{const del=BLMOD(HELDEL);return D=>{const R={};for(const d in HELDEL)R[d]=blD(del(d),d,D);return R}})();
 /* strumpan han har på foten när en sko är borta */const ROFSTR=()=>ROFSTR.g||(ROFSTR.g=BLMOD(ROFDEL)("st"));
+/* Roffes känga för sig: kängorna han hittar (klader.js) är samma form i andra färger */const ROFBO=()=>BLMOD(ROFDEL)("bo");
