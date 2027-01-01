@@ -370,7 +370,7 @@ Kents tillsyner, brev, skulder, överklagan, avbetalning och konkurs. Se `MUNICI
 
 ## Filmscenerna (`src/bio.js`, `src/biogfx.js`)
 Fjorton scener med Satan, högst en per kväll. Regissören `BIO` väljer, sparar i `S.bio` och spelar. Se `CINEMATIC_SYSTEM.md`.
-- Ny möjlighet: taxin vid puben tar Roffe till vagnen för 79 kr (`BIOK.taxi.pris`).
+- Taxin på bakgatan frågar vart (`resval.js`): vagnen, torget eller Roffes egen bil för 79 kr (`BIOK.taxi.pris`), Kyrkbacken för 159 kr (`RESVK`). Vagnen och bilen följer aldrig med.
 - Slutar en kväll med en scen visas den i stället för den vanliga slutfilmen, och dagsavslutet kommer efteråt.
 
 ## Sluten (`src/sluten.js`, `slutA.js`, `slutB.js`)

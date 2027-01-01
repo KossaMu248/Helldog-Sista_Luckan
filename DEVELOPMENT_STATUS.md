@@ -688,3 +688,7 @@ Inte provat: riktig telefon, ljudet.
 - Ferms korsord visas två gånger i fyllecellen: först med tomma rutor, sist ifyllt.
 - Roffe pekar på Ferm med båda händerna i bojor i polisbilen.
 - Sirenen långt bort hörs i slut A när staden brinner ut och i slut B på avdelningen. Ljudet är inte avlyssnat.
+
+## Bussen, taxin och starten (1 januari 2027, kväll)
+- Bussen till Kyrkbacken går att ta från hela busskuren och från första dagen, och kuren har en skylt. Taxin frågar vart. Hem från kyrkan går buss (gratis) och taxi.
+- Starten fryser inte efter en ny version: grafikkortet förbereder gatan i bakgrunden med en mätare. Kollat i simulerad webbläsare med låtsad bakgrundskompilering, inte på riktig Windows-dator.

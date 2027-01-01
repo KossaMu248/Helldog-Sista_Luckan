@@ -1,0 +1,15 @@
+"""Bussen och taxin: går att ta från hela kuren, taxin frågar vart, allt kostar rätt och vagnen och bilen står kvar. Kör: python3 tests/resor.py"""
+from common import *
+T='''()=>{window.TEST=1;const fel=[],ok=(v,t)=>{if(!v)fel.push(t)},steg=n=>{for(let i=0;i<n;i++)update(.05)},slut=()=>{let n=0;while(FILM&&n++<4000)filmTick(.05);return !FILM};
+ const ny=(o={})=>{S=Object.assign(S0(),{night:1,cash:900},o);$("sheet").hidden=true;S.dag=nyDag();start();G.iz=1;G.tl=[];G.nemCd=1e9;G.spawnT=1e9;P.in=false;G.time=22.5*60;for(const q of[...FOLK.L])FOLK.bort(q);G.queue=[];G.order=null;renderCook()},st=(X,Z)=>{P.x=WX+X;P.y=412+Z/KZ},
+  tx=()=>{st(1450,-590);RESV.taxi();return[...document.querySelectorAll("[data-tx]")]},kl=id=>{const b=document.querySelector(`[data-tx="${id}"]`);b.click();return b};
+ /* hela kuren ger bussen, även första dagen */ny();let n=0,tid=0;for(let x=-58;x<=34;x+=6){for(const q of[...FOLK.L])FOLK.bort(q);st(TORG.kur[0]+x,-172);const q=near();if(q&&/nattbussen/.test(q.n))n++}ok(n>=12,"bussen syns bara på "+n+" platser av 16");st(TORG.kur[0]+52,-172);ok(/tidtabell/.test((near()||{}).n),"tidtabellen borta");
+ st(TORG.kur[0]+10,-172);const k0=S.cash;G.open=true;near().f();ok(slut()&&iKB(),"bussen kom inte fram");ok(S.cash===k0-KYBK.biljett&&S.omr!=="skog"&&!G.open,"biljetten, vagnen eller luckan");KYBL.hem();ok(slut()&&!iKB(),"bussen hem");
+ /* taxin frågar */for(const bil of[0,1]){ny({bil});const L=tx();ok(mode==="paus"&&L.length===(bil?4:3),"fel antal mål "+L.length);unsheet()}
+ /* varje mål: rätt pris, fri plats, vagnen och bilen kvar */for(const id of["vagn","torg","bil","kyrka"]){ny({bil:1});G.full=0;const pr=RESV.MAL.find(m=>m.id===id).pris,c=S.cash,b=[DESO.X,DESO.Z,S.omr];tx();kl(id);ok(slut(),id+" fastnar");ok(S.cash===c-pr,id+" kostar "+(c-S.cash));ok(id==="kyrka"?iKB():NEM.fri(P.x-WX,Z0(P.y)),id+" hamnar fel");ok(b.join()===[DESO.X,DESO.Z,S.omr].join(),id+" flyttar bilen");if(id==="torg")ok(iTorg(P)||Math.abs(P.x-WX-2960)<140,"inte vid torget");if(id==="bil")ok(Math.hypot(P.x-WX-DESO.X,Z0(P.y)-DESO.Z)<260,"inte vid bilen");steg(40);
+  if(id==="kyrka"){KYBL.stall(KYB.X+318,196,0);const q=near();ok(q&&/taxi/.test(q.n),"ingen taxi hem "+(q&&q.n));const c2=S.cash;if(q)q.f();ok(slut()&&!iKB()&&S.cash===c2-RESVK.hem,"taxin hem");ok(Math.abs(P.x-WX)<400&&NEM.fri(P.x-WX,Z0(P.y)),"inte vid vagnen")}}
+ /* utan pengar, för sent och med kö */ny({cash:20});tx();ok([...document.querySelectorAll("[data-tx]")].every(b=>b.disabled),"åker utan pengar");unsheet();ny();G.time=EKO.stanger-60;tx();ok(/sent/.test(kl("kyrka").textContent)&&!FILM,"åker för sent");unsheet();
+ ny();{const c=enter("viktor");put(c);tx();const b=kl("kyrka");ok(/kö/.test(b.textContent)&&!FILM,"frågar inte om kön");b.click();ok(slut()&&iKB()&&!G.queue.length,"andra trycket")}
+ return JSON.stringify({fel:fel.length?fel:"inga"})}'''
+with sync_playwright() as p:
+    b,pg=page(p,{'width':1280,'height':720});pg.wait_for_function('window.ALLA');pg.evaluate("window.TEST=1;requestAnimationFrame=()=>0");pg.evaluate("document.getElementById('nytt').click()");print(pg.evaluate(T));print(pg.evaluate("JSON.stringify(window.ERR)"));b.close()

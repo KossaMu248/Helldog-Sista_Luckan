@@ -96,6 +96,7 @@ const FOBILD={
  bastu:{s:{w:"badroffe",z:60,cx:36,dy:-9,bg:"ljus",mood:"glad"},r:[["bastu",505,185,1.3],["anga",620,85,.8],["anga",140,60,.7]]},
  kent:{s:{w:"kent",z:62,cx:37,dy:-8,bg:"gata",ry:.2,arm:"hold",item:"skrivplatta"},r:[["brev",470,165,1.1],["fara",620,150,1]]},
  brev:{s:{w:"kent",z:44,cx:27,dy:-2,bg:"gata",ry:.15},r:[["brev",470,165,1.3],["sedel",625,185,.9,"85"]]},
+ bussen:{s:{w:"roffe",z:44,cx:27,dy:-2,bg:"gata",mood:"lugn"},r:[["skylt",470,130,1.45,"BUSS"],["klocka",635,185,1]]},
  snart:{s:{w:"roffe",z:44,cx:27,dy:-2,bg:"gata",mood:"irr"},r:[["skylt",470,130,1.45,"STRAX"],["klocka",635,185,1]]},
  stang:{s:{w:"roffe",z:44,cx:27,dy:-2,bg:"gata",mood:"lugn"},r:[["klocka",530,150,1.55]]}
 };

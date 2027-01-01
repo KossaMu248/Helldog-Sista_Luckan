@@ -1,6 +1,6 @@
 # Kyrkbacken
 
-Ett område man åker till med nattbussen från kuren vid torget (39 kr, från arbetsdag 2), eller går till på stigen från gården när man har hittat den. Kyrkan, kyrkogården, sjukhuset och församlingshemmet med soppköket, och nedanför backen **Kyrkbyn**: en hel liten by. Det är hit man går för att göra något annat än att sälja korv.
+Ett område man åker till med nattbussen från kuren vid torget (39 kr) eller med taxi från bakgatan (159 kr), eller går till på stigen från gården när man har hittat den. Kyrkan, kyrkogården, sjukhuset och församlingshemmet med soppköket, och nedanför backen **Kyrkbyn**: en hel liten by. Det är hit man går för att göra något annat än att sälja korv.
 
 ## Filer
 | Fil | Vad |
