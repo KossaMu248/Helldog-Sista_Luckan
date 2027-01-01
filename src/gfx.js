@@ -27,7 +27,7 @@ function init3(){
  /* enfärgade saker (toon utan bild): samma steg i ljuset, med bara en aning slitage kvar */
  const celP=s=>{grit(s);s.fragmentShader=s.fragmentShader.replace("diffuseColor.rgb*=.62+.34*vn(vG*.13)+.26*vn(vG*vec3(.8,.17,.8))+.2*vn(vG*1.3);","diffuseColor.rgb*=.86+.16*vn(vG*.13)+.12*vn(vG*vec3(.8,.17,.8));");cel(s)},matP=c=>{const m=new THREE.MeshPhongMaterial({color:c,shininess:14,specular:0x1b1a18});m.onBeforeCompile=celP;return m};
  const mc={},toon=(c,map)=>{const k=c+(map?map.uuid:"");return mc[k]||(mc[k]=map?mat({color:c,map}):matP(c))},steel=mat({color:"#7d8482",shininess:60,specular:0x8a8272});
- const mk=(g,m,p,x=0,y=0,z=0,sx=1,sy=sx,sz=sx)=>{const o=new THREE.Mesh(g,typeof m==="string"?toon(m):m);o.position.set(x,y,z);o.scale.set(sx,sy,sz);o.castShadow=true;o.receiveShadow=true;p&&p.add(o);return o};
+ /* RENT: medan ett sjukrum byggs (biogfx.js) får enfärgade saker den släta ytan, utan smuts */const mk=(g,m,p,x=0,y=0,z=0,sx=1,sy=sx,sz=sx)=>{const o=new THREE.Mesh(g,typeof m==="string"?RENT.pa?tm(m,16):toon(m):m);o.position.set(x,y,z);o.scale.set(sx,sy,sz);o.castShadow=true;o.receiveShadow=true;p&&p.add(o);return o};
  /* som mk() men tecknat */
  const stalT=tmN({color:"#a3abab",shininess:70,specular:0xb0aca0}),ms=(g,m,p,...a)=>{const o=mk(g,typeof m==="string"?tm(m):m===steel?stalT:m,p,...a);if(g!==G3.PL){const t=new THREE.Mesh(g,tuM);t.castShadow=t.receiveShadow=false;o.add(t)}return o};
  /* ===== BILDERNA MÅLAS NÄR DE BEHÖVS =====
@@ -469,7 +469,7 @@ function init3(){
  /* ===== BIO: de stora filmscenerna (bio.js). Rummen och sakerna ligger i biogfx.js. rum: egen scen. gata: riktiga gatan, ritas av draw() ===== */
  let hall_=false,KN=null,kFig=new Map(),kSist=null,kKam=null,kKt=0,kPa=0;const kP=new THREE.Vector3(),kQ=new THREE.Vector3(),kT_=t=>{t=cl(t,0,1);return t*t*(3-2*t)};
  const DAGG=DAGSG({sc,ms,tm,tmN,tex,G3,steel}),TACKE=TACKG({mk,tex,tmN,sc,live:()=>live,kfig:()=>kFig}),TKK={tacke:TACKE,modell:a=>live.get(a)||null,kfig:id=>kFig.get(id)||null};
- const kn_=()=>KN||(KN=KINOG({...TKK,front,cols,H3,FOR_,kupFolk,KUP,strT,smalt:PUBG.verk.smalt,sc,mk,ms,mat,toon,tm,tmN,tex,speck,BXG,G3,steel,vagT,vagRita,r,smT,korv:p=>ms(KG,vm("#a8401d",60),p,0,0,0,1.05)}));
+ const kn_=()=>KN||(KN=KINOG({...TKK,front,cols,H3,FOR_,kupFolk,KUP,strT,smalt:PUBG.verk.smalt,sc,mk,ms,mat,toon,tm,tmN,tex,speck,BXG:mjukLada,G3,steel,vagT,vagRita,r,smT,korv:p=>ms(KG,vm("#a8401d",60),p,0,0,0,1.05)}));
  function kinoBort(){if(!kPa)return;kPa=0;kSist=kKam=null;for(const m of kFig.values()){m.g.visible=false;m.syns=0}for(const k in KN.sakB)KN.sakB[k].g.visible=false}
  /* bygger rum, saker och figurer i förväg, medan bilden är svart. En sak per bildruta */
  function kinoLadda(L){const K=kn_();for(const s of L){if(s.svart)continue;if(s.rum&&!K.byggda[s.rum]){const b=K.rum(s.rum);b.g.visible=true;K.ljus(b.ljus(s,0));r.setRenderTarget(rc1);r.compile(K.kSc,K.kcam);r.setRenderTarget(null);b.g.visible=false;return false}for(const f of s.fig||[])if(!kFig.has(f.id)){kFigur(f);return false}for(const k of s.sak||[])if(!K.sakB[k]){K.sak(k);return false}}return true}
