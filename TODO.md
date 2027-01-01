@@ -10,9 +10,8 @@
 - Att sakna tången märks nu på riktigt (det gjorde det inte förut, `fingrar()` frågade fel). Är 2,4 sekunder och två i tålamod lagom?
 - Prova på telefonen: flyter det med de nya sakerna? Det är färre ritanrop än förut.
 
-## Efter folket i Blender (kroppar åt alla, huvuden åt tolv bifigurer och de tolv kunderna)
-- Egna huvuden (`bl`, `HV` i `verktyg/folk/huvud.py`) åt resten: Rune, Stefan, Kalle, Uffe, Ronny, Lena, Siv, Arne, Bettan, DJ Kåda, sjuksköterskan, den andra polisen, sista kunden och de sexton i `folkform.js`. Ett huvud är ungefär 40 kB. Frisyrer som saknas: tupp, afro, flätor, hästsvans, hatt, sjal och huva.
-- Bilderna i böckerna hos Styggen (`styggbilder.js`, `roffebilder.js`) är tagna med de gamla figurerna: gör om dem när alla huvuden är klara.
+## Efter folket i Blender (klar: alla har egna huvuden)
+- Bilderna i böckerna hos Styggen (`styggbilder.js`, `roffebilder.js`) är tagna med de gamla figurerna: alla huvuden är klara nu, så de kan göras om.
 
 ## Efter lockelserna (klar)
 - Provspela: kommer de lagom ofta (`LOCKT`), och känns det roligt eller i vägen när den tredje inte frågar?
