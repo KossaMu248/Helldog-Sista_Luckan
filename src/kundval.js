@@ -2,7 +2,7 @@
    En vanlig kväll kommer runt fyrtio kunder. Namngivna kunder kommer högst en gång om dagen, vanligt folk (folk.js) också, och två med samma kropp står aldrig i kön samtidigt.
    KVAL.valj() är det enda stället där nästa kund väljs. KVAL.fraga() ger en fråga som ingen har ställt i dag och som personen inte ställde förra gången. Antalet kunder ändras aldrig här, bara vilka det är.
    En ny namngiven kund: en rad i NYK (en figur ur bas i egna färger, ingen ny figur byggs) med minst två frågor. */
-const KVALK={namn:.4,/* andelen namngivna bland dem som inte redan går på gatan */igar:.3,forr:.7,/* så ofta kommer den som var här i går och i förrgår */minns:24};
+const KVALK={namn:.4,/* andelen namngivna bland dem som inte redan går på gatan */igar:.3,forr:.7,/* så ofta kommer den som var här i går och i förrgår */minns:24,vila:60,forsok:4/* ingen ny kund är redo: så länge är det lugnt innan någon kommer en gång till, och så ofta ser man efter */};
 /* nyckel: [figur (eller figur|figur på telefon), namn, jacka, hår, byxor, tillbehör, tillbehör 2, mössa, sorter ur ARK, mer om figuren, frågorna] */
 const NYK={
 nGun:["vTant|siv","Gun-Britt, 81","#4f5f6e","#d9d4ca","#4a4038","#8a4a3e",0,0,["lattroad","krav"],{hk:.12,v:262},[
@@ -155,10 +155,13 @@ const KVAL=(()=>{
  /* någon som inte har varit ute i kväll. De kommer gående från sidan, precis som de andra */
  function okand(f){const l=[];for(let i=0;i<FOLKT.antal;i++){const p=FOLK.person(i),m=S.km[p.id];if(p.ute||p.gr||p.a||p.borta>=S.night||!/^(gast|turist|morgon)$/.test(p.roll)||S.ban[p.id]>=S.night||m&&(m.arg===S.night||m.borta>S.night)||!f(p.id))continue;if(Math.random()<vikt(p.id))l.push(p.id)}return l.length?pick(l):null}
  function namngiven(f){const l=[...Object.keys(TY),...nya].filter(id=>id!=="krister"&&f(id));if(!l.length)return null;const v=l.filter(id=>Math.random()<vikt(id));return valjKund(v.length?v:l)}
- function valj(){const f=ok();
-  /* den som tillhör något större kommer alltid */const s=S.kap===1&&S.met.goran===1&&G.time>24*60&&!S.ach.goran&&!nara().some(a=>a.id==="goran")?"goran":GRUPP.kund()||LASSE.kund();if(s)return s;
+ /* ingen ny är redo: figurerna laddas, eller så har alla redan varit här. Hellre ett andrum i serveringen än samma person i ett kör, så den som frågar får null och försöker igen om KVALK.forsok sekunder. Har det varit tomt i KVALK.vila sekunder kommer någon en gång till: den som varit här minst i dag, den senaste först efter dubbla tiden, aldrig någon i kön och aldrig någon utan figur */let v0=null;
+ function ater(){if(v0===null||v0>T)v0=T;if(T-v0<KVALK.vila)return null;const K=new Set(nara().map(a=>kropp(a.sp))),l=[...Object.keys(TY),...nya].filter(id=>id!=="krister"&&(id!==G.lastT||T-v0>KVALK.vila*2)&&!K.has(kropp(TY[id].sp))&&!G.queue.some(c=>c.id===id)&&(!R3||R3.har(TY[id].sp)));if(!l.length)return null;v0=null;const m=Math.min(...l.map(idag));return valjKund(l.filter(id=>idag(id)===m))}
+ function valj(){const id=valj_();if(id)v0=null;return id||null}
+ function valj_(){const f=ok();
+  /* den som tillhör något större kommer alltid */const s=S.kap===1&&S.met.goran===1&&G.time>24*60&&!S.ach.goran&&(!R3||R3.har(TY.goran.sp))&&!nara().some(a=>a.id==="goran")?"goran":GRUPP.kund()||LASSE.kund();if(s)return s;
   const p=PUB.kund(Object.keys(TY).filter(id=>f(id,1)));if(p)return p;const g=FOLK.kund();if(g&&f(g,1))return g;
-  return(Math.random()<KVALK.namn?namngiven(f)||okand(f):okand(f)||namngiven(f))||/* allt är slut: hellre en gång till än en tom gata. Är alla redan ute eller på puben kommer någon av dem gående därifrån (cust()), bara inte någon som redan står i kön */(l=>valjKund(l.length?l:Object.keys(TY).filter(id=>!nara().some(a=>a.id===id)&&!G.queue.some(c=>c.id===id))))(Object.keys(TY).filter(id=>!G.actors.some(a=>a.id===id)))}
+  const ny=(Math.random()<KVALK.namn?namngiven(f)||okand(f):okand(f)||namngiven(f));return ny||ater()}
  /* frågan vid luckan: ingen annan har ställt den i dag, och han gjorde det inte själv sist */
  const nyc=e=>e.q.slice(0,26);
  function fraga(id){const m=kmin(id),d=S.dag?S.dag.fr||(S.dag.fr=[]):[],egen=TY[id].ex,kan=e=>!e.kan||e.kan(),ny=e=>kan(e)&&!d.includes(nyc(e)),f=m.fr||[],folk=/^f\d+$/.test(id);
