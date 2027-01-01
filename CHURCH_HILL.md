@@ -8,6 +8,9 @@ Ett område man åker till med nattbussen från kuren vid torget (39 kr, från a
 | `src/kyrkbacken.js` | `KYB`: måtten, rummen, hindren. `iKB()` (Roffe är där), `iKBin()` (rummets namn), `friKB()` (var man får gå) |
 | `src/kyrkfasad.js` | `FASADG()`: kyrkans framsida, västra muren, det man ser på långt håll, kyrkogården, gravljusen |
 | `src/gravar.js`, `src/gravliv.js` | `GRAVAR`: en person per sten. `GRAVL`: det man gör på kyrkogården och vid fasaden (`GRAVK`, `PIHLT`, `FASL`) |
+| `src/gravsteg.js` | `GRAVS`: hur kyrkogården förändras, ett steg per kapitel |
+| `src/banksits.js` | `BNK`: bänkarna man kan sitta på, i alla rummen och ute |
+| `src/sjukhus.js` | `SJUV`, `SJUKG()`, `SKADG()`: väntrummet, sal tre, blodcentralen |
 | `src/byn.js` | `BY`: byns mått, marken, husen, stängslen, träden och var man får gå. `iBy()`. `byKarta()` är kartan över hela området |
 | `src/bygge.js`, `src/bygfx.js`, `src/bygront.js` | verktygen (`BYGGSATS`), husen, vägarna och bäcken (`BYNG`), träden och blommorna (`BYGRONT`) |
 | `src/byinne.js` | lanthandeln inuti (`HANDELG`), rummet `handel` |
@@ -17,6 +20,9 @@ Ett område man åker till med nattbussen från kuren vid torget (39 kr, från a
 | `src/kyrkgfx.js` | `KYRKG()`: hur det ser ut. Byggs första gången man åker dit, bakom svart skärm |
 | `src/kyrkliv.js` | `KYBL`: allt man gör. `KYBK` inställningar, texterna överst, läget i `S.kb` |
 | `tests/kyrkan.py` | resan, att allt går att nå, varje svar i varje samtal, sparningen och balansen |
+| `tests/banksits.py` | varje plats på varje bänk, och mätt ur bilden att ingen svävar eller går genom ryggen |
+| `tests/sjukhus.py` | väntrummet tolv kvällar, dörrarna, blodgivningen från nål till påse |
+| `tests/gravsteg.py` | kyrkogården i alla fem stegen |
 | `tests/byn.py` | byn, djuren, gravarna natt för natt, fasaden, jakttornet, stigen och sparningen |
 
 Området ligger i samma värld som stan, långt österut (X över `KYB.gr`). `S.omr` säger var vagnen står: `"stad"` om man kom med bussen, `"skog"` om man gick från gården. `iSkog()` är alltid falskt medan Roffe är här, `skogS()` säger att vagnen är på gården. Rummen är egna platser ännu längre bort, med golv och två väggar.
@@ -42,6 +48,8 @@ Området ligger i samma värld som stan, långt österut (X över `KYB.gr`). `S.
 | Sjukhuset | Besöka dem Roffe satt eld på, lämna blod, vakan | blod var femte dag |
 
 **Blodet** är vägen in till Satans besök på sjukhuset: första gången Satan är känd svimmar Roffe, dagen slutar med `endNight("inlagd")` och `HOSPITAL_ADMITTED` skickas.
+
+**Sjukhuset** har tre delar med en korridor framför. Receptionen och väntrummet: sju personer från stan, olika varje kväll, med varsin skada och en kort historia, och minst åtta lediga stolar. Sal tre: den Roffe satt eld på, en tom säng och Evert vid fönstret. Blodcentralen: doktor Tandberg, som bara tar nattpass. En röd linje i golvet leder dit. När Roffe lämnar blod rinner det från armen genom slangen till påsen i takt med pulsen, doktorn lutar sig närmare och närmare och berömmer hur färskt det är, och till sist bär han påsen själv. Det Roffe har gett står på en egen hylla i kylskåpet. Vem doktorn påminner om sägs aldrig.
 
 **Vakan** är den stora uppoffringen. Evert i sista sängen har ingen. Stannar Roffe är kvällens försäljning borta (`endNight("vaka")`). Säger han nej väntar Evert i fyra dagar, sedan är sängen tom. Han skrivs aldrig som ett skämt.
 
@@ -84,6 +92,16 @@ Kyrkan är lika stor som taket ovanpå: 1100 bred, 560 djup och `KYB.kh` (640) h
 Framsidan från vänster: hörntornet med klockan som går rätt, årtalet 1623 och en runsten, vapenhuset med fyra valv i två färger och en relief över dörren, porten med smide, ett blyinfattat fönster, tre helgon i nischer (ett är lånat sedan 1971), en gammal kalkmålning, ett fönster till och solvisaren. Allt går att titta på (`FASL`). Vattenkastarna är hundar.
 
 # Kyrkogården
+Den förändras ett steg per kapitel (`gravsteg.js`), utan att någon förklarar det:
+
+| Kapitel | Hur det ser ut | Att göra |
+|---|---|---|
+| 1 | bortglömd: högt gräs, murgröna, löv, lyktan blinkar | dra undan grenen på gången |
+| 2 | halva är krattad, löven ligger i högar | hoppa i en lövhög |
+| 3 | skött: klippt häck, vita stenar, två marschaller | ta en kölapp |
+| 4 | etapp två på andra sidan muren, svarta stenar med lappen RESERVERAD | läs på skylten |
+| 5 | full: etapp två klar, marschaller längs gången, monumentet | titta på monumentet |
+
 Trettio gravar, och ingen är den andra lik: eget namn, egna år, egen text, egen form, och något Roffe säger om just den (`GRAVAR`). Gösta, Evert, Rut och de tomma gravarna har kvar sina platser.
 
 | Sak | Vad som händer | Gräns |

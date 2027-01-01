@@ -2,11 +2,18 @@
    Ligger i samma värld som stan men långt österut (X över KYB.gr), så att S.omr fortfarande är "stad": ingenting i vagnen, köerna eller sparningen byter läge.
    Rummen inne är egna platser ännu längre bort. De har bara golv, norra och västra väggen, eftersom kameran alltid ser åt nordväst.
    Här finns måtten, var man får gå och vilket rum man är i. Utseendet: kyrkgfx.js (KYRKG). Det man gör: kyrkliv.js (KYBL). Beskrivs i CHURCH_HILL.md */
+/* sjukhuset inne, i rummets egna mått: receptionen och väntrummet i väster, salen i mitten och blodcentralen i öster, med korridoren framför (sjukhus.js). w1 och w2 är väggarna mellan dem, sz den låga väggen mot korridoren med dörrar vid d1 och d2 */
+const SJH={w1:-40,w2:320,sz:-132,d1:[70,150],d2:[440,520],disk:[-540,-330],skot:[-540,-384],lapp:[-212,-34],akv:[-66,-330],aut:[-142,-452],tid:[-500,-176],
+ sang:{offer:14,tom:124,evert:246},sz_:-390,vak:[182,-322],stol:[508,-290],dr:[424,-262],stall:[450,-334],kyl:[366,-452],hylla:[468,-460],lada:[612,-392],spegel:[330,-236],skriv:[622,-214],bulle:[566,-160]};
+SJH.H=[[-547,-393,123,87],/* bänkarna */[-646,-172,16,98],[-210,-211,128,34],[-274,-458,104,16],[SJH.tid[0],SJH.tid[1],22,22],[SJH.lapp[0],SJH.lapp[1],12,11],[SJH.akv[0],SJH.akv[1],20,46],[SJH.aut[0],SJH.aut[1],26,18],[-76,-454,18,16],
+ /* väggarna, med öppningar för dörrarna */[SJH.w1,-306,5,174],[SJH.w2,-306,5,174],[15,SJH.sz,55,5],[235,SJH.sz,85,5],[380,SJH.sz,60,5],[595,SJH.sz,75,5],
+ ...[SJH.sang.offer,SJH.sang.tom,SJH.sang.evert].map(x=>[x,SJH.sz_,34,72]),[232,-34,62,20],
+ [SJH.stol[0],SJH.stol[1],34,42],[SJH.stall[0],SJH.stall[1],9,9],[SJH.kyl[0],SJH.kyl[1],34,24],[SJH.hylla[0],SJH.hylla[1],56,16],[SJH.lada[0],SJH.lada[1],34,76],[SJH.skriv[0],SJH.skriv[1],24,48],[SJH.bulle[0],SJH.bulle[1],16,12]];
 const KYB={gr:5400,X:9000,x1:3190,/* gatan där ute: X från 9000, x1 bred. Byn ligger väster om noll (byn.js) */
  /* kyrkan är lika stor som taket ovanpå (taket.js, 1100 x 560) och så hög (kh) att taket aldrig syns från marken */kh:640,
  hall:[170,196],/* hållplatsen */hem:[80,400,-430,-236],kyrka:[440,1540,-822,-262],gard:[1640,2440,-812,-236],sjuk:[2580,3120,-500,-236],
  /* dörrarna ute: X, Z */dorr:{hem:[240,-236],kyrka:[770,-222],sjuk:[2820,-236]},grind:[1994,2086],
- /* rummen: mittpunkt, bredd och djup. Söderkanten är Z 0 */rum:{kyrka:{X:13000,b:600,d:800},hem:{X:14600,b:740,d:460},sjuk:{X:16200,b:860,d:460},/* ovanpå kyrkan (taket.js): tak är ute, resten inne */tak:{X:18000,b:1100,d:560},loft:{X:19600,b:470,d:320},klock:{X:21200,b:360,d:330},verk:{X:22800,b:400,d:330},/* i byn */handel:{X:24400,b:560,d:420}},
+ /* rummen: mittpunkt, bredd och djup. Söderkanten är Z 0 */rum:{kyrka:{X:13000,b:600,d:800},hem:{X:14600,b:740,d:460},sjuk:{X:16200,b:1340,d:480,in:-300},/* ovanpå kyrkan (taket.js): tak är ute, resten inne */tak:{X:18000,b:1100,d:560},loft:{X:19600,b:470,d:320},klock:{X:21200,b:360,d:330},verk:{X:22800,b:400,d:330},/* i byn */handel:{X:24400,b:560,d:420}},
  bank:[-180,-260,-340,-420,-500],/* bänkraderna i kyrkan */
  /* gravarna står i gravar.js: GRAVAR, en person per sten. De här har egna platser */
  gosta:[1786,-420],evert:[2292,-420],rut:[2300,-700],tom:[[1694,-764],[1756,-764],[1818,-764],[1880,-764]],lund:[2040,-752],bankG:[2292,-672],
@@ -14,7 +21,7 @@ const KYB={gr:5400,X:9000,x1:3190,/* gatan där ute: X från 9000, x1 bred. Byn 
  /* lyktorna vid vägen */lykt:[60,440,1010,1290,1590,2520,3160],
  /* hinder: X, Z, halva bredden, halva djupet. Ute räknat från KYB.X, i rummen från rummets mitt */
  H:[[170,232,70,12],[1950,-590,10,10],[640,-196,18,8],[2610,-196,46,12],/* kyrkans torn, portal och strävpelare */[535,-240,102,24],[655,-250,16,18],[885,-250,16,18],[1050,-250,16,18],[1215,-250,16,18],[1380,-250,16,18],[1530,-250,22,18],[546,-206,30,12]],
- HR:{kyrka:[[0,-764,64,26],[222,-690,40,14],[-262,-600,36,58],[-150,-660,18,18],[140,-658,24,42],[292,-300,8,60]],hem:[[70,-366,190,18],[-170,-190,116,40],[190,-190,116,40],[-346,-250,16,70],[330,-330,30,60]],sjuk:[[-270,-120,90,22],[-60,-370,34,70],[110,-370,34,70],[280,-370,34,70],[330,-120,46,40],[-400,-330,20,60]],handel:[[20,-250,132,18],[0,-400,280,16],[-262,-280,16,78],[-242,-108,20,42],[226,-352,28,28],[224,-120,34,34],[128,-196,24,18],[186,-206,10,10],[-196,-46,16,15]]}};
+ HR:{kyrka:[[0,-764,64,26],[222,-690,40,14],[-262,-600,36,58],[-150,-660,18,18],[140,-658,24,42],[292,-300,8,60]],hem:[[70,-366,190,18],[-170,-190,116,40],[190,-190,116,40],[-346,-250,16,70],[330,-330,30,60]],sjuk:SJH.H,handel:[[20,-250,132,18],[0,-400,280,16],[-262,-280,16,78],[-242,-108,20,42],[226,-352,28,28],[224,-120,34,34],[128,-196,24,18],[186,-206,10,10],[-196,-46,16,15]]}};
 for(const x of KYB.lykt)KYB.H.push([x,-170,6,6]);for(const[x,z]of KYB.tom)KYB.H.push([x,z,10,5]);KYB.H.push([KYB.lund[0],KYB.lund[1],26,12],[KYB.bankG[0],KYB.bankG[1]-6,34,8],[KYB.oppen[0],KYB.oppen[1],30,56],[KYB.oppen[0]+86,KYB.oppen[1]-20,34,40],[KYB.pump[0],KYB.pump[1],9,9]);
 for(const z of KYB.bank)for(const s of[-1,1])KYB.HR.kyrka.push([s*130,z,96,15]);
 /* ===== TAKET ovanpå kyrkan: huset, altanen, tornet och frukostbordet. Allt räknat från takets mitt, huset (hx, hz) är altandörrens linje. Hindren följer måtten */
