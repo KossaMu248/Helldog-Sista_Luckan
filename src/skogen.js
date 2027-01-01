@@ -24,7 +24,7 @@ GARD.hinder.push(...GARD.trad.map(([x,z,s])=>s==="t"?[x,z,16,14]:[x,z,10,9]));
 const skogS=()=>!!S.bil&&S.omr==="skog",/* gäller även innan spelet har startat */gomFlytt=()=>{for(const s of GOM)if(s.sk){const k=skogS();s.X=k?s.sk.X:s.stX;s.Z=k?s.sk.Z:s.stZ;s.x=k?WX+s.X:s.stx;s.y=k?412+(s.Z+(s.sk.fram?56:-56))/2.2:s.sty}};
 /* hindren i skogen: vagnens fyra först, sedan det som finns i båda områdena, sist gårdens */
 const stZ=s=>s[4]??GARD.SZ;
-const gardHinder=H=>[...H.slice(0,4),...GOM.map(g=>{const h=H.find(h=>h[0]===g.stX&&h[1]===g.stZ);return h&&g.sk?[g.sk.X,g.sk.Z,h[2],h[3]]:h}).filter(Boolean),[DESO.X,DESO.Z,DESO.L+6,DESO.B],[TUNNA.X,TUNNA.Z,16,16],...LAMPS.map(x=>x-WX).filter(x=>x<1700&&!GARD.lamp[x]).map(x=>[x,-160,7,7]),...GARD.vast.map(x=>[x,-160,7,7]),[-2300,40,12,190],
+const gardHinder=H=>[...H.slice(0,4),...GOM.map(g=>{const h=H.find(h=>h[0]===g.stX&&h[1]===g.stZ);return h&&g.sk?[g.sk.X,g.sk.Z,h[2],h[3]]:h}).filter(Boolean),[DESO.X,DESO.Z,DESO.L+6,DESO.B],[...TUNNA_.skog,16,16],...LAMPS.map(x=>x-WX).filter(x=>x<1700&&!GARD.lamp[x]).map(x=>[x,-160,7,7]),...GARD.vast.map(x=>[x,-160,7,7]),[-2300,40,12,190],
  [GARD.traktor.X,GARD.traktor.Z,GARD.traktor.L,GARD.traktor.B],...GARD.stubbar.map(s=>[s[0],s[1],s[2],s[2]]),[GARD.timmer.X,GARD.timmer.Z,GARD.timmer.L,GARD.timmer.B],[GARD.hink.X,GARD.hink.Z,13,13],...GARD.stand.map(s=>[s[0],stZ(s),50,20]),...GARD.balar.map(b=>[b[0],b[1],27,15]),[GARD.lucka.X,GARD.lucka.Z,76,34],...GARD.hinder],
  iGlanta=(X,Z,r=0)=>STIG.norr(X,Z,r)||GARD.glanta.some(q=>iRuta(q,X,Z,r))||GARD.zon.some(q=>iRuta(q,X,Z,r)),gomNamn=s=>iSkog()?s.n==="containern"?"höskrindan":s.n==="ekan"?"höstacken":s.n==="bajamajan"?"utedasset":s.n:s.n;
 let baT=0,arnN=0,SALJ=null;
