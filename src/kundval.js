@@ -150,13 +150,13 @@ const KVAL=(()=>{
  const nya=Object.keys(NYK),kropp=sp=>sp.bas||sp,D=()=>S.dag||{},idag=id=>((D().kund||{})[id])||0,med=id=>{if(!S.dag)return;const k=S.dag.kund||(S.dag.kund={});k[id]=(k[id]||0)+1};
  const spOf=id=>/^f\d+$/.test(id)?FOLK.person(+id.slice(1)).sp:TY[id]&&TY[id].sp;
  /* de som står i kön eller är på väg dit */const nara=()=>G.actors.filter(a=>!a.gone&&!a.amb&&TY[a.id]);
- function ok(){const n=nara(),K=new Set(n.map(a=>kropp(a.sp))),I=new Set(G.actors.filter(a=>!a.gone).map(a=>a.id)),har=sp=>!R3||R3.har(sp);return(id,gata)=>{const sp=spOf(id);return!!sp&&!idag(id)&&id!==G.lastT&&!K.has(kropp(sp))&&(gata||!I.has(id))&&har(sp)}}
+ function ok(){const n=nara(),K=new Set(n.map(a=>kropp(a.sp))),I=new Set(G.actors.filter(a=>!a.gone).map(a=>a.id)),har=sp=>!R3||R3.har(sp);return(id,gata)=>{const sp=spOf(id);return!!sp&&!idag(id)&&LANT.far(id)&&id!==G.lastT&&!K.has(kropp(sp))&&(gata||!I.has(id))&&har(sp)}}
  const vikt=id=>{const m=S.km[id],d=m&&m.n?S.night-m.sist:99;return d<=1?KVALK.igar:d===2?KVALK.forr:1};
  /* någon som inte har varit ute i kväll. De kommer gående från sidan, precis som de andra */
  function okand(f){const l=[];for(let i=0;i<FOLKT.antal;i++){const p=FOLK.person(i),m=S.km[p.id];if(p.ute||p.gr||p.a||p.borta>=S.night||!/^(gast|turist|morgon)$/.test(p.roll)||S.ban[p.id]>=S.night||m&&(m.arg===S.night||m.borta>S.night)||!f(p.id))continue;if(Math.random()<vikt(p.id))l.push(p.id)}return l.length?pick(l):null}
  function namngiven(f){const l=[...Object.keys(TY),...nya].filter(id=>id!=="krister"&&f(id));if(!l.length)return null;const v=l.filter(id=>Math.random()<vikt(id));return valjKund(v.length?v:l)}
  function valj(){const f=ok();
-  /* den som tillhör något större kommer alltid */const s=S.kap===1&&S.met.goran===1&&G.time>24*60&&!S.ach.goran&&!nara().some(a=>a.id==="goran")?"goran":GRUPP.kund()||LASSE.kund();if(s)return s;
+  /* den som tillhör något större kommer alltid */const s=S.kap===1&&S.met.goran===1&&G.time>24*60&&!S.ach.goran&&!nara().some(a=>a.id==="goran")?"goran":GRUPP.kund()||LASSE.kund();if(s)return s;{/* på gården kommer de som bor på landet först (lantfolk.js) */const l=LANT.valj(f);if(l)return l}
   const p=PUB.kund(Object.keys(TY).filter(id=>f(id,1)));if(p)return p;const g=FOLK.kund();if(g&&f(g,1))return g;
   return(Math.random()<KVALK.namn?namngiven(f)||okand(f):okand(f)||namngiven(f))||/* allt är slut: hellre en gång till än en tom gata. Är alla redan ute eller på puben kommer någon av dem gående därifrån (cust()), bara inte någon som redan står i kön */(l=>valjKund(l.length?l:Object.keys(TY).filter(id=>!nara().some(a=>a.id===id)&&!G.queue.some(c=>c.id===id))))(Object.keys(TY).filter(id=>!G.actors.some(a=>a.id===id)))}
  /* frågan vid luckan: ingen annan har ställt den i dag, och han gjorde det inte själv sist */
