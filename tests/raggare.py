@@ -17,6 +17,7 @@ T_='''()=>{const fel=[],ok=(v,t)=>{if(!v&&fel.length<30)fel.push(t)},ut={},B=()=
  /* flera på riktigt: varje korv räknas och betalas */borja("stad");{const M=mkOrder;const c=nyPsy(act("lConny",WX,450));G.queue.push(c);run(serve(c,{k:"korv",bread:true,s:[],n:2},{}));steg(1);const G0=G.order;ok(G0&&G0.left===2,"två korvar blev "+(G0&&G0.left));kill(c);G.order=null;G.queue=[]}
  /* mötet med Mona: en gång */{const f0=film;let n=0;film=(l,d)=>{if(l.some(s=>s.pop))n++;d&&d()};borja("stad");delete S.flagg.mona;run(cust("lMona"));steg(3000);ok(n===1&&S.flagg.mona===1,"mötet visades "+n+" gånger");borja("stad");n=0;run(cust("lMona"));steg(1500);ok(!n,"mötet en gång till");film=f0}
  ok(POPKURVA(0)===0&&POPKURVA(1.6)>.7&&POPKURVA(3.8)===0,"ögonen går inte ut och in");
+ /* bilen täcker aldrig ett gömställe (nemesis.js) */for(const o of["stad","skog"])for(const g of GOMST){const q=RAGM[o];ok(Math.abs(g.X-q.X)>RAGM.L+14||Math.abs(g.Z-q.Z)>RAGM.B+14,"står på gömstället "+o+" "+g.X)}
  /* gården */borja("skog");steg(40);ok(B()&&B().st==="star"&&K3.every(k=>LANT.nu[k]),"inte på gården på natten");run(cust("lConny"));ok(steg(1500,()=>G.queue.some(c=>c.ragg==="conny")),"Conny gick inte till luckan");ok(steg(3000,()=>LANT.nu.conny&&!LANT.nu.conny.pavag),"Conny kom inte tillbaka");ok(B()&&B().st==="star","bilen åkte från gården");borja("skog","dag");steg(40);ok(!B()&&!K3.some(k=>LANT.nu[k])&&!RAGG.far("lMona"),"på gården på dagen");
  return[fel,ut,DG.fel]}'''
 with sync_playwright() as p:
