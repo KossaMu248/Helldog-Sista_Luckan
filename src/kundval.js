@@ -155,10 +155,12 @@ const KVAL=(()=>{
  /* någon som inte har varit ute i kväll. De kommer gående från sidan, precis som de andra */
  function okand(f){const l=[];for(let i=0;i<FOLKT.antal;i++){const p=FOLK.person(i),m=S.km[p.id];if(p.ute||p.gr||p.a||p.borta>=S.night||!/^(gast|turist|morgon)$/.test(p.roll)||S.ban[p.id]>=S.night||m&&(m.arg===S.night||m.borta>S.night)||!f(p.id))continue;if(Math.random()<vikt(p.id))l.push(p.id)}return l.length?pick(l):null}
  function namngiven(f){const l=[...Object.keys(TY),...nya].filter(id=>id!=="krister"&&f(id));if(!l.length)return null;const v=l.filter(id=>Math.random()<vikt(id));return valjKund(v.length?v:l)}
+ /* vilka som kan komma en gång till. Aldrig tom: är alla i TY i bild tas även de namngivna i NYK och den som är på väg därifrån, till sist vem som helst som inte redan står i kön. En tom lista gav en kund utan id och figur, och spelet stannade */
+ function reserv(){const fri=Object.keys(TY).filter(id=>!G.actors.some(a=>a.id===id));if(fri.length)return fri;const alla=[...Object.keys(TY),...nya],n=nara(),K=new Set(n.map(a=>kropp(a.sp))),ute=new Set(G.actors.filter(a=>!a.gone).map(a=>a.id)),l=alla.filter(id=>!ute.has(id)&&!K.has(kropp(spOf(id))));return l.length?l:alla.filter(id=>!n.some(a=>a.id===id))}
  function valj(){const f=ok();
   /* den som tillhör något större kommer alltid */const s=S.kap===1&&S.met.goran===1&&G.time>24*60&&!S.ach.goran&&!nara().some(a=>a.id==="goran")?"goran":GRUPP.kund()||LASSE.kund();if(s)return s;
   const p=PUB.kund(Object.keys(TY).filter(id=>f(id,1)));if(p)return p;const g=FOLK.kund();if(g&&f(g,1))return g;
-  return(Math.random()<KVALK.namn?namngiven(f)||okand(f):okand(f)||namngiven(f))||/* allt är slut: hellre en gång till än en tom gata */valjKund(Object.keys(TY).filter(id=>!G.actors.some(a=>a.id===id)))}
+  return(Math.random()<KVALK.namn?namngiven(f)||okand(f):okand(f)||namngiven(f))||/* allt är slut: hellre en gång till än en tom gata */valjKund(reserv())}
  /* frågan vid luckan: ingen annan har ställt den i dag, och han gjorde det inte själv sist */
  const nyc=e=>e.q.slice(0,26);
  function fraga(id){const m=kmin(id),d=S.dag?S.dag.fr||(S.dag.fr=[]):[],egen=TY[id].ex,kan=e=>!e.kan||e.kan(),ny=e=>kan(e)&&!d.includes(nyc(e)),f=m.fr||[],folk=/^f\d+$/.test(id);
