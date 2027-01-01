@@ -209,7 +209,7 @@ let hist=[];try{hist=JSON.parse(las(D))||[]}catch(e){}if(!Array.isArray(hist))hi
 /* en start som varken blev lämnad eller gömd avbröts av webbläsaren, oftast för att minnet tog slut */
 let kraschar=0;for(let i=hist.length-1;i>=0;i--){const h=hist[i];if(h.ut||Date.now()-h.t>6e5)break;kraschar++}
 const rec={id:Math.random().toString(36).slice(2,8),t:Date.now(),steg:"start",g:namn,ut:0,klar:0,fel:""};hist.push(rec);hist=hist.slice(-5);const spara=()=>skriv(D,JSON.stringify(hist));spara();
-const t0=performance.now(),DG=window.DG={v:"9c5a31bd",id:rec.id,kraschar,boot:0,tider:[],fel:[],nfel:0,forlorad:0,omstart:0,trad:0,klara:0,alla:0,sist:"",nu:"",misslyckade:[],bild:0,fps:0,kv:[],
+const t0=performance.now(),DG=window.DG={v:"a0953e8b",id:rec.id,kraschar,boot:0,tider:[],fel:[],nfel:0,forlorad:0,omstart:0,trad:0,klara:0,alla:0,sist:"",nu:"",misslyckade:[],bild:0,fps:0,kv:[],
  /* när bildens storlek ändras under spelet, och varför */kval(t){DG.kv.push(Math.round((performance.now()-t0)/1000)+" s: "+t);if(DG.kv.length>8)DG.kv.shift()},
  steg(n){const t=performance.now()-t0;DG.tider.push([n,Math.round(t)]);if(DG.tider.length>40)DG.tider.shift();rec.steg=n;spara()},
  klar(){rec.klar=1;spara()},
@@ -235,7 +235,7 @@ addEventListener("pagehide",()=>{rec.ut=1;spara()});addEventListener("pageshow",
 DG.hindra=kraschar>=2&&GP.id!=="saker"&&!window.TEST;
 })();
 </script>
-<script src="three.min.js?v=9c5a31bd" onerror="DG.felet('three.js','filen three.min.js gick inte att hämta')"></script>
+<script src="three.min.js?v=a0953e8b" onerror="DG.felet('three.js','filen three.min.js gick inte att hämta')"></script>
 <script>
 "use strict";
 /* ===== FIGURER ===== */
@@ -4410,7 +4410,7 @@ return{HINDER,kroppT,sikt,nyLos,/* sluten: nya rasmassor, och var den körbara v
    KLICK.a är den han är på väg till. KLICK.tryck(e) kommer från scenen, KLICK.steg() ger riktningen till rörelsen i update(), KLICK.vill(a) säger åt nara() i de andra systemen vem som menas.
    Styr man själv släpper han målet. Allt går genom samma nara() som E, så inget samtal kan börja två gånger */
 const KLICK=(()=>{const nog=62,/* så nära går han */lang=16;/* sekunder innan han ger upp */
- let a=null,h=null,t=0,st=0,sist=1e9;
+ let a=null,h=null,t=0,st=0,stod=null;
  const X=()=>P.x-WX,Z=()=>Z0(P.y),pos=o=>h?[h.X,h.Z]:o.pos3?[o.pos3[0],o.pos3[2]]:[o.x-WX,Z0(o.y)],av=o=>{const[x,z]=pos(o);return Math.hypot(x-X(),z-Z())};
  const kan=()=>mode==="spel"&&!P.in&&!P.lock&&!P.gomd&&!P.dorr&&!P.gor&&!P.wc&&!P.tvatt&&!P.mag&&!P.sp.dog&&!(P.beast>0)&&!(P.fall>0)&&!(P.dans>0)&&!G.ask&&!G.lag&&!G.strid&&!G.slakt&&!G.kl&&!G.vild&&!G.kok&&!G.final&&!FILM&&!!R3;
  function slapp(){a=h=null}
@@ -4420,14 +4420,17 @@ const KLICK=(()=>{const nog=62,/* så nära går han */lang=16;/* sekunder innan
   for(const o of G.actors){if(o.gone||o.dold||o.dod||o.osynlig||o.id==="pant"||!redoSp(o))continue;const x=o.pos3?o.pos3[0]:o.x-WX,z=o.pos3?o.pos3[2]:Z0(o.y);if(Math.hypot(x-X(),z-Z())>900||PUB.inne({x:x+WX,y:412+z/KZ})!==PUB.inne(P))continue;prov(x,o.pos3?o.pos3[1]:markH(x,z),z,o,null,o.pos3?95:125)}
   if(iSkog()&&!(window.TEST&&!window.HUNDTEST))for(const o of HUNDAR.L)prov(o.X,markH(o.X,o.Z),o.Z,o,o,34);
   /* inne på puben går också dörrar, stolar, toaletten, baren och jukeboxen att trycka på */if(PUB.inne(P)&&!P.sitt){if(b)bd=Math.max(3,bd-9);/* folk går lite före sakerna */for(const s of PUB.saker())prov(s.X,PB.golv,s.Z,{sak:s,sp:P.sp},s,s.y)}
-  if(!b)return false;if(P.sitt&&av(b)>nog+42)return false;a=b;h=bh;t=st=0;sist=1e9;tone(620,.05,"sine",.03);if(P.sitt||av(a)<(a.sak?Math.min(nog,a.sak.r-4):nog))prata();return true}
+  if(!b)return false;if(P.sitt&&av(b)>nog+42)return false;a=b;h=bh;t=st=0;stod=null;tone(620,.05,"sine",.03);if(P.sitt||av(a)<(a.sak?Math.min(nog,a.sak.r-4):nog))prata();return true}
  const PR=/^(Prata|Hjälp|Stötta|Ring 112|Stanna hos|Ge tillbaka|Bjud|Sätt dig bredvid|Klappa|Ge |Fråga|Köp|Handla|Säg|Lyssna)/;
  function prata(){if(a.sak){const s=a.sak,X0=X(),Z0_=Z();slapp();P.mov=false;const L=PUB.saker(),q=L.filter(q=>q.n===s.n).sort((p,q)=>Math.hypot(p.X-s.X,p.Z-s.Z)-Math.hypot(q.X-s.X,q.Z-s.Z))[0];if(q&&Math.hypot(q.X-X0,q.Z-Z0_)<q.r+8)q.f();return}const o=a,n=near(),f=n&&PR.test(n.n)?n:iKB()||iSkog()?n&&!/vagnen|bilen|burk/i.test(n.n)?n:null:FOLK.nara()||PUB.nara();P.mov=false;if(!h){const[x,z]=pos(o);if(Math.abs(x-X())>3)P.dir=x>X()?1:-1}slapp();if(f&&(f===n||PR.test(f.n)))f.f();else if(G.queue.includes(o))roffe(pick(["Jag kommer. Stå kvar.","Ett ögonblick. Kön rör sig inte utan mig.","Du är på tur. Snart."]))}
  /* riktningen i världen, eller null när han är framme eller styr själv */
  function steg(dt){if(!a)return null;if(K.left||K.right||K.up||K.down||K.ax||K.ay||!kan()||!h&&(a.gone||a.dold||!G.actors.includes(a))||(t+=dt)>lang){slapp();return null}
   /* den man har tryckt på märker att Roffe kommer och väntar in honom */if(a.folk&&!a.folk.han&&!a.folk.cyk&&a.folk.st==="ga"&&av(a)<240)a.folk.vanta=Math.max(a.folk.vanta||0,.3);
-  const d=av(a);if(d<(a.sak?Math.min(nog,a.sak.r-4):nog)){prata();return null}/* står han still kommer han inte närmare: prata härifrån om det går, annars låt bli */if(d<sist-1){sist=d;st=0}else if((st+=dt)>1.4){d<(a.sak?a.sak.r+8:104)?prata():slapp();return null}
-  const[x,z]=pos(a),w=iKB()?{X:x,Z:z}:NEM.hitta({X:X(),Z:Z()},{X:x,Z:z}).find(q=>Math.hypot(q.X-X(),q.Z-Z())>12)||{X:x,Z:z},l=Math.hypot(w.X-X(),w.Z-Z())||1;return[(w.X-X())/l,(w.Z-Z())/l]}
+  const d=av(a);if(d<(a.sak?Math.min(nog,a.sak.r-4):nog)){prata();return null}
+  /* den som sitter vid ett bord: gå till den fria platsen bredvid, inte in i bänken */const q_=!h&&a.pos3&&a.folk&&a.folk.nu&&a.folk.nu.sitt,[x,z]=q_&&q_.Zf!=null?[q_.X,q_.Zf]:pos(a),f={X:X(),Z:Z()},V=iKB()?[{X:x,Z:z}]:NEM.hitta(f,{X:x,Z:z});
+  /* står han still kommer han inte närmare: prata härifrån om det går, annars låt bli. Det är hans egna steg som räknas: den andre kan gå undan, och runt Bennys staket blir det längre innan det blir kortare */
+  if(!stod||Math.hypot(f.X-stod.X,f.Z-stod.Z)>22){stod=f;st=0}else if((st+=dt)>1.4){d<(a.sak?a.sak.r+8:104)?prata():slapp();return null}
+  const w=V.find(q=>Math.hypot(q.X-X(),q.Z-Z())>12)||{X:x,Z:z},l=Math.hypot(w.X-X(),w.Z-Z())||1;return[(w.X-X())/l,(w.Z-Z())/l]}
  const redoSp=o=>!R3||R3.har(o.sp);
  return{tryck,steg,slapp,vill:o=>!!a&&a===o,get a(){return a},pos:()=>a&&pos(a)}})();
 /* ===== DET FOLK SÄGER I FÖRBIFARTEN =====
@@ -5352,7 +5355,7 @@ const FOLK=(()=>{
   sma=(X,Z,m=0)=>{if(iSkog()||iKB())return null;for(const x of POLLARE)if(Math.hypot(X-x,Z-POLLZ)<6+m)return[x,POLLZ,6];for(const l of G.los||[]){const r=SMAR[l.k]||15;if(Math.hypot(X-l.X,Z-l.Z)<r+m)return[l.X,l.Z,r]}return null},
   fri=(X,Z,r=14)=>NEM.fri(X,Z,r)&&!sma(X,Z,r*.7);
  /* finns ingen väg svarar NEM.hitta med en rak linje: då är platsen instängd */const ingen=(a,b,w)=>w.length===1&&w[0]===b&&Math.hypot(a.X-b.X,a.Z-b.Z)>60&&!NEM.sikt(a,b);let nejV=0;
- function vag(p,X,Z,rakt){nejV=0;const V=[];let f={X:inX(p.X),Z:p.Z};if(f.X!==p.X)V.push({...f});const t={X:inX(X),Z},s=Math.sign(t.X-f.X),lang=Math.abs(t.X-f.X)>300,uppe=f.Z<-230,uppeT=t.Z<-230;if(!rakt&&lang&&!uppe&&!uppeT){/* längs trottoaren eller sin egen linje ute på gatan */const l=p.fil;for(const x of[f.X+s*70,t.X-s*70]){const q={X:x,Z:l};if(fri(q.X,q.Z,12)){const w=NEM.hitta(f,q);if(ingen(f,q,w))continue;V.push(...w);f=q}}}{const w=NEM.hitta(f,t);if(ingen(f,t,w)){nejV=1;return[]}V.push(...w)}if(t.X!==X)V.push({X,Z});for(let i=0;i<V.length;i++){const q=V[i],s=sma(q.X,q.Z,12);if(s){const d=Math.hypot(q.X-s[0],q.Z-s[1])||1,k=(s[2]+13)/d,x=s[0]+(q.X-s[0]||.7)*k,z=s[1]+(q.Z-s[1]||.7)*k;if(NEM.fri(x,z,8))V[i]={X:x,Z:z}}}return V}
+ function vag(p,X,Z,rakt){nejV=0;const V=[];let f={X:inX(p.X),Z:p.Z};if(f.X!==p.X)V.push({...f});const t={X:inX(X),Z},s=Math.sign(t.X-f.X),lang=Math.abs(t.X-f.X)>300,uppe=f.Z<-230,uppeT=t.Z<-230;if(!rakt&&lang&&!uppe&&!uppeT){/* längs trottoaren eller sin egen linje ute på gatan */const l=p.fil;/* bara när det inte blir en omväg */if(Math.abs(l-f.Z)+Math.abs(l-t.Z)<Math.abs(t.X-f.X)*.7)for(const x of[f.X+s*70,t.X-s*70]){const q={X:x,Z:l};if(fri(q.X,q.Z,12)){const w=NEM.hitta(f,q);if(ingen(f,q,w))continue;V.push(...w);f=q}}}{const w=NEM.hitta(f,t);if(ingen(f,t,w)){nejV=1;return[]}V.push(...w)}if(t.X!==X)V.push({X,Z});for(let i=0;i<V.length;i++){const q=V[i],s=sma(q.X,q.Z,12);if(s){const d=Math.hypot(q.X-s[0],q.Z-s[1])||1,k=(s[2]+13)/d,x=s[0]+(q.X-s[0]||.7)*k,z=s[1]+(q.Z-s[1]||.7)*k;if(NEM.fri(x,z,8))V[i]={X:x,Z:z}}}return V}
  function uppdrag(p,n){lamna(p);p.nu=n;p.st="ga";p.fast=p.fnr=0;p.dd=1e9;p.v=n.rakt?[{X:n.X,Z:n.Z}]:vag(p,n.X,n.Z);if(nejV&&!n.rakt){nejV=0;p.nu={k:"ändrar sig",X:p.X,Z:p.Z,t:rnd(1,2.5)};p.st="gor"}p.hist.push(n.k);if(p.hist.length>8)p.hist.shift();bar(p)}
  function lamna(p){const n=p.nu;if(n&&n.pl&&n.pl.av===p)n.pl.av=null;p.nu=null;p.sms=0;if(p.a){const upp=p.a.sitt;if(upp&&p.a.pos3){p.a.x=p.a.tx=WX+p.X;p.a.y=p.a.ty=412+p.Z/KZ}nolla(p.a)}}
  function posera(p){const a=p.a,n=p.nu;if(!a||!n)return;a.tx=a.x;a.ty=a.y;nolla(a);bar(p);if(n.ry!=null)a.ry3=n.ry;if(n.pose)Object.assign(a,typeof n.pose==="function"?n.pose(p,a):n.pose)}
@@ -5612,7 +5615,7 @@ const SERV=(()=>{
  const varmt=(X,Z)=>UTE.pa()&&UTE.bord.some(b=>Math.hypot(X-b[0],Z-b[1])<SERVK.varme);
  /* är det glest på däcket går någon hungrig dit: en av dem som redan är ute, aldrig en ny */
  let gT=0;function locka(){if(Math.abs(FOLK.px()-500)>1000||FOLK.pz()<-420||!oppet("kebab")||G.closing||FOLK.viktigt())return;const n=S_.filter(q=>q.k==="kebab"&&q.av).length+FOLK.L.filter(p=>p.nu&&p.nu.disk).length;if(n>=SERVK.minst[FOLK.mob()?1:0])return;
-  const l=FOLK.L.filter(p=>p.a&&/^(gast|par|turist)$/.test(p.typ)&&(p.st==="ga"||p.st==="gor")&&!p.han&&!p.led&&!p.post&&!p.mat&&!p.radd&&!p.pr&&!p.tappat&&!p.lovat&&p.hung>0&&p.Z>-300&&/* inte den Roffe är på väg fram till, och inte den som ska stå där den står */FOLK.frR(p)>120&&!(p.nu&&(p.nu.t>1e6||p.nu.sitt||p.nu.d||/ringer|hem|ut|port/.test(p.nu.k)))&&Math.abs(p.X-500)<950).sort((a,b)=>Math.abs(a.X-500)-Math.abs(b.X-500));const p=l[0];if(!p)return;/* hälften vill ha något att äta, hälften något att dricka */if(Math.random()<.5&&p.hung>.2&&!p.sak)inKebab(p);else if(!till(p))inKebab(p)}
+  const l=FOLK.L.filter(p=>p.a&&/^(gast|par|turist)$/.test(p.typ)&&(p.st==="ga"||p.st==="gor")&&!p.han&&!p.led&&!p.post&&!p.mat&&!p.radd&&!p.pr&&!p.tappat&&!p.lovat&&p.hung>0&&p.Z>-300&&/* inte den Roffe är på väg fram till, och inte den som ska stå där den står */FOLK.frR(p)>120&&!(p.nu&&(p.nu.t>1e6||p.nu.sitt||p.nu.d||/* redan på väg hit: annars börjar han om var femte sekund */p.nu.disk||/ringer|hem|ut|port|kebab|bar/.test(p.nu.k)))&&Math.abs(p.X-500)<950).sort((a,b)=>Math.abs(a.X-500)-Math.abs(b.X-500));const p=l[0];if(!p)return;/* hälften vill ha något att äta, hälften något att dricka */if(Math.random()<.5&&p.hung>.2&&!p.sak)inKebab(p);else if(!till(p))inKebab(p)}
  /* blir det oväder reser de sig och går */
  function tick(){if(T>gT){gT=T+5;locka();/* glaset stannar på däcket: tillståndet slutar vid staketet */for(const p of FOLK.L)if(p.mat==="ol"&&!UTE.inne(p.X,p.Z)){p.mat=p.atT=null;FOLK.bar(p)}}if(min_&&!(P.gor&&P.gor.p&&P.gor.p.q===min_))slag();for(const q of S_){const p=q.av;if(!p||p==="roffe")continue;if(!FOLK.L.includes(p)||!(p.nu&&p.nu.pl===q)){q.av=null;continue}if(!oppet(q.k)&&p.nu.t>1&&!p.han)p.nu.t=.8}}
  return{S:S_,KO,till,inKebab,ut,tomt,fa,efter,fyll,laga,forst,vid,lust,lediga,oppet,varmt,sittR,tick,storm,reset(){ryk=0;slag();for(const q of S_)q.av=null},drag:()=>S.up.bord&&!iSkog()?SERVK.bord+(S.up.parasoll?SERVK.parasoll:0):0}})();
