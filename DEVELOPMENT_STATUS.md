@@ -644,3 +644,12 @@ Inte provat: riktig telefon, ljudet.
 - Kängorna har flyttat från gränden vid vagnen till bakgatans bortre ände i öster. Det folk säger är vagt först, och tydligt efter sex fall.
 - Kängorna är segare på bar mark. Snöskorna är nästan omöjliga där: han går på mindre än halva farten, snavar, och ramlar om han springer. Han klagar mycket i båda.
 - Test: `tests/speltest.py`. Kollat i simulerad webbläsare, inte på riktig dator eller telefon.
+
+## Kyrkan, sjukhuset och kyrkogården (1 januari 2027, eftermiddag)
+- Prästen är en man med eget ansikte ur Blender. Han predikar från predikstolen, och kameran visar både honom och Roffe. Den som lyssnar i biktstolen är bara en skugga bakom ett galler.
+- Man kan sitta på varje ledig plats: i kyrkan, soppköket, väntrummet, på kyrkogården och vid hållplatsen. Alla som sitter mäts, så att ingen svävar eller går genom ryggen.
+- Sängen på taket: Roffe ligger platt med huvudet på kudden. Trappan i filmen: han vilar på stegen, och repet går runt magen.
+- Sjukhuset är ombyggt: reception och väntrum, sal tre och blodcentral. Nio olika skador. Doktor Tandberg.
+- Kyrkogården förändras i fem steg, ett per kapitel.
+- Fel som rättades: kyrkans framsida och alla gravstenar var gömda för den som kom med bussen innan byn var öppnad. Väder kunde ritas i filmbilder under tak. Snöskorna gick att snava i inomhus.
+- Test: `tests/banksits.py`, `tests/sjukhus.py`, `tests/gravsteg.py`. Kollat i simulerad webbläsare, inte på riktig dator eller telefon. Ljudet är inte avlyssnat.

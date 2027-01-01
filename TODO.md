@@ -172,3 +172,8 @@
 ## Ostadiga tester
 - `tests/grupper.py` faller ungefär varannan gång av slump, även på äldre versioner: `k08` startar inte (puben), ibland hittar sällskapet ingen beställare eller den försvunna. Ta reda på om det är testet eller om det händer i spelet.
 - `tests/skogstig.py`: en burk kan hamna bredvid bären, så att E tar burken först.
+
+## Efter sjukhuset (1 januari 2027)
+- Ägaren såg snö inne i soppköket. Det gick inte att få fram i den här versionen: be om en bild om det händer igen.
+- Lyssna på pulsen när Roffe lämnar blod.
+- Fler figurer kan få eget huvud på samma sätt som prästen och doktorn: sköterskan och Evert står på tur.
