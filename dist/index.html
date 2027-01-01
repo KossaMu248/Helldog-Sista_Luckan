@@ -211,7 +211,7 @@ let hist=[];try{hist=JSON.parse(las(D))||[]}catch(e){}if(!Array.isArray(hist))hi
 /* en start som varken blev lämnad eller gömd avbröts av webbläsaren, oftast för att minnet tog slut */
 let kraschar=0;for(let i=hist.length-1;i>=0;i--){const h=hist[i];if(h.ut||Date.now()-h.t>6e5)break;kraschar++}
 const rec={id:Math.random().toString(36).slice(2,8),t:Date.now(),steg:"start",g:namn,ut:0,klar:0,fel:""};hist.push(rec);hist=hist.slice(-5);const spara=()=>skriv(D,JSON.stringify(hist));spara();
-const t0=performance.now(),DG=window.DG={v:"654a246e",id:rec.id,kraschar,boot:0,tider:[],fel:[],nfel:0,forlorad:0,omstart:0,trad:0,klara:0,alla:0,sist:"",nu:"",misslyckade:[],bild:0,fps:0,kv:[],
+const t0=performance.now(),DG=window.DG={v:"cd17d5d5",id:rec.id,kraschar,boot:0,tider:[],fel:[],nfel:0,forlorad:0,omstart:0,trad:0,klara:0,alla:0,sist:"",nu:"",misslyckade:[],bild:0,fps:0,kv:[],
  /* när bildens storlek ändras under spelet, och varför */kval(t){DG.kv.push(Math.round((performance.now()-t0)/1000)+" s: "+t);if(DG.kv.length>8)DG.kv.shift()},
  steg(n){const t=performance.now()-t0;DG.tider.push([n,Math.round(t)]);if(DG.tider.length>40)DG.tider.shift();rec.steg=n;spara()},
  klar(){rec.klar=1;spara()},
@@ -237,7 +237,7 @@ addEventListener("pagehide",()=>{rec.ut=1;spara()});addEventListener("pageshow",
 DG.hindra=kraschar>=2&&GP.id!=="saker"&&!window.TEST;
 })();
 </script>
-<script src="three.min.js?v=654a246e" onerror="DG.felet('three.js','filen three.min.js gick inte att hämta')"></script>
+<script src="three.min.js?v=cd17d5d5" onerror="DG.felet('three.js','filen three.min.js gick inte att hämta')"></script>
 <script>
 "use strict";
 /* ===== FIGURER ===== */
@@ -14882,7 +14882,7 @@ const SLRESA=(k,till,kort,genom)=>{const land=till==="land",A=k==="A";if(A){cons
    ...(kort?[]:[{s:{framat:1,tand:land?t=>Math.max(0,.4-t*.14):t=>Math.min(1,t*.25)},k:bilar.fram,fov:44,f:{roffe:0,satan:0},d:3,ljud:[[0,"motor"]]},{s:{framat:0,miljo:1-M,tand:land?0:1},k:bilar.mot,fov:38,f:sitt,d:1.4}]),...rad.slice(halv),
    fram_(kort?2:3.4)]}
  const G_=gl_(),far=Object.fromEntries(["trev","bengt","isab","goran","radd"].map((w,i)=>["d"+i,{w,x:t=>470+i*56+t*70,z:120+(i%2)*26,ry:1.5,gar:1,arm:"cheer",arm2:"cheer",hop:7,fas:i,...glad_()}])),blom=[];for(let i=0;i<70;i++){const u=sr(i*31+5);blom.push([-1100+i*32+u()*20,i%2?196+u()*44:-52-u()*46,i%6,i%7,.8+u()*.6,1.4])}
- /* tar han bilen är det den ommålade bilen som kör */if(genom===2){const ut=(omr,x0,v,k,d,o={})=>({gata:1,s:{omr,lucka:1,desoto:t=>[x0-t*v,70,0],blom,fin:{k:"B",amt:.8}},k,kd:d+1,fov:40,f:{roffe:0},d,ljud:[[.05,"motor"],[.5,"harpa"]],...o}),a=ut(land?"stad":"skog",-420,150,[[-640,110,420,-470,56,70],[-900,104,410,-820,56,70]],2.8),b=ut(land?"skog":"stad",620,170,[[380,130,430,420,56,70],[60,120,420,60,56,70]],kort?2.6:3.8);return kort?[b]:[a,b]}
+ /* tar han bilen är det den ommålade bilen som kör */if(genom===2){const ut=(omr,x0,v,k,d,o={})=>({gata:1,s:{omr,lucka:1,desoto:t=>[x0-t*v,70,0],blom,fin:{k:"B",amt:.8}},k,kd:d+1,fov:40,f:{roffe:0},d,ljud:[[.05,"motor"],[.5,"harpa"]],...o}),a=ut(land?"stad":"skog",-420,150,[[-640,110,420,-470,56,70],[-900,104,410,-820,56,70]],2.8),b=ut(land?"skog":"stad",620,170,land?[[400,118,212,430,62,70],[60,112,205,60,62,70]]:[[380,130,430,420,56,70],[60,120,420,60,56,70]],kort?2.6:3.8,land?{fov:62}:{});return kort?[b]:[a,b]}
  return[{gata:1,s:{omr:land?"stad":"skog",lucka:1,vagnX:t=>t*70,vagnZ:62},k:[[-90,130,430,90,86,60],[60,126,420,230,86,60]],kd:5,fov:38,f:{roffe:{w:"roffe",x:t=>LA.r1-4+t*70,y:47,z:4,ry:.5,...G_,arm:"styre",arm2:"styre"}},d:2.8,ljud:[[.05,"motor"],[.4,"harpa"]]},
   ...(kort?[]:[{k:[[150,136,190,120,116,10]],kd:9,s:{vagnX:0},f:{roffe:{x:LA.r1-4,arm2:"cheer",vand:.5}},fov:32,d:2.6,ljud:[[.2,"skrattR"]]}]),
   {s:{omr:land?"skog":"stad",vagnX:t=>t*78,vagnZ:62,blom,fin:{k:"B",amt:land?.8:.75}},k:[[-260,190,560,170,70,60],[40,170,540,420,70,60]],kd:7,fov:42,f:{roffe:{x:t=>LA.r1-4+t*78,arm2:"cheer",vand:.2},...(kort?{}:far)},d:kort?2.6:5.2,ljud:[[0,"motor"],[.4,"fagel"],[2,"harpa"]]}]};
