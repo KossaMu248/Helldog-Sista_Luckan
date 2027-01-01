@@ -70,4 +70,4 @@ Musen styr siktet (`sikte.js`): rött på den som går att träffa, blått på n
 En avrättning är en lista med skott (`avratt.js`). Varje skott är en bild med ljud, och kameran räknar själv ut att båda får plats.
 
 ## Hemresan (1 januari 2027)
-Första gången de kör från gården till stan står klockan i bilen på 6:66, en egen hårdrockslåt går igång (`vag` i `takt()`), och Ferm får sitt riktiga namn. Vid omresor har det redan hänt.
+Första gången de kör från gården till stan står klockan i bilen på 6:66 och en egen låt går igång (`vag` i `takt()`): låg, långsam och mörk, 92 slag i minuten. Båda gungar med huvudet i takt (`bang()`). Han heter Ferm hela vägen.
