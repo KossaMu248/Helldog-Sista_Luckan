@@ -249,11 +249,11 @@ def hangslen(n,sp,farg,topp=17):
         x=7.2*w; remma(d,Y,[(x*q,topp,30),(x*q*1.02,30,26),(q*8.2*w,41,16),(q*8.6*w,49,2),(q*7*w,43,-16),(q*3.2*w,32,-24),(q*.4,23,-26)],.95,farg)
     remma(d,Y,[(0,24,-26),(0,14,-26),(0,topp-9,-26)],1.1,farg,n=10); return d,Y,P,F,w
 def brosthall(w,r=8.8,y=38.5,x=16.8): return lambda P:np.hypot(np.abs(P[:,0])-x*w,(P[:,1]-y)*.85)-r
-def vast(n,sp,farg,mt,bredd,ner,antal=1700,krage=True):
+def vast(n,sp,farg,mt,bredd,ner,antal=1700,krage=True,topp=47.6,hal=None,luft=.6):
     """ärmlös väst, öppen fram. bredd(y): halva öppningen"""
-    d=n+'_pa'; w=sp.get('w',1); b=sp.get('b',0); P,F,_,_=BAS[n+'_torso']; Y=Yta(P,F); hal=brosthall(w)
-    def val(P): x,y,z=P.T; k=np.abs(x); return np.minimum.reduce([y-ner,47.6-y+np.where(z<0,2.2,0),hal(P),np.where(z>0,k-bredd(y),9),np.hypot(x,z+.6)-8.4+np.where(y<44,9,0)])
-    YV=skaldel(d,n,val,farg,mt,antal,LUFT+.6,1.5,[([(q*9*w,20,10),(q*13*w,17,2),(q*12*w,15,-8)],1.,.6) for q in(-1,1)])
+    d=n+'_pa'; w=sp.get('w',1); b=sp.get('b',0); P,F,_,_=BAS[n+'_torso']; Y=Yta(P,F); hal=hal or brosthall(w)
+    def val(P): x,y,z=P.T; k=np.abs(x); return np.minimum.reduce([y-ner,topp-y+np.where(z<0,2.2,0),hal(P),np.where(z>0,k-bredd(y),9),np.hypot(x,z+.6)-8.4+np.where(y<44,9,0)])
+    YV=skaldel(d,n,val,farg,mt,antal,LUFT+luft,1.5,[([(q*9*w,20,10),(q*13*w,17,2),(q*12*w,15,-8)],1.,.6) for q in(-1,1)])
     for q in(-1,1):
         K=[(q*(bredd(y)+.9),y,40) for y in np.linspace(44,ner+1.5,10)]; H=[YV.ra(k,(0,0,-1)) for k in K]; H=[h for h in H if h is not None]
         if len(H)>3: remsa(d,YV,H,.62,farg*.78,mt,16,False,.16)
@@ -274,14 +274,44 @@ def pa_conny(n,sp):
     balte(n,sp,d,A([.20,.13,.09]))
 def balte(n,sp,d,farg,y=1.5):
     P,F,_,_=BAS[n+'_torso']; Y=Yta(P,F); UY=larY(n,sp,P,F)
+def bar_tompa(n,sp):
+    """bar överkropp: mage över bältet, lite hår på bröstet. Västen provas mot den här i stället för mot tröjan"""
+    d=n+'_bal'; w=sp['w']; b=sp['b']; hud=hx(sp['skin']); mork=hud*A([.74,.60,.54]); S_=17.5*w+b*.4-4
+    P,F=voxel([ell((0,33,-.4),(18.6,14,12.6),26,18),ell((0,17.5,4.4),(23.6,17.5,20.6),30,22),ell((0,10,-2),(21.5,13,15),24,16),ell((0,47,-1),(8.2,5.5,7.2),16,10)]+[ell((q*8.2,33.6,8.4),(9.2,6.6,6.4),18,12) for q in(-1,1)]+[ror([(q*5,45.5,-1.4,5.6),(q*12,43,-1.4,6.6),(q*S_,38.5,-1,7.2)],10,14) for q in(-1,1)],.9,7)
+    Y=Yta(P,F); N=normaler(P,F)
+    for L,br,dj in [([(q*2.6,29.6,16),(q*8.5,27.6,16),(q*15,30.5,12)],.9,.8) for q in(-1,1)]+[([(0,40,12),(0,34,14),(0,29,16)],.9,.5)]+[([(q*15,9.5,16),(q*20,13,6),(q*19,14,-6)],1.1,.7) for q in(-1,1)]+[([(0,42,-12),(0,30,-13),(0,14,-15)],1.,.7)]: P=P+N*veck(P,[tuple(Y.nara(p)[0]) for p in L],br,dj)[:,None]
+    Pt,Ft=P,F; P,F=glesa(P,F,1900); stycke(d,P,F,lambda P:mix(hud,hud*A([1.02,.90,.86]),.7*sm(8,2,np.abs(P[:,1]-34))*sm(4,10,P[:,2])),1); Y=Yta(P,F)
+    for q in(-1,1): lapp(d,Y,[(q*9.6+math.sin(a)*1.5,32.2+math.cos(a)*1.25) for a in np.arange(10)/10*6.2832],.12,mork,1.2,3,False,.1)
+    lapp(d,Y,[(math.sin(a)*1.1,15.5+math.cos(a)*1.5) for a in np.arange(10)/10*6.2832],.1,mork*.45,1.2,3,False,.1)
+    h=mix(hud*.45,hx(sp['hair']),.35); g=np.random.default_rng(7)                                             # håret: glest, tätast i mitten, och en rad ner mot naveln
+    for x,y in [(g.normal(0,3.4),g.uniform(30,40.5)) for _ in range(26)]+[(g.normal(0,.7),y) for y in np.linspace(28,18,9)]:
+        p=Y.ra((x,y,60),(0,0,-1)); tofs_(d,Y,p,(-x*.12+g.uniform(-.5,.5),-1,0),g.uniform(1.5,2.4),.32,h*g.uniform(.8,1.3),.12,fast=.9) if p is not None else 0
+    jb=hx(sp['leg']); J,G=voxel([ell((0,-2,.4),(20.4,10,15.4),26,16),ell((0,-6,0),(18.6,8,12.6),20,12)],.9,5); J,G=snitt(J,G,(0,4.2,0),(0,-1,0)); J,G=glesa(J,G,560); stycke(d,J,G,jb,4.3); YJ=Yta(J,G)      # byxlinningen
+    ring(d,YJ,(0,.4),[(3.9,-.2,3.9),(3.8,.9,3.8),(.9,.9,.9),(.8,-.2,.8)],A([.13,.10,.09]),44,3.3); p=YJ.ra((0,2.3,60),(0,0,-1)); ell_=ell((0,2.3,p[2]+1.1),(2.9,1.9,.5),14,8); stycke(d,*ell_,MASS*1.15,3.3)
+    # överarmen: från axeln till armbågen, lika tjock som underarmen där de möts
+    U=BAS[n+'_up'][0]; O=BAS[n+'_fo'][0]; r1=np.percentile(np.hypot(*O[np.abs(O[:,1])<1.5][:,[0,2]].T),80); L1=24.6; r0=7.3; print('arm',r1,U.min(0),U.max(0),O.min(0),O.max(0))
+    p,f=voxel([ror([(0,1.5,0,r0*.86),(0,-4,0,r0),(0,-11,.7,r0*.97),(0,-18,.4,r0*.88),(0,-L1,0,r1*1.0)],16,20),ell((0,-11,2.2),(5.2,6.5,5.6),14,10)],.7,4); stycke(n+'_arm',*glesa(p,f,420),hud,1)
+    BAS[n+'_torso']=BAS[n+'_folk']=(Pt,Ft,None,None)
+GLYF={'K':[[(0,0),(0,1)],[(.95,1),(.05,.42)],[(.28,.56),(1,0)]],'U':[[(0,1),(.02,.3),(.45,0),(.92,.28),(.95,1)]],'E':[[(0,0),(0,1)],[(0,1),(.85,1.02)],[(0,.52),(.7,.5)],[(0,0),(.9,-.02)]],'N':[[(0,0),(0,1)],[(0,1),(.95,0)],[(.95,0),(.95,1)]],
+ 'S':[[(.9,.86),(.5,1.02),(.06,.8),(.45,.52),(.92,.26),(.48,-.02),(0,.16)]],'T':[[(-.05,1),(1,1)],[(.48,1),(.48,0)]],'Å':[[(0,0),(.47,.94)],[(.47,.94),(.98,0)],[(.2,.34),(.78,.34)],[(.47,1.04),(.27,1.2),(.47,1.37),(.67,1.2),(.47,1.04)]],'R':[[(0,0),(0,1)],[(0,1),(.75,.98),(.8,.6),(.05,.48)],[(.3,.5),(.95,0)]],'!':[[(.3,1.05),(.25,.34)],[(.22,.07),(.24,-.03)]]}
+def ryggtext(d,Y,text,y0,hojd,bredd,lut,farg,seed=1,tj=.62):
+    """text målad för hand tvärs över ryggen: varje bokstav sitter lite snett och på sin egen höjd. Följer ryggens rundning"""
+    g=np.random.default_rng(seed); aa=np.linspace(math.pi-1.5,math.pi+1.5,61); R=[Y.runt((0,1),a,y0) for a in aa]; ok=[i for i,r in enumerate(R) if r is not None]; aa=aa[ok]; R=A([R[i] for i in ok]); s=np.r_[0,np.cumsum(np.linalg.norm(np.diff(R,axis=0),axis=1))]; s-=np.interp(math.pi,aa,s)
+    B=[.55 if c==' ' else .5 if c=='!' else 1 for c in text]; lucka=.36; tot=sum(B)+lucka*(len(B)-1); k=bredd/tot; x=-bredd/2
+    for c,b_ in zip(text,B):
+        v=g.uniform(-.24,.24); dy=g.uniform(-1.9,1.9); sk=g.uniform(.84,1.18)
+        for st in GLYF.get(c,[]):
+            K=[]
+            for u,h in st: px,py=(u-.5)*k*sk,(h-.5)*hojd*sk; px,py=px*math.cos(v)-py*math.sin(v),px*math.sin(v)+py*math.cos(v); X=x+b_*k/2+px; q=Y.runt((0,1),float(np.interp(X,s,aa)),y0+dy+py+X*lut); K.append(q) if q is not None else 0
+            if len(K)>1: remsa(d,Y,K,tj*g.uniform(.85,1.2),farg,.3,6 if len(K)==2 else 16,False,.32)
+        x+=(b_+lucka)*k
 def pa_tompa(n,sp):
-    c=A([.17,.13,.11]); d,Y,w=vast(n,sp,c,3.3,lambda y:6.4+np.maximum(0,24-y)*.32-np.maximum(0,y-34)*.12,7)
-    lapp(d,Y,[(-10.5,37),(10.5,37),(10.5,32.6),(-10.5,32.6)],.5,A([.72,.58,.22]),.3,2.2,True); lapp(d,Y,[(0,30.5),(6.8,25),(3.6,16),(-3.6,16),(-6.8,25)],.5,A([.62,.16,.13]),.3,2.2,True); lapp(d,Y,[(0,27.6),(3.9,24.4),(2.2,18.6),(-2.2,18.6),(-3.9,24.4)],.8,c*.9,.3,1.8,True)
+    bar_tompa(n,sp); OPP=lambda y:6.2+np.maximum(0,30-y)*.2; c=A([.15,.12,.11]); d,Y,w=vast(n,sp,c,3.3,OPP,2.5,2100,True,60,lambda P:np.hypot(np.abs(P[:,0])-22.5,(P[:,1]-38.5)*.8)-8.2,1.1)
+    ryggtext(d,Y,'KUKEN STÅR!',21,9.2,40,.15,A([.90,.87,.78]),3)
     for q in(-1,1):
-        for y in(34,23,13): h=Y.ra((q*(8.+max(0,24-y)*.32),y,50),(0,0,-1)); knapp(d,h,Y.nara(h)[1],.75,MASS) if h is not None else 0
-    K=[]                                                                                         # kedjan till plånboken
-    P,F,_,_=BAS[n+'_torso']; B0=Yta(P,F)
-    for t in np.linspace(0,1,9): a=1.0+t*1.1; q=B0.runt((0,1),a,3-math.sin(t*3.14)*6.5*0-2*math.sin(t*3.14)); K.append((*(q+A([math.sin(a),0,math.cos(a)])*(1.+1.2*math.sin(t*3.14))-A([0,5*math.sin(t*3.14),0])),.42))
+        for y in(34,23,13): h=Y.ra((q*(OPP(y)+2.1),y,50),(0,0,-1)); knapp(d,h,Y.nara(h)[1],.75,MASS) if h is not None and h[2]>0 else 0
+    P,F,_,_=BAS[n+'_torso']; B0=Yta(P,F); K=[]                                                  # kedjan till plånboken
+    for t in np.linspace(0,1,9): a=1.0+t*1.1; q=B0.runt((0,1),a,4-2*math.sin(t*3.14)); K.append((*(q+A([math.sin(a),0,math.cos(a)])*(1.+1.2*math.sin(t*3.14))-A([0,5*math.sin(t*3.14),0])),.42))
     stycke(d,*ror(K,20,5),A([.66,.64,.58]),3.3)
 def pa_mona(n,sp):
     c=A([.72,.52,.28]); d,Y,w=vast(n,sp,c,.3,lambda y:4.2+np.maximum(0,26-y)*.1,11,1700,False); g=np.random.default_rng(4)       # leopardväst i lurvigt tyg
