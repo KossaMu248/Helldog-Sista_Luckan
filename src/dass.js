@@ -1,0 +1,14 @@
+/* ===== DASSEN PÅ GÅRDEN (DASS): de två vid vägen och det röda i skogen går att använda på riktigt =====
+   Roffe går fram, öppnar dörren, kliver in och stänger om sig. Där inne syns han inte (P.dold), men det hörs, och huset rör på sig. Går spelaren kommer han ut i förtid.
+   DASS.u(id) är hur öppen dörren är, DASS.i(id) om han är där inne: ritas i skogen.js och skogstig.js. De två vid vägen är samma hus som man gömmer sig i för polisen (GOM) */
+const DASS=(()=>{let nu=null;
+ const TID=7,VILA=45,IN=["Trångt. Ärligt. Mitt slags rum.","Det drar underifrån. Det är en frisk fläkt, tekniskt sett.","Någon har ristat ett hjärta. På insidan också.","Här stör ingen. Utom getingen.","Tidningen är från 1987. Nyheterna är desamma."],SK=["Renare än pubens. Det är inget beröm.","Någon har hängt upp kungen här inne. Han ser besviken ut.","Utsikt mot skogen. Fem stjärnor."],UT=["Så. Ny människa. Nästan.","Inget handfat. Det är därför gräset är vått.","Det där blev dagens lugnaste stund.","Kung på egen tron. Nu är det slut."],OFTA=["Jag var nyss där. Nu sitter jag bara.","Igen? Ja. Igen."];
+ const satt=(X,Z)=>{P.x=WX+X;P.y=412+Z/KZ},dorr=o=>{if(!nu)return;nu.o=o;noise(.1,o?420:170,.32);tone(o?240:150,.22,"sawtooth",.02,o?330:90)};
+ /* d: id, ute [X, Z] framför dörren, inne [X, Z] */
+ function*in_(d){nu={id:d.id,o:0,i:0};P.lock=1;P.vf=0;const gar=function*(x,z,s){const X=P.x-WX,Z=Z0(P.y),t0=T;yield()=>{const v=cl((T-t0)/s,0,1);satt(X+(x-X)*v,Z+(z-Z)*v);P.mov=v<1;P.ph+=.16;return v>=1};P.mov=false};
+  yield*gar(d.ute[0],d.ute[1],.5);P.dir=d.inne[0]>d.ute[0]?1:-1;dorr(1);yield .35;yield*gar(d.inne[0],d.inne[1],.45);P.dold=1;nu.i=1;dorr(0);yield .5;
+  const ofta=(G.vila.dass||0)>T,t0=T;roffe(pick(ofta?OFTA:d.skog?SK:IN));let a=0,b=0,c=0;yield()=>{const t=T-t0,styr=K.left||K.right||K.up||K.down||K.ax||K.ay;if(!a&&t>2.2){a=1;noise(.5,260,.12);tone(92,.5,"sawtooth",.03,70)}if(!b&&t>3.6){b=1;noise(.24,620,.2);tone(rnd(300,380),.16,"sine",.05,160)}if(!c&&t>5.2){c=1;noise(.3,3200,.05);noise(.2,2600,.05,.34)}return t>TID||styr&&t>1.2||!!G.lag||G.over||mode!=="spel"};
+  dorr(1);P.dold=0;nu.i=0;yield*gar(d.ute[0],d.ute[1],.5);dorr(0);if(!ofta){G.vila.dass=T+VILA;pat(14);P.glad=2;const R=RUS.R;if(R.ill>.25){R.ill=.08;R.ig=RUSK.ater;R.p*=.5;toast("Magen är tom. Det snurrar mindre nu.")}roffe(pick(UT))}P.lock=false;yield .4;nu=null}
+ function borja(d){if(nu||P.lock||P.beast>0||G.lag||G.ask||P.item)return P.item?toast("Inte med händerna fulla. Det finns gränser."):0;for(const k in K)K[k]=false;run(in_(d))}
+ /* de två vid vägen. Lägena kommer från GOM (polis.js) */for(const s of GOM)if(s.n==="bajamajan"&&s.sk){const{X,Z}=s.sk;PL.push({omr:"skog",x:WX+X,y:412+Z/2.2,b:[X-22,X+22,Z+20,Z+50],r:34,n:"Gå på dasset",ej:()=>!!G.lag||!!nu,f:()=>borja({id:s,ute:[X,Z+48],inne:[X,Z+6]})})}
+ return{borja,u:id=>nu&&nu.id===id?nu.o:0,i:id=>!!nu&&nu.id===id&&!!nu.i,pa:()=>!!nu,reset(){nu=null}}})();
