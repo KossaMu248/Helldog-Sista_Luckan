@@ -10,7 +10,7 @@ varying vec3 vP,vO,vS;varying float vT;uniform sampler2D fm;uniform vec4 fr;unif
  if(hem>-90.&&vP.y<hem){diffuseColor.rgb=hc*(vP.y>hem-.5?.35:1.);byx=true;}
  fV=1.;bool rit=vat>0.;
  if(rit){/* människorna är tecknade: rena färgytor. Hår med några få ljusa drag, tyg med tuschade veck */fH=0.;
-  if(har){float a=vn(vP*vec3(1.7,.15,.13)+4.);diffuseColor.rgb*=mix(.4,1.15,step(.74,a));}
+  if(har){/* 2.4: tofsar med egen färg (Roffes skägg, roffemodell.js) */if(vT<2.2){float a=vn(vP*vec3(1.7,.15,.13)+4.);diffuseColor.rgb*=mix(.4,1.15,step(.74,a));}}
   else if(!hud&&!lad){float w=vn(vP*vec3(.1,.07,.1)+7.)*6.,q=abs(sin(vP.y*(byx?.2:.17)+w*.8+vP.x*.16)),mk=smoothstep(.58,.74,vn(vP*vec3(.1,.13,.1)+21.));if(fk<.5&&!byx)mk*=smoothstep(-9.,-14.,vP.y);fV=1.-.72*fold*mk*(1.-smoothstep(.05,.05+.06*mk,q));diffuseColor.rgb*=fV;}}
  else if(hud){float a=vn(vP*3.1),b=vn(vP*7.3);fH=(a*.035+b*.022)*fine;diffuseColor.rgb*=.93+.09*vn(vP*.8)+.05*b*fine;}
  else if(har){float a=vn(vP*vec3(2.4,.34,2.)),b=vn(vP*vec3(5.6,.7,5.));fH=a*.55+b*.25*fine;diffuseColor.rgb*=.58+.55*a+.3*b*fine;}
@@ -32,7 +32,7 @@ varying vec3 vP,vO,vS;varying float vT;uniform sampler2D fm;uniform vec4 fr;unif
  fW=0.;if(rit)specularStrength=lad?1.:0.;else if(vat>0.){float up=smoothstep(.1,.85,vO.y),q=smoothstep(.42,.72,vn(vP*.3+11.)*.7+vn(vP*.9+4.)*.3);if(!hud&&!har&&!lad)fW=(.18+.82*up)*q*vat*(1.-min(sot*2.,1.));diffuseColor.rgb*=1.-.3*fW;
   float dr=smoothstep(.8,.88,vn(vP*2.3+2.))*fine*(.25+.75*up)*(hud?.35:har?0.:1.)*vat;specularStrength=(hud?1.1:har?1.8:lad?3.2:.55)+fW*1.6+dr*1.5;fH+=dr*.035;}`)
  .replace("#include <normal_fragment_maps>",`#include <normal_fragment_maps>
- if(rit&&hud&&fk>.5&&fk<1.5)normal=normalize(mix(normal,normalize(vS),.72));
+ if(rit&&hud&&vT<1.1/* öronen behåller sin form */&&fk>.5&&fk<1.5)normal=normalize(mix(normal,normalize(vS),.72));
  {vec3 sx=dFdx(-vViewPosition),sy=dFdy(-vViewPosition),R1=cross(sy,normal),R2=cross(normal,sx);float dt_=dot(sx,R1);vec3 gr=sign(dt_)*(dFdx(fH)*R1+dFdy(fH)*R2);normal=normalize(abs(dt_)*normal-clamp(length(gr)>abs(dt_)*1.1?abs(dt_)*1.1/length(gr):1.,0.,1.)*gr);}`)
  .replace("#include <envmap_fragment>",`#include <envmap_fragment>
  {/* hårda toner som i en tecknad serie: ljuset delas i steg, huden går från varm dager till mörkbrun skugga */
