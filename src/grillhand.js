@@ -3,7 +3,7 @@
    så att de aldrig glider isär. Ingen pose här har fasta mått från kroppen: då hamnar handen i gallret eller bredvid maten.
    P.mal är målet för det han gör: {i plats på grillen, k korv eller burgare, upp:1 tar av, lagg:1 lägger på} eller {p:[x,y,z]} för brödet, såserna och det färdiga */
 const GRH={vand:.8,upp:.66,lagg:.46,/* sekunder */hojd:14,/* så högt lyfts biten */griff:.38,/* här är greppet taget, del av rörelsen */slapp:.84,/* här släpper han efter en vändning */kast:.62,/* här släpper han biten mot varmhållaren */
- galler:102.6,/* gallrets ovansida */luft:7.5,/* så långt ovanför biten vilar spetsen */vila:-62,/* z för handen när den hämtar något */ sida:14,/* så långt bredvid biten ställer han sig */ fart:210};
+ galler:102.6,/* gallrets ovansida */luft:7.5,/* så långt ovanför biten vilar spetsen */vila:-64,/* z för handen när den hämtar något */ sida:14,/* så långt bredvid biten ställer han sig */ fart:210};
 /* hur högt biten är lyft, och hur långt den vänts, när v går från 0 till 1 */
 const grLyft=v=>GRH.hojd*Math.sin(Math.PI*cl((v-GRH.griff)/(GRH.slapp-GRH.griff),0,1)),grVand=v=>mjuk((v-GRH.griff-.06)/(GRH.slapp-GRH.griff-.12)),
  grHem=()=>[CK[0]+12,116,GRH.vila];
@@ -17,7 +17,7 @@ const grNer=(a,v)=>{const b=grHem(),e=mjuk(v/.68);return[b[0]+(a[0]-b[0])*e,b[1]
 function grStall(gp){const M=P.mal;if(!(P.actT>0)||!M||M.i===undefined)return null;const x=gp(M.i,M.n)[0];return Math.abs(CK[0]+GRH.sida-x)<12?null:cl(x-GRH.sida,Math.max(LA.r0,ST.grill[1]),LA.r1)}
 function GRIPH(K_){const{gp}=K_,st={M:null,fr:null,tip:null,val:-1,byt:0,verk:"tong"};
  const verk=k=>NEM.verktyg(k)?k==="burgare"?"spad":"tong":"hand",inn=(a,b,e)=>a.map((c,i)=>c+(b[i]-c)*e),
-  /* var på biten verktyget tar: tången runt mitten, spaden under, fingrarna ovanpå */pa=(p,w)=>[p[0],p[1]+(w==="spad"?-2.7:w==="hand"?4.4:1.9),p[2]];
+  /* var på biten verktyget tar: tången runt änden närmast honom, spaden under, fingrarna ovanpå */pa=(p,w)=>[p[0],p[1]+(w==="spad"?-2.7:w==="hand"?4.4:1.9),p[2]-(w==="spad"?2:5.5)];
  /* vad handen gör just nu. vg: han står vid grillen. ledig: han får pyssla med köttet */
  function nu(dt,vg,ledig){const A=P.actT>0?P.act:null,M=P.mal;let o=null;
   if(A&&M){const v=cl(1-P.actT/P.act0,0,1);if(st.M!==M){st.M=M;st.fr=st.tip||grHem()}
@@ -25,7 +25,7 @@ function GRIPH(K_){const{gp}=K_,st={M:null,fr:null,tip:null,val:-1,byt:0,verk:"t
     if(M.lagg){const b=pa(grNer(a,v),w),ut=mjuk((v-.72)/.28);o={p:[b[0],b[1]+ut*GRH.luft,b[2]-ut*3],klo:v<.68?4.1:4.1+3*mjuk((v-.68)/.1),rull:0,verk:w,v:Math.min(1,v*5)}}
     else if(v<GRH.griff-.08){const e=mjuk(v/(GRH.griff-.08)),b=inn(st.fr,c,e);b[1]+=Math.sin(e*3.1416)*5;/* spaden kommer in bakifrån, längs gallret */if(w==="spad"){const q=mjuk((v/(GRH.griff-.08)-.45)/.55);b[2]-=(1-q)*9;b[1]=Math.max(b[1],GRH.galler+.3)}o={p:b,klo:7.4,rull:0,verk:w,v}}
     else if(M.upp){const b=grUpp({i:M.i,n:M.n,t:v*GRH.upp,till:M.till},gp),f=M.till>=0&&v>GRH.kast,e=f?mjuk((v-GRH.kast)/(1-GRH.kast)):0,q=f?pa([a[0],a[1]+GRH.hojd,a[2]-5],w):pa(b||grHem(),w);/* ett ryck åt sidan när den slängs */if(f){q[0]-=Math.sin(e*3.1416)*9;q[1]+=Math.sin(e*3.1416)*7}o={p:q,klo:7.4-3.3*grepp+(f?3*mjuk(e*4):0),rull:0,verk:w,v}}
-    else{const ut=mjuk((v-GRH.slapp)/(1-GRH.slapp)),r=grVand(v);o={p:[c[0],c[1]+grLyft(v)+ut*GRH.luft,c[2]-(w==="spad"?Math.sin(ut*3.1416)*6:0)],klo:7.4-3.3*grepp+3*ut,rull:w==="spad"?Math.sin(r*3.1416)*1.05:w==="tong"?Math.sin(r*3.1416)*1.2:0,verk:w,v}}}
+    else{const ut=mjuk((v-GRH.slapp)/(1-GRH.slapp)),r=grVand(v);o={p:[c[0],c[1]+grLyft(v)+ut*GRH.luft,c[2]-(w==="spad"?Math.sin(ut*3.1416)*6:0)],klo:7.4-3.3*grepp+3*ut,rull:w==="spad"?Math.sin(r*3.1416)*.85:w==="tong"?Math.sin(r*3.1416)*1.2:0,verk:w,v}}}
    else if(M.p){const b=grHem(),e=Math.sin(Math.min(1,v*1.02)*3.1416);o={p:[b[0]+(M.p[0]-b[0])*e,b[1]+(M.p[1]-b[1])*e+Math.sin(e*3.1416)*4,b[2]+(M.p[2]-b[2])*e],klo:0,rull:0,verk:"hand",v}}}
   else if(!A&&vg&&ledig){/* pysslar: väljer den bit som snart behöver honom, svävar ovanför och petar till den ibland */const n=G.slots.length;if(st.val<0||!G.slots[st.val]||(st.byt-=dt)<0){let b=-1,bp=-9;G.slots.forEach((s,i)=>{if(!s)return;const x=gp(i,n)[0]-CK[0]-GRH.sida,v=(s.f?s.b:s.a)-Math.abs(x)/38-Math.max(0,-x-6)/24/* inte tvärs över magen */+(i===st.val?-.35:0);if(v>bp){bp=v;b=i}});st.val=b;st.byt=2.2+(T*7%1)*1.6}
    if(st.val>=0){const s=G.slots[st.val],w=verk(s.k),c=pa(gp(st.val,n),w==="spad"?"hand":w),x=RM?0:Math.sin(T*.9),pet=w==="hand"?0:Math.pow(Math.max(0,Math.sin(T*1.25)),8);/* fingrarna hålls högre: det är varmt */o={p:[c[0]+Math.sin(T*1.7)*1.4,c[1]+(GRH.luft+x*1.4)*(1-pet*(w==="spad"?.72:.88))+(w==="hand"?7:0),c[2]-1],klo:6.4-1.6*pet,rull:Math.sin(T*.7)*.14,verk:w,v:.5,lugn:1}}}
