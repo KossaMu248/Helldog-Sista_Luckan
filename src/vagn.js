@@ -19,7 +19,7 @@ const varmPos=(L,i)=>{const l=i/L.kol|0;return[L.klart[0]-(L.kol-1)*5.5+(i%L.kol
 /* flyttar allt som beror på vagnens mått: platserna, disken, stöldsakerna och hindren på gatan */
 function satVagn(){LA=VAGN[vagnT()];WMAX=LA.varm;["klart","brod","sas","grill"].forEach((k,i)=>{for(let j=0;j<3;j++)ST[k][j]=LA.st[i][j]});
  const X=(k,x)=>DISK[k][0]=x,Q=LA.sak;X("stor",LA.brod[0]-8);X("ketchup",LA.sas);X("korv",LA.klart[0]);X("burgare",LA.klart[0]+(LA.kol>2?14:5));X("brod",LA.brod[0]);X("servett",Q.servett);X("grill",LA.GX);
- const N=NEM.SAK,s={ketchup:LA.sas,senap:LA.sas+4,tang:Q.tang-4,spade:Q.spade,kaffe:Q.kaffe+4,burgare:LA.klart[0]-2,korv:Q.korv,mobil:Q.mobil,strom:Q.strom[0],kassa:Q.kassa,meny:LA.skylt+10,skylt:LA.x0+59};for(const k in s)N[k].X=s[k];NEM.vagnMatt((LA.x0+LA.x1)/2,(LA.x1-LA.x0)/2+8,LA.skylt,S.up.skylt?koX(LA):null,S.up.grill?LA.x1+15:null)}
+ const N=NEM.SAK,s={ketchup:LA.sas,senap:LA.sas+4,tang:Q.tang-4,spade:Q.spade,kaffe:Q.kaffe+4,burgare:LA.klart[0]-2,korv:Q.korv,mobil:Q.mobil,strom:Q.strom[0],kassa:Q.kassa,meny:LA.skylt+10,skylt:LA.x0+59};for(const k in s)N[k].X=s[k];STOLP[0]=LA.x1+48;{const p=PL.find(p=>p.stolp);if(p){p.x=WX+STOLP[0];p.b=[STOLP[0]-13,STOLP[0]+13,STOLP[1]-13,STOLP[1]+15]}}NEM.vagnMatt((LA.x0+LA.x1)/2,(LA.x1-LA.x0)/2+8,LA.skylt,S.up.skylt?koX(LA):null,S.up.grill?LA.x1+15:null)}
 /* inom vagnens bredd, med marginal */
 const iVagn=(x,m=0)=>x>LA.x0-m&&x<LA.x1+m,paGrill=(x,z)=>Math.abs(x-LA.GX)<LA.GW/2&&z<-9,paMat=(x,z)=>x>LA.klart[0]-LA.klart[1]/2&&x<LA.klart[0]+LA.klart[1]/2+4&&z<-9;
 /* --- såserna: S.sas[k] är [portioner kvar i flaskan, flaskor i reserv]. De fylls aldrig på av sig själva, nya köps hos Grossen --- */
@@ -39,12 +39,12 @@ const vagnHtml=()=>{const g=vagnT(),b=[["Grill",v=>v.slots+" platser"],["Varmhå
 const AFF=[{id:"pelare",X:PLATSER.affisch.X,Z:PLATSER.affisch.Z,r:75,p:40,v:.14,n:"stor affisch"},
  ...[[585,-1,560],[1780,2,1780],[2480,3,2480]].map(([x,i,k])=>({id:"stolpe"+k,X:x-WX,Z:-160,r:44,p:15,v:.07,n:"affisch",st:1})),
  /* i gränderna sitter de på plank som lutar mot väggen (gr), på bakgatan på husväggen (vg). Aldrig intill vagnen: där har alla redan hittat fram */...[["grand1",-846,-330],["grand2",116,-272],["grand3",1134,-330]].map(([id,X,Z])=>({id,X,Z,r:44,p:15,v:.09,n:"affisch",gr:1})),{id:"bakgata",X:170,Z:-818,r:44,p:15,v:.07,n:"affisch",vg:1},
- {id:"container2",X:KONT[1],Z:-114,r:84,p:15,v:.07,n:"affisch",yt:[KONT[1],34,-83]}];
+ {id:"container2",X:KONT[1],Z:KONTZ[1],r:84,p:15,v:.07,n:"affisch",yt:[KONT[1],34,KONTZ[1]+31]}];
 /* lyktorna står på andra platser på gården: affischen ska sitta på en riktig stolpe även där */const AFFG={600:[470,-178],1300:[1570,-160]},affP=a=>a.st&&iSkog()&&AFFG[a.X]||[a.X,a.Z];
 const affUppe=a=>((S.aff||{})[a.id]||0)>=S.night,affN=()=>AFF.filter(affUppe).length;
 function affischera(a){if(affUppe(a)){const n=S.aff[a.id]-S.night;return toast(n?`Den sitter ${n===1?"en kväll":n+" kvällar"} till.`:"Den sitter kvällen ut.")}if(!betala(a.p))return;(S.aff=S.aff||{})[a.id]=S.night+2;noise(.5,2600,.2);viral(a.id==="pelare"?4:2,"reklam");S.rep++;S.xp+=a.id==="pelare"?15:5;G.spawnT=Math.min(G.spawnT,4);chat("snall",1);
  const n=affN();toast(`${n} av ${AFF.length} affischer uppe. De sitter i tre kvällar.`);roffe(a.id==="pelare"?"KORV. Resten får de räkna ut själva.":pick(["KORV. Med pil.","Rakt nog.","Tejpen är dyrare än korven.","Så. Nu är jag i reklambranschen.","Nu kommer det fler. Tyvärr."]))}
 /* hur gärna folk kommer: en ny vagn är okänd. Affischer hjälper direkt, ryktet tar över med tiden, sändningen spär på */
-const dragning=()=>cl(.72+VAGN[vagnT()].syn+AFF.reduce((s,a)=>s+(affUppe(a)?a.v:0),0)+cl(S.rep/110,-.1,.4)+GRO.drag()+cl((S.live&&S.live.ag?S.live.folj:0)/8000,0,.15),.6,1.6);
+const dragning=()=>cl(.72+VAGN[vagnT()].syn+AFF.reduce((s,a)=>s+(affUppe(a)?a.v:0),0)+cl(S.rep/110,-.1,.4)+GRO.drag()+SERV.drag()+cl((S.live&&S.live.ag?S.live.folj:0)/8000,0,.15),.6,1.6);
 const kandOrd=()=>{const d=dragning();return d<.8?"Ingen vet att du finns":d<.95?"Några hittar hit":d<1.15?"Folk känner till vagnen":"Hela stan pratar om korven"};
 const synasHtml=()=>`<h3>Synlighet: ${kandOrd()}</h3><p>${affN()} av ${AFF.length} affischer sitter uppe nästa kväll. Plank i gränderna, bakgatan, lyktstolpar en bit bort och affischpelaren går att klistra på, och varje affisch lockar fler kunder i tre kvällar. En finare vagn och gott rykte drar folk hela tiden.</p>`;

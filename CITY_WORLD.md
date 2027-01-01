@@ -24,7 +24,7 @@ Gatan går nu till X 3450 i stället för 1880 (`OST` = 1570), ungefär 45 proce
 Test: `python3 tests/torget.py`.
 
 ## Fria dörrar (30 december 2026)
-Inget står längre framför en port. Containrarna har flyttat till X −1057 och 640 (`KONT`), bajamajan vid Kommunens hus till −1540 (`BAJA`), papperskorgen till 778 (`KORG`), affischpelaren till 1432, bänken till 895 och busskuren till 2140. Sju lyktor har flyttat upp till femtio enheter i sidled. `tests/dorrar.py` går ut genom varje port och följer folk på trottoaren.
+Inget står längre framför en port. Containrarna och bajamajan (`KONT`, `KONTZ`, `BAJA`) står sedan den 1 januari vid kajen: den vänstra containern och bajamajan hör till vägarbetet längst i väster (`BYGGE`), papperskorgen till 778 (`KORG`), affischpelaren till 1432, bänken till 895 och busskuren till 2140. Sju lyktor har flyttat upp till femtio enheter i sidled. `tests/dorrar.py` går ut genom varje port och följer folk på trottoaren.
 
 ## Mer plats (30 december 2026)
 - Kajen ligger 150 enheter längre ut (`KAJ`), så att ytan framför vagnen är ungefär 40 procent djupare. Bänkarna på kajen, ekan, bajamajan, kikaren och färjan följde med.

@@ -96,7 +96,7 @@ const INGEN=(()=>{
  /* jackan: den som ges bort finns sedan bara hos honom */
  function gerJacka(D,id,o={}){const j=jacka();if(!j||klar(id))return false;flytt(j,"gubben");j.dag=nr();avgor(id,"jacka",{...o,typ:"gettJackan",k:INGK.god.jacka,sak:"jacka "+j.id});s_().fick.jacka++;if(D&&D.p){D.p.sp=D.p.sp0=gubSp();if(D.p.a)D.p.a.sp=D.p.sp}noise(.3,700,.16);return true}
  /* ===== 5. PLÅNBOKEN: ligger på gatan en kväll, utan att någon säger något ===== */
- const PLBP=[[-508,318+KAJ],[472,318+KAJ],[1036,318+KAJ],[-846,-420],[214,-396],[1140,-430],[KONT[1],-190]],PLBT=kr=>`En sliten plånbok. ${kr} kronor. Ett urblekt foto av en trappa. Ett id-kort som gick ut 1998, med ett skägg du känner igen. En lista: mjölk, snöre, äpplen. Ett hopvikt papper. Det är tomt.`;
+ const PLBP=[[-508,318+KAJ],[472,318+KAJ],[1036,318+KAJ],[-846,-420],[214,-396],[1140,-430],[KONT[1],KONTZ[1]-78]],PLBT=kr=>`En sliten plånbok. ${kr} kronor. Ett urblekt foto av en trappa. Ett id-kort som gick ut 1998, med ett skägg du känner igen. En lista: mjölk, snöre, äpplen. Ett hopvikt papper. Det är tomt.`;
  function plbTick(){const g=g_();if(iSkog()||!g)return;if(!g.plb&&g.plbN!==nr()&&tal()&&nr()>=3&&!MORAL.last()&&S.night>s_().talat&&luft()&&G.time<24*60){g.plbN=nr();if(Math.random()<.3)laggPlb()}
   const b=g.plb;if(b&&b.st==="ute"){if(b.dag!==nr()){b.st="borta";avgor("GUBBEN_LOST_WALLET","hittades_inte",{dag:b.dag});return}if(G.skr&&!G.skr.some(s=>s.plb))G.skr.unshift({k:"planbok",X:b.X,Z:b.Z,t:G.time,r:.6,src:-1,res:1,plb:1})}else if(G.skr&&G.skr.some(s=>s.plb))G.skr=G.skr.filter(s=>!s.plb)}
  function laggPlb(q){const g=g_();if(g.plb)return null;const L=PLBP.filter(([X,Z])=>NEM.fri(X,Z,8)&&Math.hypot(X-px(),Z-pz())>240),p=q||pick(L);if(!p)return null;const kr=10*Math.round(rnd(...INGK.plb)/10);return g.plb={id:"gp1",st:"ute",kr0:kr,kr,X:p[0],Z:p[1],dag:nr()}}
@@ -165,7 +165,7 @@ const INGEN=(()=>{
  /* gå fram till den som har jackan */
  function nara(){if(P.in||P.sp.dog||G.ask||iSkog())return null;const w=plbNara();if(w)return w;if(tj&&tj.p.a&&tj.st===0&&tj.D.fragat&&Math.hypot(tj.p.X-px(),tj.p.Z-pz())<60)return{n:"Prata om jackan",f(){const t=run(tjuvVal());t.amb=1}};return null}
  /* ===== VÄDRET: jackan åker på ute när det är ruskigt. Utan den fryser han ===== */
- const ruskigt=(g=.9)=>{const v=VAD.nu;return v.regn>=g||v.sno>=.6||v.vind>=.55},paSig=()=>!!jacka()&&!P.in&&!P.sp.dog&&P.sp===SP.roffe&&!PUB.inne(P)&&!GRO.inne(P)&&!iStuga(px(),pz())&&KLAD.jacka(ruskigt())&&!G.final;
+ const ruskigt=(g=.9)=>{const v=VAD.nu;return v.regn>=g||v.sno>=.45||v.vind>=.55},paSig=()=>!!jacka()&&!P.in&&!P.sp.dog&&P.sp===SP.roffe&&!PUB.inne(P)&&!GRO.inne(P)&&!iStuga(px(),pz())&&KLAD.jacka(ruskigt()||KYLA.kallt())&&!G.final;
  let fT=0,frN=0,plT=0,morT=0;
  function tick(dt){const g=g_();if(!g||mode!=="spel"||G.final)return;if((plT-=dt)<0){plT=1;if(!window.TEST||window.GUBBTEST)plbTick();if(tj&&(!FOLK.L.includes(tj.p)||!tj.p.a||tj.p.radd)){tj=null}if(tj&&GUBBE.nu!==tj.D&&!G.ask)slappTj()}
   const D=GUBBE.nu;if(D){const e=E[D.id];if(e&&e.tick)e.tick(D,dt);if(D.mat&&T>D.mat){D.mat=0;if(D.akt==="ater")H.gor(D.sitter?"las":"vantar")}}
