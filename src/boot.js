@@ -23,7 +23,7 @@ function kon(){const ty=Object.values(TY).map(q=>q.sp),forst=[...ty.slice(0,5),S
  /* det som är bra att ha men inte krävs: går det fel ska kön ändå gå vidare */
  function extra(q){const f=(n,g)=>{try{g()}catch(e){DG.felet(n+" "+q.n,e)}};if(q.sp===SP.hund)f("förvärmning",()=>R3.varma(SP.hund));else if(!q.sp.bgl&&!q.sp.djur&&(mode==="meny"||G.iz<1))f("porträtt",()=>R3.portrait(q.sp));f("fråga",()=>{if(G.ask&&whoSp(G.ask.who)===q.sp)drawAsk()})}
  /* geometrin måste vara hel innan den används */
- function prova(U){let n=0;for(const k in U)for(const g of[].concat(U[k])){n++;const p=g.a.position&&g.a.position[0],c=g.a.color&&g.a.color[0],nm=g.a.normal&&g.a.normal[0],ant=p?p.length/3:0;if(!ant||ant%1)return k+" saknar punkter";if(!c||c.length!==p.length)return k+" saknar färger";if(!nm||nm.length!==p.length)return k+" saknar normaler";let s=0;for(let i=0;i<p.length;i++){if(!(p[i]-p[i]===0&&c[i]-c[i]===0&&nm[i]-nm[i]===0))return k+" har trasiga tal";s+=c[i]}if(s<=0)return k+" är helt svart";const ix=g.i;if(!ix||!ix.length)return k+" saknar ytor";for(let i=0;i<ix.length;i++)if(ix[i]>=ant)return k+" har fel ytor"}return n?"":"tom figur"}
+ function prova(U,sp){let n=0;for(const k in U)for(const g of[].concat(U[k])){n++;const p=g.a.position&&g.a.position[0],c=g.a.color&&g.a.color[0],nm=g.a.normal&&g.a.normal[0],ant=p?p.length/3:0;if(!ant||ant%1)return k+" saknar punkter";if(!c||c.length!==p.length)return k+" saknar färger";if(!nm||nm.length!==p.length)return k+" saknar normaler";let s=0;for(let i=0;i<p.length;i++){if(!(p[i]-p[i]===0&&c[i]-c[i]===0&&nm[i]-nm[i]===0))return k+" har trasiga tal";s+=c[i]}if(s<=0)return k+" är helt svart";const ix=g.i;if(!ix||!ix.length)return k+" saknar ytor";for(let i=0;i<ix.length;i++)if(ix[i]>=ant)return k+" har fel ytor"}/* den som har huvudet i folkmodell.js och inget på sig har inget kvar att skulptera */return n||sp&&sp.bl?"":"tom figur"}
  const bort=w=>{W.delete(w);DG.trad=W.size;try{w.terminate()}catch(e){}};
  /* en gång till på en ny tråd, sedan här */
  function om(q,varfor){DG.felet("figur "+q.n,varfor);q.w=null;if(++q.fors<2){q.st="PENDING";q.ny=1}else{q.st="FALLBACK";reserv.push(q);nx()}}
@@ -33,7 +33,7 @@ function kon(){const ty=Object.values(TY).map(q=>q.sp),forst=[...ty.slice(0,5),S
  const nasta=()=>{const V=L.filter(q=>q.st==="PENDING"),g=G.actors||[];return V.find(q=>g.some(a=>a.sp===q.sp&&!a.amb))||V.sort((a,b)=>a.p-b.p||a.i-b.i)[0]};
  function ge(w){const q=nasta();if(!q)return bort(w);q.st="BUILDING";q.w=w;q.t=performance.now();w.q=q;DG.nu=q.n;try{w.postMessage([q.i,q.sp])}catch(e){w.q=null;om(q,e);ge(w)}}
  function ny(){const w=new Worker(url);W.add(w);DG.trad=W.size;w.onmessage=e=>{const[i,U,fel]=e.data,q=L[i];/* gammalt svar från en tråd som gett upp */if(!W.has(w)||w.q!==q||q.w!==w||q.st!=="BUILDING")return;w.q=null;q.ms=Math.round(performance.now()-q.t);let f=fel;
-    if(!f){q.st="VALIDATING";try{f=prova(U);if(!f)R3.klar(q.sp,U)}catch(e){f=e}}
+    if(!f){q.st="VALIDATING";try{f=prova(U,q.sp);if(!f)R3.klar(q.sp,U)}catch(e){f=e}}
     if(f)om(q,f);else{extra(q);slut(q,"READY");/* telefonen börjar med en tråd, och får en till bara om den hinner med */if(GP.latt&&!KO.matt){KO.matt=1;if(GP.trad>1&&q.ms<1500&&nasta())ny()}}
     if(!slutat)ge(w)};
    w.onerror=e=>{const q=w.q;e.preventDefault&&e.preventDefault();bort(w);DG.omstart++;if(q&&q.w===w)om(q,e.message||"tråden dog");if(!slutat&&nasta())nyS()};ge(w)}

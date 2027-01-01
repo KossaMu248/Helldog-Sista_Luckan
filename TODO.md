@@ -1,5 +1,9 @@
 # Nästa steg
 
+## Efter folket i Blender (kroppar åt alla, huvuden åt tolv)
+- Egna huvuden (`bl`, `HV` i `verktyg/folk/huvud.py`) åt resten: Rune, Stefan, Kalle, Uffe, Ronny, Lena, Siv, Arne, Bettan, DJ Kåda, de vanliga kunderna i `TY` och de sexton i `folkform.js`. Ett huvud är ungefär 40 kB. Frisyrer som saknas: lockar, rufs, page, långt, tupp, afro, flätor.
+- Bilderna i böckerna hos Styggen (`styggbilder.js`, `roffebilder.js`) är tagna med de gamla figurerna: gör om dem när alla huvuden är klara.
+
 ## Sparat till telefonen (ägaren jobbar på datorn just nu, 30 december)
 - Kör `python3 tests/start.py 10` på den senaste versionen. Den hoppades över när taket pushades.
 - Prova på telefonen: tar det tid när taket, byn och utsikten från jakttornet byggs bakom den svarta skärmen, och flyter det sedan?
