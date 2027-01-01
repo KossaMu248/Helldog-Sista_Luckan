@@ -209,7 +209,7 @@ let hist=[];try{hist=JSON.parse(las(D))||[]}catch(e){}if(!Array.isArray(hist))hi
 /* en start som varken blev lämnad eller gömd avbröts av webbläsaren, oftast för att minnet tog slut */
 let kraschar=0;for(let i=hist.length-1;i>=0;i--){const h=hist[i];if(h.ut||Date.now()-h.t>6e5)break;kraschar++}
 const rec={id:Math.random().toString(36).slice(2,8),t:Date.now(),steg:"start",g:namn,ut:0,klar:0,fel:""};hist.push(rec);hist=hist.slice(-5);const spara=()=>skriv(D,JSON.stringify(hist));spara();
-const t0=performance.now(),DG=window.DG={v:"2e51c4ec",id:rec.id,kraschar,boot:0,tider:[],fel:[],nfel:0,forlorad:0,omstart:0,trad:0,klara:0,alla:0,sist:"",nu:"",misslyckade:[],bild:0,fps:0,kv:[],
+const t0=performance.now(),DG=window.DG={v:"fe73637f",id:rec.id,kraschar,boot:0,tider:[],fel:[],nfel:0,forlorad:0,omstart:0,trad:0,klara:0,alla:0,sist:"",nu:"",misslyckade:[],bild:0,fps:0,kv:[],
  /* när bildens storlek ändras under spelet, och varför */kval(t){DG.kv.push(Math.round((performance.now()-t0)/1000)+" s: "+t);if(DG.kv.length>8)DG.kv.shift()},
  steg(n){const t=performance.now()-t0;DG.tider.push([n,Math.round(t)]);if(DG.tider.length>40)DG.tider.shift();rec.steg=n;spara()},
  klar(){rec.klar=1;spara()},
@@ -235,7 +235,7 @@ addEventListener("pagehide",()=>{rec.ut=1;spara()});addEventListener("pageshow",
 DG.hindra=kraschar>=2&&GP.id!=="saker"&&!window.TEST;
 })();
 </script>
-<script src="three.min.js?v=2e51c4ec" onerror="DG.felet('three.js','filen three.min.js gick inte att hämta')"></script>
+<script src="three.min.js?v=fe73637f" onerror="DG.felet('three.js','filen three.min.js gick inte att hämta')"></script>
 <script>
 "use strict";
 /* ===== FIGURER ===== */
@@ -3163,7 +3163,7 @@ function mkOrder(ty){const k=Math.random()<.62?"korv":"burgare",s=[];if(Math.ran
 const SN={ketchup:"ketchup",senap:"senap",stark:"stark sås"};
 function oText(o){return`${o.n>1?["","","Två","Tre"][o.n]:"En"} ${o.k==="korv"?(o.n>1?"korvar":"korv"):"hamburgare"}${o.bread?" med bröd":" utan bröd"}${o.s.length?(o.bread?" och ":", men med ")+o.s.map(k=>SN[k]).join(" och "):", ingen sås"}`}
 function*serve(c,o,o2={}){/* en beställning i taget: skrivs en annan över blir den kunden stående för alltid */if(G.order&&G.order.c!==c&&!G.order.done)yield()=>!G.order||G.order.done||G.order.c.gone||c.gone;if(c.gone)return false;const max=o2.t||75+(S.up.skylt?25:0);G.order=Object.assign({c,left:o.n,wrong:0,t:max,max,free:o2.free},o);const O=G.order;if(!S.served)G.mis="Lägg på maten. Vänd på grönt, ta upp på grönt. Eller gå med A och D till det färdiga och ta med 7 och 8. Lägg till bröd och sås enligt lappen. Servera.";renderCook();NEM.justera(O);nyKund(c);if(o2.forskott&&!O.free)forskott(O);renderCook();yield()=>O.done||c.gone;if(O.done!=="ok")aterbetala(O,O.done||"gick");if(G.mis.startsWith("Lägg på"))G.mis="Ta hand om kön. Det är inte svårt. Det är bara folk.";if(G.order===O)G.order=null;renderCook();return O.done==="ok"}
-function*cust(id,o={}){KVAL.med(id);/* sitter personen på Sista Utvägen kommer samma figur gående därifrån */let c=0;if(!o.a&&PUB.har(id)){c=yield*PUB.tillVagn(id);if(c===-1)return}if(!c&&!o.a&&FOLK.har(id)){/* går personen redan på gatan kommer samma figur därifrån */c=yield*FOLK.tillVagn(id);if(c===-1)return}c=c||enter(id,o.a);G.queue.push(c);nyKund(c);c.wait=0;c.vanlig=1;const D=TY[id];
+function*cust(id,o={}){/* alla är redan ute på gatan eller på puben: då kommer ingen just nu */if(!id||!o.a&&!SP[id]&&!TY[id])return;KVAL.med(id);/* sitter personen på Sista Utvägen kommer samma figur gående därifrån */let c=0;if(!o.a&&PUB.har(id)){c=yield*PUB.tillVagn(id);if(c===-1)return}if(!c&&!o.a&&FOLK.har(id)){/* går personen redan på gatan kommer samma figur därifrån */c=yield*FOLK.tillVagn(id);if(c===-1)return}c=c||enter(id,o.a);G.queue.push(c);nyKund(c);c.wait=0;c.vanlig=1;const D=TY[id];
  if(S.ban[id]&&S.ban[id]<S.night)c.fake=true;
  yield front(c);if(c.gone)return;c.wait=-1;kst(c,"ORDERING");c.matT=0;
  /* beställer åt ett helt sällskap: grupper.js */if(GRUPP.ar(c)){const m=kmin(id);m.n++;m.sist=S.night;yield*GRUPP.vagn(c);if(c.gone||G.over||c.slutar)return;yield()=>G.gral!==c;if(!c.gone&&!c.slutar)yield*bye(c);return}
