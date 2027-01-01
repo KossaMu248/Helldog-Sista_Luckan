@@ -214,14 +214,28 @@ def verner(n,sp): viktor_(n,sp,1)
 # ================= det de har på sig ovanpå =================
 LUFT=.85   # folkets kläder ligger nästan på den skulpterade formen: så mycket luft behövs för att inget ska sticka igenom
 DENIM=rgb_=A([.27,.36,.47]); MASS=A([.66,.52,.26])
-def skaldel(d,n,val,farg,mt,antal,ut=LUFT,kant=.9,VE=()):
+def laga(Q,f,u,storst=34):
+    """grundformen har ett litet hål i ryggen: små hål täcks, de stora öppningarna (ärmar, hals, fram) lämnas"""
+    r={}; E=np.vstack([f[:,[0,1]],f[:,[1,2]],f[:,[2,0]]]); har=set(map(tuple,E))
+    for a_,b_ in E:
+        if (b_,a_) not in har: r[b_]=a_                                                          # kanten baklänges: så ska locket lindas
+    kvar=set(r); Q=list(Q); f=list(f); u=list(u)
+    while kvar:
+        s_=kvar.pop(); K=[s_]; n_=r[s_]
+        while n_ in kvar: kvar.discard(n_); K.append(n_); n_=r[n_]
+        P=A([Q[i] for i in K])
+        if n_!=s_ or len(K)<3 or np.linalg.norm(P-np.roll(P,1,0),axis=1).sum()>storst: continue
+        c=len(Q); Q.append(P.mean(0)); u.append(u[K[0]]); f+=[[K[i],K[(i+1)%len(K)],c] for i in range(len(K))]
+    return A(Q),np.array(f,int),np.array(u,int)
+def skaldel(d,n,val,farg,mt,antal,ut=LUFT,kant=.9,VE=(),nedtill=0.):
     """ett stycke av bålens yta, lyft en bit: västar, hängselbyxor. val(P) > 0 är det som är med"""
-    P,F,_,_=BAS[n+'_torso']; N=normaler(P,F); l=val(P); m=l>0; f=F[m[F].all(1)]; u=np.unique(f); ix=np.full(len(P),-1); ix[u]=np.arange(len(u)); Q=P[u]+N[u]*ut; f=ix[f]
+    P,F,_,_=BAS[n+'_torso']; N=normaler(P,F); l=val(P); m=l>0; f=F[m[F].all(1)]; u=np.unique(f); ix=np.full(len(P),-1); ix[u]=np.arange(len(u)); Q=P[u]+N[u]*(ut+nedtill*sm(3,-6,P[u,1]))[:,None]; f=ix[f]
     for L,b,dj in VE: Q=Q+N[u]*veck(Q,L,b,dj)[:,None]
-    e=np.sort(np.vstack([f[:,[0,1]],f[:,[1,2]],f[:,[2,0]]]),axis=1); q,c=np.unique(e,axis=0,return_counts=True); k=np.unique(q[c==1]); vi=np.zeros(len(Q)); vi[k]=1
+    Q,f,u=laga(Q,f,u)
+    f0=f.copy(); e=np.sort(np.vstack([f[:,[0,1]],f[:,[1,2]],f[:,[2,0]]]),axis=1); q,c=np.unique(e,axis=0,return_counts=True); k=np.unique(q[c==1]); vi=np.zeros(len(Q)); vi[k]=1
     for _ in range(6):                                                                           # jämna ut kanten
         S_=np.zeros_like(Q); c_=np.zeros(len(Q)); r_=q[c==1]; np.add.at(S_,r_[:,0],Q[r_[:,1]]); np.add.at(S_,r_[:,1],Q[r_[:,0]]); np.add.at(c_,r_.ravel(),1); Q[k]=Q[k]*.5+.5*S_[k]/c_[k][:,None]
-    Q[k]-=N[u][k]*kant; p,f=glesa(Q,f,antal,.3+.6*vi); stycke(d,p,f,farg,mt); return Yta(Q,ix[F[m[F].all(1)]])
+    Q[k]-=N[u][k]*kant; p,f=glesa(Q,f,antal,.3+.6*vi); stycke(d,p,f,farg,mt); return Yta(Q,f0)
 def bagge(Y,w,dy=0): return lambda P:0
 def remma(d,Y,pk,r,farg,ut=.35,n=22,mt=.3):
     """en rem med tjocklek"""
@@ -284,7 +298,7 @@ def pa_mona(n,sp):
 def snickarbyxor(n,sp,farg):
     """hängselbyxor: höga i midjan, bröstlapp med ficka, korsade band bak"""
     d=n+'_pa'; w=sp.get('w',1); P,F,_,_=BAS[n+'_torso']; Y=Yta(P,F)
-    YB=skaldel(d,n,lambda P:np.minimum(P[:,1]+9.5,np.where(P[:,2]>0,15.5,11.5+np.maximum(0,6-np.abs(P[:,0]))*.9)-P[:,1]),farg,4.3,1500,LUFT+.6,1.4,[([(q*12*w,8,8),(q*15*w,5,0),(q*13*w,6,-8)],1.,.8) for q in(-1,1)])
+    YB=skaldel(d,n,lambda P:np.minimum(P[:,1]+9.5,np.where(P[:,2]>0,15.5,11.5+np.maximum(0,6-np.abs(P[:,0]))*.9)-P[:,1]),farg,4.3,1500,LUFT+.6,1.4,[([(q*12*w,8,8),(q*15*w,5,0),(q*13*w,6,-8)],1.,.8) for q in(-1,1)],1.3)
     lapp(d,Y,[(-8.6,13.5),(8.6,13.5),(7.2,33.5),(-7.2,33.5)],LUFT+.9,farg*1.04,4.3,2.1); YL=Yta(*ihop([(a,b) for a,b,_,_ in DEL[d]])); lapp(d,YL,[(-4.4,29.5),(4.4,29.5),(4.4,23),(0,21.6),(-4.4,23)],.4,farg*.9,4.3,2.)
     for q in(-1,1):
         remma(d,Y,[(q*6.2,32,30),(q*6.8,38,22),(q*8.2*w,44.5,12),(q*8.4*w,49,1),(q*6.4*w,43,-16),(q*1.2,31,-24),(-q*3.6*w,20,-25),(-q*6*w,11,-24)],1.2,farg*1.02,.4,26,4.3); h=YL.ra((q*6.2,31.8,60),(0,0,-1)); knapp(d,h+A([0,0,.5]),(0,0,1),1.0,MASS)
@@ -300,14 +314,14 @@ def forklade(n,sp,farg,ner,brost,monster=None,band=None):
     d=n+'_pa'; w=sp.get('w',1); P,F,_,_=BAS[n+'_torso']; UY=larY(n,sp,P,F); Y=Yta(P,F); band=farg*.9 if band is None else band; yy=np.r_[np.linspace(15,0,9),np.linspace(-3,ner,5)]; aa=np.linspace(-1.35,1.35,27); R=[]
     for y in yy:
         r=[]
-        for a in aa: v=A([math.sin(a),0,math.cos(a)]); m=[UY.runt((0,1),a,h) for h in(max(y,-3),max(y,-3)+2.5)]; q=max(m,key=lambda q:q@v); q=q+v*(LUFT+.8+.35*math.cos(a*9)*sm(6,-10,A(y))+max(0,-3-y)*.05); q[1]=y; r.append(q)
+        for a in aa: v=A([math.sin(a),0,math.cos(a)]); m=[UY.runt((0,1),a,h) for h in(max(y,-3),max(y,-3)+2.5)]; q=max(m,key=lambda q:q@v); q=q+v*(LUFT+1.3+.35*math.cos(a*9)*sm(6,-10,A(y))+.9*float(sm(2,-4,A(y)))*float(sm(-16,-9,A(y)))+max(0,-3-y)*.12); q[1]=y; r.append(q)
         R.append(r)
     G=A(R); k,m=G.shape[:2]; Q=G.reshape(-1,3); f=A([t for i in range(k-1) for j in range(m-1) for t in([i*m+j,i*m+j+1,i*m+j+m+1],[i*m+j,i*m+j+m+1,i*m+j+m])]); f=f if normaler(Q,f)[:,2].mean()>0 else f[:,::-1]
-    stycke(d,np.vstack([Q,Q-A([0,0,.35])]),np.vstack([f,f[:,::-1]+len(Q)]),farg,.3); YF=Yta(Q,f)
-    remsa(d,YF,[Q[(k-2)*m+j]*A([1,1,1])+A([0,1.2,0]) for j in range(1,m-1,2)],.5,band,.3,18,False,.14); ring(d,Y,(0,1),[(16.4,LUFT-.2,16),(16.3,LUFT+1.3,16),(13.8,LUFT+1.3,14),(13.6,LUFT,14)],band,40,.3)
+    stycke(d,np.vstack([Q,Q*A([.9,1,.9])]),np.vstack([f,f[:,::-1]+len(Q)]),farg,.3); YF=Yta(Q,f)
+    remsa(d,YF,[Q[(k-2)*m+j]*A([1,1,1])+A([0,1.2,0]) for j in range(1,m-1,2)],.5,band,.3,18,False,.5); ring(d,Y,(0,1),[(16.4,LUFT-.2,16),(16.3,LUFT+2.5,16),(13.8,LUFT+2.5,14),(13.6,LUFT,14)],band,40,.3)
     if brost:
         lapp(d,Y,[(-8,15),(8,15),(7,36.5),(-7,36.5)],LUFT+.7,farg,.3,2.1)
-        for q in(-1,1): remma(d,Y,[(q*6.4,36,30),(q*7.6*w,43,14),(q*7*w,49.5,1),(q*2.4,47,-12)],.8,band,.35,14)
+        for q in(-1,1): remma(d,Y,[(q*6.4,36,30),(q*7.6*w,43,14),(q*7*w,49.5,1),(q*2.4,47,-12)],.8,band,1.25,14)
     for q in(-1,1): h=YF.ra((q*7.5*w,4,60),(0,0,-1)); lapp(d,YF,[(q*7.5*w-3.4,8),(q*7.5*w+3.4,8),(q*7.5*w+3.1,1.4),(q*7.5*w-3.1,1.4)],.3,farg*.95,.3,2.) if h is not None else 0
     p,f=voxel([ell((q*2.6,15,-15.6-sp.get('b',0)*.4),(2.6,1.6,1.1),12,8) for q in(-1,1)]+[ell((0,15,-15.6-sp.get('b',0)*.4),(1.,1.2,1.2),8,6)],.4,2); h=Y.runt((0,1),math.pi,15); p[:,2]+=h[2]-1.6-p[:,2].max()+.6; stycke(d,*glesa(p,f,160),band,.3)
 def pa_britta(n,sp): forklade(n,sp,A([.78,.74,.64]),-15,True,None,A([.55,.24,.20]))
@@ -317,7 +331,7 @@ def pa_elsa(n,sp): forklade(n,sp,A([.20,.31,.25]),-13,True,None,A([.16,.25,.20])
 def stovel():
     """gummistövlar utanpå byxan, relativ färg (.5 är stövelns egen). +x är utsidan"""
     R_=A([.5,.5,.5]); d='stovel'
-    p,f=voxel([ror([(0,15,-.4,9.0),(0,7,-.5,8.6),(0,1,-.8,7.2),(0,-2.6,-1.2,6.0)],12,26),ell((0,-3.2,-2.2),(5.5,4.0,5.2),20,14),ror([(0,.4,1.8,5.3),(-.2,-1.6,5.4,5.1),(-.5,-3.2,9.6,4.9),(-.7,-4.1,12,4.2)],10,22,.86,(0,1,.35)),ell((-.7,-4,12),(5.2,2.9,4.2),20,12)],.5,6); nn=normaler(p,f); dd=veck(p,[(5,2,4),(0,4.6,7.6),(-5,2,4)],.8,.8)+veck(p,[(6.4,5.4,-2),(0,4,-9),(-6.4,5.4,-2)],.9,.7)+veck(p,[(-5,-1.5,6.5),(0,1.8,7.4),(5,-1.5,6.5)],.6,.6); p=p+nn*dd[:,None]; p[:,1]=np.maximum(p[:,1],-5); p,f=snitt(p,f,(0,14.6,0),(0,-1,0)); stycke(d,*glesa(p,f,820),R_,3.3); Y=Yta(p,f)
+    p,f=voxel([ror([(0,15,-.4,9.0),(0,7,-.5,9.1),(0,1,-.5,9.2),(0,-2.6,-.6,8.0)],12,26),ell((0,-3.2,-2.2),(5.5,4.0,5.2),20,14),ror([(0,1.4,2.6,7.4),(-.2,-1.0,5.8,6.3),(-.5,-3.2,9.6,4.9),(-.7,-4.1,12,4.2)],10,22,.86,(0,1,.35)),ell((-.7,-4,12),(5.2,2.9,4.2),20,12)],.5,6); nn=normaler(p,f); dd=veck(p,[(5,2,4),(0,4.6,7.6),(-5,2,4)],.8,.8)+veck(p,[(6.4,5.4,-2),(0,4,-9),(-6.4,5.4,-2)],.9,.7)+veck(p,[(-5,-1.5,6.5),(0,1.8,7.4),(5,-1.5,6.5)],.6,.6); p=p+nn*dd[:,None]; p[:,1]=np.maximum(p[:,1],-5); p,f=snitt(p,f,(0,14.6,0),(0,-1,0)); stycke(d,*glesa(p,f,820),R_,3.3); Y=Yta(p,f)
     ring(d,Y,(0,-.4),[(13.0,-.3,13),(13.1,.45,13),(14.9,.5,13.6),(15.2,0,14),(14.6,-1,14),(11,-1.2,12)],R_*.72,30,3.3); ring(d,Y,(0,-.4),[(10.6,0,10.5),(10.5,.3,10.5),(9.7,.3,9.7),(9.6,0,9.7)],R_*1.25,30,3.3)
     T_=[(-7.4,4.4,0),(-4,5.5,0),(1,5.1,-.1),(7,6.2,-.3),(12,5.8,-.6),(16.6,4.2,-.9)]; n=40
     def kont(t,ut):
