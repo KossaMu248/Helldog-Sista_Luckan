@@ -9,7 +9,7 @@ const kod=['data','folkform','draw','sculpt','beagle','djur','figur'].map(f=>fs.
  .replace('ring=(r,th,y0,y1,cut)=>({','ring=(r,th,y0,y1,cut)=>self.UK?{b:[0,30,0,.1,30.1,.1],f:()=>99}:({');/* kragarna byggs i Blender */
 const pre=`const window={GROV:.62},self=window,matchMedia=()=>({matches:false}),document={body:{}},THREE={BufferGeometry:class{constructor(){this.a={}}setAttribute(k,v){this.a[k]=v}setIndex(i){this.i=i}},Float32BufferAttribute:class{constructor(v){this.v=v}}};\n`;
 const post=`\nself.UK=self.HELT=1;const g_=g=>{g=[g].flat()[0];return{p:g.a.position.v,i:g.i}},U={huvud:{},sp:{},bal:{},arm:{},ben:{},hand:0};
-for(const k in SP){const s=SP[k];if(!s.bl||s.bl!==k)continue;const fem=!!s.fem||/long|bun|bob/.test(s.hs);RITAD=1;U.huvud[k]=g_(humanHead({...s,fem,sf:s.hs==="crop",hs:"shaved",hat:undefined,hc:undefined,must:undefined,goat:undefined,skagg:undefined,horn:0}));RITAD=0;U.sp[k]={...s,n:s.n,fem}}
+const ALLA_={...Object.fromEntries(Object.entries(TY).map(([k,t])=>[k,t.sp]))};for(const k of Object.keys(SP))ALLA_[k]=SP[k];for(const k in ALLA_){const s=ALLA_[k];if(!s.bl||s.bl!==k)continue;const fem=!!s.fem||/long|bun|bob/.test(s.hs);RITAD=1;U.huvud[k]=g_(humanHead({...s,fem,sf:s.hs==="crop",hs:"shaved",hat:undefined,hc:undefined,must:undefined,goat:undefined,skagg:undefined,horn:0}));RITAD=0;U.sp[k]={...s,n:s.n,fem}}
 for(const[n,s]of Object.entries(KITREF)){const R=humanParts(s);U.bal[n]=g_(R.torso);U.arm[n]={up:g_(R.up),fo:g_(R.fo)}}
 for(const[n,s]of Object.entries(KITBEN)){const R=humanParts(s);U.ben[n]={th:g_(R.th),sh:g_(R.sh)}}
 return JSON.stringify(U)`;

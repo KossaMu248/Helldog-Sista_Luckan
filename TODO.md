@@ -1,7 +1,7 @@
 # Nästa steg
 
-## Efter folket i Blender (kroppar åt alla, huvuden åt tolv)
-- Egna huvuden (`bl`, `HV` i `verktyg/folk/huvud.py`) åt resten: Rune, Stefan, Kalle, Uffe, Ronny, Lena, Siv, Arne, Bettan, DJ Kåda, de vanliga kunderna i `TY` och de sexton i `folkform.js`. Ett huvud är ungefär 40 kB. Frisyrer som saknas: lockar, rufs, page, långt, tupp, afro, flätor.
+## Efter folket i Blender (kroppar åt alla, huvuden åt tolv bifigurer och de tolv kunderna)
+- Egna huvuden (`bl`, `HV` i `verktyg/folk/huvud.py`) åt resten: Rune, Stefan, Kalle, Uffe, Ronny, Lena, Siv, Arne, Bettan, DJ Kåda, sjuksköterskan, den andra polisen, sista kunden och de sexton i `folkform.js`. Ett huvud är ungefär 40 kB. Frisyrer som saknas: tupp, afro, flätor, hästsvans, hatt, sjal och huva.
 - Bilderna i böckerna hos Styggen (`styggbilder.js`, `roffebilder.js`) är tagna med de gamla figurerna: gör om dem när alla huvuden är klara.
 
 ## Sparat till telefonen (ägaren jobbar på datorn just nu, 30 december)

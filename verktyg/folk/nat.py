@@ -1,4 +1,4 @@
-# Verktygen: nät, rör, ringar, plattor, veck och färg. Samma grund som verktyg/roffe/roffe.py, men färgen är palett i stället för fasta tal,
+# Verktygen: nät, rör, ringar, plattor, veck och färg. Samma grund som verktyg/blender/bygg.py, men färgen är palett i stället för fasta tal,
 # så att samma form kan få varje figurs egna kläder, hud och hår. Spelets mått: x höger, y upp, z framåt.
 import bpy, bmesh, math
 import numpy as np

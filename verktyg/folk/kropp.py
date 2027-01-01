@@ -5,13 +5,14 @@ VIT='#ddd5c7'; MORK='coat*.45'
 BK={k:{n:(A(v['p'],float).reshape(-1,3),A(v['i']).reshape(-1,3)) for n,v in d.items()} for k,d in(('bal',BAS['bal']),*((('arm',n),d) for n,d in BAS['arm'].items()),*((('ben',n),d) for n,d in BAS['ben'].items()))}
 # ================= Roffes händer och kängor, i allas färger =================
 def ur_roffe(fran,till,par):
-    """kör ett avsnitt ur verktyg/roffe/delar.py. Färgerna där är fasta: här letas den upp i paletten (par) som ligger närmast"""
-    s=open(os.path.join(HAR,'../roffe/delar.py'),encoding='utf-8').read(); i=s.index(fran); j=s.index(till) if till else len(s); D2={}
+    """kör ett avsnitt ur verktyg/blender/roffe.py. Färgerna där är fasta: här letas den upp i paletten (par) som ligger närmast"""
+    s=open(os.path.join(HAR,'../blender/roffe.py'),encoding='utf-8').read(); i=s.index(fran); j=s.index(till) if till else len(s); D2={}
     HUD=FARG['skin']; ns=dict(globals(),HUD=HUD,DEL=D2,SKO=FARG['sko'],TA=hx('#75604a'),SULA=hx('#5d4c3c'),SNORE=hx('#a58d68'),NAG=mix(HUD,A([1,.88,.8]),.38),JEANS=hx('#2d3038'),W=1)
     def st(d,P,F,farg,mt):
         P=A(P,float); c=A(np.broadcast_to(farg(P) if callable(farg) else A(farg,float),(len(P),3))); D2.setdefault(d,[]).append((P,A(F),c,mt))
-    ns['stycke']=st; exec(compile(s[i:j],'roffe/delar.py','exec'),ns)
+    ns['stycke']=st; exec(compile(s[i:j],'blender/roffe.py','exec'),ns)
     for d,L in D2.items():
+        if d not in('ha','fi','pe','kn','bo'): continue                                      # Roffes strumpa och annat som bara är hans
         for P,F,c,mt in L:
             bast=None
             for a,b in par:

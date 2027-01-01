@@ -1,6 +1,6 @@
-"""Steg 2 av 2: Roffe byggs i Blender. Körs med Blenders egen python (pip install bpy) eller blender -b -P.
-   python verktyg/roffe/roffe.py <mapp med bas.json> [--bild]
-   Skriver src/roffemodell.js (det spelet använder) och <mapp>/roffe.blend (att titta på och ändra i).
+"""Steg 2 av 2: figurerna byggs i Blender. Körs med Blenders egen python (pip install bpy) eller blender -b -P.
+   python verktyg/blender/bygg.py roffe|hund <mapp med bas_*.json> [--bild]
+   Skriver src/<figur>modell.js (det spelet använder) och <mapp>/<figur>.blend (att titta på). Formerna står i roffe.py och hund.py.
    Varje del har samma nollpunkt som i spelet (build() i gfx.js): huvudet, bålen, överarm, underarm, händer, lår, smalben, sko.
    Spelets mått: x höger, y upp, z framåt. Delarna är byggda av egna stycken (krage, muddar, tofsar, naglar), så att färggränser följer formen.
    Håll bålen nära grundformen: jackan, trycket och armarna räknas fortfarande mot den (D i sculpt.js), och i trycket får formen bara gå inåt."""
@@ -10,7 +10,7 @@ from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 HAR=os.path.dirname(os.path.abspath(__file__)); ROT=os.path.dirname(os.path.dirname(HAR))
 args=[a for a in sys.argv[1:] if not a.startswith('-')] if '--' not in sys.argv else sys.argv[sys.argv.index('--')+1:]
-MAPP=args[0] if args else '.'; BILD='--bild' in sys.argv
+FIG=args[0]; MAPP=args[1] if len(args)>1 else '.'; BILD='--bild' in sys.argv
 A=np.array; rng=np.random.default_rng(7)
 bpy.ops.wm.read_factory_settings(use_empty=True)
 hx=lambda h:A([int(h[i:i+2],16)/255 for i in(1,3,5)])
@@ -93,7 +93,7 @@ def ror(K,n=10,s=8,platt=1.,upp=None,runda=(1,1),sluten=False):
         for j in range(s): a=i*s+j;b=i*s+(j+1)%s; F+=[[a,b,b+s],[a,b+s,a+s]]
     q=Q[0];P.append(q[0]-q[4]*(q[1] if runda[0] else 0));q=Q[-1];P.append(q[0]+q[4]*(q[1] if runda[1] else 0)); e=k*s
     for j in range(s): F+=[[e,(j+1)%s,j],[e+1,(k-1)*s+j,(k-1)*s+(j+1)%s]]
-    return A(P),A(F)
+    return A(P),A(F)[:,::-1]  # ytorna vända utåt, annars ritar spelet rörets insida
 def ell(c,r,n=16,m=10,rz=0):
     P=[[0,1,0]];F=[]
     for i in range(1,m):
@@ -113,6 +113,10 @@ def varv(R):
 def vand(P,F):
     """normalerna utåt"""
     v=np.einsum('ij,ij->i',P[F[:,0]],np.cross(P[F[:,1]],P[F[:,2]])).sum(); return (P,F) if v>0 else (P,F[:,::-1])
+def snitt(P,F,punkt,riktn):
+    """skär rakt genom formen och behåller sidan som riktningen pekar mot"""
+    import bmesh; o=obj(P,F); bm=bmesh.new(); bm.from_mesh(o.data); k=lambda v:Vector((v[0],-v[2],v[1]))
+    bmesh.ops.bisect_plane(bm,geom=bm.verts[:]+bm.edges[:]+bm.faces[:],plane_co=k(punkt),plane_no=k(riktn),clear_inner=True,dist=1e-4); bm.to_mesh(o.data); bm.free(); return nat(o)
 # ---------- skulptera ----------
 def avst(P,L):
     """avståndet från varje punkt till en bruten linje, och hur långt längs den (0-1)"""
@@ -127,7 +131,7 @@ def bula(P,c,r,h): return h*np.exp(-(((P-A(c))/A(r))**2).sum(1))
 DEL={}
 def stycke(d,P,F,farg,mt):
     P=A(P,float);F=A(F); c=farg(P) if callable(farg) else np.broadcast_to(A(farg),(len(P),3)); DEL.setdefault(d,[]).append((P,F,A(c,float).copy(),np.full(len(P),float(mt)) if np.ndim(mt)==0 else A(mt,float)))
-B=json.load(open(MAPP+'/bas.json')); BAS={k:(A(v['p'],float).reshape(-1,3),A(v['i']).reshape(-1,3),A(v['c'],float).reshape(-1,3),A(v['m'],float)) for k,v in B.items()}
+B=json.load(open(f'{MAPP}/bas_{FIG}.json')); BAS={k:(A(v['p'],float).reshape(-1,3),A(v['i']).reshape(-1,3),A(v['c'],float).reshape(-1,3),A(v['m'],float)) for k,v in B.items()}
 for k,v in BAS.items(): print(k,len(v[0]),v[0].min(0).round(1),v[0].max(0).round(1))
-exec(compile(open(HAR+'/delar.py',encoding='utf-8').read(),HAR+'/delar.py','exec'))
+exec(compile(open(f'{HAR}/{FIG}.py',encoding='utf-8').read(),f'{HAR}/{FIG}.py','exec'))
 exec(compile(open(HAR+'/ut.py',encoding='utf-8').read(),HAR+'/ut.py','exec'))
