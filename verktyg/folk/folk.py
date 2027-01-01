@@ -8,4 +8,5 @@ def las(n): exec(compile(open(f'{HAR}/{n}.py',encoding='utf-8').read(),f'{HAR}/{
 las('nat'); BAS=json.load(open(MAPP+'/folk.json'))
 if VAL.get('bara')!='huvud': las('kropp')
 if VAL.get('bara')!='kropp' and os.path.exists(HAR+'/huvud.py'): las('huvud')
+if VAL.get('bara')!='huvud': las('trasor')
 las('ut')

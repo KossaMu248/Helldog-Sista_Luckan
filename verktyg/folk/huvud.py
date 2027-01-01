@@ -429,10 +429,6 @@ def tand(h):
     bakat(h,[(0,4.9),(6,6.6),(15,9.2),(26,10.6),(40,9.8),(54,6.2),(64,2.6),(72,-3.6),(80,-2.8),(87,3.1),(100,3.5),(113,.4),(127,-4.6),(150,-7.6),(180,-8.4)],2.4,.2)
     for q in(-1,1):
         h.tofs([(q*1.6,2.9,.36,.3),(q*3.7,4.1,.62,.5),(q*6.1,6.1,.1,.35)],1.,'hair',.42,.6); z=h.front(q*1.5,-6.,.2); stycke(h.d,*ror([(q*1.5,-5.3,z,.55),(q*1.48,-6.6,z+.3,.46),(q*1.4,-8.1,z+.3,.06)],0,7),'#f3eee0',0)
-def gubben(h):
-    h.kalott(SIDH,.8,m=6,s=.5)
-    for q in(-1,1): h.flode(fro(h,q*62,q*84,4,.86,.05),ut_(0,-1,.05),5.4,1.,.1,.6,ljus=.35); h.flode(fro(h,q*98,q*130,5,.74,.05),ut_(0,-1,-.3),7.,1.15,.2,.9,ljus=.35)
-    h.flode(fro(h,128,232,10,.76,.05),ut_(0,-1,-.25),8.2,1.25,.3,1.,ljus=.35); luva(h); h.helskagg(); h.mustasch('hangande')
 def micke(h): snagg(h,[(0,8.9),(20,9.2),(38,9.3),(52,6.2),(64,2.4),(73,-1.6),(80,-1.2),(87,3.1),(100,3.5),(113,.6),(127,-3.8),(150,-5.6),(180,-6.)],.4,.48); h.mustasch('hangande')
 def maggan(h): knut(h,(1.2,12.6,-7.6),3.9,ljus=.24)
 def benny(h): sida(h,-1,KORT,1.25,.24)
@@ -450,7 +446,6 @@ HV=dict(borje=(borje,dict(ora=dict(st=.9,ut=.5,br=1.12,hj=.88,lob=1.3,fri=.2,kan
  pant=(None,dict(ora=dict(st=1.02,ut=.7,br=1.1,lob=.9,fri=.3,kant=1.25,blomkal=1),hals=.92,kak=1.04,nackvalk=1.,rakad=.34,nasa=(.3,1.2,.35),panna=.6,gam=1,klyfta=1)),
  kent=(kent,dict(ora=dict(st=1.08,ut=2.5,br=.95,hj=1.06,lob=.5,fri=.3,kant=.8,vik=.5,lut=.08),hals=.74,kak=.9,nasa=(.9,.85,.25),adam=1.8,haka=.1,insjunken=.5)),
  satan=(satan,dict(ora=dict(st=.98,ut=.5,br=.82,hj=1.12,lob=.35,fri=0,spets=1.1,kant=.8,lut=.34),hals=.78,kak=.92,nasa=(.8,.9,.4),kind=.8,insjunken=.9,gam=1,panna=.55,adam=1.2)),
- gubben=(gubben,dict(ora=dict(st=1.14,ut=1.5,br=1.02,hj=1.08,lob=1.9,fri=1,kant=1.05,lut=.16,y=-.5),hals=.8,nasa=(.7,1.15,.3),gam=1,insjunken=.8,kind=.7,panna=.55)),
  prast=(prast,dict(ora=dict(st=1.12,ut=1.5,br=1.05,hj=1.06,lob=1.8,fri=1,kant=1.05,lut=.14,y=-.4),hals=.82,kak=.98,nasa=(.6,1.2,.2),gam=1,insjunken=.5,kind=.8,panna=.5,haka=.3,rakad=.3)),
  tand=(tand,dict(ora=dict(st=1.02,ut=1.5,br=.84,hj=1.18,lob=.3,fri=0,spets=1.7,kant=.8,lut=.3),hals=.74,kak=.88,nasa=(1.1,.82,.75),kind=1.15,insjunken=1.1,panna=.7,adam=1.5,haka=.8,klyfta=1)),
  micke=(micke,dict(ora=dict(st=.9,ut=.6,br=1.18,hj=.9,lob=.8,fri=.1,kant=1.35,blomkal=-1,y=.1),hals=.98,kak=1.06,nackvalk=.9,nasa=(.2,1.2,.45),kakvinkel=.7,panna=.6,haka=.6)),

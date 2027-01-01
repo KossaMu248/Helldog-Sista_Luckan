@@ -12,6 +12,7 @@ const post=`\nself.UK=self.HELT=1;const g_=g=>{g=[g].flat()[0];return{p:g.a.posi
 const ALLA_={...Object.fromEntries(Object.entries(TY).map(([k,t])=>[k,t.sp]))};for(const k of Object.keys(SP))ALLA_[k]=SP[k];Object.assign(ALLA_,FFORM);for(const k in ALLA_){const s=ALLA_[k];if(!s.bl||s.bl!==k)continue;const fem=!!s.fem||/long|bun|bob/.test(s.hs);RITAD=1;U.huvud[k]=g_(humanHead({...s,fem,sf:s.hs==="crop",hs:"shaved",hat:undefined,hc:undefined,must:undefined,goat:undefined,skagg:undefined,horn:0}));RITAD=0;U.sp[k]={...s,n:s.n,fem}}
 for(const[n,s]of Object.entries(KITREF)){const R=humanParts(s);U.bal[n]=g_(R.torso);U.arm[n]={up:g_(R.up),fo:g_(R.fo)}}
 for(const[n,s]of Object.entries(KITBEN)){const R=humanParts(s);U.ben[n]={th:g_(R.th),sh:g_(R.sh)}}
+/* kläder som bara en person har (pa i data.js) mäts mot den kroppen */U.pa={};for(const k in ALLA_)if(ALLA_[k].pa){const s=ALLA_[k];U.pa[k]=g_(humanParts({...s,ac:0}).torso);U.sp[k]=U.sp[k]||{...s,n:""}}
 return JSON.stringify(U)`;
 const u=new Function(pre+kod+post)();fs.writeFileSync(ut+'/folk.json',u);const o=JSON.parse(u);
 for(const k of['huvud','bal'])for(const n in o[k])console.log(k,n,o[k][n].p.length/3);

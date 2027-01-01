@@ -26,7 +26,9 @@ const BNK=(()=>{const L=[],PI=Math.PI,ny=(k,x0,x1,z,ry,o={})=>{const b=Object.as
  /* en av de andra sätter sig: samma plats och samma mått */
  const ned=(id,b,v,sp,o={})=>{const[x,z]=var_(b,v);return KYBL.ny(id,b.k,x,z,sp,Object.assign({sitt:1,ry3:b.ry,bank:b,arm:"belly",arm2:"belly"},o))};
  function nara(v,X,Z){let B=null,bd=9;for(const b of L){if(b.k!==v||b.kan&&!b.kan())continue;const d=avL(b.lg?[b.x-13,b.x+13,b.z0,b.z1]:[b.x0,b.x1,b.z-13,b.z+13],X,Z);if(d<BNKK.r&&d/BNKK.r<bd){bd=d/BNKK.r;B=b}}return B?{b:B,d:bd}:null}
- function tick(dt){if(!sitter())return;const q=P.sitt;if(KYBL.M)q.u=1;else q.u=Math.min(1,q.u+dt/BNKK.tid);const e=q.u*q.u*(3-2*q.u);P.mov=false;P.x=WX+q.fr[0]+(q.p.X-q.fr[0])*e;P.y=412+(q.fr[1]+(q.p.Z-q.fr[1])*e)/KZ;if(KYBL.M)return;
+ function tick(dt){if(!sitter())return;const q=P.sitt;if(KYBL.M&&!q.mjuk)q.u=1;else q.u=Math.min(1,q.u+dt/BNKK.tid);const e=q.u*q.u*(3-2*q.u);P.mov=false;P.x=WX+q.fr[0]+(q.p.X-q.fr[0])*e;P.y=412+(q.fr[1]+(q.p.Z-q.fr[1])*e)/KZ;if(KYBL.M)return;
   if(q.u<1)return;t+=dt;/* en riktning räcker för att resa sig */if(t>.35&&(K.left||K.right||K.up||K.down||K.ax||K.ay))return res();
   const w=G.vila;if((w.bnk||0)<BNKK.ro[1]){w.bnk=(w.bnk||0)+dt;pat(dt*BNKK.ro[0])}if(!sagt&&t>2.6&&!(P.sayT>0)&&!G.ask){sagt=1;const r=NYRAD("bank_"+q.p.bank.k,BNKR[q.p.bank.k]||BNKR.ute);if(r)roffe(r)}}
- return{L,ny,ligg,plats,ut,var_,sitt,sitter,res,ned,nara,tick,folk}})();
+ /* platserna i scenerna på taket (taket.js): inte i listan, för de har egna knappar. Lådan vid frukostbordet och stolen vid elden */const STOLAR={frukost:{platser:[TAKM.sits[0]],k:"tak",x0:TAKM.sits[0],x1:TAKM.sits[0],z:TAKM.sits[1],ry:PI/2,y:26,b:null},eld:{platser:[TAKM.stol[0]],k:"loft",x0:TAKM.stol[0],x1:TAKM.stol[0],z:TAKM.stol[1],ry:TAKM.stolR,y:30.5,b:16}};
+ /* sätter sig i en scen: går ner från där han står, i stället för att bli sittande i luften */function scen(b){const s=sitt(b);if(s)s.mjuk=1;return s}
+ return{STOLAR,scen,L,ny,ligg,plats,ut,var_,sitt,sitter,res,ned,nara,tick,folk}})();
