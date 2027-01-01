@@ -75,8 +75,42 @@ for i,x in enumerate(X):
 # tummen: går emot från andra hållet, snett uppåt längs halsen
 K=[(-1.7,-2.3,.7,1.05),(-2.7,-2.0,1.6,1.2)]+[(-3.1-.25*j,yc+(GR+.75)*math.sin(a),zc-(GR+.75)*math.cos(a),1.14-.09*j) for j,a in enumerate((.78,1.05,1.32))]
 finger('grepp',K,(0,math.sin(1.32),-math.cos(1.32)),10,9)
+# ================= HANDEN OM GRILLTÅNGEN OCH STEKSPADEN =================
+# Uppifrån: handflatan över skaftet, tummen längs ena skänkeln, fyra fingrar över den andra. Trycket kommer mitt på, mellan leden och klon.
+# Skaftet går genom (0,-4.6,zc) åt hållet AX (mot klon). Samma tal står i src/grillhand.js (TAG). w är halva bredden, t halva tjockleken. Samma fingerlängd som på 'ha' i roffe.py
+AX=A([-.82,-.57,0]); BX=A([.57,-.82,0])
+def taghand(namn,w,t):
+    top=1.35; zc=top+t; X=[-2.75,-.92,.92,2.65]; PU=lambda s_,u,z:(AX[0]*s_+BX[0]*u,-4.6+AX[1]*s_+BX[1]*u,z)
+    B_=[ell((0,-3.4,-.05),(3.5,3.5,1.45),18,12),ror([(0,.8,0,2.3),(0,-2.2,.05,2.7)],4,12),ell((-2.2,-2.6,.7),(1.6,2.3,1.2)),ell((2.1,-3.1,.5),(1.3,2.5,1.1))]
+    for x in X: B_.append(ell((x*.97,-5.7,-.2),(1.04,1.5,1.1),12,8))
+    p,f=voxel(B_,.24,4)
+    # skaftet trycker in handflatan
+    q=p-A([0,-4.6,0]); u=q@BX; inne=(np.abs(u)<w+.1)&(p[:,2]>top); p[inne,2]=top
+    n=normaler(p,f); dd=np.zeros(len(p))
+    for x in X: dd+=bula(p,(x*.97,-5.8,-1.25),(.6,.7,.8),.17)
+    for x in(-1.8,0,1.8): dd+=veck(p,[(x,-3.4,-1.5),(x,-5.2,-1.5),(x,-6.6,-1.05)],.34,.25,.1)
+    p=p+n*dd[:,None]; p,f=glesa(p,f,520)
+    def fa_(P):
+        h=np.broadcast_to(HUD,(len(P),3)).copy()
+        for x in X: h=mix(h,HUD*A([.97,.72,.66]),.45*sm(1.25,.3,np.linalg.norm((P-A([x*.97,-5.95,-1.15]))/A([.8,.9,1]),axis=1)))
+        return h
+    stycke(namn,p,f,fa_,1)
+    for i,x in enumerate(X):
+        r=[.91,.93,.91,.82][i]; L=[6.9,7.5,7.1,5.9][i]; ux=.57*x; yk=-4.6-(w+.1-ux)/.82
+        V=[(x*.97,-5.8,-.3)]
+        if yk<-6.6: V.append((x,(yk-5.8)/2,-.45))
+        y1=min(yk,-6.6); V+=[(x,y1-.35,.15),(x+.1,y1-1.25,top+.5),(x+.12,y1-1.3,top+t*1.1+.6),(x+.1,y1-.5,top+2*t+1.0),(x,y1+1.1,top+2*t+1.15),(x,y1+2.6,top+2*t+1.0)]
+        V=A(V); l=np.r_[0,np.cumsum(np.linalg.norm(np.diff(V,axis=0),axis=1))]; L=min(L,l[-1])
+        K=[(x*.93,-4.3,-.25,r*.8)]+[(*[np.interp(v,l,V[:,j]) for j in range(3)],r*(1.07-.17*v/L)) for v in np.linspace(0,L,6)]
+        e=A(K[-1][:3])-A(K[-2][:3]); nag=np.cross(A([1,0,0]),e); nag=nag if nag@(A(K[-1][:3])-A([x,yk+1.5,zc]))>0 else -nag
+        finger(namn,K,tuple(nag/np.linalg.norm(nag)),10,12)
+    ut=w+.72
+    K=[(-1.5,-2.0,.5,1.0),(*PU(.2,-ut+.1,1.0),1.2),(*PU(1.9,-ut-.15,zc-.25),1.12),(*PU(3.7,-ut-.05,zc+.1),1.0),(*PU(5.3,-ut+.12,zc+.1),.86)]
+    finger(namn,K,tuple(-BX),10,11)
+taghand('tag_t',2.45,1.15); taghand('tag_s',1.05,.72)
 def uppstall(satt):
     for i,n_ in enumerate(FL):
         for k in 'gbk': satt(k+'_'+n_,k+'_'+n_,(i*14-35,0,0))
+    satt('tag_t','tagt',(-5,20,30),(1.5,1.5,1.5),(.9,0,0)); satt('tag_s','tags',(25,20,30),(1.5,1.5,1.5),(.9,0,0))
     satt('grepp','hand',(-35,20,26),(1.5,1.5,1.5)); satt('grepp','hand2',(0,24,26),(1.5,1.5,1.5),(0,0,PI))
-BILDER={'hel':((0,14,0),300,.25,30,20),'hand':((-35,13,34),90,.9,10,26),'hand2':((-35,13,34),90,-.6,40,26)}
+BILDER={'hel':((0,14,0),300,.25,30,20),'hand':((-35,13,34),90,.9,10,26),'tagg':((10,13,34),120,.3,30,30),'hand2':((-35,13,34),90,-.6,40,26)}
