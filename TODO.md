@@ -1,5 +1,13 @@
 # Nästa steg
 
+## Efter folket i Blender (kroppar åt alla, huvuden åt tolv bifigurer och de tolv kunderna)
+- Egna huvuden (`bl`, `HV` i `verktyg/folk/huvud.py`) åt resten: Rune, Stefan, Kalle, Uffe, Ronny, Lena, Siv, Arne, Bettan, DJ Kåda, sjuksköterskan, den andra polisen, sista kunden och de sexton i `folkform.js`. Ett huvud är ungefär 40 kB. Frisyrer som saknas: tupp, afro, flätor, hästsvans, hatt, sjal och huva.
+- Bilderna i böckerna hos Styggen (`styggbilder.js`, `roffebilder.js`) är tagna med de gamla figurerna: gör om dem när alla huvuden är klara.
+
+## Efter lockelserna (klar)
+- Provspela: kommer de lagom ofta (`LOCKT`), och känns det roligt eller i vägen när den tredje inte frågar?
+- Tänkbart: en som leder till bion när den går att besöka på riktigt, och en till Kyrkbyn när stigen är öppen.
+
 ## Sparat till telefonen (ägaren jobbar på datorn just nu, 30 december)
 - Kör `python3 tests/start.py 10` på den senaste versionen. Den hoppades över när taket pushades.
 - Prova på telefonen: tar det tid när taket, byn och utsikten från jakttornet byggs bakom den svarta skärmen, och flyter det sedan?
