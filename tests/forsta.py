@@ -14,6 +14,7 @@ JS=r"""async()=>{const F=[],ok=(v,t)=>{if(!v&&!F.includes(t))F.push(t)},vila=ms=
  await prov("kol",()=>G.kol.push({x:WX+200,y:440,m:1,t:0,k:0,r:1}));
  await prov("strid",()=>testStrid("ketchup",60));
  await prov("hetta",()=>{P.in=true;G.heat=70});await prov("sas",()=>{P.in=true;S.sas.ketchup=[0,0]});
+ await prov("snart",()=>{kund();S.stock.korv=2;S.stock.burgare=1;G.warm=[]});
  await prov("full",()=>{G.full=.8});await prov("live",()=>testSand());await prov("stang",()=>{P.in=true;G.time=EKO.stanger-50});
  await prov("stold",()=>testRosa("stold","ketchup"));
  await prov("fiske",()=>{S.bil=1;testRes("skog");G.iz=1;P.in=false;P.x=WX-290;P.y=412+950/KZ;GOR.start("fiska")});await prov("bastu",()=>{S.bil=1;testRes("skog");G.iz=1;P.in=false;P.x=WX+974;P.y=412+676/KZ;GOR.start("bastu")});
