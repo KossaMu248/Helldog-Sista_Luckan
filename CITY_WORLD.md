@@ -2,7 +2,7 @@
 
 En kort karta över var saker finns. Måtten ligger i `src/draw.js`.
 
-- **Gatan**: vagnen, trottoaren, kajen med tre bänkar (`BANKAR`), Kebabkompaniet, Grossen, brunnen, pantautomaten. Portarna i husen går att öppna för folket (`PORTAR`, bladen ritas i `gatgfx.js`).
+- **Gatan**: vagnen, trottoaren, kajen med tre bänkar (`BANKAR`), Kebabkompaniet, Grossen, Nätkafé (öster om Grossen), fontänen (`PLATSER.brunn`, `kajen.js`), pantautomaten. Vattentunnan (`TUNNA`) står i nischen i gränden i stan och vid lyktan på gården. Längs kajen står blomsterlådor, ett ankare, livbojar och låga lyktor (`KAJD`). Portarna i husen går att öppna för folket (`PORTAR`, bladen ritas i `gatgfx.js`).
 - **Bakgatan** (`BAK`): Sista Utvägen, uteserveringen, taxiplatsen.
 - **Gränderna** (`GRAND`): vägarna mellan dem.
 - **Hinder**: `HINDER` i `nemesis.js`. Bänkarna räknas in därifrån.

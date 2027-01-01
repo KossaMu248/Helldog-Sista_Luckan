@@ -2,6 +2,12 @@
 
 Version 0.2, alla sex sessioner klara. 26 december 2026. Senaste läget står sist.
 
+## Ägarens karta (1 januari 2027)
+- 21 anteckningar från ägarens karta är gjorda: fri gränd, borden vridna ute på gatan, tunnan i nischen, Nätkafé flyttat, ny fontän, blommor och detaljer längs kajen.
+- Puben: baren hela vägen, dansgolvet tvärs över, biljardbordet borta, två rymliga bås, en mur vid Micke, och huset bredvid står kvar.
+- Gården: boningshuset, fågelskrämman, dassen går att använda, Arnes och loppisens stånd vända mot vägen, klättringen i tornet, taket hos Styggen och skrämseln i källarboden.
+- Test: `tests/servering.py`, `tests/omradet.py`, `tests/pub.py`, `tests/festen.py`.
+
 ## Medvetna avsteg från specen
 - Roffe är ett stiliserat porträtt av spelets ägare, på ägarens egen begäran: kort, rund, skallig, grått getskägg, svart Helldog-tröja (`swp` i `gfx.js`).
 - Hell mode (gasmasken): hettan stiger 17 per rätt servering. Dans, korvkast, lågor och musik i 168 BPM. Efter förlaga i ägarens spel Helldog Flush.
