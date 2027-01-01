@@ -3,9 +3,9 @@
    Kropp, ärmar, ben och händer kommer från folkets former (FOLKM). land är huvudet och det de har på sig ovanpå (landmodell.js, LANDM i blmodell.js): det görs i verktyg/blender/land.py. stovel: gummistövlar. bar: bar överkropp, med egen bål och egna överarmar (<namn>_bal och <namn>_arm).
    Vad de säger och var de syns står i lantfolk.js. bl säger till byggtrådarna att huvudet inte ska skulpteras */
 const LANTF={
- conny:{n:"Conny",w:.95,skin:"#dfae92",coat:"#d6d0c2",kind:"tee",leg:"#465c75",hair:"#b18b4c",must:"#a07a40",v:168,b:1.5,sc:1.05,ax:.95,hk:-.03,bx:"jeans",sk:"kanga",skf:"#3a2418",gam:1,vila:["ficka","ficka"]},
+ conny:{n:"Conny",w:.95,skin:"#dfae92",coat:"#dfae92",kind:"tee",bar:1,leg:"#465c75",hair:"#b18b4c",must:"#a07a40",v:168,b:1.5,sc:1.05,ax:.95,hk:-.03,bx:"jeans",sk:"kanga",skf:"#3a2418",gam:1,vila:["ficka","ficka"]},
  tompa:{n:"Tompa",w:1.15,skin:"#d99d80",coat:"#d99d80",kind:"tee",bar:1,leg:"#3a4a5e",hair:"#1f1815",v:122,b:8,sc:.95,ax:.98,bx:"jeans",sk:"kanga",skf:"#1f1c1b",gam:1,vila:["hips",0]},
- mona:{n:"Mona",w:.98,skin:"#e8b599",coat:"#b23a62",kind:"tee",leg:"#26272e",hair:"#dbb661",v:252,b:3,sc:.94,ax:.9,fem:1,bx:"jeans",sk:"gympa",skf:"#d8d2c6",vila:["hips","ficka"]},
+ mona:{n:"Mona",w:.9,skin:"#ecbb9f",coat:"#1c1a20",kind:"tee",bar:1,hand:.84,rodl:1,leg:"#1a181d",hair:"#c9602c",v:252,b:0,sc:1.0,ax:.82,fem:1,bx:"jeans",sk:"fin",skf:"#a81818",vila:["hips",0]},
  gote:{n:"Göte",w:1.1,skin:"#d5957a",coat:"#8c3c33",kind:"shirt",leg:"#38536e",hair:"#a79f92",hc:"#4c6a3a",v:128,b:5,sc:.98,ax:1,hk:.06,sk:"kanga",gam:1,stovel:"#2f3a2e",vila:["ficka",0]},
  ingvar:{n:"Ingvar",w:1,skin:"#cf9478",coat:"#7a6a4a",kind:"sweat",leg:"#4a4a42",hair:"#9a7350",hc:"#5a3430",v:172,b:2,sc:1.04,ax:.97,hk:.04,sk:"kanga",gam:1,stovel:"#3a352c",vila:["ficka","ficka"]},
  britta:{n:"Britta",w:1.05,skin:"#e4b094",coat:"#566b80",kind:"sweat",leg:"#4a4038",hair:"#9a8a78",hc:"#a8403a",v:246,b:5,sc:.93,ax:.9,fem:1,sk:"kanga",gam:1,stovel:"#34414a",vila:["hips",0]},
