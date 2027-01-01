@@ -1,5 +1,10 @@
 # Nästa steg
 
+## Efter uteserveringarna och kylan (1 januari)
+- Provspela: blir Roffe kall lagom fort (`KYLK`), och märks det i tid? Är det lagom många hos Benny (`SERVK.minst`, `SERVK.sitt`)?
+- Prova på telefon: däcket är nya former och två bilder till.
+- Tänkbart: att Kent undrar över bygglovet för däcket, och att någon frågar varför Roffes bord inte har dynor.
+
 ## Sparat till telefonen (ägaren jobbar på datorn just nu, 30 december)
 - Kör `python3 tests/start.py 10` på den senaste versionen. Den hoppades över när taket pushades.
 - Prova på telefonen: tar det tid när taket, byn och utsikten från jakttornet byggs bakom den svarta skärmen, och flyter det sedan?

@@ -85,6 +85,7 @@ const FOBILD={
  flack:{s:{w:"roffe",z:44,cx:27,dy:-2,bg:"gata",mood:"irr"},r:[["kvast",480,150,1.3],["snurr",620,130,1.2]]},
  full:{s:{w:"roffe",z:44,cx:27,dy:-2,ro:.09,bg:"ljus",mood:"glad"},r:[["ol",470,175,1.5],["snurr",620,120,1.3]]},
  halt:{s:{w:"roffe",z:44,cx:27,dy:-2,bg:"gata",mood:"ledsen"},r:[["fara",540,160,1.3],["sno",410,90,1],["sno",660,75,.8],["sno",400,225,.7],["sno",670,220,1]]},
+ kyla:{s:{w:"roffe",z:44,cx:27,dy:-2,bg:"gata",mood:"ledsen",arm:"cross",arm2:"cross"},r:[["sno",420,95,1.1],["fara",545,165,1.1],["sno",655,90,.8],["sno",400,230,.7],["sno",670,225,1]]},
  vader:{s:{w:"roffe",z:44,cx:27,dy:-2,bg:"gata",mood:"irr"},r:[["regn",420,120,1.2],["aska",540,120,1.2],["sno",655,150,1.1]]},
  vadupp:{s:{w:"roffe",z:44,cx:27,dy:-2,bg:"gryning",mood:"lugn"},r:[["sol",430,95,1.15],["mane",610,95,1.15],["regn",400,220,.8],["sno",520,225,.8],["aska",635,215,.8]]},
  gard:{s:{w:"siv",z:48,cx:29,dy:0,bg:"gata",ry:.15},r:[["skylt",420,120,1.15],["far",575,180,1.4]]},

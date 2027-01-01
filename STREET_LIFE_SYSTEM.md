@@ -82,7 +82,12 @@ En person med typ `gubbe` och `i:-9` i `FOLK.L`. Han skapas bara av `gubben.js`,
 ## Fasta platser
 `POSTER` i `folk.js`: sju platser där någon alltid håller till, mest i den breda delen av stan. Gitarristen framför statyn på torget, en turist som fotograferar den, någon vid kaffeautomaten, bion, busskuren, kajen och Sista Rundan. Det är vanliga personer ur `FOLK` i sina vanliga roller. De räknas inte in i hur många som är ute, blir aldrig kunder och byts ut efter ett par timmar. På telefon är varannan plats tom.
 
-Platserna måste fungera i regn: innan gården är upptäckt regnar det alltid i stan. `tak` på en plats är dit man flyttar när det regnar (gitarristen spelar under biotaket), `tak:1` att platsen redan ligger under något. De andra fäller upp paraplyet och håller koppen, luren, kameran eller cigaretten i andra handen. I åska och snöstorm är bara de under tak kvar.
+Platserna måste fungera i regn: innan gården är upptäckt regnar det alltid i stan. `tak` på en plats är dit man flyttar när det regnar (gitarristen spelar under biotaket), `tak:1` att platsen redan ligger under något. De andra fäller upp paraplyet (bara i regn, aldrig i snö: då är det mössa som gäller, och någon enstaka äldre som inte har gett upp) och håller koppen, luren, kameran eller cigaretten i andra handen. I åska och snöstorm är bara de under tak kvar.
 
 ## Saker i vägen
 Folk letar väg runt det som står i `HINDER` (`nemesis.js`). Pollarna (`POLLARE` i `draw.js`) och de lösa sakerna på trottoaren (stolar, papperskorgar, skyltar) är inga hinder där, för Roffe och tjuven ska kunna springa omkull det lösa. Folk går runt dem ändå (`sma()` i `folk.js`) och ställer sig aldrig i dem.
+
+## Farten och trottoaren (1 januari 2027)
+Folk gick i slowmotion: 0,8 meter i sekunden i figurernas egen skala. `gangF()` i `main.js` gör `sd` till fart, så att vanlig gång blir runt 100 enheter i sekunden (1,3 m/s). De långsamma höjs mest, den som springer inte alls, och Gubben går sakta med flit. Samma funktion gäller dem utan figur. Går det trögt på datorn räknas flera steg per bild (`ett()`), så att spelet inte går långsammare när bilden hackar.
+
+Trottoaren är bara en person bred mellan väggen och lyktorna (`FIL`). Där stannar ingen: den som ska skriva eller vänta ställer sig på gatan strax utanför kantstenen, och aldrig där någon redan står. Papperskorgarna står i linje med lyktorna.

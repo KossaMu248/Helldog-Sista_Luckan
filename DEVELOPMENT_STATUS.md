@@ -626,3 +626,13 @@ Inte provat: riktig telefon, ljudet.
 - Gästerna på dansgolvet skakar inte längre.
 - Roffes sovrum, köket, sjukhusrummet och avdelning 7B: riktiga fönster med utsikt på djupet, och mycket mer i rummen.
 - Test: `tests/dansgolv.py`. Kollat i simulerad webbläsare, inte på riktig dator eller telefon.
+
+## Gångtakten, uteserveringarna och kylan (1 januari 2027)
+- Folk går i normal takt, inte i slowmotion, och fastnar inte längre utanför Kebabkompaniet. De som står blockerar inte trottoaren.
+- Benny har ett trädäck med staket, bänkbord, parasoller med värme, ljusslinga och en egen disk med spett. Folk beställer, sitter och äter där. Han sitter på sin pall däremellan.
+- Roffes fällstol har flyttat in till vagnens gavel, med vindskydd, ölback och lykta.
+- Nya köp: två rastbord och parasoller. Kunderna sitter där och äter.
+- Paraply bara i regn.
+- Kylan: Roffe blir kallare och kallare i snö utan vinterkläder, och stelnar till slut.
+- Containern utanför Kebabkompaniet står vid kajen.
+- Test: `tests/servering.py`, `tests/kyla.py`. Kollat i simulerad webbläsare, inte på riktig dator eller telefon.

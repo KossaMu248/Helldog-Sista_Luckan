@@ -40,11 +40,11 @@ const SJO=X=>812+46*Math.sin(X*.006+1)+24*Math.sin(X*.017),skM=(X,Z)=>{if(Z<455)
 const SLFALT=["sikt","rek","pump","hoj","bet","oga","kind","flin","hem","ving","gloria","krita","tar","smuts","hop","hjart","amb","stor","blink","fjaril","pocka","gnist","lyft","av","hl","fal","ben","gles","B","dy","shake"],SLHIN=[];/* rasmassorna i slut A: [X, Z, halva bredden, halva djupet] */
 /* vad som syns utanför bilrutorna i film: 0 staden i natt, 1 landet i mörker, 2 landet i glädje, 3 staden i glädje. tand är hur många fönster som lyser */
 const VAGL={v:0,tand:1};
-const TRO=6.5,markH=(X,Z)=>iKBx(X)?kbH(X,Z):iSkog()?skH(X,Z):iPub(X,Z)?PB.golv:Z<=PB.z1+27&&Z>=PB.z1-3&&Math.abs(X-PB.dX)<34?PB.golv*.5:Z>-142||Z<-236||GRAND.some(g=>X+WX>g[0]&&X+WX<g[1])?0:TRO*Math.min(1,(-142-Z)/9);
+const TRO=6.5,markH=(X,Z)=>iKBx(X)?kbH(X,Z):iSkog()?skH(X,Z):iPub(X,Z)?PB.golv:UTE.inne(X,Z)?TRO:Z<=PB.z1+27&&Z>=PB.z1-3&&Math.abs(X-PB.dX)<34?PB.golv*.5:Z>-142||Z<-236||GRAND.some(g=>X+WX>g[0]&&X+WX<g[1])?0:TRO*Math.min(1,(-142-Z)/9);
 /* bilarna: halva längden och halva bredden. BILZ är polisbilens körfält. Roffes egen bil ligger i desoto.js */
 const BILM=[150,54],BILZ=92;
 /* husens portar mot gatan: fylls i när fasaderna målas (gfx.js), används av folket (folk.js). o är hur öppen den är */
-const PORTAR=[];/* containrarna och bajamajan på trottoaren står mellan portarna, aldrig framför en. tests/dorrar.py går ut genom varje dörr */const KONT=[-1057,640],BAJA=[-1540,-66],KORG=778;
+const PORTAR=[];/* containrarna och bajamajan på trottoaren står mellan portarna, aldrig framför en. tests/dorrar.py går ut genom varje dörr */const KONT=[-1057,640],/* den högra står vid kajen sedan Benny byggde sitt trädäck */KONTZ=[-114,350+KAJ],BAJA=[-1540,-66],KORG=778;
 /* torget i öster: ytan, statyn, träden, tidningskiosken, busskuren, kaffeautomaten och färjan vid kajen. H är hindren [X, Z, halva bredden, halva djupet]. Se torget.js */
 const TORG={x0:2800,x1:3280,staty:[3040,-392],trad:[[2872,-300],[3208,-300],[2872,-470],[3208,-470]],kiosk:[3222,-388],kur:[2140,-196],kaffe:[2446,-206],tavla:[2520,392+KAJ],farja:[2740,590+KAJ],klocka:[3330,-215],H:[[3040,-392,34,34],[2872,-300,9,9],[3208,-300,9,9],[2872,-470,9,9],[3208,-470,9,9],[3222,-388,44,30],[2520,398+KAJ,7,7]]},iTorg=(X,Z)=>!iSkog()&&X>TORG.x0&&X<TORG.x1&&Z>-556;
 /* kurens och kaffeautomatens hinder räknas från dem själva, så att de följer med om något flyttas */TORG.H.push([TORG.kur[0],-216,58,8],[TORG.kaffe[0],-216,17,12]);
@@ -52,6 +52,14 @@ const TORG={x0:2800,x1:3280,staty:[3040,-392],trad:[[2872,-300],[3208,-300],[287
 /* bänkarna: X, Z, riktning. Två platser på varje, se PLA i folk.js */const BANKAR=[[-560,350+KAJ,0],[420,350+KAJ,0],[985,350+KAJ,0],[895,-207,0],[2960,-296,0],[3120,-296,0],[2000,350+KAJ,0],[2700,350+KAJ,0],[3180,350+KAJ,0]];
 const PLATSER={pant:{X:-1245,Z:-196},kikare:{X:-1190,Z:396+KAJ},brunn:{X:1370,Z:235},affisch:{X:1432,Z:-176}};/* de nya platserna, X och Z i världsmått */
 const LAMPS=[168,585,940,1532,1780,2064,-172,2480,2680,3158,3420,3800,4220,4640];
-/* Bennys griffeltavla på trottoaren (benny.js) */const BENTAV=[412,-162];
+/* ===== UTESERVERINGARNA (servering.js) =====
+   Bennys trädäck ligger på gatan utanför Kebabkompaniet, i höjd med trottoaren och öppet åt den, så att den som bara ska förbi aldrig behöver gå på det. Mot söder slutar det innan polisbilens körfält (BILZ).
+   disk är serveringsdisken [X, Z, halva bredden, halva djupet], B Bennys plats bakom den, pall hans pall. bord och korv är mitten på bänkborden: 88 breda och 86 djupa, en bänk på var sida, två platser på varje.
+   korv är Roffes egna bord, som man köper (S.up.bord). Alla mått passar rutnätet i NEM (29 enheter), så att folk kommer fram mellan dem: kör tests/servering.py om något flyttas */
+const UTE={x0:300,x1:714,z0:-146,z1:22,disk:[348,-62,12,42],B:[320,-62],pall:[320,-32],bord:[[466,-72],[610,-72]],korv:[[150,206],[300,206]],BH:[44,43],
+ pa:()=>!iSkog()&&!(G&&G.final),korvPa:()=>UTE.pa()&&!!S.up.bord,inne:(X,Z)=>X>UTE.x0&&X<UTE.x1&&Z>UTE.z0&&Z<UTE.z1&&UTE.pa(),
+ nyckel:()=>(UTE.pa()?1:0)+(UTE.korvPa()?2:0),hin:()=>UTE.H[UTE.nyckel()]};
+{const b=q=>[q[0],q[1],...UTE.BH],D=[UTE.disk,[UTE.x0,-62,3,82],[UTE.x1,-62,3,82],[(UTE.x0+UTE.x1)/2,19,(UTE.x1-UTE.x0)/2,3],...UTE.bord.map(b)],K=UTE.korv.map(b);UTE.H=[[],D,K,[...D,...K]]}
+/* Bennys griffeltavla på däcket (benny.js) */const BENTAV=[392,6];
 const SIGNS=[[60,190,"#6b2f2a","Sista rundan","#f3b657"],[690,170,"#24405c","Nätkafé","#a3c9b6"],[1500,190,"#7a5a1c","Kebabkompaniet","#efe9d6"],[1770+GDX,170,"#2e4a3c","Grossen","#efe9d6"],[2080+KDX,230,"#3c4652","Kommunens hus","#efe9d6"],[3340,180,"#2f5a6a","Tvättomaten","#e6efe9"],[3780,200,"#5a2030","Bio Mörkret","#f3b657"],[4460,180,"#33413a","Hotell Kajen","#efe9d6"]];
 function burger(c,x,y,s=1){c.save();c.translate(x,y);c.scale(s,s);c.lineWidth=2;c.strokeStyle=INK;const R=(yy,h,f,r,w=22)=>{c.fillStyle=f;c.beginPath();c.roundRect(-w/2,yy,w,h,r);c.fill();c.stroke()};R(2,6,"#c98a45",[1,1,5,5]);R(-1,4,"#5b2f1e",2,25);R(-3,2.5,"#7faa4a",1,24);R(-12,9,"#d99a50",[10,10,2,2]);c.fillStyle="#f6e3b8";for(const p of[[-5,-8],[0,-10],[5,-7]])c.fillRect(p[0],p[1],2,1.3);c.restore()}
