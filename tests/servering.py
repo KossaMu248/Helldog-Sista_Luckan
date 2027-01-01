@@ -25,6 +25,8 @@ T='''()=>{const F=[],ut={},ok=(v,t)=>{if(!v&&F.length<30)F.push(t)};window.TEST=
  {S.up.parasoll=0;VAD.tvinga("regn");ok(!SERV.lediga("korvb").length,"sitter i regnet utan parasoll");S.up.parasoll=1;ok(SERV.lediga("korvb").length>0,"parasollet hjälper inte")}
  /* Roffe sätter sig i värmen och reser sig */
  borja();st(551,-130);vant(.3);{ok(SERV.sittR("kebab"),"får ingen plats");vant(2);ok(P.gor&&SERV.S.some(q=>q.av==="roffe"),"sitter inte");K.left=true;vant(1.5);K.left=false;vant(.2);ok(!P.gor&&NEM.fri(P.x-WX,Z0(P.y)),"står fast vid bordet");ok(!SERV.S.some(q=>q.av==="roffe"),"platsen är fortfarande hans")}
+ /* från varenda plats, hos Benny och vid hans egna bord */
+ borja({up:{bord:1}});for(const q of SERV.S){for(const p of[...FOLK.L])FOLK.bort(p);st(0,330);P.gor=null;ok(SERV.sittR(q.k,q),"får inte plats "+[q.X,q.Z]);vant(.6);K.left=true;vant(.9);K.left=false;K.right=true;vant(.5);K.right=false;ok(!P.gor&&NEM.fri(P.x-WX,Z0(P.y))&&Math.hypot(P.x-WX-q.X,Z0(P.y)-q.Zf)>12,"fast vid platsen "+[q.X,q.Z,P.x-WX|0,Z0(P.y)|0])}
  /* gården: inget av det */
  S.omr="skog";S.bil=1;ok(!UTE.pa()&&!UTE.hin().length&&markH(500,-60)!==TRO,"däcket finns på gården");S.omr="stad";
  if(ERR.length)F.push(ERR.join().slice(0,300));return JSON.stringify({fel:F.length?F:"inga",ut})}'''

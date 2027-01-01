@@ -15,7 +15,7 @@ T='''()=>{const F=[],ut={},ok=(v,t)=>{if(!v&&F.length<30)F.push(t)};window.TEST=
  /* filmen syns: mörkret ligger inte kvar över den */
  borja();kla(0,0,0);window.FILMTEST=1;S.dag.kyla=99.5;ok(vant(8,()=>!!FILM),"ingen film");ok(!document.body.classList.contains("svimma"),"filmen är svart");for(let i=0;i<2000&&FILM;i++)filmTick(.05);window.FILMTEST=0;ok(!FILM&&mode==="spel"&&!KYLA.stel,"filmen tar inte slut");
  /* pank, och samma kväll igen */
- S.cash=12;st(0,300);S.dag.kyla=99.5;vant(1);ok(vant(12,()=>!KYLA.stel),"tinar inte andra gången");ok(S.cash===0,"kassan "+S.cash);
+ borja();kla(0,0,0);S.dag.frusen=1;S.cash=12;S.dag.kyla=99.5;vant(1);ok(KYLA.stel,"stelnar inte andra gången");ok(vant(12,()=>!KYLA.stel),"tinar inte andra gången");ok(S.cash===0,"kassan "+S.cash);
  /* mitt i något annat väntar det */
  borja();kla(0,0,0);S.dag.kyla=100;G.lag="forhor";G.fh=null;KYLA.tick(.05);ok(!KYLA.stel,"stelnar mitt i förhöret");G.lag=null;
  /* gården: hundarna */
