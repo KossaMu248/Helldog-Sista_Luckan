@@ -20,3 +20,7 @@ const FFORM={
  vFlat:{n:"Flätorna",w:.9,skin:"#7a4c34",coat:"#c9bfa8",kind:"suit",leg:"#c9bfa8",hair:"#191312",hs:"flator",fem:1,v:262,b:1,sc:1.05,ax:.87,sk:"fin"},
  vHood:{n:"Hon i luvtröjan",w:.94,skin:"#ecc3a8",coat:"#7a6aa0",kind:"sweat",leg:"#22242a",hair:"#c9a86a",hs:"pony",fem:1,v:238,b:2,sc:.92,ax:.88,sk:"gympa",phone:0,vila:["ficka",0]}};
 for(const k in FFORM)Object.defineProperty(SP,k,{value:FFORM[k],configurable:true});
+
+/* förebilderna för klädernas och kroppens former, som är gjorda i Blender och delas av alla (folkmodell.js): en per plagg och en per sorts byxa. FOLKM töjer dem sedan efter varje figurs egna mått */
+const KITREF=Object.fromEntries([["blixt","zip"],["huva","zip"],["dun","zip"],["suit","suit"],["long","long"],["shirt","shirt"],["vest","vest"],["tee","tee"],["sweat","sweat"]].map(([ty,kind])=>[ty,{n:"ref "+ty,w:1,b:2,skin:"#d8a88c",coat:"#808080",kind,ty,vest:["#b07c38","#55331a"],leg:"#404040",hair:"#4a3a2c",hs:"short",v:170,ax:.94}])),
+ KITBEN=Object.fromEntries([["jeans","jeans"],["cargo","cargo"],["lapp","lapp"],["fin",""]].map(([n,bx])=>[n,{...KITREF.suit,kind:bx?"zip":"suit",ty:bx?"blixt":"suit",bx}]));

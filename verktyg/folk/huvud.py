@@ -1,0 +1,340 @@
+# Huvudena: ett per figur med bl:"namn" i data.js. Ansiktet målas som förut av malaAnsikte(), så näsa, ögon och mun måste sitta kvar där de är.
+# Håret byggs av en kalott (botten, med ren hårlinje) och lockar som följer en riktning över skallen. Nytt huvud: en rad i HV.
+MITT=A([0,2.5,-1.5])
+class Huvud:
+    def __init__(h,namn,o):
+        sp=h.sp=BAS['sp'][namn]; h.d='hv_'+namn; h.o=o; w=sp.get('w',1); h.w=1.08 if w>1.08 else .94 if w<.9 else 1; h.rng=np.random.default_rng(int(sp.get('v',9)))
+        for k in('skin','hair','hc','must'):
+            if sp.get(k): FARG[k]=hx(sp[k])
+        FARG.setdefault('hc',hx('#333333')); FARG.setdefault('must',FARG['hair'])
+        for i,c in enumerate((sp.get('goat') or sp.get('skagg') or ['#888888','#aaaaaa'])): FARG[f'g{i}']=hx(c)
+        h.hud(); h.oron()
+    # ---------- hud ----------
+    def hud(h):
+        o,w,d_=h.o,h.w,BAS['huvud'][h.d[3:]]; P,F=A(d_['p'],float).reshape(-1,3),A(d_['i']).reshape(-1,3)
+        nl,nb,puk=o.get('nasa',(0,1,0))                                                       # längd, bredd, puckel
+        fyll=[ell((k*8.55*w,-.3,-1),(1.75,3.9,3.1),20,12) for k in(-1,1)]; ogon=[ell((k*3.3*w,.9,7.55),(1.75,1.45,1.75)) for k in(-1,1)]
+        nasa=[ror([(0,2.4,8.8,.75*nb),(0,.5,10.+puk,.92*nb),(0,-1.4,10.9+nl,1.2*nb)],8,12),ell((0,-1.85,10.75+nl),(1.5*nb,1.25,1.35))]+[ell((k*1.35*nb,-2.3,10.),(.95*nb,.8,1.15)) for k in(-1,1)]
+        P,F=voxel([(P,F),*fyll,*ogon,*nasa],.42,4); k=np.abs(P[:,0])
+        P=mjuka(P,F,20,((k>6.8)&(P[:,2]<4.2)&(P[:,2]>-6.5)&(np.abs(P[:,1])<6))*1.)
+        # halsen smalnar av under käken, käken och hakan formas
+        y,z=P[:,1],P[:,2]; u=np.clip(sm(-9.6,-14,y)+sm(3.2,-2.5,z)*sm(-3.5,-9,y),0,1); s_=1-(1-o.get('hals',.84))*u; P[:,0]*=s_; P[:,2]=-1.2+(P[:,2]+1.2)*s_
+        kj=1-(1-o.get('kak',1.))*sm(-1,-8,y)*(1-u); P[:,0]*=kj
+        N=normaler(P,F); e=np.zeros(len(P)); gam=o.get('gam',0)
+        for q in(-1,1):
+            e+=bula(P,(q*3.7,3.7,8.3),(2.9,.95,2.5),o.get('panna',.4))+bula(P,(q*5.9*w,-1.4,6.1),(2,1.6,2.6),o.get('kind',.4))+bula(P,(q*6.2*w,-7.4,3.4),(2.,2.2,3),o.get('kakvinkel',.3))
+            e+=veck(P,[(q*2.4,-2.3,10),(q*3.8,-3.9,9),(q*4.8,-6.4,8)],.45,.3+.3*gam)+veck(P,[(q*7.4,-4.5,1.5),(q*7.5,-8,2.5),(q*6.2,-11.2,4.5)],.7,.45)+bula(P,(q*1.5*nb,-3.,10.1),(.5,.45,.8),-.45)+bula(P,(q*6.4*w,-4.4,5.6),(1.5,2.4,2),-.5*o.get('insjunken',0))
+            e+=.35*gam*np.exp(-((P[:,0]-q*(2.1+.14*(y+17)))/.8)**2)*sm(-10.5,-13,y)*sm(0,3,z)                # senorna på halsen
+        e+=bula(P,(0,2.7,9.6),(.8,1,1.5),-.25)+bula(P,(0,-10.4,7.2),(2.4,1.9,2.2),o.get('haka',.3))+(bula(P,(0,-10.3,8.6),(.5,1.2,1),-.5) if o.get('klyfta') else 0)
+        if not h.sp['fem']: e+=bula(P,(0,-14.2,3.4),(1.1,1.5,1.5),.5*o.get('adam',1))
+        nv=o.get('nackvalk',0)
+        if nv: e+=nv*sm(-1.5,-6,z)*(.9*np.exp(-((y+5.2+.03*P[:,0]**2)/1.5)**2)+1.1*np.exp(-((y+9.3+.03*P[:,0]**2)/1.6)**2)-.8*np.exp(-((y+7.2+.03*P[:,0]**2)/.55)**2))
+        for i,yy in enumerate((6.1,7.5)): e+=veck(P,[(-4.3,yy-.35,9),(-1.5,yy+.25,9.6),(1.8,yy-.05,9.6),(4.4,yy-.5,9)],.32,.25*gam)
+        P=mjuka(P+N*e[:,None],F,1); P,F=glesa(P,F,1500,np.clip(.1+sm(3,7,P[:,2])*sm(-13,-9,P[:,1])*.7,0,1)); h.Y=Yta(P,F)
+        rk=o.get('rakad',0); k=np.abs(P[:,0])/w; t=rk*sm(2.6,-.4,P[:,2]+np.maximum(0,P[:,1]-5)*.5)*sm(9.6,7,P[:,1])*sm(-5.5,-1.5,P[:,1]+np.maximum(0,-P[:,2]-2)*.35) if rk else 0
+        stycke(h.d,P,F,'skin',1,'hair',t)
+    def oron(h):
+        """inga två har samma öron. ora: st storlek, ut hur långt ut överkanten står, br bredd, hj höjd, lob örsnibbens storlek, fri (1 hängande snibb, 0 fastvuxen), spets uppåt, kant hur tjock den vikta kanten är,
+        vik (1 kanten rullad in, 0 slät), lut bakåt, y läge i höjd, knol (den lilla knölen på kanten), blomkal (ett öra som fått stryk: 1 höger, -1 vänster)"""
+        O=dict(st=1.,ut=1.,br=1.,hj=1.,lob=1.,fri=.6,spets=0.,kant=1.,vik=1.,lut=.2,y=0.,knol=0.,blomkal=0); O.update(h.o.get('ora',{})); B_=h.Y.ra((20,-.3,-1.6),(-1,0,0))[0]-.35; r=h.rng
+        for q in(-1,1):
+            st,br,hj=O['st']*r.uniform(.97,1.03),O['br'],O['hj']; lut=O['lut']+r.uniform(-.04,.04); ut=O['ut']*r.uniform(.85,1.15); bk=O['blomkal']==q; lo,fr,sp,ka=O['lob'],O['fri'],O['spets'],O['kant']
+            def L(u,v,n): C,S=math.cos(lut),math.sin(lut); u,v=u*br,v*hj; u,v=(u*C+v*S)*st,(-u*S+v*C)*st; return A([q*(B_+n+.2*ut*max(u+.8,0)),v-.35+O['y'],-.9-u])
+            kn=O['knol']; hel=[(-.5,.1,.1,.38),(-1.25,1.1,.3,.46*ka),(-1.2,2.5+.1*sp,.45,.54*ka),(-.1+.5*sp,3.5+.95*sp,.55,.6*ka),(1.4,3.2-.15*sp,.6,.6*ka),(2.25+.3*kn,1.9,.55-.2*kn,(.58+.22*kn)*ka),(2.2,.2,.45,.54*ka),(1.5,-1.4,.35,.5),(.55,-2.4-.5*lo*fr,.3,.5+.26*lo),(-.6,-2.5-.75*lo*fr,.2,.42+.36*lo),(-1.2,-2.2+.5*fr,.05,.42+.1*(1-fr))]
+            an=[(.9,-1.9,.25,.48),(1.25,-.5,.45,.46),(1.1,.9,.55,.43),(.55,2.1,.5,.4)]; K=lambda X:[(*L(u,v,n),r_*st) for u,v,n,r_ in X]
+            sk=.95*O['vik']; L_=[vand(*ror(K(hel),30,8)),vand(*ror(K(an),12,8)),ell(L(-1.2,-.55,.3),(.55,.7,.5)),ell(L(.5,.4,-.35),(.75+.35*(1-sk),3.4*st*hj,2.3*st*br),18,12),ell(L(.3,.2,-1.3),(1.4,2.5*st*hj,1.5*st*br),14,10),ell(L(1.3,1.4,.1),(.45+.35*(1-sk),2.*st*hj,1.*st*br),14,10)]
+            if bk: L_+=[ell(L(1.1,1.5,.5),(.7,1.1,.9),10,8),ell(L(1.5,-.1,.5),(.65,.9,.8),10,8),ell(L(.2,2.5,.5),(.6,.7,.9),10,8)]
+            p,f=voxel(L_,.24,3)
+            p,f=glesa(p,f,330); H,_=avst(p,kurva(K(hel),40)[:,:3]); G,_=avst(p,kurva(K(an),20)[:,:3]); u=(p[:,0]*q-L(.5,.45,-.35)[0]*q); m=np.linalg.norm((p-L(.5,.45,0))/A([9,3.5,2.5]),axis=1)
+            stycke(h.d,p,f,'skin*1,.94,.9',1.2,'skin*.42,.27,.23',(.45 if bk else .85)*sm(.5,1.,H)*sm(.4,.8,G)*sm(1.05,.85,m)*sm(-.1,.35,u))
+            
+            if h.o.get('ring') and (q>0 or not h.o.get('enring')):
+                c=L(-.3,-3.1-.75*lo*fr-.9,.35); g=[(c[0],c[1]+math.cos(a)*1.25,c[2]+math.sin(a)*1.25,.24) for a in np.linspace(0,2*pi,15)]; stycke(h.d,*ror(g,0,5,runda=(0,0)),h.o['ring'],3)
+    # ---------- skallens koordinater ----------
+    def rikt(h,az,el): return A([math.sin(az)*math.cos(el),math.sin(el),math.cos(az)*math.cos(el)])
+    def yta(h,az,el):
+        d=h.rikt(az,el); p=h.Y.ra(MITT+d*40,-d,40); return p if p is not None else MITT+d*9
+    def el(h,az,y):
+        """vilken vinkel uppåt som ger höjden y på ytan"""
+        a,b=-1.25,1.5
+        for _ in range(13): m=(a+b)/2; a,b=(m,b) if h.yta(az,m)[1]<y else (a,m)
+        return (a+b)/2
+    def linje(h,nyckel,n):
+        """hårlinjen: [(grader, höjd)] från pannan (0) till nacken (180), samma på båda sidor, eller (vänster, höger)"""
+        V,H=(nyckel,nyckel) if not isinstance(nyckel,tuple) else nyckel; ut=[]
+        for j in range(n): az=-pi+2*pi*j/n; K=H if az>0 else V; ut.append((az,h.el(az,float(np.interp(abs(az)*180/pi,[k[0] for k in K],[k[1] for k in K])))))
+        return ut
+    def kalott(h,nyckel,tj,a='hair',s=.5,mt=2.4,n=44,m=9,topp=0,form=None,kant=4,rand=0):
+        """skalet över skallen ner till hårlinjen. tj: tjocklek, form(az,t): mer eller mindre ut"""
+        h.L=h.linje(nyckel,n); R=[]; S=[]
+        for i in range(m+2):
+            t=min(i/m,1.); rad=[]
+            for az,e in h.L:
+                el_=pi/2-.02-(pi/2-.02-e)*t**.9; d=h.rikt(az,el_); u=tj*(1-t**kant)**.5+topp*(1-t)**1.5+(form(az,t) if form else 0) if i<=m else -.35; u=max(u,.16) if i<=m else u; rad.append(h.yta(az,el_)+d*u); S.append(s*(1+rand*math.sin(az*n/2*.99+i*.6)))
+            R.append(rad)
+        p,f=varv(R); p=np.vstack([p,[np.mean(R[0],axis=0)]]); e=len(p)-1; f=np.vstack([f,[[e,(j+1)%n,j] for j in range(n)]]); p,f=vand(p,f,MITT); stycke(h.d,p,f,a,mt,s=S+[s]); h.K=Yta(p,f); return p,f
+    def lock(h,Q,a,s,platt=.5,mt=2.4,n=6,sid=5,upp=None):
+        """en lock: punkter med radie. Mörkare vid roten"""
+        C=kurva(Q,n); up=C[:,:3]-MITT if upp is None else np.tile(A(upp,float),(len(C),1)); p,f=ror(C,0,sid,platt,up,runda=(0,0)); i=np.minimum(np.arange(len(p))//sid,n-1); i[-2]=0; i[-1]=n-1; stycke(h.d,p,f,a,mt,s=s*(.8+.3*i/(n-1)))
+    def ton(h,ljus=.16):
+        r=h.rng.random(); return h.rng.uniform(.95,1.15) if r<ljus else h.rng.uniform(.4,.62)
+    def flode(h,fron,riktn,langd,bredd,ut=.35,lyft=.5,a='hair',ljus=.16,steg=6,platt=.5,yta=None,slut=.2):
+        """lockar från punkterna fron ([(az, el)]), som följer riktn(p) över ytan"""
+        Y=yta or h.K
+        for az,e in fron:
+            d=h.rikt(az,e); p=Y.ra(MITT+d*40,-d,40)
+            if p is None: continue
+            l=langd*h.rng.uniform(.8,1.15); Q=[]; b=bredd*h.rng.uniform(.8,1.2)
+            for i in range(steg):
+                u=i/(steg-1); c,nn=Y.nara(p); rr=b*(.55+1.1*u if u<.4 else 1.)*(1-max(0,(u-.45)/.55)**1.6*(1-slut)); Q.append((*(c+nn*(ut+lyft*math.sin(pi*min(u*1.15,1.)))),rr))
+                v=riktn(c); v=v-nn*(v@nn); v/=np.linalg.norm(v)+1e-9; p=c+v*l/(steg-1)
+            h.lock(Q,a,h.ton(ljus),platt)
+    def front(h,x,y,ut): z=h.Y.fram(x,y,30); return (z if z is not None else 5.)+ut
+    def tofs(h,K,b,a,s,platt=.55,n=6):
+        """en tofs i ansiktet. K: x, y, radie, hur långt ut"""
+        h.lock([(x,y,h.front(x,y,ut),r*b) for x,y,r,ut in K],a,s,platt,n=n,upp=(0,0,1))
+    # ---------- skägg ----------
+    def mustasch(h,sort,a='must'):
+        r=h.rng
+        for q in(-1,1):
+            for lag,(n,ut,w) in enumerate(((6,.3,1.),(5,.75,.85))):
+                for i in range(n):
+                    t=i/(n-1); x0=.3+t*2.; j=r.uniform(-.15,.15); s=r.uniform(.45,.7) if i%2 else r.uniform(.75,1.1); nr=dict(vanlig=(1.75+t*2.1,-5.6-t*1.1),hangande=(2.6+t*2.,-6.-t*3.4),yvig=(2.2+t*2.6,-5.9-t*1.5),vaxad=(2.4+t*3.2,-5.5+t*.9))[sort]
+                    h.tofs([(q*x0*.8,-3.8-t*.3+lag*.1,.55,ut),(q*(x0+.9+t*.5),-4.35-t*.25-lag*.15,.8,ut+.35),(q*(x0*.5+nr[0]*.6),-4.9*.5+nr[1]*.5-.15,.66,ut+.3),(q*(nr[0]+j),nr[1],.1,ut+.1)],w*(1.25 if sort=='yvig' else 1.),a,s)
+    def hakskagg(h,a0='g0',a1='g1',spets=-13.4,sidor=1):
+        r=h.rng
+        for q in(-1,1):
+            for i in range(4*sidor): t=i/3; x=3.3+t*1.3; h.tofs([(q*(x+.1),-5.2-t*.25,.5,.25),(q*(x+.2),-7.1,.72,.45),(q*(x-.1),-9.1,.66,.5),(q*(x-.8),-11.2,.1,.35)],.85,a0,r.uniform(.5,.75) if i%2 else r.uniform(.8,1.1))
+        for lag,(n,y0,y1,ut,b) in enumerate(((8,-8.3,spets,.4,3.7),(7,-8.5,spets+.8,1.,2.9),(4,-8.1,spets+2,1.45,1.6))):
+            for i in range(n):
+                t=i/(n-1)*2-1; x=t*b; j=r.uniform(-.2,.2); e=y1+abs(t)**1.6*2.2+r.uniform(-.3,.3); h.tofs([(x*.92,y0-.25*abs(t),.5,ut-.25),(x,(y0*2+e)/3,.9,ut+.1),(x*.85+j*.5,(y0+2*e)/3,.75,ut+.3),(x*.5+j,e,.1,ut+.35)],1.,a1 if abs(t)<.7 else a0,(r.uniform(.5,.7) if i%2 else r.uniform(.8,1.05)),.6)
+        h.tofs([(0,-7.6,.35,.1),(0,-8.1,.66,.3),(0,-8.8,.2,.55)],1,a1,.7,.6,5)
+    def helskagg(h,langd=5.):
+        r=h.rng; P=[]
+        for q in(-1,1):                                                                      # kinderna och käken, lager nerifrån och upp
+            for lag in range(4):
+                for i in range(7):
+                    az=q*math.radians(28+i*9.5+lag*4); y=-9.8+lag*2.1+abs(i-2)*.25; e=h.el(az,y); P.append((az,e))
+        h.flode(P,lambda p:A([-p[0]*.05,-1,.12]),langd*.8,1.15,ut=.15,lyft=.75,a='g0',ljus=.35,yta=h.Y,steg=5)
+        for lag,(n,y0,y1,ut,b) in enumerate(((10,-8.2,-15.8,.5,5.2),(9,-8.6,-17.2,1.3,4.4),(7,-8.3,-15.6,2.0,3.2))):
+            for i in range(n):
+                t=i/(n-1)*2-1; x=t*b; j=r.uniform(-.5,.5); e=y1+abs(t)**1.5*3+r.uniform(-.8,.8); z0=h.front(x*.9,y0,ut-.2); zz=h.front(0,-9.6,ut); h.lock([(x*.9,y0,z0,.6),(x,(y0*2+e)/3,min(zz,z0+1.2),1.25),(x*.9+j*.5,(y0+2*e)/3,zz-.5-abs(t)*1.5,1.05),(x*.65+j,e,zz-1.2-abs(t)*1.5,.12)],'g1' if r.random()<.55 else 'g0',r.uniform(.5,.7) if i%2 else r.uniform(.8,1.08),.62,upp=(0,0,1))
+# ---------- frisyrer ----------
+KORT=[(0,8.5),(24,8.5),(42,7.9),(56,5.2),(66,2.),(73,-2.2),(80,-1.8),(87,3.1),(100,3.5),(113,.4),(127,-4.4),(150,-6.6),(180,-7.)]
+VIK=[(0,8.9),(16,9.5),(32,10.2),(46,8.6),(58,5.2),(66,2.2),(73,-2.),(80,-1.6),(87,3.1),(100,3.5),(113,.4),(127,-4.4),(150,-6.8),(180,-7.4)]   # höga vikar
+TANT=[(0,8.3),(25,8.),(45,6.4),(60,3.6),(72,.8),(82,2.4),(90,3.5),(102,3.2),(115,0),(130,-3.6),(155,-5.4),(180,-5.8)]
+ut_=lambda *v:lambda p:A(v,float)
+def fro(h,az0,az1,n,t,br=.0):
+    """startpunkter längs en linje: t 0 vid hjässan, 1 vid hårlinjen"""
+    L=[]
+    for i in range(n):
+        az=math.radians(az0+(az1-az0)*(i+.5)/n)+h.rng.uniform(-.05,.05); j=int(round((az+pi)/(2*pi)*len(h.L)))%len(h.L); e=h.L[j][1]; L.append((az,pi/2-(pi/2-e)*min(.99,t+h.rng.uniform(-br,br))))
+    return L
+def snagg(h,nyckel=KORT,tj=.45,s=.5):
+    """stubbat: tunt och tätt, med en rad korta strån framåt vid hårlinjen"""
+    h.kalott(nyckel,tj,s=s,m=8,n=52,kant=8,rand=.16); h.flode(fro(h,-50,50,15,.93,.02),ut_(0,-.25,1),1.7,.62,.1,.25,ljus=.0,steg=4)
+    for t,n in((.3,10),(.62,18)): h.flode(fro(h,-180,180,n,t,.08),lambda p:A([p[0]*.1,-.6,.8 if p[2]>-3 else -.1]),2.6,.5,.02,.12,ljus=.3,steg=4)
+def bakat(h,nyckel,lang=0,ljus=.16):
+    """bakåtkammat"""
+    h.kalott(nyckel,.9,topp=.7,m=9)
+    f=lambda p:A([p[0]*.04,.35 if p[2]>3 else -.1 if p[2]>-6 else -1.,-1. if p[2]>-8.5 else -.25])
+    h.flode(fro(h,-46,46,13,.97,.01),f,9.5,1.15,.25,1.1,ljus=ljus,steg=7,platt=.55); h.flode(fro(h,-60,60,11,.62,.05),f,9.5,1.15,.35,.5,ljus=ljus,steg=7)
+    for q in(-1,1): h.flode(fro(h,q*58,q*84,4,.9,.04),lambda p:A([0,-.15,-1.]),7.5,.95,.15,.4,ljus=ljus); h.flode(fro(h,q*70,q*120,4,.66,.05),lambda p:A([0,-.45,-1.]),8,1.05,.25,.4,ljus=ljus); h.flode(fro(h,q*64,q*74,2,.985),ut_(0,-1,.1),3.2,.6,.05,.1,ljus=0,steg=4)
+    h.flode(fro(h,95,265,13,.3,.06),lambda p:A([p[0]*.05,-1.,-.9]),9,1.25,.2,.55,ljus=ljus,steg=7); h.flode(fro(h,125,235,11,.72,.06),ut_(0,-1,-.1),7.5+lang,1.1,.3,.5,ljus=ljus)
+def sida(h,q=1,nyckel=KORT,volym=1.,ljus=.2,lugg=0):
+    """benan på sidan -q, håret kammat över mot q"""
+    h.kalott(nyckel,.9,topp=.8*volym,form=lambda az,t:.5*volym*math.exp(-((az-q*.5)/.9)**2)*math.sin(pi*min(t,1))**.5,m=9)
+    bx=-q*4.3
+    f=lambda p:A([q*1.,-.12-.9*sm(6,9,p[0]*q),(.35-.5*sm(-2,6,p[0]*q)) if p[2]>0 else -.5]) if (p[0]-bx)*q>-.4 else A([-q*.5,-1.,-.35])
+    for z,el in((8.,0),(5.4,0),(2.6,0),(-.4,0),(-3.4,0),(-6.4,0)):                         # rader från benan
+        for dx in(0,4.6):
+            d=A([bx+q*(.3+dx),14-.2*dx,z])-MITT; az=math.atan2(d[0],d[2]); e=math.atan2(d[1],math.hypot(d[0],d[2])); h.flode([(az,e)],f,10.5-dx*.55,1.35,.3,1.2*volym-.06*dx,ljus=ljus,steg=7,platt=.55)
+    h.flode(fro(h,-q*10,q*50,8,.95,.01),lambda p:A([q*1.,.5,-.25]),7.5,1.1,.3,1.3*volym,ljus=ljus,steg=6,platt=.6)   # luggen upp och över
+    for s in(-1,1): h.flode(fro(h,s*58,s*80,4,.84,.05),lambda p:A([0,-1,-.45]),5,.95,.15,.35,ljus=ljus,steg=5); h.flode(fro(h,s*88,s*125,4,.72,.05),lambda p:A([0,-1,-.55]),5,1.,.2,.35,ljus=ljus,steg=5); h.flode(fro(h,s*64,s*74,2,.985),ut_(0,-1,.1),3.4,.62,.05,.1,ljus=0,steg=4)
+    h.flode(fro(h,95,265,13,.34,.07),lambda p:A([p[0]*.06+q*.12,-1.,-.8]),8.5,1.25,.2,.55,ljus=ljus,steg=7); h.flode(fro(h,125,235,10,.66,.06),ut_(0,-1,-.1),6.5,1.1,.25,.45,ljus=ljus)
+def knut(h,c=(0,11.2,-9.6),r=4.,nyckel=TANT,ljus=.2,los=1):
+    """uppsatt: håret stramt mot knuten, som är snodd"""
+    h.kalott(nyckel,.75,topp=.5,m=9); C=A(c,float); f=lambda p:(C-p)/np.linalg.norm(C-p)
+    for t,n,l in((.975,22,10.5),(.66,16,8)): h.flode(fro(h,-118,118,n,t,.015),f,l,1.1,.2,.55,ljus=ljus,steg=7)
+    h.flode(fro(h,122,238,11,.97,.015),f,11.5,1.2,.2,.6,ljus=ljus,steg=7)
+    p,f2=ell(C,(r*.86,r*.84,r*.86),12,8); stycke(h.d,p,f2,'hair',2.4,s=.42); ax=(C-MITT)/np.linalg.norm(C-MITT); a=np.cross(ax,[1,0,0]); a/=np.linalg.norm(a); b=np.cross(ax,a)
+    for i in range(9):
+        v=i/9*2*pi; Q=[]
+        for u in np.linspace(0,1,5): w=v+u*2.1; g=.25+u*1.15; Q.append((*(C+(a*math.cos(w)+b*math.sin(w))*r*.98*math.sin(g)+ax*r*.98*math.cos(g)),r*.3*(1-.45*abs(u*2-1))))
+        C_=kurva(Q,6); s=h.ton(ljus); q,g=ror(C_,0,5,.7,C_[:,:3]-C,runda=(0,0)); stycke(h.d,q,g,'hair',2.4,s=s)
+    if los:                                                                               # lösa slingor vid öronen
+        for q in(-1,1): x=h.Y.ra((20*q,2,3.4),(-q,0,0))[0]; h.lock([(x-q*.3,4.4,3.6,.3),(x+q*.7,1.4,4,.5),(x+q*.5,-2.2,4.4,.42),(x+q*1.1,-5.6,4,.08)],'hair',.75,.5)
+# ---------- huvudbonader ----------
+def ring_h(h,y,ut,n=40,lut=0):
+    """en rad punkter runt huvudet på höjden y, ut från skallen"""
+    R=[]
+    for j in range(n):
+        az=-pi+2*pi*j/n; yy=y+lut*math.cos(az); d=A([math.sin(az),0,math.cos(az)]); p=h.Y.ra(A([0,min(yy,8.5),-1.5])+d*40,-d,40); p=p if p is not None else d*9; q=p+d*ut; q[1]=yy; R.append(q)
+    return R
+def skarm(h,y,a,mt,bred,fram,ned,tj=.35,s=1.,vin=1.05,d0=.2,bak=0,boj=.9):
+    """en mösskärm: välvd, sitter fram"""
+    R=[]; n=17
+    for u,t_ in((0,1),(.5,1),(.92,1),(1,0),(.92,-1),(.5,-1),(0,-1)):
+        rad=[]
+        for az in np.linspace(-vin,vin,n):
+            d=A([math.sin(az),0,math.cos(az)*(-1 if bak else 1)]); p=h.Y.ra(A([0,y,-1.5])+d*40,-d,40)+d*d0; k=math.cos(az/vin*pi/2)**.6; rad.append(p+A([d[0]*bred*u*k,-ned*u*u-boj*(az/vin)**2*u+tj*t_*.5,fram*u*k*(-1 if bak else 1)]))
+        R.append(rad)
+    p,f=vand(*varv(R,False)); stycke(h.d,p,f,a,mt,s=[s if i//n<3 else s*.55 for i in range(len(p))])
+def luva(h,y=4.2):
+    """stickad mössa med uppvikt kant"""
+    K=[(0,y+1),(180,y+.4)]; h.kalott(K,1.1,'hc',s=1.,mt=0,topp=1.1,n=48,m=9,kant=12,form=lambda az,t:.35*math.sin(3*az+1)*t*(1-t)*2+.5*(1-t)*(math.cos(az)<0))
+    n=34; RR=[ring_h(h,yy,ut,n*3,.3) for yy,ut in((y-.6,.3),(y-.9,1.2),(y-.2,1.85),(y+1.6,2.),(y+3.2,1.9),(y+4.,1.3),(y+3.6,.5))]; R=[];S=[]
+    for i,r in enumerate(RR):
+        rad=[]
+        for j,p in enumerate(r): v=p-A([0,p[1],-1.5]); v/=np.linalg.norm(v); am=.28 if 0<i<6 else 0; rad.append(p+v*am*(1,1,-1)[j%3]); S.append(.6 if j%3==2 and 0<i<6 else 1.05)
+        R.append(rad)
+    p,f=vand(*varv(R)); stycke(h.d,p,f,'hc',0,s=S)
+def keps_platt(h,y=5.8):
+    """platt keps (sixpence): kullen hänger fram över skärmen, sömmar och en knapp"""
+    w=h.w; p,f=voxel([ell((0,8.7,-1.5),(10.5*w,4.1,11.3),24,14),ell((0,7.9,4.6),(9.6*w,2.7,7.6),24,12),ell((0,6.6,-1.5),(10.1*w,2.2,10.9),24,12)],.6,6); e=veck(p,[(-9,9,2),(-4,11,6.5),(1,10.6,9.5)],.9,.45)+veck(p,[(9,8.6,-3),(6,11.5,-5),(0,12.6,-8)],.9,.45)
+    p,f=snitt(p+normaler(p,f)*e[:,None],f,(0,y,0),(0,1,0)); p,f=glesa(p,f,620); Y=Yta(p,f); tw=np.sin(p[:,0]*2.1)*np.sin(p[:,2]*2.1); stycke(h.d,p,f,'hc',0,s=1+.1*np.sign(tw)*(np.abs(tw)>.4))
+    for az in np.arange(0,8)/8*2*pi+.39:
+        K=[]
+        for u in np.linspace(.04,.97,7):
+            q=Y.ra((math.sin(az)*10.3*w*u,30,-1.2+math.cos(az)*11*u),(0,-1,0)); 
+            if q is not None: K.append((*(q+A([0,.03,0])),.17))
+        if len(K)>3: stycke(h.d,*ror(K,0,4,runda=(0,0)),'hc*.5',0)
+    q=Y.ra((0,30,-1.2),(0,-1,0)); stycke(h.d,*ell(q+A([0,.15,0]),(.95,.5,.95),10,6),'hc*.8',0); skarm(h,y+.3,'hc*.8',0,1.6,5.4,1.1,.7)
+    R=[ring_h(h,yy,ut,36) for yy,ut in((y+.5,.2),(y-.4,.35),(y-.3,1.),(y+.5,1.1))]; p,f=vand(*varv(R)); stycke(h.d,p,f,'hc*.7',0)
+def polismossa(h,y=5.):
+    """skärmmössa: band, utsvängd kulle som är högst fram, blank skärm och märke"""
+    n=44; az=-pi+2*pi*np.arange(n)/n; c=np.cos(az)
+    def rad(yy,ut,fr=0): return [p+A([0,fr*max(0,k)**1.5,0]) for p,k in zip(ring_h(h,yy,ut,n),c)]
+    stycke(h.d,*vand(*varv([rad(y+.3,.1),rad(y-.3,.55),rad(y,.95),rad(y+2.5,1.),rad(y+2.9,.7)])),'#0e1118',0)
+    R=[rad(y+2.5,.7),rad(y+2.9,1.1,.3),rad(y+4.3,2.3,1.2),rad(y+5.5,3.,2.2),rad(y+6.1,2.9,2.6),rad(y+6.5,2.1,2.7)]; top=A(R[-1]); m=top.mean(0)
+    for k,dy in((.72,.35),(.38,.5),(.05,.45)): R.append([m*(1-k)+p*k+A([0,dy,0]) for p in top])
+    stycke(h.d,*vand(*varv(R)),'hc*1.25',0); q=[(*(p+A([0,0,0])),.24) for p in R[3]]; stycke(h.d,*ror(q+[q[0]],0,5,runda=(0,0)),'hc*.6',0)
+    skarm(h,y+.1,'#15171b',3,1.,4.9,2.6,.35,1.,1.,.7)
+    z=h.Y.fram(0,y+1.2,30)+1.; stycke(h.d,*ror([(x,y+.55-.05*x*x*.3,h.Y.fram(x,y+1.2,30)+1.15,.3) for x in np.linspace(-6,6,9)],0,5),'#c9a14a',3)          # snodden
+    z=float(np.interp(y+6.2,[p[1] for p in(r_[n//2] for r_ in R[:6])],[p[2] for p in(r_[n//2] for r_ in R[:6])]))-1.75; y+=1.2     # märket sitter mot kullen
+    stycke(h.d,*ell((0,y+4.6,z+1.9),(1.5,1.7,.5),12,8),'#c9a14a',3); stycke(h.d,*ell((0,y+4.7,z+2.3),(.8,1.,.4),10,6),'#2f5a9a',3)
+    for i in range(5): v=(i-2)*.5; stycke(h.d,*ror([(math.sin(v)*1.4,y+4.6+math.cos(v)*1.5,z+1.9,.3),(math.sin(v)*2.1,y+4.6+math.cos(v)*2.5,z+2.,.12)],3,4),'#c9a14a',3)
+SIDH=[(0,5.6),(60,5.4),(68,2.),(73,-2.4),(80,-2.),(87,3.1),(100,3.4),(113,.4),(127,-4.4),(150,-6.6),(180,-7.)]   # det som syns under mössan
+# ---------- kundernas frisyrer ----------
+def kort(h,nyckel=KORT,lugg=(0,-.45,1.),lyft=.7,ljus=.18,spret=0.,topp=.9,l=5.6):
+    """kort: från virveln bak på hjässan, framåt uppe och neråt runt om. lugg: åt vilket håll luggen går"""
+    h.kalott(nyckel,.75,topp=topp,m=9); V=A([1.2,11.5,-5.5]); r=h.rng; br=lambda p,v:v+r.normal(0,spret,3) if spret else v
+    f=lambda p:br(p,(lambda d:d*A([.8,.9,1.])+A([0,-.25,.25]))((p-V)/(np.linalg.norm(p-V)+.5)))
+    for t,n in((.18,7),(.42,14),(.68,20)): h.flode(fro(h,-180,180,n,t,.07),f,l,1.15,.2,lyft*.8,ljus=ljus,steg=5)
+    h.flode(fro(h,-52,52,12,.86,.03),lambda p:br(p,A(lugg,float)),4.6,1.05,.3,lyft*1.2,ljus=ljus,steg=5,platt=.6)
+    for q in(-1,1): h.flode(fro(h,q*58,q*125,7,.86,.05),lambda p:A([0,-1,-.3]),3.6,.9,.1,.3,ljus=ljus,steg=4); h.flode(fro(h,q*64,q*74,2,.985),ut_(0,-1,.1),3.,.6,.05,.1,ljus=0,steg=4)
+    h.flode(fro(h,128,232,11,.84,.05),ut_(0,-1,-.1),4.2,1.,.15,.35,ljus=ljus,steg=4)
+def rufs(h,nyckel=KORT,ljus=.22):
+    """rufsigt: tofsar åt alla håll, som om han sovit på det"""
+    h.kalott(nyckel,1.1,topp=1.1,m=9,rand=.1); r=h.rng
+    for t,n,l in((.12,6,6.),(.36,13,6.),(.62,18,6.),(.86,22,5.)):
+        for az,e in fro(h,-180,180,n,t,.09):
+            v=A([r.normal(0,1),r.normal(-.1 if t<.5 else -.7,.5),r.normal(.35 if abs(az)<1 else -.2,.7)]); h.flode([(az,e)],lambda p,v=v:v,l,1.25,.25,r.uniform(.8,2.3),ljus=ljus,steg=5,platt=.6,slut=.1)
+    for q in(-1,1): h.flode(fro(h,q*62,q*76,3,.97),ut_(q*.2,-1,.2),4.4,.8,.1,.5,ljus=ljus,steg=4)
+def lockigt(h,nyckel=KORT,ljus=.2,n=62,r0=1.9):
+    """lockar: små spiraler tätt över hela huvudet"""
+    h.kalott(nyckel,2.3,topp=1.,m=9,kant=3,s=.38,form=lambda az,t:.35*math.sin(az*9+t*11)*(1-t)); r=h.rng; g=pi*(3-5**.5)
+    for i in range(n):
+        az=(i*g)%(2*pi)-pi; t=.06+.9*((i+.5)/n)**.62; j=int(round((az+pi)/(2*pi)*len(h.L)))%len(h.L); e=pi/2-(pi/2-h.L[j][1])*t; d=h.rikt(az,e); p=h.K.ra(MITT+d*40,-d,40)
+        if p is None: continue
+        a=np.cross(d,[0,1,.1]); a/=np.linalg.norm(a); b=np.cross(d,a); v0=r.uniform(0,2*pi); R_=r0*r.uniform(.75,1.15); dr=r.choice([-1,1]); Q=[]
+        for u in np.linspace(0,1,6): w=v0+dr*u*5.2; k=R_*(1-.45*u); Q.append((*(p+(a*math.cos(w)+b*math.sin(w))*k+d*(.1+1.3*u)),.82*(1-.35*u)))
+        C=kurva(Q,8); q,f=ror(C,0,5,.85,runda=(0,0)); s=h.ton(ljus); stycke(h.d,q,f,'hair',2.4,s=s)
+def hangande(h,langd,bena=1.5,ljus=.22,vag=.0,in_=.0,lugg=0,tat=11):
+    """långt eller page: från benan, ut över huvudet och rakt ner. langd: hur långt ner (y)"""
+    h.kalott(TANT if langd>-14 else [(0,8.6),(25,8.2),(45,6.),(60,2.),(75,-2.),(95,-4.),(130,-6.),(180,-7.)],1.,topp=.6,m=9); r=h.rng
+    for q in(-1,1):
+        for lag in(0,1):
+            for i in range(tat):
+                u=i/(tat-1); az=q*math.radians(38+u*136+lag*5); z0=6.-u*13.; e0=h.el(az,3.5); d=h.rikt(az,e0); k=h.yta(az,e0)+d*(1.5+.5*lag); t0=A([bena,0,z0*.8]); dd=t0+A([0,20,0])-MITT; dd/=np.linalg.norm(dd); T=h.Y.ra(MITT+dd*40,-dd,40); T=(T if T is not None else MITT+dd*9)+dd*(1.15+.35*lag)
+                m=(T+k)/2; m=MITT+(m-MITT)/np.linalg.norm(m-MITT)*(np.linalg.norm(m-MITT)+2.); ut=A([math.sin(az),0,math.cos(az)]); en=langd+r.uniform(-1.4,1.4)+(3.5 if u<.12 else 0)+(1.2*lag); R=np.linalg.norm((k-MITT)[[0,2]]); Q=[(*T,.7),(*m,1.25),(*k,1.45)]
+                for v in(.35,.7,1.):
+                    y=k[1]+(en-k[1])*v; w=math.sin(v*6+i*1.7)*vag; rr=R*(1.02+(.10*v if langd<-14 else .03*v)-in_*v*v*.25)+w; Q.append((MITT[0]+ut[0]*rr,y,MITT[2]+ut[2]*rr+(.3 if u>.6 else 0),(1.5,1.25,.14)[(v>.5)+(v>.9)]))
+                C=kurva(Q,9); up=np.array([c[:3]-A([0,min(c[1],2.5),-1.5]) for c in C]); p,f=ror(C,0,5,.55,up,runda=(0,0)); ii=np.minimum(np.arange(len(p))//5,8); s=h.ton(ljus); stycke(h.d,p,f,'hair',2.4,s=s*(.8+.3*ii/8))
+    if langd<-14:                                                                         # bakstycket håller ihop
+        pass
+    if lugg: h.flode(fro(h,-44,44,11,.7,.03),lambda p:A([p[0]*.02,-1.,.6]),6.6,1.15,.35,.8,ljus=ljus,steg=6)
+def keps(h,y=5.2,bak=0):
+    """keps: mjuk kulle i sex paneler, hög framtill, lång böjd skärm. bak: bak och fram, med håret i gluggen"""
+    f=-1 if bak else 1; K=[(0,y),(180,y-.9)]
+    h.kalott(K,.95,'hc',s=1.,mt=0,topp=-.25,n=44,m=9,kant=10,form=lambda az,t:(1.25 if f*math.cos(az)>0 else .35)*math.exp(-((az if f>0 else abs(az)-pi)/.8)**2)*math.sin(pi*min(1,t*1.05))**.6+.12*math.cos(az*6)*t); Y=h.K
+    for az in(0,pi/3,2*pi/3,pi,-pi/3,-2*pi/3):
+        e=h.L[int(round((az+pi)/(2*pi)*44))%44][1]; Q=[]
+        for t in np.linspace(.05,.97,7): d=h.rikt(az+.001,pi/2-(pi/2-e)*t); q=Y.ra(MITT+d*40,-d,40); Q.append((*(q-d*.02),.1))
+        stycke(h.d,*ror(Q,0,4,runda=(0,0)),'hc*.72',0)
+    d=h.rikt(0,pi/2-.02); q=Y.ra(MITT+d*40,-d,40); stycke(h.d,*ell(q+A([0,.05,0]),(.7,.35,.7),10,6),'hc*.7',0)
+    skarm(h,y+.15,'hc*.8',0,.5,8.6,1.2,.4,1.,.82,.75,bak,2.)
+    yb=y-.9 if not bak else y; zs=-f                                                       # remmen och gluggen på andra sidan skärmen
+    Q=[]; 
+    for az in np.linspace(-.5,.5,7): d=A([math.sin(az),0,zs*math.cos(az)]); q=h.Y.ra(A([0,yb+.5,-1.5])+d*40,-d,40); Q.append((*(q+d*1.15),.42))
+    stycke(h.d,*ror(Q,0,6,.5,[(0,0,zs)]*7),'hc*.6',0)
+    if bak: Q=[(x,y+.9+2.1*math.sqrt(max(0,1-(x/2.9)**2)),h.K.ra((x,y+1.2,40),(0,0,-1))[2]+.02,.2) for x in np.linspace(-2.9,2.9,9)]; stycke(h.d,*vand(*platta([(q[0],q[1]) for q in Q]+[(2.9,y+.5),(-2.9,y+.5)],lambda x,y_:(h.K.fram(x,min(y_,y+2.8)) or 9)-.1,.15,.05,1.3),c=(0,y,0)),'hair*.5',2.4); stycke(h.d,*ror(Q,0,5),'hc*.6',0)
+def under_mossa(h,ljus=.25,l=3.6,s=.5):
+    """håret som syns nedanför en mössa"""
+    h.kalott(SIDH,.65,m=6,s=s,rand=.12)
+    for q in(-1,1): h.flode(fro(h,q*60,q*125,8,.86,.06),ut_(0,-1,-.3),l,.85,.08,.4,ljus=ljus,steg=4)
+    h.flode(fro(h,128,232,11,.84,.06),ut_(0,-1,-.1),l+.3,.9,.08,.4,ljus=ljus,steg=4)
+# ---------- kunderna ----------
+def meny(h): kort(h,KORT,(.5,.25,1.),.9,.2)
+def simon(h): under_mossa(h,.15,3.4); keps(h,5.4,1)
+def bengt(h): under_mossa(h,.4,4.6,.55); keps_platt(h); h.mustasch('yvig')
+def sture(h): bakat(h,VIK,3.2,.34)
+def viktor(h): kort(h,[(0,7.6),(30,7.4),(48,6.2),(60,3.6),(68,1.),(73,-2.6),(80,-2.),(87,3.1),(100,3.5),(113,.4),(127,-4.6),(150,-7.),(180,-7.4)],(-.3,-.9,.55),.22,.3,0.,.3,8.5)
+def isab(h): hangande(h,-23,1.8,.3,1.15)
+def trev(h): lockigt(h)
+def radd(h): hangande(h,-9.5,0,.24,0,1.,1)
+def goran(h): under_mossa(h,.3,3.6,.5); luva(h,4.6); h.mustasch('yvig')
+def jurist(h): sida(h,-1,VIK,.55,.14)
+def fred(h): rufs(h)
+def turist(h): under_mossa(h,.35,4.); keps(h,5.9)
+# ---------- figurerna ----------
+def borje(h): snagg(h,KORT)
+def kent(h): sida(h,1,VIK,.75,.22)
+def satan(h): bakat(h,[(0,7.9),(9,8.9),(24,10.3),(40,9.6),(54,6.),(64,2.6),(72,-3.4),(80,-2.6),(87,3.1),(100,3.5),(113,.4),(127,-4.6),(150,-7.2),(180,-7.8)],1.,.26); h.mustasch('vanlig','g0'); h.hakskagg(spets=-14.6)
+def gubben(h):
+    h.kalott(SIDH,.8,m=6,s=.5)
+    for q in(-1,1): h.flode(fro(h,q*62,q*84,4,.86,.05),ut_(0,-1,.05),5.4,1.,.1,.6,ljus=.35); h.flode(fro(h,q*98,q*130,5,.74,.05),ut_(0,-1,-.3),7.,1.15,.2,.9,ljus=.35)
+    h.flode(fro(h,128,232,10,.76,.05),ut_(0,-1,-.25),8.2,1.25,.3,1.,ljus=.35); luva(h); h.helskagg(); h.mustasch('hangande')
+def micke(h): snagg(h,[(0,8.9),(20,9.2),(38,9.3),(52,6.2),(64,2.4),(73,-1.6),(80,-1.2),(87,3.1),(100,3.5),(113,.6),(127,-3.8),(150,-5.6),(180,-6.)],.4,.48); h.mustasch('hangande')
+def maggan(h): knut(h,(1.2,12.6,-7.6),3.9,ljus=.24)
+def benny(h): sida(h,-1,KORT,1.25,.24)
+def grossen(h):
+    h.kalott(SIDH,.6,m=6,s=.55,rand=.15)
+    for q in(-1,1): h.flode(fro(h,q*60,q*125,8,.86,.06),ut_(0,-1,-.35),3.,.7,.05,.3,ljus=.35,steg=4)
+    h.flode(fro(h,128,232,10,.84,.06),ut_(0,-1,-.1),3.2,.75,.05,.3,ljus=.35,steg=4); keps_platt(h); h.mustasch('yvig')
+def polis(h):
+    h.kalott(SIDH,.6,m=6,s=.5,rand=.15)
+    for q in(-1,1): h.flode(fro(h,q*60,q*125,7,.86,.06),ut_(0,-1,-.35),3.2,.75,.05,.3,ljus=.2,steg=4)
+    h.flode(fro(h,128,232,9,.84,.06),ut_(0,-1,-.1),3.4,.8,.05,.3,ljus=.2,steg=4); polismossa(h); h.mustasch('vanlig')
+def krister(h): bakat(h,KORT,2.4,.22)
+def ketch(h): knut(h,(0,12.2,-7.8),4.4,ljus=.34)
+HV=dict(borje=(borje,dict(ora=dict(st=.9,ut=.5,br=1.12,hj=.88,lob=1.3,fri=.2,kant=1.15),hals=.9,kak=1.02,nackvalk=.8,nasa=(.2,1.15,0),kind=.5,haka=.4)),
+ pant=(None,dict(ora=dict(st=1.02,ut=.7,br=1.1,lob=.9,fri=.3,kant=1.25,blomkal=1),hals=.92,kak=1.04,nackvalk=1.,rakad=.34,nasa=(.3,1.2,.35),panna=.6,gam=1,klyfta=1)),
+ kent=(kent,dict(ora=dict(st=1.08,ut=2.5,br=.95,hj=1.06,lob=.5,fri=.3,kant=.8,vik=.5,lut=.08),hals=.74,kak=.9,nasa=(.9,.85,.25),adam=1.8,haka=.1,insjunken=.5)),
+ satan=(satan,dict(ora=dict(st=.98,ut=.5,br=.82,hj=1.12,lob=.35,fri=0,spets=1.1,kant=.8,lut=.34),hals=.78,kak=.92,nasa=(.8,.9,.4),kind=.8,insjunken=.9,gam=1,panna=.55,adam=1.2)),
+ gubben=(gubben,dict(ora=dict(st=1.14,ut=1.5,br=1.02,hj=1.08,lob=1.9,fri=1,kant=1.05,lut=.16,y=-.5),hals=.8,nasa=(.7,1.15,.3),gam=1,insjunken=.8,kind=.7,panna=.55)),
+ micke=(micke,dict(ora=dict(st=.9,ut=.6,br=1.18,hj=.9,lob=.8,fri=.1,kant=1.35,blomkal=-1,y=.1),hals=.98,kak=1.06,nackvalk=.9,nasa=(.2,1.2,.45),kakvinkel=.7,panna=.6,haka=.6)),
+ maggan=(maggan,dict(ora=dict(st=.84,ut=.7,br=.86,lob=1.1,fri=1,kant=.8,lut=.26),hals=.72,kak=.9,nasa=(.2,.85,0),kind=.6,ring='#c9a14a',gam=.6,haka=.2)),
+ benny=(benny,dict(ora=dict(st=1.0,ut=1.9,br=1.1,hj=.98,lob=.7,fri=.8,kant=.85,knol=1,lut=.12),hals=.8,kak=.96,nasa=(.7,1.05,0),haka=.5,klyfta=1)),
+ grossen=(grossen,dict(ora=dict(st=1.12,ut=.9,br=1.12,hj=1.,lob=1.7,fri=.5,kant=1.2,y=-.3),hals=.94,kak=1.04,nackvalk=1.,nasa=(.4,1.3,0),kind=.6,gam=.6)),
+ polis=(polis,dict(ora=dict(st=.94,ut=1.3,br=.95,hj=.95,lob=.6,fri=.1,kant=1.,vik=.7,lut=.1),hals=.9,kak=1.02,nasa=(.3,1.05,.1),kakvinkel=.6,haka=.6)),
+ krister=(krister,dict(ora=dict(st=.9,ut=.6,br=.88,hj=1.04,lob=.9,fri=.9,kant=.9,lut=.3),hals=.78,kak=.94,nasa=(.5,.95,0),haka=.5,klyfta=1)),
+ ketch=(ketch,dict(ora=dict(st=1.04,ut=1.1,br=.84,hj=1.1,lob=2.,fri=1,kant=.75,vik=.8,y=-.4),hals=.72,kak=.94,nasa=(.5,.95,.1),gam=1,ring='#d8d0c0',kind=.3)),
+ # kunderna (TY)
+ meny=(meny,dict(ora=dict(st=1.,ut=1.4,br=1.05,lob=.8,fri=.5,vik=.8,lut=.15),hals=.8,kak=.97,nasa=(.3,1.15,0),haka=.2,panna=.3)),
+ simon=(simon,dict(ora=dict(st=.9,ut=.8,br=.95,hj=.94,lob=.9,fri=1,kant=.9,lut=.22),hals=.78,kak=.95,nasa=(.1,1.15,.1),haka=.5,ring='#c9a14a',enring=1)),
+ bengt=(bengt,dict(ora=dict(st=1.18,ut=1.3,br=1.,hj=1.1,lob=2.1,fri=.9,kant=1.,y=-.6),hals=.84,nasa=(.9,1.25,.35),gam=1,insjunken=.6,kind=.6,panna=.6)),
+ sture=(sture,dict(ora=dict(st=.88,ut=.4,br=.92,hj=1.,lob=.7,fri=.2,kant=1.,lut=.3),hals=.86,kak=1.,nasa=(.3,.9,.1),haka=1.,klyfta=1,kind=.7,kakvinkel=.9)),
+ viktor=(viktor,dict(ora=dict(st=1.02,ut=2.1,br=.86,hj=1.05,lob=.4,fri=.2,kant=.8,knol=.6,lut=.05),hals=.72,kak=.88,nasa=(.9,.85,.3),adam=1.9,haka=0,insjunken=.4)),
+ isab=(isab,dict(ora=dict(st=.78,ut=.5,br=.85,lob=.8,fri=.7,kant=.8,lut=.26),hals=.66,kak=.86,nasa=(-.1,.8,-.1),kind=.8,haka=.2)),
+ trev=(trev,dict(ora=dict(st=.96,ut=1.,br=1.08,hj=.96,lob=1.2,fri=.8,kant=1.05),hals=.82,kak=1.,nasa=(.2,1.3,0),kind=.8,haka=.3)),
+ radd=(radd,dict(ora=dict(st=.82,ut=1.2,br=.8,lob=.7,fri=.4,kant=.8),hals=.68,kak=.87,nasa=(.1,.8,0),haka=0,kind=.3)),
+ goran=(goran,dict(ora=dict(st=1.08,ut=1.,br=1.2,hj=.98,lob=1.5,fri=.3,kant=1.3,blomkal=-1,y=-.2),hals=.96,kak=1.05,nackvalk=.9,nasa=(.3,1.35,.2),gam=.7,panna=.6,kakvinkel=.5)),
+ jurist=(jurist,dict(ora=dict(st=1.,ut=1.1,br=.84,hj=1.14,lob=.5,fri=0,spets=.45,kant=.8,vik=.7,lut=.2),hals=.74,kak=.88,nasa=(1.1,.85,.45),adam=1.5,insjunken=.6,haka=.1)),
+ fred=(fred,dict(ora=dict(st=1.06,ut=1.6,br=1.1,hj=1.,lob=1.2,fri=.6,kant=1.15,knol=1,lut=.12),hals=.84,nasa=(.5,1.35,.1),gam=.8,insjunken=.3,kind=.7)),
+ turist=(turist,dict(ora=dict(st=.95,ut=1.5,br=1.,hj=.95,lob=1.,fri=.1,kant=.95,vik=.6),hals=.86,kak=1.02,nasa=(.2,1.05,0),haka=.4,kind=.6)))
+for n,(f,o) in HV.items():
+    if VAL.get('figur') and n not in VAL['figur'].split(','): continue
+    h=Huvud(n,o)
+    if f: f(h)
+    print(n,sum(len(q['P']) for q in DEL[h.d]),'punkter',round(time.time()-T0,1),'s',flush=True)

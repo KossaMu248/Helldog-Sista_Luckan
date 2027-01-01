@@ -86,7 +86,7 @@ const linda=(D,c,u,v,t0,t1,n,ut=.3,mi=0)=>{const P_=[];for(let i=0;i<=n;i++){con
 const band=(p,r,c,k=.5)=>p.slice(1).map((e,i)=>[CP(...p[i],...e,r),k,typeof c==="function"?c(i):c]);
 const LERA=[.13,.108,.085];
 /* det figuren bär på kroppen: sp.ac=[[sort, färg, färg2], ...] */
-function tillbehor(sp,D){const t=[],Z=(x,y,k=1)=>linda(D,[x,y,0],[0,0,k],[0,1,0],0,0,1)[0][2],hals=(y0,y1,r,c)=>{for(const k of[-1,1]){const p=[];for(let i=0;i<=7;i++){const q=i/7,x=k*(7.4-7*q*q),y=y0+(y1-y0)*q;p.push([x,y,Z(x,y)+.2])}t.push(...band(p,r,c))}const b=linda(D,[0,y0+1,-1],[1,0,0],[0,0,-1],0,Math.PI,8,.2,6);t.push(...band(b,r,c))};
+function tillbehor(sp,D){const t=[],Z=(x,y,k=1)=>linda(D,[x,y,0],[0,0,k],[0,1,0],0,0,1)[0][2],hals=(y0,y1,r,c)=>{for(const k of[-1,1]){const p=[];for(let i=0;i<=7;i++){const q=i/7,x=k*(7.4-7*q*q),y=y0+(y1-y0)*q;p.push([x,y,Z(x,y)+.2])}t.push(...band(p,r,c))}const b=linda(D,[0,y0+1,-1],[1,0,0],[0,0,-1],0,Math.PI,8,.2,6);/* bandet går in under kragen i nacken */if(!sp.short)for(const p of b){const k=Math.min(1,(/tee|sweat/.test(sp.kind)?8.8:7.4)/hyp(p[0],p[2]+.6));p[0]*=k;p[2]=(p[2]+.6)*k-.6}t.push(...band(b,r,c))};
  for(const[s,a,b]of sp.ac){const c=b||a;
   if(s==="halsduk"){const f=()=>a;t.push(...band(linda(D,[0,46.6,-.6],[1,0,0],[0,-.16,.99],0,6.283,16,.8,7.8),2.8,f,.8));t.push(...band(linda(D,[0,50,-.6],[.99,.06,0],[0,-.22,.97],.4,6.683,16,1,7.4),2.4,f,.8));
    for(const[x0,y1]of[[3.4,20],[-2.6,29]])for(const o of[-1.5,1.5]){const p=[];for(let i=0;i<=7;i++){const y=45-(45-y1)*i/7,x=x0+o+Math.sign(x0)*i*.35;p.push([x,y,Z(x,y)+1.2])}t.push(...band(p,1.75,i=>i%3===2?c:a,.9));const e=p[7];for(let i=-1;i<2;i++)t.push([CP(e[0]+i*1,e[1]-1,e[2],e[0]+i*1.2,e[1]-4.2,e[2]+.2,.55,.3),.2,a])}}
@@ -103,7 +103,7 @@ const partCache={};const cached=(k,f)=>window.BARAD?f():partCache[k]||(partCache
 function humanHead(sp){
  const w=(sp.w||1)>1.08?1.08:(sp.w||1)<.9?.94:1,fat=(sp.b||0)*.35,sk=hx3(sp.skin),old=sp.hs==="bun"||sp.hs==="bald"||sp.dead&&sp.hat,h=[],add=(...a)=>h.push(a),sd=(sp.v||100)*1.7,sf=sp.hs==="crop",fem=!!sp.fem||sp.hs==="long"||sp.hs==="bun"||sp.hs==="bob",kort=/short|side|messy/.test(sp.hs);
  add(EL_(0,3,-1.6,8.5*w,9.4,9.8),.01,sp.skin);add(EL_(0,-3.4,2,7*w+fat*.5,8.4,7.2),3,sp.skin);add(EL_(0,-8.4,3.3,(fem?4.2:5.4)*w+fat,3.8+fat*.5,5.2),3,sp.skin);if(fat)add(EL_(0,-9.5,0,7+fat,4.4,7),3,sp.skin);
- add(CP(0,-6,-1.5,0,sp.print?-13.5:-17,sp.print?1:-1.4,5.3+fat,(sp.short?5.9:5.1)+fat),2,sp.skin);
+ add(CP(0,-6,-1.5,0,sp.print?-13.5:-17,sp.print?1:-1.4,sp.short?5.3+fat:4.9+fat*.85,sp.short?5.9+fat:4.6+fat*.85),2,sp.skin);
  add(CP(-4.6*w,3.9,7,4.6*w,3.9,7,sf?.9:1.5),sf?2.4:1.6,sp.skin);if(sf){for(const k of[-1,1])add(EL_(k*4.9,-5.2,3.6,4.2,4.4,4.6),3,sp.skin);add(EL_(0,-12,3.6,6.6,3,5),2,sp.skin);add(EL_(0,-8.9,8,2.3,1.7,1.5),1.4,sp.skin)}for(const k of[-1,1]){add(EL_(k*4.7*w,-2,5.9,2.6,2.2,2.4),2,sp.skin);add(EL_(k*3.3*w,1.1,9.1,2,1.35,1.7),1,mulc(sk,.72),"sub");add(EL_(k*8.8*w,-.4,-1,1.4,3.1,2.3),.7,sp.skin);add(EL_(k*10.1*w,-.1,-.4,.8,1.9,1.2),.5,mulc(sk,.62),"sub")}if(!sf&&!sp.short){const jb=(sd*.61)%1;if(!fem&&jb>.45)for(const k of[-1,1])add(EL_(k*4.6*w,-6.2,2.6,2.6,3,4),2.4,sp.skin);if(jb<.4)add(EL_(0,-9.6,6.2,2.2,1.9,2),1.6,sp.skin)}
  const nl=(sd*.37)%1;if(sf)add(CP(0,2.4,8.4,0,-1.7,10.7,.75,1.25),1.2,sp.skin);else if(!sp.short)add(CP(0,2.2,8.4,0,-1.7,fem?10.1:10.2+nl*.9,fem?.7:.85,fem?1.05:1.15+nl*.4),1.1,sp.skin);else add(CP(0,2.2,8.6,0,-2,11.1+(sd%2),1,1.5+(sd%.6)),1,sp.skin);for(const k of[-1,1])add(EL_(k*(sf?1.15:1.35),-2.3,9.6,sf?.85:1.1,.8,1.2),.6,sp.skin);
  add(CP(sf?-1.8:-2.3,-5.9,sf?9.5:8.9,sf?1.8:2.3,-5.9,sf?9.5:8.9,sf?.28:.42),sf?.4:.7,mulc(sk,.86),"sub");add(EL_(0,-6.9,7.8,2.4,.9,1.5),.8,mixc(sk,[.55,.2,.18],.35));
@@ -144,7 +144,8 @@ function humanHead(sp){
   if(sp.hs==="shaved"&&y>-3&&k<8.6)q=mixc(q,hc,.34*sm(1.6,1,z)*sm(9.4,9,y));
   return q}}
 const AXEL=.94;/* axelbredd */
-function humanParts(sp){RITAD=1;try{return humanParts_(sp)}finally{RITAD=0}}
+/* kroppen och kläderna är gjorda i Blender (folkmodell.js), och huvudet för den som har bl. Här skulpteras då bara det som är kvar. Roffe (short) och HELT (verktyg/folk/exportera.js) får allt */
+function humanParts(sp){RITAD=1;try{if(sp.short||window.BARAD||window.HELT)return humanParts_(sp);const R={};if(!sp.bl)R.head=humanHead(sp);if(sp.ac){let d;window.BARAD=1;try{d=humanParts_({...sp,ac:0}).torso.D}finally{window.BARAD=0}/* lite luft, så att sladdar och halsdukar ligger ovanpå slag och fickor */R.ac=tillbehor(sp,(x,y,z)=>d(x,y,z)-(/suit|long/.test(sp.kind)?.75:.4))}return R}finally{RITAD=0}}
 function humanParts_(sp){
  const w=sp.w||1,b=sp.b||0,ax=sp.ax||AXEL,ck=sp.coat+sp.kind+w+b+ax+(sp.horn||0),R={},C=hx3(sp.coat),L=hx3(sp.leg),lng=sp.kind==="long",ty=plaggTyp(sp),tee=sp.kind==="tee",swt=sp.kind==="sweat"||tee,vst=sp.kind==="vest",V1=vst&&hx3(sp.vest[0]),V2=vst&&hx3(sp.vest[1]),su=sp.kind==="suit";
  R.head=humanHead(sp);
