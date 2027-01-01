@@ -46,14 +46,16 @@ def knapp(d,p,nn,r,farg,mt=3.3):
     nn=enh(nn); a=enh(np.cross(nn,[0,1,.01])); b=np.cross(nn,a); R=[[A(p)+nn*h+(a*math.cos(t)+b*math.sin(t))*r*k for t in np.arange(9)/9*6.2832] for h,k in((-.1,1),(.28,1),(.38,.7))]; q,f=vand(*varv(R)); c=len(q); q=np.vstack([q,[A(p)+nn*.34]]); f=np.vstack([f,[[18+j,18+(j+1)%9,c] for j in range(9)]]); f2=f[-9:]
     if normaler(q,f2)[c]@nn<0: f[-9:]=f2[:,::-1]
     stycke(d,q,f,farg,mt)
+ORA={}   # egna öron per person: (storlek, lutning, längd, hur de står ut, snibb)
 def oron(d,W,hud,Yh,mt=1.2,antal=430,n_=1.):
     """ett par öron med kant, inre vindling, lapp och snibb. hud: hudfärgen"""
+    n_,lut,lang,ut,snibb=ORA.get(d[:-5],(n_,.2,1.,0.,1.))
     for q in(-1,1):
         def L(u,v,n):
-            C,S_=math.cos(.2),math.sin(.2); u,v=(u*C+v*S_)*n_,(-u*S_+v*C)*n_; return A([q*(9.05*W+n+.3*max(u+.8,0)),v-.35,-.9-u])
+            C,S_=math.cos(lut),math.sin(lut); v=v*lang; u,v=(u*C+v*S_)*n_,(-u*S_+v*C)*n_; return A([q*(9.05*W+n+(.3+ut)*max(u+.8,0)),v-.35,-.9-u])
         K=lambda X:[(*L(u,v,n),r) for u,v,n,r in X]
         hel=[(-.5,.1,.15,.36),(-1.25,1.1,.35,.46),(-1.25,2.5,.5,.54),(-.1,3.5,.6,.58),(1.4,3.2,.65,.58),(2.2,1.9,.6,.56),(2.1,.2,.5,.5),(1.5,-1.3,.4,.48),(.6,-2.5,.35,.66),(-.6,-2.8,.25,.66),(-1.1,-1.9,.1,.45)]; an=[(.9,-1.8,.3,.46),(1.25,-.5,.5,.44),(1.1,.9,.6,.42),(.55,2.0,.55,.36)]
-        P,F=voxel([vand(*ror(K(hel),34,8)),vand(*ror(K(an),14,8)),ell(L(-1.25,-.55,.35),(.6,.75,.55)),ell(L(.5,.45,-.35),(.8,3.4*n_,2.3*n_),18,12),ell(L(.3,.2,-1.4),(1.5,2.5,1.5),14,10),ell(L(1.3,1.5,.1),(.5,2.,1.),14,10)],.22,3); P,F=glesa(P,F,antal); HEL=kurva(K(hel),60)[:,:3]; ANK=kurva(K(an),30)[:,:3]
+        P,F=voxel([vand(*ror(K(hel),34,8)),vand(*ror(K(an),14,8)),ell(L(-1.25,-.55,.35),(.6,.75,.55)),ell(L(-.5,-2.6*(.8+.2*snibb),.2),A([.75,1.05,.85])*snibb),ell(L(.5,.45,-.35),(.8,3.4*n_*lang,2.3*n_),18,12),ell(L(.3,.2,-1.4),(1.5,2.5,1.5),14,10),ell(L(1.3,1.5,.1),(.5,2.,1.),14,10)],.22,3); P,F=glesa(P,F,antal); HEL=kurva(K(hel),60)[:,:3]; ANK=kurva(K(an),30)[:,:3]
         def fa(P):
             u=np.linalg.norm((P-L(-.1,-.35,-.1))/A([1.1,1.5,1.25]),axis=1); h,_=avst(P,HEL); a,_=avst(P,ANK); m=np.linalg.norm((P-L(.5,.45,0))/A([9,3.5,2.5]),axis=1); ut_=(P[:,0]*q-L(.5,.45,-.35)[0]*q)
             f=sm(.5,.95,h)*sm(.4,.8,a)*sm(1.05,.85,m)*sm(-.1,.35,ut_); return mix(mix(hud*A([1,.94,.91]),hud*A([.52,.36,.31]),f*.85),hud*A([.36,.22,.19]),.9*sm(1.1,.6,u)*sm(-.3,.3,ut_))

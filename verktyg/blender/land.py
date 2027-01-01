@@ -109,6 +109,7 @@ def lockar(d,W,Y,h,n,kring,r,antal,oppning,seed,fl=1.):
     fa=lambda P:mix(h*.72,h*1.22,.5+.5*np.sin(P[:,0]*1.5+np.sin(P[:,1]*1.2)*2)*np.sin(P[:,1]*1.5+np.sin(P[:,2]*1.1)*2))
     return skal(d,P,F,fa,2.4,antal,oppning,.7)
 ansikte=lambda W,a=7.2,b=9.,y=-1.5,z=-1.:lambda P:np.where(P[:,2]>z,1-np.hypot(P[:,0]/(a*W),(P[:,1]-y)/b),-1)
+ORA.update(conny=(1.02,.05,1.12,.08,.7),tompa=(.96,.3,.86,.02,1.35),mona=(.86,.25,.94,0,.9),gote=(1.2,.12,1.05,.1,1.3),ingvar=(1.04,.38,1.1,.08,.8),bror=(1.16,.02,1.16,.1,1.45),evald=(1.12,.34,.92,.08,1.5),oskar=(.94,.1,1.02,.09,.75),holger=(1.06,.22,1.22,0,1.1),verner=(1.1,.42,.9,.06,1.),hedvig=(.92,.16,1.08,.04,1.25),signe=(.9,.3,.96,.1,1.4))
 def conny(n,sp):
     """hockeyfrilla: kort fram och på sidorna, långt i nacken, skärmmössa och tunn mustasch"""
     d,W,hud,Y,P,F=huvud(n,sp,.5,.9); oron(d,W,hud,Y,n_=1.05); h=hx(sp['hair']); L=kortlinje(W,7.2,2.8,-5.5,.6)
@@ -162,7 +163,7 @@ def ingvar(n,sp):
     for lag,(y0,y1,ut,m) in enumerate(((-4.5,-15,.4,13),(-5.5,-17.5,1.1,11),(-7.6,-16.5,1.7,7))):    # skägget: stora tofsar, kortare mot kinderna
         for i in range(m):
             t=i/(m-1)*2-1; x=t*(8.2,6.6,3.4)[lag]*W; ys=y0+abs(t)**2*(4.4 if lag<2 else 0)-(3 if lag==1 else 0)*(1-abs(t)); e=y1+abs(t)**1.6*6+slump(-1,1); K=[]
-            for u_,r_,o_ in((0,.9,ut*.4),(.33,1.5,ut),(.68,1.25,ut+.5),(1,.1,ut+.3)): y=ys+(e-ys)*u_; yy=max(y,-10.5); g=Y.ra((x*(1-.25*u_),yy,30),(0,0,-1)); K.append((x*(1-.3*u_),y,(g[2] if g is not None else 2)+o_,r_))
+            for u_,r_,o_ in((0,(.9,.12,.12)[lag],ut*.4),(.33,1.5,ut),(.68,1.25,ut+.5),(1,.1,ut+.3)): y=ys+(e-ys)*u_; yy=max(y,-10.5); g=Y.ra((x*(1-.25*u_),yy,30),(0,0,-1)); K.append((x*(1-.3*u_),y,(g[2] if g is not None else 2)+o_,r_))
             stycke(d,*ror(K,7,5,.55),h*slump(.75,1.3),2.4)
     for q in(-1,1):
         for i in range(6): t=i/5; K=[(q*x*W,y,Y.ra((q*x*W,y,30),(0,0,-1))[2]+u,r_) for x,y,r_,u in((.3+t*1.4,-3.8-t*.3,.6,.5),(1.4+t*1.5,-4.6-t*.4,.85,.95),(2.6+t*1.9,-5.9-t*1.6,.1,.6))]; stycke(d,*ror(K,5,5,.6),h*slump(.85,1.35),2.4)
@@ -198,7 +199,12 @@ def elsa(n,sp):
     """page med lugg"""
     d,W,hud,Y,P,F=huvud(n,sp,.6,.6); h=hx(sp['hair']); P,F=voxel([ell((0,3.6,-2),(10.1*W,10.8,11.1),26,20),ell((0,-3.4,-4.2),(10.5*W,8.6,8.4),24,16),*[ell((q*8.7*W,-3.6,.6),(2.7,6.8,4.4),14,10) for q in(-1,1)]],.55,5); P,F=snitt(P,F,(0,-9.4,0),(0,1,.05))
     fo=[([(x*.3,13.5,-4),(x*.9,12.6,3),(x*1.1,6.6,9)],.5,.5) for x in(-5.4,-3.2,-1,1.2,3.4,5.6)]+[([(math.sin(a)*6,11,math.cos(a)*6-2),(math.sin(a)*11,3,math.cos(a)*11-3),(math.sin(a)*11,-8,math.cos(a)*10-4)],.5,.5) for a in np.linspace(1.5,4.78,13)]
-    skal(d,P,F,lambda P:mix(h,h*1.35,sm(.8,1,np.cos(np.arctan2(P[:,0],P[:,2])*3+.4))*sm(7,10,P[:,1])*sm(13,11,P[:,1])),2.4,1000,ansikte(W,7.5,10.2,-5.4,1.4),.7,fo); nn=0
+    skal(d,P,F,lambda P:mix(h,h*1.35,sm(.8,1,np.cos(np.arctan2(P[:,0],P[:,2])*3+.4))*sm(7,10,P[:,1])*sm(13,11,P[:,1])),2.4,1000,ansikte(W,7.5,10.2,-5.4,1.4),.7,fo); YE=Yta(P,F)
+    for lag,(y0,z0,l_) in enumerate(((12.6,4.5,6.2),(9.6,7.6,4.6))):                                # luggen: breda slingor från hjässan, rakt klippta
+        for i in range(8): x=(i/7*2-1)*(6.9+lag*.4)+(.45 if lag else 0); tofs_(d,YE,(x*W,y0-abs(x)*.16,z0-abs(x)*.22),(x*.02,-1,.55-.35*lag),l_*slump(.92,1.08),2.3,h*slump(.8,1.2),.25,fast=.8)
+    for q in(-1,1):                                                                              # sidorna: slingor ner mot axeln, spetsen vänder inåt
+        for i,a in enumerate((1.0,1.35,1.75,2.15,2.55,2.95)):
+            for y0,l_ in((9,8.5),(1.5,9.5)): tofs_(d,YE,(q*math.sin(a)*10*W,y0+slump(-.8,.8),math.cos(a)*10-2),(0,-1,0),l_*slump(.9,1.05),2.6,h*slump(.78,1.18),.22,fast=.8)
     for q in(-1,1): stycke(d,*ell((q*9.4*W,-9.8,1.8),(.6,.95,.6),8,6),A([.42,.56,.50]),3.3)
 def evald(n,sp): bengt_(n,sp,.9)
 def bror(n,sp): meny_(n,sp,1)
