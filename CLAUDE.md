@@ -58,6 +58,7 @@ Filerna slås ihop i en gemensam scope, i den här ordningen:
 - `avdelning.js`: avdelning 7B (`AVDG()`), rummet och korridoren i slut A och B
 - `moral.js`: de två dolda värdena, historiken, flaggorna och slutens villkor. Beskrivs i `MORALITY_SYSTEM.md`
 - `stamma.js`: hur folk låter när de pratar (`STAM`): det vanliga pipet och de särskilda tillfällena (`STAMK`, `SARSK`, `val()`)
+- `skoterskaljud.js`: sköterskans riktiga röst när Roffe vaknar i båda sluten (`STAM.ropa()`), gjord av `verktyg/ljud/skoterska.py`. Ändra aldrig för hand
 - `main.js`: spellogik, händelser (EV), ljud, menyer, tangenter
 - `slakt.js`: Helldog tar en kund. `slakt(c)` är hela förloppet (eld, grepp, drag över disken, bett, kvarn), `slakt(c,1)` bara elden. `slaktTick()` flyttar figurerna. `beslag()` tar köttet
 - `polis.js`: följderna. `vittnen()` (kön flyr, någon ringer), `kolna()` och `sopa()` (kolhög, `G.kol`), `polis()`, `forhor()` (frågor och balansnål, `G.fh`), `jakt()` med gömställena `GOM`, `leta()`, `gripen()`. `lagTick()` körs varje bildruta, `nara()` avgör vad E gör

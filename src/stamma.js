@@ -21,5 +21,9 @@ const STAM=(()=>{let kAC=null,EKO_=null,film_=null;
  function skylt(w){const c=STAMK[w];if(!AC||!c)return false;const B=buss(.5),f=SP[w].v||170;pip(B,66,.8,"sine",.34,0,34);c.hej.forEach(([h,t],i,A)=>{const q=f*Math.pow(2,h/12),d=i===A.length-1?.6:.26;pip(B,q,d,w==="hund"?"sawtooth":"triangle",w==="hund"?.1:.15,.06+t);pip(B,q*2,d*.6,"sine",.045,.06+t)});return true}
  /* ett val eller ett papper att skriva under: två låga toner, den andra hänger kvar */
  function val(){if(!AC)return;const B=buss(.5);for(const[h,t,d]of[[147,0,.3],[110,.19,.8]]){pip(B,h,d,"triangle",.13,t);pip(B,h*2,d*.6,"sine",.04,t)}}
- return{prata,replik,tyst,skylt,val,vem}})();
+ /* sköterskan ropar på Roffe när han vaknar i båda sluten: en riktig röst med eko (skoterskaljud.js). i: vilket ord. Den som klickar sig fram hoppar till rätt ord, annars går inspelningen bara vidare */
+ let RO=null,roB=null,roA=null;const roTyst=(s=.4)=>{if(RO&&RO.ac===AC){const t=AC.currentTime;RO.g.gain.setValueAtTime(RO.g.gain.value,t);RO.g.gain.linearRampToValueAtTime(0,t+s);RO.s.stop(t+s+.05)}RO=null};
+ function ropa(i){if(!AC||!AC.decodeAudioData)return;const ac=AC,nar=i?SKOTLJ.ord[i][1]-.25:0,kor=()=>{if(AC!==ac)return;if(RO&&RO.ac===AC){const p=AC.currentTime-RO.t;if(Math.abs(p-nar)<.45)return;roTyst(.15)}const s=AC.createBufferSource(),g=AC.createGain();s.buffer=roB;g.gain.value=.95;s.connect(g).connect(MG);s.start(0,nar);RO={s,g,ac,t:AC.currentTime-nar}};
+  if(roB&&roA===ac)return kor();const b=atob(SKOTLJ.mp3),u=new Uint8Array(b.length);for(let j=0;j<u.length;j++)u[j]=b.charCodeAt(j);ac.decodeAudioData(u.buffer,B=>{roB=B;roA=ac;if(FILM)kor()},()=>{})}
+ return{prata,replik,tyst,skylt,val,vem,ropa,roTyst}})();
 /* sekunder som namnet står ensamt innan personen börjar prata */const SKYLTV=.75;
