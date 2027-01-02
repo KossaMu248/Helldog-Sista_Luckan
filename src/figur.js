@@ -2,17 +2,30 @@
 /* Hörnfärgerna ger grundfärgen. Allt som ska vara skarpt målas här på en duk och läggs på framsidan (och ryggen) i shadern.
    mt per hörn: 0 tyg, 1 hud, 2 hår, 3 läder, 4 denim/byxa */
 const figur=u=>s=>{Object.assign(s.uniforms,u);
- s.vertexShader=s.vertexShader.replace("#include <common>","#include <common>\nattribute float mt;varying vec3 vP,vO,vS;varying float vT;").replace("#include <begin_vertex>","#include <begin_vertex>\nvP=position;vO=normal;vT=mt;vS=normalize(normalMatrix*vec3(position.x,position.y*.62,position.z+2.));");
+ s.vertexShader=s.vertexShader.replace("#include <common>","#include <common>\nattribute float mt;varying vec3 vP,vO,vS;varying float vT;\n#ifdef BAKAD\nvarying vec2 vA;\n#endif").replace("#include <begin_vertex>","#include <begin_vertex>\n#ifdef BAKAD\nvA=uv;\n#endif\nvP=position;vO=normal;vT=mt;vS=normalize(normalMatrix*vec3(position.x,position.y*.62,position.z+2.));");
  s.fragmentShader=s.fragmentShader.replace("#include <common>",`#include <common>
-varying vec3 vP,vO,vS;varying float vT;uniform sampler2D fm;uniform vec4 fr;uniform float fk,hem,fold,sot,glod,vat,pn,rx,puls;uniform vec3 pf[6],pt[6];float fW;float fG;uniform vec3 hc;float fH,fV,fP;`+NOISE)
+varying vec3 vP,vO,vS;varying float vT;uniform sampler2D fm;uniform vec4 fr;uniform float fk,hem,fold,sot,glod,vat,pn,rx,puls;uniform vec3 pf[6],pt[6];float fW;float fG;uniform vec3 hc;float fH,fV,fP;
+/* raggarna: färg och yta är bakade i Blender och ligger i två bilder (RAGGDEL) */
+#ifdef BAKAD
+varying vec2 vA;uniform sampler2D bf,bn;uniform mat3 normalMatrix;
+#endif
+`+NOISE)
  .replace("#include <color_fragment>",`#include <color_fragment>
  float fine=clamp(1.5-fwidth(vP.y)*2.6,0.,1.);bool hud=vT>.5&&vT<1.5,har=vT>=1.5&&vT<2.5,lad=vT>=2.5&&vT<3.5,byx=vT>=3.5;
  if(hem>-90.&&vP.y<hem){diffuseColor.rgb=hc*(vP.y>hem-.5?.35:1.);byx=true;}
- fV=1.;bool rit=vat>0.;/* stycken gjorda i Blender har decimaler i mt (blmodell.js): rena färgytor utan brus. 5 och uppåt är hundens glödande märken */bool ren=!rit&&fract(vT+.05)>.2;fP=0.;
+ fV=1.;bool rit=vat>0.;
+#ifdef BAKAD
+ diffuseColor.rgb=texture2D(bf,vA).rgb;
+#endif
+/* stycken gjorda i Blender har decimaler i mt (blmodell.js): rena färgytor utan brus. 5 och uppåt är hundens glödande märken */bool ren=!rit&&fract(vT+.05)>.2;fP=0.;
  if(!rit&&vT>4.9){ren=true;/* två slag som ett hjärta, och ljuset vandrar från axeln ut i näven */float pu=puls<0.?.25:fract(puls-(-vP.y+(vT-5.)*110.)*.0065),s1=(pu-.12)/.075,s2=(pu-.34)/.1;fP=puls<0.?.5:.16+exp(-s1*s1)+.6*exp(-s2*s2);}
  if(rit){/* människorna är tecknade: rena färgytor. Hår med några få ljusa drag, tyg med tuschade veck */fH=0.;
   if(har){/* 2.4: tofsar med egen färg (Roffes skägg, roffemodell.js) */if(vT<2.2){float a=vn(vP*vec3(1.7,.15,.13)+4.);diffuseColor.rgb*=mix(.4,1.15,step(.74,a));}}
-  else if(!hud&&!lad){float w=vn(vP*vec3(.1,.07,.1)+7.)*6.,q=abs(sin(vP.y*(byx?.2:.17)+w*.8+vP.x*.16)),mk=smoothstep(.58,.74,vn(vP*vec3(.1,.13,.1)+21.));if(fk<.5&&!byx)mk*=smoothstep(-9.,-14.,vP.y);fV=1.-.72*fold*mk*(1.-smoothstep(.05,.05+.06*mk,q));diffuseColor.rgb*=fV;}}
+
+#ifndef BAKAD
+  else if(!hud&&!lad){float w=vn(vP*vec3(.1,.07,.1)+7.)*6.,q=abs(sin(vP.y*(byx?.2:.17)+w*.8+vP.x*.16)),mk=smoothstep(.58,.74,vn(vP*vec3(.1,.13,.1)+21.));if(fk<.5&&!byx)mk*=smoothstep(-9.,-14.,vP.y);fV=1.-.72*fold*mk*(1.-smoothstep(.05,.05+.06*mk,q));diffuseColor.rgb*=fV;}
+#endif
+ }
  else if(ren){fH=0.;diffuseColor.rgb*=.95+.1*vn(vP*.3);}
  else if(hud){float a=vn(vP*3.1),b=vn(vP*7.3);fH=(a*.035+b*.022)*fine;diffuseColor.rgb*=.93+.09*vn(vP*.8)+.05*b*fine;}
  else if(har){float a=vn(vP*vec3(2.4,.34,2.)),b=vn(vP*vec3(5.6,.7,5.));fH=a*.55+b*.25*fine;diffuseColor.rgb*=.58+.55*a+.3*b*fine;}
@@ -34,6 +47,9 @@ varying vec3 vP,vO,vS;varying float vT;uniform sampler2D fm;uniform vec4 fr;unif
  fW=0.;if(rit)specularStrength=lad?1.:0.;else if(vat>0.){float up=smoothstep(.1,.85,vO.y),q=smoothstep(.42,.72,vn(vP*.3+11.)*.7+vn(vP*.9+4.)*.3);if(!hud&&!har&&!lad)fW=(.18+.82*up)*q*vat*(1.-min(sot*2.,1.));diffuseColor.rgb*=1.-.3*fW;
   float dr=smoothstep(.8,.88,vn(vP*2.3+2.))*fine*(.25+.75*up)*(hud?.35:har?0.:1.)*vat;specularStrength=(hud?1.1:har?1.8:lad?3.2:.55)+fW*1.6+dr*1.5;fH+=dr*.035;}`)
  .replace("#include <normal_fragment_maps>",`#include <normal_fragment_maps>
+#ifdef BAKAD
+ normal=normalize(normalMatrix*(texture2D(bn,vA).rgb*2.-1.));
+#endif
  if(rit&&hud&&vT<1.1/* öronen behåller sin form */&&fk>.5&&fk<1.5)normal=normalize(mix(normal,normalize(vS),.72));
  {vec3 sx=dFdx(-vViewPosition),sy=dFdy(-vViewPosition),R1=cross(sy,normal),R2=cross(normal,sx);float dt_=dot(sx,R1);vec3 gr=sign(dt_)*(dFdx(fH)*R1+dFdy(fH)*R2);normal=normalize(abs(dt_)*normal-clamp(length(gr)>abs(dt_)*1.1?abs(dt_)*1.1/length(gr):1.,0.,1.)*gr);}`)
  .replace("#include <envmap_fragment>",`#include <envmap_fragment>
@@ -49,10 +65,18 @@ const flack=(x,cx,cy,rx,ry,c,a,rot=0)=>{x.save();x.translate(cx,cy);x.rotate(rot
 const drag=(x,c,w,ax,ay,bx,by,dx,dy,p=.7)=>{x.fillStyle=c;const n=12,L=[],R=[];for(let i=0;i<=n;i++){const t=i/n,a=(1-t)*(1-t),b=2*t*(1-t),e=t*t,X=a*ax+b*bx+e*dx,Y=a*ay+b*by+e*dy,tx=(1-t)*(bx-ax)+t*(dx-bx),ty=(1-t)*(by-ay)+t*(dy-by),l=Math.hypot(tx,ty)||1,h=w*.5*Math.pow(Math.sin((.05+t*.9)*Math.PI),p);L.push([X-ty/l*h,Y+tx/l*h]);R.push([X+ty/l*h,Y-tx/l*h])}x.beginPath();[...L,...R.reverse()].forEach((e,i)=>i?x.lineTo(e[0],e[1]):x.moveTo(e[0],e[1]));x.fill()};
 const ANR=[-8.5,-13.5,17,25.5];/* ansiktsdukens plats på huvudet */
 /* ansiktet är tuschat: hårda skuggytor, dagrar från vänster och svarta penseldrag. Inga mjuka övergångar */
+/* Monas smink. Ögon, lock, bryn och läppar är former (monaansikte.js): här målas bara det som ligger på huden. Hårda ytor som hos de andra */
+function flortAnsikte(x,sp,ut,{sk,w,sh,hi,tu,yta,T,hr}){const led=ut.mood==="ledsen"||ut.mood==="arg"||ut.mood==="irr",F=(c,f)=>{x.fillStyle=c;x.beginPath();f();x.closePath();x.fill()};
+ yta(RG(sh,.5),8.8,7.5,7,5,6.7,1.4,7.1,-1.4,5.5,-4.6,4.6,-7.6,2.4,-10.2,2.2,-12.4,8.8,-12.4);yta(RG(hi,.5),-4.4,7.9,1.4,8.3,3,6.9,.8,5.9,-3.4,6.1);
+ for(const k of[-1,1]){/* rouge snett upp mot tinningen */yta(RG([.74,.22,.2],k>0?.16:.2),k*4.3,-3.3,k*5.5,-3.6,k*6.9,-2.3,k*8,-.5,k*7.6,0,k*5.8,-1.7);yta(RG([.74,.22,.2],.1),k*3.7,-3,k*5.3,-4.2,k*7.3,-2.5,k*8.3,0,k*7.6,.5,k*5.4,-1.3);yta(RG(hi,k>0?.3:.65),k*4.2,-1.7,k*6.1,-.9,k*6.9,-.1,k*5.6,-.6)}
+ /* ögonskugga i två toner upp mot brynet, utdragen mot tinningen */for(const k of[-1,1]){F(RG([.55,.32,.31],.42),()=>{x.moveTo(k*1.1*w,1.2);x.quadraticCurveTo(k*2.2*w,4.1,k*4.9*w,3.9);x.quadraticCurveTo(k*6.6*w,3.6,k*7.3*w,2.9);x.quadraticCurveTo(k*6*w,1.6,k*4.8*w,.9)});F(RG([.36,.17,.22],.55),()=>{x.moveTo(k*1.25*w,1);x.quadraticCurveTo(k*2.4*w,3.3,k*4.6*w,3);x.quadraticCurveTo(k*5.9*w,2.9,k*6.8*w,2.6);x.quadraticCurveTo(k*5.6*w,1.4,k*4.8*w,.7)})}
+ /* näsan: en skuggsida, näsborrar och en dager */yta(RG(sh,.5),.55,2.6,1.15,.4,1.3,-2,.95,-2.9,-.5,-2.95,.55,-2.3,.4,-.4);yta(RG(hi,.8),-.4,1.8,.1,1.8,.3,-1.5,-.3,-1.9,-.6,-1.3);for(const k of[-1,1])T(.3,k*.42,-2.95,k*.8,-3.2,k*1.25,-2.75);yta(RG(sh,.13),-.3,-3.6,.35,-3.6,.45,-4.6,-.4,-4.6);
+ /* skuggan under läppen och gropen vid den höga mungipan */yta(RG(sh,.5),-1.3,-8.25,1.5,-8.25,.9,-8.9,-.7,-8.9);if(!led)T(.26,2.75,-5.05,3.2,-5.6,2.95,-6.3)}
 function malaAnsikte(cv,sp,ut){let q=sr((sp.v||9)*13+3);const x=cv.getContext("2d"),{bv,by,red,mu,mood,mun,bl,lx}=ut,U=cv.width/ANR[2];x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,cv.width,cv.height);x.setTransform(U,0,0,-U,-ANR[0]*U,(ANR[1]+ANR[3])*U);x.lineJoin="round";
  const sk=hx3(sp.skin),hr=hx3(sp.hair||"#2a1c14"),w=(sp.w||1)>1.08?1.08:(sp.w||1)<.9?.94:1,fem=!!sp.fem||sp.hs==="long"||sp.hs==="bun"||sp.hs==="bob",gam=sp.short||sp.gam||sp.hs==="bald"||sp.hs==="bun",
   sh=[sk[0]*.62,sk[1]*.42,sk[2]*.34],hi=mixc(sk,[1,.9,.66],.62),tu="#0c0707",r0=q(),r1=q(),r2=q(),
   yta=(c,...p)=>{x.fillStyle=c;x.beginPath();for(let i=0;i<p.length;i+=2)x.lineTo(p[i]*(Math.abs(p[i])>2.2?w:1),p[i+1]);x.closePath();x.fill()},T=(b,...p)=>drag(x,tu,b,...p,.6);
+ if(sp.flort)return flortAnsikte(x,sp,ut,{sk,w,sh,hi,tu,yta,T,hr});
  /* skuggor och dagrar */
  yta(RG(sh,.62),8.6,7.5,6.4,5.2,5.7,1.6,6,-1.2,4.4-r0*.6,-4.4,4.9,-7.4,2.6,-10.6,2.2,-13.6,8.6,-13.6);
  if(!fem)yta(RG(sh,.42),-8.6,-.4,-6.9,-1.8,-5.6,-5.2,-5.9,-8.2,-3.4,-11.6,-3,-13.6,-8.6,-13.6);
@@ -62,18 +86,18 @@ function malaAnsikte(cv,sp,ut){let q=sr((sp.v||9)*13+3);const x=cv.getContext("2
  yta(RG(sh,.85),.25,2.6,.95,.6,2.1,-1.7,2.2,-2.9,0,-3.7,-1.7,-3,-.5,-2.75,.75,-2.35,.4,-.6);yta(RG(hi,.85),-.65,1.9,.05,1.9,.35,-1.5,-.35,-2.1,-1.05,-1.5);
  yta(RG(sh,.75),-1.9,-7.9,2.1,-7.9,1.3,-9,-1.1,-8.9);if(red)yta(RG([.75,.12,.08],red*.22),-8.6,3,8.6,3,8.6,-8,-8.6,-8);
  /* frusen: näsan och kinderna */if(sp.rodn){const r=c=>RG([.70,.20,.15],c);yta(r(.34),-.9,-.6,1,-.6,2.1,-2.1,1.2,-3.5,-1.2,-3.5,-2,-2.2);for(const k of[-1,1])yta(r(.26),k*3,-1.4,k*5,-.8,k*6.6,-1.6,k*6.3,-3.2,k*4.2,-3.9)}
- const öp=(bl?.03:{lugn:.84,irr:.66,arg:.7,rasande:1.1,glad:.68,ledsen:.6}[mood]||.7)*(sp.dead?.8:1)*(fem?1.25:1)*(.9+.2*r0),bT=(fem?.8:1.65+r1*.5)*(sp.short?1.1:1)*(sp.bryn?1.25:1),bc=RG(mulc(sp.short?[.17,.13,.11]:hr,sp.bryn?.8:fem?.32:.18));
- for(const k of[-1,1]){const a=fem?1.95:1.8;x.save();x.translate(k*3.3*w,.95);x.scale(k,1);
+ const öpB=(bl===1||bl===true?.03:{lugn:.84,irr:.66,arg:.7,rasande:1.1,glad:.68,ledsen:.6}[mood]||.7)*(sp.dead?.8:1)*(fem?1.25:1)*(.9+.2*r0),bT=(fem?.8:1.65+r1*.5)*(sp.short?1.1:1)*(sp.bryn?1.25:1),bc=RG(mulc(sp.short?[.17,.13,.11]:hr,sp.bryn?.8:fem?.32:.18));
+ for(const k of[-1,1]){/* bl 2: kisar med ena ögat och siktar med det andra */const a=fem?1.95:1.8,öp=bl===2?(k<0?.05:.62):öpB;x.save();x.translate(k*3.3*w,.95);x.scale(k,1);if(mood!=="popp"){/* ögonen på skaft har egna ögon och bryn (popogon.js) */
   x.beginPath();x.moveTo(-a,-.14);x.quadraticCurveTo(-.3,öp*1.8,a,.14);x.quadraticCurveTo(.2,-öp*1.2,-a,-.14);x.closePath();x.fillStyle="#efe6d3";x.fill();x.save();x.clip();const ix=lx*k*.6-.08;x.fillStyle=RG(mulc(hx3(sp.eye||["#5a4632","#4b5f6e","#5d6a46","#3f2f26"][q()*4|0]),.75));x.beginPath();x.arc(ix,.1,.86,0,7);x.fill();x.fillStyle=tu;x.beginPath();x.arc(ix,.1,mood==="rasande"?.36:.52,0,7);x.fill();x.fillStyle="#fffdf4";x.beginPath();x.arc(ix+(k>0?-.34:.34),.4,.22,0,7);x.fill();x.restore();
   /* tunga lock */T(1.05,-a-.35,-.35,-.3,öp*1.9+.3,a+(fem?.95:.5),fem?.62:.05);T(.3,-a+.4,-.32,.2,-öp*1.3-.12,a+.1,0);T(.22,-a+.2,.75,0,öp*1.7+1,a+.35,.75);if(!fem||gam)T(.28,-a+.3,-1.15,.2,-2,a+.1,-1.05);if(gam){T(.24,a+.5,.1,a+1.1,.4,a+1.9,1);T(.24,a+.5,-.4,a+1.2,-.6,a+1.8,-1.2)}
-  /* bryn i ett stycke */const yi=2.35-bv*2.3+by*.55+(sp.bryn?.75:0),yy=3.35+bv*1.5+by*.5-(sp.bryn?.35:0);x.fillStyle=bc;x.beginPath();x.moveTo(-2.35,yi-bT*.42);x.lineTo(-2.2,yi+bT*.5);x.quadraticCurveTo(.4,yy+bT*.75,3,yy-.75);x.quadraticCurveTo(.6,yy-bT*.05,-2.35,yi-bT*.42);x.fill();
+  /* bryn i ett stycke */const yi=2.35-bv*2.3+by*.55+(sp.bryn?.75:0),yy=3.35+bv*1.5+by*.5-(sp.bryn?.35:0);x.fillStyle=bc;x.beginPath();x.moveTo(-2.35,yi-bT*.42);x.lineTo(-2.2,yi+bT*.5);x.quadraticCurveTo(.4,yy+bT*.75,3,yy-.75);x.quadraticCurveTo(.6,yy-bT*.05,-2.35,yi-bT*.42);x.fill()}
   x.restore();
   T(.34,k*1.35,-1.5,k*2.45,-2.2,k*1.75,-3.05);x.fillStyle=tu;x.beginPath();x.ellipse(k*.85,-3.12,.55,.27,k*.35,0,7);x.fill();
   if(!fem&&!sp.must)T(.46,k*2.6,-2.6,k*(mood==="glad"?4.6:3.9),-3.7,k*(mood==="glad"?4.7:4),-6);else if(fem&&gam)T(.26,k*2.5,-2.7,k*3.6,-3.8,k*3.7,-5.3);if(bv>.1||gam&&!fem&&!sp.bryn)T(.5,k*.55,1.9,k*.4,2.9,k*.75,3.9)}
  T(.5,.75,1.7,.85,-.2,1.95,-1.7);T(.44,-1,-3.25,0,-3.75,1.1,-3.25);if(!fem&&r2>.35)T(.4,6.1,-1.6,5.4,-3.8,4.6,-6.2);if(gam||bv>.1||r2>.7){T(.28,-4,6.3,-1,7.1-bv*1.4,2.4,6.2);T(.24,-2.4,7.8,0,8.2,3.2,7.5)}
  /* mun */
  const my=sp.must?-6.4:-6,mb=(fem?1.9:2.5)*(1+mu*.35),gl=mood==="glad"?.55:mood==="ledsen"||mood==="arg"?-.5:-.12,lp=sp.rodl?[.72,.05,.08]:fem?mixc(sk,[.62,.12,.14],.7):mulc(mixc(sk,[.6,.24,.2],.4),.8);
- /* det stora leendet i slut B: mun är då minus hur brett det är */if(mun<0){const f=Math.min(1.3,-mun),w=(fem?2.5:3.1)+f*1.15,d=1.3+f*2.1,/* mustaschen hänger över munnen på dem som har en: då sitter leendet lägre */y0=my+(sp.goat?.5:1.3),ban=(w_,o)=>{x.beginPath();x.moveTo(-w_,y0+o);x.quadraticCurveTo(0,y0-1.5-o*.2,w_,y0+o);x.quadraticCurveTo(w_*.8,y0-1.4-d-o,0,y0-1.5-d-o);x.quadraticCurveTo(-w_*.8,y0-1.4-d-o,-w_,y0+o);x.closePath()};ban(w+.4,.35);x.fillStyle=tu;x.fill();x.save();ban(w,0);x.clip();x.fillStyle="#6d1a1c";x.fillRect(-6,my-8,12,12);x.fillStyle="#d8606a";x.beginPath();x.ellipse(0,y0-1.7-d,w*.5,d*.42,0,0,7);x.fill();x.fillStyle="#fbf6e6";x.beginPath();x.moveTo(-w,y0+.5);x.quadraticCurveTo(0,y0-1.3,w,y0+.5);x.lineTo(w*.92,y0-.9);x.quadraticCurveTo(0,y0-1.9-d*.42,-w*.92,y0-.9);x.closePath();x.fill();x.strokeStyle="#8a7f6a";x.lineWidth=.1;for(let i=-4;i<5;i++){x.beginPath();x.moveTo(i*w*.2,y0+.5);x.lineTo(i*w*.19,y0-2.6);x.stroke()}x.restore();for(const k of[-1,1])T(.36,k*(w+.2),y0+.9,k*(w+.8),y0+.3,k*(w+.7),y0-.6)}
+ /* kyssen och hakan som föll (finalen i slut A) */if(mood==="puss"||mood==="chock"&&mun<.1&&mun>=0){const p=mood==="puss",w=p?1.15:1.5,h=p?.95:1.75,y=my-(p?.2:1);x.fillStyle=`rgb(${lp.map(v=>v*255|0)})`;x.beginPath();x.ellipse(0,y,w+(p?.55:.3),h+(p?.5:.3),0,0,7);x.fill();x.fillStyle="#3a0f12";x.beginPath();x.ellipse(0,y,p?.42:w,p?.3:h,0,0,7);x.fill()}else /* det stora leendet i slut B: mun är då minus hur brett det är */if(mun<0){const f=Math.min(1.3,-mun),w=(fem?2.5:3.1)+f*1.15,d=1.3+f*2.1,/* mustaschen hänger över munnen på dem som har en: då sitter leendet lägre */y0=my+(sp.goat?.5:1.3),ban=(w_,o)=>{x.beginPath();x.moveTo(-w_,y0+o);x.quadraticCurveTo(0,y0-1.5-o*.2,w_,y0+o);x.quadraticCurveTo(w_*.8,y0-1.4-d-o,0,y0-1.5-d-o);x.quadraticCurveTo(-w_*.8,y0-1.4-d-o,-w_,y0+o);x.closePath()};ban(w+.4,.35);x.fillStyle=tu;x.fill();x.save();ban(w,0);x.clip();x.fillStyle="#6d1a1c";x.fillRect(-6,my-8,12,12);x.fillStyle="#d8606a";x.beginPath();x.ellipse(0,y0-1.7-d,w*.5,d*.42,0,0,7);x.fill();x.fillStyle="#fbf6e6";x.beginPath();x.moveTo(-w,y0+.5);x.quadraticCurveTo(0,y0-1.3,w,y0+.5);x.lineTo(w*.92,y0-.9);x.quadraticCurveTo(0,y0-1.9-d*.42,-w*.92,y0-.9);x.closePath();x.fill();x.strokeStyle="#8a7f6a";x.lineWidth=.1;for(let i=-4;i<5;i++){x.beginPath();x.moveTo(i*w*.2,y0+.5);x.lineTo(i*w*.19,y0-2.6);x.stroke()}x.restore();for(const k of[-1,1])T(.36,k*(w+.2),y0+.9,k*(w+.8),y0+.3,k*(w+.7),y0-.6)}
  else if(mun>.2||mood==="rasande"){const h=mood==="rasande"?1+mun*1.1:.3+mun*1.2;x.fillStyle=tu;x.beginPath();x.ellipse(0,my-h*.42,mb+.35,h*.85+.5,0,0,7);x.fill();x.save();x.beginPath();x.ellipse(0,my-h*.42,mb,h*.85,0,0,7);x.clip();yta("#6d1c18",-4,my-h*.9,4,my-h*.9,4,my-4,-4,my-4);x.fillStyle="#e9e0cb";x.fillRect(-mb*.78,my+h*.2-.35,mb*1.56,.75);if(mood==="rasande")x.fillRect(-mb*.65,my-h*1.3,mb*1.3,.5);x.restore();yta(RG(hi,.5),-1.3,my-h*1.35-.5,1.1,my-h*1.35-.5,.7,my-h*1.35-1,-.9,my-h*1.35-1)}
  else{x.fillStyle=RG(lp);x.beginPath();x.moveTo(-mb,my+gl);x.lineTo(-.5,my+.85);x.lineTo(0,my+.6);x.lineTo(.5,my+.85);x.lineTo(mb,my+gl);x.lineTo(mb*.6,my-1.15);x.lineTo(-mb*.6,my-1.15);x.closePath();x.fill();yta(RG(mixc(hi,lp,fem?.55:.25)),-mb*.6,my-.3,mb*.35,my-.3,mb*.25,my-.95,-mb*.45,my-.95);T(.62,-mb-.5,my+gl*1.1,0,my-.1-gl*.4,mb+.4,my+gl*1.1);T(.34,-1.3,my-1.35,0,my-1.7,1.4,my-1.3)}
  /* skägg: en platt form och några drag */

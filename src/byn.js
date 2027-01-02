@@ -33,11 +33,11 @@ const BY=(()=>{
    [[240,-30],[240,-200]],[[770,-20],[770,-190]],[[2040,-20],[2040,-700]],[[1690,-468],[2400,-468]],[[1690,-722],[2380,-722]],[[2820,-20],[2820,-200]]],
   /* gårdsplaner av grus: mitt och halvaxlar */
   plan:[[-2860,410,230,170],[-1290,-120,190,74],[-1560,250,86,60],[-860,-120,150,60]],
-  brunn:[-1560,250],pall:[-1815,292],flagga:[-676,-118],klocka:[-1048,-128],bank:[-1462,206],tvatt:[[-1120,742],[-962,742]],appel:[-1062,566],syren:[-2010,-196],
+  brunn:[-1560,250],pall:[-1815,292],flagga:[-676,-118],klocka:[-1048,-128],bank:[-1462,206],tvatt:[[-1120,742],[-962,742]],appel:[-1062,566],kubb:[-1366,222],slip:[-2792,236],/* sitserna: bänken vid brunnen, Signes och Roffes stolar (från bordets mitt: x, z, vridning), kuskbocken (framåt från kärrans mitt, Oskar åt vänster, Roffe åt höger, höjd, ryggstöd) */sitsB:24,ryggB:7,stolS:[44,-8,-1.35],stolR:[-60,10,1.45],KS:{x:39,o:19,r:20,y:47.6,b:7},/* stammarna på de lösa granarna (z) */los:[-14,14,40,66,92,118],syren:[-2010,-196],
   /* hässjorna: mitt, längd och vridning */hassja:[[-2240,592,170,.22],[-2060,706,170,.3],[-2330,768,150,.12]],
   hovagn:[-2842,452,.35],/* grönsakslandet */land:{x0:-1480,x1:-1160,z0:742,z1:882},
   /* hagen: korna */hage:{x0:-3370,x1:-2520,z0:690,z1:905},stan:[-2690,560],
-  bro:{z:52,b:62,l:98},span:{z:722,b:20,l:84},torn_:null,
+  /* skylten där byn tar slut, på vägen mot kyrkan */utskylt:[-1150,128],bro:{z:52,b:62,l:98},span:{z:722,b:20,l:84},torn_:null,
   sten:[[-2455,876,44],[-2400,892,30],[-2512,902,24],[-3300,-120,40],[-1010,-560,36],[-960,-600,26],[-470,300,30],[-700,300,22],[-2020,560,24]]};
  /* bäcken: mitten på djupet z. Rinner från skogen i norr, under byvägen, förbi torpet och ut i söder */
  B.back=z=>-600+44*Math.sin(z/240+.5);
@@ -77,12 +77,12 @@ const BY=(()=>{
  /* --- hinder. [x, z, halva bredden, halva djupet, vridning] --- */
  const HI=B.H_=[];for(const k in H_){const h=H_[k];HI.push([h.x,h.z,h.w/2+3,h.d/2+3,h.ry])}
  const hu=B.vid=(k,a,b)=>{/* en punkt i husets egna mått till byns */const h=H_[k];return[h.x+a*h.c+b*h.s,h.z-a*h.s+b*h.c]},hh=(k,a,b,w,d)=>{const p=hu(k,a,b);HI.push([p[0],p[1],w,d,H_[k].ry])};
- HI.push([...B.brunn,30,30],[...B.pall,34,14],[...B.flagga,5,5],[...B.klocka,14,10],[B.bank[0],B.bank[1],44,12]);for(const[x,z,l,r]of B.hassja)HI.push([x,z,l/2+4,18,r]);
+ HI.push([...B.kubb,13,13],[B.kubb[0],B.kubb[1]-34,36,13],[...B.slip,21,13],[...B.brunn,30,30],[...B.pall,34,14],[...B.flagga,5,5],[...B.klocka,14,10],[B.bank[0],B.bank[1],44,12]);for(const[x,z,l,r]of B.hassja)HI.push([x,z,l/2+4,18,r]);
  {const[x,z,r]=B.hovagn;HI.push([x,z,66,32,r],[x+128*Math.cos(r),z-128*Math.sin(r),52,18,r])}
  for(const s of B.sten)HI.push([s[0],s[1],s[2]*.9,s[2]*.62]);for(const p of B.tvatt)HI.push([...p,4,4]);
  /* farstukvistar, lådor, tunnor och bänkar intill husen */
  hh("gard1",6,116,46,26);hh("gard2",-10,110,40,23);hh("gard3",20,104,36,20);hh("handel",-104,142,38,16);hh("handel",104,142,38,16);hh("loge",-104,128,26,12);hh("bod",0,70,30,12);hh("torp1",-70,96,22,9);hh("prast",10,100,34,18);hh("ladugard",106,-120,12,40);
- HI.push([-1930,-190,58,34]);/* bersån */
+ HI.push([-1940,-190,72,34]);/* bersån */
  /* träden som står där man går */const TN=new Map();for(const t of B.tr){if(t[0]<B.x0-60||t[1]<B.zn-60||t[1]>B.zs+80)continue;const i=Math.floor(t[0]/160),j=Math.floor(t[1]/160);for(let a=i-1;a<=i+1;a++)for(let b=j-1;b<=j+1;b++){const k=a+"|"+b;if(!TN.has(k))TN.set(k,[]);TN.get(k).push(t)}}
  B.trad=(x,z,r=15)=>{const L=TN.get(Math.floor(x/160)+"|"+Math.floor(z/160));if(L)for(const t of L)if(Math.hypot(t[0]-x,t[1]-z)<t[3]*.8+r*.8)return true;return false};
  const HN=new Map();B.nyttHinder=()=>{HN.clear();for(const h of HI){const R_=Math.hypot(h[2],h[3])+40;for(let a=Math.floor((h[0]-R_)/200);a<=Math.floor((h[0]+R_)/200);a++)for(let b=Math.floor((h[1]-R_)/200);b<=Math.floor((h[1]+R_)/200);b++){const k=a+"|"+b;if(!HN.has(k))HN.set(k,[]);HN.get(k).push(h)}}};B.nyttHinder();
@@ -91,15 +91,25 @@ const BY=(()=>{
  B.fri=(x,z,r=15,djur=0)=>{if(x<B.x0+r||z<B.zn+r||z>B.zs+26-r&&!(Math.abs(x+1694)<46-r&&z<B.zs+60))return false;if(x>B.xo-r&&(z<-222+r||z>229))return false;
   const b=Math.abs(x-B.back(z));if(b<52+r*.4){const k=paBro(x,z,r);if(!k)return false}for(const s of SEG)if(Math.abs(s[0]+s[2]-2*x)<Math.abs(s[2]-s[0])+2*(s[4]+r)&&tillSeg(x,z,s)<s[4]+r)return false;return!B.hinder(x,z,r)&&!B.trad(x,z,r)};
  B.sma=(x,z,a,b,ry)=>{HI.push([x,z,a,b,ry]);B.nyttHinder()};
+ /* ===== STORLEKEN =====
+    Husen är byggda för att man går omkring i dem, och är små bredvid en bil. I färden i slut A (G.final.byS, sätts i fard.js) är hela byn SK gånger så stor: hus, väg, träd och backar. Folk, bil och skylten är som vanligt.
+    Den växer från kyrkan (xo, 52), så att vägen dit hänger ihop. H och fri räknar om själva. kx och kz ger var en plats i byn hamnar. las är 1 medan byn byggs och ritas: då gäller byns egna mått */
+ B.SK=1.75;B.las=1;Object.defineProperty(B,"sk",{get:()=>!B.las&&G&&G.final&&G.final.byS?B.SK:1});
+ B.kx=x=>x>B.xo?x:B.xo+(x-B.xo)*B.sk;B.ix=x=>x>B.xo?x:B.xo+(x-B.xo)/B.sk;B.kz=z=>52+(z-52)*B.sk;B.iz=z=>52+(z-52)/B.sk;
+ {const H0=B.H,F0=B.fri;B.H=(x,z)=>{const s=B.sk;return s===1||x>B.xo?H0(x,z):s*H0(B.ix(x),B.iz(z))};B.fri=(x,z,r=15,d)=>{const s=B.sk;return s===1||x>B.xo?F0(x,z,r,d):F0(B.ix(x),B.iz(z),r/s,d)}}
+ /* landskapen långt österut i slut A (storby.js) har egna backar */{const H1=B.H;B.H=(x,z)=>x>40000&&typeof SLV!=="undefined"?SLV.iX(x+KYB.X)?SLV.H(x+KYB.X,z):0:H1(x,z)}
  return B})();
 /* ===== GRANARNA MELLAN KYRKAN OCH BYN =====
    Den som kommer med bussen ser bara skog, tills Roffe har hittat byn på stigen och dragit undan granarna från byns håll (S.by.oppen). Bandet står alltid kvar vid sidan av vägen.
    band: rad av granar som alltid finns. fyll: skogen som syns i stället för byn medan den är okänd. bandZ är öppningen */
-BY.bandX=-62;BY.bandZ=[0,104];BY.band=(()=>{const u=sr(626),L=[];for(let r=0;r<3;r++)for(let z=-1000;z<960;z+=54){const x=BY.bandX+(r-1)*36+(u()-.5)*14,Z=z+r*18+(u()-.5)*16;if(Z>-34&&Z<150||L.some(t=>Math.hypot(t[0]-x,t[1]-Z)<40))continue;/* söder om vägen är de låga, annars syns den inte */L.push([x,Z,Z>100&&Z<420?70+u()*60:230+u()*170])}return L})();
+BY.bandX=-62;BY.bandZ=[0,104];BY.band=(()=>{const u=sr(626),L=[];for(let r=0;r<3;r++)for(let z=-1000;z<960;z+=54){const x=BY.bandX+(r-1)*36+(u()-.5)*14,Z=z+r*18+(u()-.5)*16;if(Z>-34&&Z<150||L.some(t=>Math.hypot(t[0]-x,t[1]-Z)<40))continue;/* söder om vägen är de låga, annars syns den inte */L.push([x,Z,Z>100&&Z<900?(Z<420?70:46)+u()*60:230+u()*170])}return L})();
 BY.fyll=(()=>{const u=sr(627),L=[];for(let i=0;i<5000&&L.length<330;i++){const x=-122-u()*1050,z=-1350+u()*2500;if(L.some(t=>Math.hypot(t[0]-x,t[1]-z)<62))continue;L.push([x,z,230+u()*210])}return L})();
-const byOppen=()=>!!(S.by&&S.by.oppen),/* byn är okänd för den som står vid kyrkan */byDold=()=>!byOppen()&&!skogS();
+const byOppen=()=>!!(S.by&&S.by.oppen)||/* finalen i slut A kör igenom byn */!!(G&&G.final&&G.final.finalt),/* byn är okänd för den som står vid kyrkan */byDold=()=>!byOppen()&&!skogS();
 /* är Roffe i byn, alltså väster om kyrkan */
 KYB.dorr.handel=BY.vid("handel",0,118);
+/* huset vid bäcken inne (byhus.js): bordet, den första stolen (och var den står vid fönstret), Roffes stol, spisen, sängen, kammardörren i västra väggen, fönstret i norra. sh och sb är sitsens höjd och ryggstödet */
+const HUSM={bord:[50,-150],stol:[120,-150],stolF:[122,-262],stolR:[46,-200],spis:[-24,-282],sang:[-142,-222],kam:-70,fon:[122,-286],sh:26,sb:9};
+BY.salu=[-402,694];/* skylten framför huset */BY.sma(...BY.salu,48,7);KYB.dorr.hus=BY.vid("salu",-8,104);KYB.HR.hus=[[HUSM.bord[0],HUSM.bord[1],44,27],[HUSM.stol[0],HUSM.stol[1],13,13],[...HUSM.stolF,13,13],[...HUSM.stolR,13,12],[HUSM.spis[0],HUSM.spis[1]-4,44,34],[...HUSM.sang,52,82],[44,-304,18,12],[178,-60,18,40]];
 const iBy=()=>iKB()&&!iKBin()&&P.x-WX-KYB.X<BY.xo;
 /* kartan över hela området: byn, bäcken, kyrkan, kyrkogården och sjukhuset. Ritas av map3() i ui.js, i världens mått. ljus är gravarna som har ett ljus i kväll */
 function byKarta(c){byKarta_(c);if(byDold()){/* från kyrkan: bara skog västerut */c.fillStyle="#1c2a20";c.fillRect(KYB.X-4600,-2000,4540,3900);c.fillStyle="#1f3a2a";for(const t of[...BY.fyll,...BY.band]){c.beginPath();c.arc(KYB.X+t[0],t[1],36,0,7);c.fill()}}}
@@ -116,4 +126,4 @@ function byKarta_(c){const x=KYB.X,rad=(P_,w,k)=>{c.strokeStyle=k;c.lineWidth=w;
  for(const[a,b]of[[240,-236],[770,-222],[2820,-236]])rad([[a,b],[a,0]],60,"#5a5140");for(const[k,f]of[["hem","#7a2a20"],["kyrka","#8f8b7c"],["sjuk","#66706b"]]){const h=KYB[k];lada(f,(h[0]+h[1])/2,(h[2]+h[3])/2,h[1]-h[0],h[3]-h[2])}{const h=KYB.kyrka,m=(h[0]+h[1])/2,n=(h[2]+h[3])/2;c.fillStyle="#c9c4b4";c.fillRect(x+m-14,n-120,28,240);c.fillRect(x+m-70,n-60,140,28)}
  c.fillStyle="#24487a";c.fillRect(x+KYB.hall[0]-40,KYB.hall[1]+16,80,34);
  /* det som lever */for(const k of BYDJ.kor)prick("#d8cdb6",k.x,k.z,17);if(BYDJ.V&&iDag())lada("#7d5f3e",BYDJ.V.x,BYDJ.V.z,54,54,0,0);
- /* dörrarna man kan gå in genom */c.fillStyle="#d5a33f";for(const k of["hem","kyrka","sjuk","handel"]){const d=KYB.dorr[k];c.fillRect(x+d[0]-22,d[1]-12,44,44)}}
+ /* dörrarna man kan gå in genom */c.fillStyle="#d5a33f";for(const k of["hem","kyrka","sjuk","handel",...(S.hus&&S.hus.brutit?["hus"]:[])]){const d=KYB.dorr[k];c.fillRect(x+d[0]-22,d[1]-12,44,44)}}

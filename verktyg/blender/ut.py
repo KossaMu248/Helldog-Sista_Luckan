@@ -17,6 +17,12 @@ for d,L in DEL.items():
         Pp.append(P);Ff.append(F+n);Cc.append(c);Mm.append(m);Nn.append(normaler(P,F)); n+=len(P)
     P,F,c,m,N=map(np.vstack,(Pp,Ff,Cc,[x[:,None] for x in Mm],Nn)); m=m[:,0]; a=ao(P,N,Yta(P,F)); c=np.clip(c*(1-.42*(1-a))[:,None],0,1)
     FARDIG[d]=(P,F,c,m,N); print(f'{d:6s} {len(P):6d} punkter {len(F):6d} ytor')
+if FIG=='kupe':                        # lätt kopia av det man ser genom rutorna utifrån (desoto.js): en åttondel så många punkter, färgen från närmaste punkt. Hatthyllan är inte med: bakrutan lutar och den stack ut genom taket
+    from mathutils.kdtree import KDTree
+    UT=[]
+    for d,k in(('fram',.11),('bak',.13),('brada',.14)):
+        P,F,c,m,N=FARDIG[d]; F=F[(P[F][:,:,2]>-101).all(1)]; kd=KDTree(len(P)); [kd.insert(p,i) for i,p in enumerate(P)]; kd.balance(); q,f=glesa(P,F,int(len(P)*k)); i=A([kd.find(p)[1] for p in q]); UT.append((q,f,c[i],m[i],normaler(q,f)))
+    n=np.cumsum([0]+[len(u[0]) for u in UT]); FARDIG['ute']=tuple(np.vstack([u[j]+(n[i] if j==1 else 0) for i,u in enumerate(UT)]) if j!=3 else np.concatenate([u[3] for u in UT]) for j in range(5)); print('ute',len(FARDIG['ute'][0]))
 print('totalt',sum(len(v[0]) for v in FARDIG.values()))
 import zlib
 # ---------- filen: ordning efter användning, skillnader i varint, base64 ----------
@@ -60,11 +66,16 @@ def sortera(P,F):
                     if not sedd[g.index]: sedd[g.index]=True; st.append(g)
     bm.free(); q=o.data; bpy.data.objects.remove(o); bpy.data.meshes.remove(q); return ut
 ut={d:base64.b64encode(zlib.compress(packa(P,sortera(P,F),c,m),9)[2:-4]).decode() for d,(P,F,c,m,N) in FARDIG.items()}
-NAMN={'roffe':'ROFDEL','hund':'HELDEL','land':'LANDEL','raggarbil':'RAGDEL','kvast':'KVDEL','mask':'MASKDEL','sar':'SARDEL'}[FIG]; ut_=f'{ROT}/src/{FIG}modell.js'
+NAMN={'roffe':'ROFDEL','hund':'HELDEL','land':'LANDEL','raggarbil':'RAGDEL','kvast':'KVDEL','mask':'MASKDEL','sar':'SARDEL','flaskor':'FLDEL','redskap':'REDDEL','pop':'POPDEL','kupe':'KUPDEL','desoto':'DESDEL','mossa':'MOSDEL','stuga':'STUDEL','gard':'GARDEL','beagle':'BEADEL','syssla':'SYSDEL','tradg':'TRADEL','spill':'SPIDEL','raggmat':'RAMDEL','monahand':'MONHDEL','ragghand':'RAHDEL','fjall':'FJADEL'}[FIG]; ut_=f'{ROT}/src/{FIG+('s' if FIG=='redskap' else '')}modell.js'
+# BARA=del,del i miljön gör bara de delarna. Då kan flera köras samtidigt: var och en sparar sitt i mappen och den som blir klar skriver ihop allt som finns
+if os.environ.get('BARA'):
+    import glob
+    for d,s in ut.items(): open(f'{MAPP}/del_{d}.txt','w').write(s)
+    ut={os.path.basename(q)[4:-4]:open(q).read() for q in sorted(glob.glob(f'{MAPP}/del_*.txt'))}
 open(ut_,'w',encoding='utf-8').write(f'/* Formen på {FIG}, gjord i Blender. Skrivs av verktyg/blender/bygg.py: ändra i verktyg/blender/{FIG}.py och gör om den, aldrig här. Packas upp av BLMOD i blmodell.js */\nconst {NAMN}={{\n'+',\n'.join(f' {d}:"{s}"' for d,s in ut.items())+'};\n')
 print(os.path.basename(ut_),os.path.getsize(ut_)//1024,'kB')
 # ---------- .blend: hela Roffe uppställd, en del per objekt, färgerna som "Farg" ----------
-mat=bpy.data.materials.new(FIG); mat.use_nodes=True; nt=mat.node_tree; va=nt.nodes.new('ShaderNodeVertexColor'); va.layer_name='Farg'; bs=[x for x in nt.nodes if x.type=='BSDF_PRINCIPLED'][0]; nt.links.new(va.outputs[0],bs.inputs['Base Color']); bs.inputs['Roughness'].default_value=.18 if FIG=='sar' else .7
+mat=bpy.data.materials.new(FIG); mat.use_nodes=True; nt=mat.node_tree; va=nt.nodes.new('ShaderNodeVertexColor'); va.layer_name='Farg'; bs=[x for x in nt.nodes if x.type=='BSDF_PRINCIPLED'][0]; nt.links.new(va.outputs[0],bs.inputs['Base Color']); bs.inputs['Roughness'].default_value=.18 if FIG=='sar' else .42 if FIG in('kupe','desoto') else .7
 def satt(d,namn,pos,sk=(1,1,1),vr=(0,0,0),par=None):
     P,F,c,m,N=FARDIG[d]; o=obj(P,F,namn); o.data.materials.append(mat); o.data.polygons.foreach_set('use_smooth',[True]*len(F)); C=o.data.color_attributes.new('Farg','FLOAT_COLOR','POINT'); C.data.foreach_set('color',np.c_[c**2.2,np.ones(len(c))].astype(np.float32).ravel()); mm=o.data.attributes.new('mt','FLOAT','POINT'); mm.data.foreach_set('value',m.astype(np.float32))
     o.location=(pos[0],-pos[2],pos[1]); o.scale=(sk[0],sk[2],sk[1]); o.rotation_euler=(vr[0],-vr[2] if 0 else vr[2],vr[1]); 
@@ -77,7 +88,9 @@ cam=bpy.data.cameras.new('Kamera'); co=bpy.data.objects.new('Kamera',cam); sc.co
 def sikta(m,d,v,hojd=0,fov=20):
     m=Vector((m[0],-m[2],m[1])); co.location=m+Vector((math.sin(v)*d,-math.cos(v)*d,hojd)); co.rotation_euler=(m-co.location).to_track_quat('-Z','Y').to_euler(); cam.angle=math.radians(fov)
 sikta(*BILDER['hel']); sc.render.film_transparent=False; sc.view_settings.view_transform='Standard'
-bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(f'{MAPP}/{FIG}.blend'),compress=True)
+if not os.environ.get('BARA'): bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(f'{MAPP}/{FIG}.blend'),compress=True)
 if BILD:
-    sc.render.resolution_x=560; sc.render.resolution_y=640; sc.render.resolution_percentage=100
-    for n,a in BILDER.items(): sikta(*a); sc.render.filepath=os.path.abspath(f'{MAPP}/{FIG}_{n}.png'); bpy.ops.render.render(write_still=True)
+    sc.render.resolution_x,sc.render.resolution_y=(960,560) if FIG in('kupe','desoto','stuga','gard','syssla','tradg','spill') else (900,700) if FIG=='beagle' else (560,640); sc.render.resolution_percentage=100
+    for n,a in BILDER.items():
+        if os.environ.get('VY') and n not in os.environ['VY']: continue
+        sikta(*a); sc.render.filepath=os.path.abspath(f'{MAPP}/{FIG}_{n}.png'); bpy.ops.render.render(write_still=True)

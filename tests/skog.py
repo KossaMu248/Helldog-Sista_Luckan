@@ -3,7 +3,7 @@ import os,json
 from playwright.sync_api import sync_playwright
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));fel=[]
 JS=r"""()=>{const F=[],ok=(v,t)=>{if(!v&&!F.includes(t))F.push(t)},vant=s=>{for(let i=0;i<s/.05;i++)update(.05)},st=(X,Z)=>{P.in=false;P.x=WX+X;P.y=412+Z/KZ;update(.04);return near()},ut={};
- S=S0();S.night=3;S.kap=2;S.cash=900;S.dag=nyDag();S.pub={sedd:1};start();G.iz=1;G.tl=[];G.spawnT=1e9;vant(1);
+ /* inget träd och ingen gren över Styggens gärsgård, inte heller den döda granen */ok(!STIG.tr.some(q=>STIG.tomt(q[0],q[1],q[2]==="g"?q[4]*.13+14:q[2]==="u"?q[4]*.26+5:80))&&!STIG.tomt(...STIG.dodgran,120),"träd över Styggens gärsgård");S=S0();S.night=3;S.kap=2;S.cash=900;S.dag=nyDag();S.pub={sedd:1};start();G.iz=1;G.tl=[];G.spawnT=1e9;vant(1);
  ok(!res("skog"),"reser utan bil");S.bil=1;ok(NEM.fri(190,-400),"gränden stängd i stan");const pris=ordPris({k:"korv",bread:true}),grossen=st(723+GDX,-200);ok(grossen&&/Grossen/.test(grossen.n),"Grossen saknas i stan");
  /* mitt i kvällen */const t0=G.time,k0=S.cash;P.in=false;ok(res("skog"),"kommer inte iväg");G.iz=1;G.tl=[];ok(iSkog()&&S.omr==="skog"&&mode==="spel","inte i skogen");ok(Math.abs(G.time-t0-RESTID)<2,"restiden "+(G.time-t0));ok(S.cash===k0,"pengar försvann");
  ok(ordPris({k:"korv",bread:true})>pris,"priset");ok(!NEM.fri(190,-400)&&!NEM.fri(0,-300)&&!NEM.fri(300,-400)&&!NEM.fri(400,-600)&&!NEM.fri(GARD.bod.X,-266),"går genom stängslet");ok(!NEM.fri(GARD.traktor.X,GARD.traktor.Z),"går genom traktorn");

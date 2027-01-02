@@ -701,3 +701,26 @@ Inte provat: riktig telefon, ljudet.
 - Ljuset på figurerna är mjukare. Jackans nedre text syns. Bilder saknas inte längre på de namngivna kunderna.
 - Slå till, ketchuptanten mer sällan, lockelserna bara en gång, ingen paus när man byter skärm.
 - Inte prövat: ljudet (bara att det inte finns brus i koden) och en riktig dator med grafikkort.
+
+## Kyrkbacken och Kyrkbyn, andra genomgången (2 januari 2027)
+- Nya redskap gjorda i Blender: spade, yxa och högaffel, hållna med båda händerna. Roffe går ner i graven på stegen, gräver, slänger upp jorden och klättrar upp. Samma spade på gårdens potatisland.
+- Blodcentralen: doktorn står intill, håller om handleden och sätter nålen i den uppkavlade armen. Påsen bärs i båda händerna. Bullen äts i tre bett.
+- Ljus hos Pihl, Stina och (om han är förlåten) Gösta.
+- Soppköket och kyrkans möbler är ombyggda. Gåvobordet visar de riktiga sakerna från vagnen.
+- Byn: yxan, nya skyltar, bänk vid brunnen, bredare kuskbock, pallen och stolarna i rätt höjd, och omkring 800 små hinder uppmätta i bilden så att Roffe inte går genom trappor, trävirke och lådor.
+- Inte prövat: en riktig dator, rörelserna i full fart (bara bild för bild) och ljudet.
+
+## Huset vid bäcken (2 januari 2027)
+- Det igenspikade huset i Kyrkbyn går att köpa för 6 000 kr: ring, fråga tre i byn, bryt upp dörren, läs kontraktet, betala i delar, laga. Sedan blir det Roffes, Rosas eller ingens. `src/byhus.js`, `src/byhusgfx.js`, `tests/huset.py`.
+- Roffe kan sova där till nästa dag. Skylten är flyttad till vänster om huset och granarna framför är lägre, så att huset syns.
+- Hålet i taket låg inne i taket och syntes aldrig. Nu syns det, och lagningen också.
+- `tests/byn.py` föll två gånger på yxan och slipstenen men har sedan gått igenom fem gånger i rad. Orsaken är inte hittad.
+- Inte prövat: en riktig dator, rörelserna i full fart och ljudet.
+
+## Ögonen på skaft (2 januari 2027)
+- Omgjorda: käken öppnas på riktigt och skägget följer med, tänder, svalg, en tunga som rullar ut, mjuka skaft, ögonlock som spänns, hjärtan som slår och bryn som flyger av. Tre bilder i stället för en. Roffes svar är bytt till "Jag vet. De brukar komma tillbaka."
+- Böjda former i närbilder uppdaterades aldrig efter första bilden. Rättat i `R3.scen()`.
+- Inte prövat: ljudet och en riktig dator.
+- Mona omgjord: mjukare ansikte, vågigt kopparrött hår, tunga ögonlock och halvt leende, blinkar, leker med håret och står med höften ut. Går med lite sväng.
+- Testet `rorelse` svänger mycket av sig självt (55 till 203, gränsen är 110), även på oförändrad kod. Mest gäster på puben som studsar mot varandra. Kör om det flera gånger innan något skylls på en ändring.
+- Monas ansikte är nu riktiga former i Blender: ögon som tittar, lock som stängs, fransar, bryn och läppar som rör sig. Sminket är fortfarande målat. Röda naglar.

@@ -12,7 +12,7 @@ const VAGN=[0,
  {n:"Helldog XL",t:"Rundad foodtruck med dubbla hjul, eld på sidorna och kylskåp. Åtta snabba platser, varmhållare för tolv, längre kö och bättre dricks.",pris:3600,varde:1800,slots:8,max:8,varm:12,kall:8,fart:1.25,takt:.85,ko:1,hyra:110,syn:.26,ro:.45,dricks:[0,5,10,20],lager:{korv:36,burgare:24,brod:50},
   x0:-125,x1:172,r0:-102,r1:96,klart:[-98,50],brod:[-44,50],sas:-12,GX:52,GW:126,kol:4,st:[[-98,-200,-68],[-46,-78,-18],[-8,-38,20],[52,4,200]],sak:{spade:27,korv:60.3,mobil:5,kassa:79.2,strom:[107.5,-1.5],mick:[95,-1.5],kaffe:-116,servett:-114,tang:-14},skylt:-200,sm:[-46,8]}];
 let LA=VAGN[3],WMAX=8;
-const vagnT=()=>VAGN[S.vagn]?S.vagn:3,platserN=()=>Math.min(LA.max,LA.slots+(S.up.grill?2:0));
+/* i slut A och B står alltid den sista vagnen där (ägaren: den första har man inte kvar då). S.vagn rörs inte. Ronderna mot han bakom disken väljer själva */const vagnT=()=>G.final&&/[AB]/.test(G.final.k)&&!G.final.boss?4:VAGN[S.vagn]?S.vagn:3,platserN=()=>Math.min(LA.max,LA.slots+(S.up.grill?2:0));
 /* grillådans bredd. På de stora vagnarna är den lite smalare än ytan GW, så att såserna får plats mellan bröden och grillen */const GRB=L=>L.GW>100?L.GW-14:L.GW;
 /* platsen för färdig bit nummer i */
 const varmPos=(L,i)=>{const l=i/L.kol|0;return[L.klart[0]-(L.kol-1)*5.5+(i%L.kol)*11+l%2*3,102+l*5.4,-34+(i%2)*2]};
