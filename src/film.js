@@ -11,7 +11,7 @@ function pipTick(dt){if(G.slakt&&PIP)pipSlut();if(!PIP)return;PIP.t+=dt;PIP.u+=d
 /* text, rubrik, ljud och röst när en bild börjar. Används av både rutan och helskärmen */
 function bildStart(F,id,fart=1){const s=F.L[F.i],t=s.t||"",namn=s.kl&&s.r&&SKYLT[s.w]?SKYLTV:0;STAM.tyst();if(s.bio){/* bio.js: pauser före och efter repliken */F.d=s.d||s.fore+cl(1.2+t.length*.062,1.7,6.5)+s.efter;$("fiN").textContent=t?s.namn||"":"";$("fiN").hidden=!t;$("fiT").textContent="";document.body.classList.toggle("tyst",!t);return}F.d=(s.d||cl(1.5+t.length*.062,2.1,6))*fart+(t?namn:0);$("fiN").hidden=false;$(id+"N").textContent=t&&s.w?s.w==="hund"?"Helldog":SP_(s.w).n:id==="pi"&&s.r?s.r:"";$(id+"T").textContent=t||(id==="pi"&&s.r2)||"";
  if(namn)STAM.skylt(s.w);if(s.kl&&id==="fi"&&!s.klo);else if(s.kl&&id==="fi"){/* fyra rivljud, ett per klo */for(let i=0;i<4;i++){noise(.13,1500-i*170,.34,.1+i*.075);tone(210-i*26,.12,"sawtooth",.05,70,.1+i*.075)}if(s.r){tone(58,1.2,"sawtooth",.18,36,.12);noise(.6,420,.3,.12)}}else if(s.rigg)DESO.ljud(s.rigg);else if(s.oga){/* blicken: två dova hjärtslag */for(const[h,d]of[[.3,0],[.2,.24]])tone(58,.34,"sine",h,38,d)}else if(s.smäll){tone(s.w==="hund"?85:62,1.1,"sawtooth",.2,34);noise(.7,s.w==="hund"?300:700,.35)}else if(F.i===0){tone(55,2.4,"triangle",.14,49);tone(82,2.4,"triangle",.07,73)}
- if(t&&s.w)STAM.replik(SP_(s.w),t,s.lv||1,namn)}
+ /* namnskylten har redan låtit */if(t&&s.w&&!namn)STAM.replik(SP_(s.w),t,s.lv||1)}
 /* introt: man kan inte röra sig förrän kameran är ute och alla figurer är laddade */
 const last=()=>mode==="spel"&&G.iz<1;
 function film(L,done,hel,bio){if(!R3||!L.length||window.TEST&&!window.FILMTEST&&!bio){done&&done();return}

@@ -1,25 +1,18 @@
 /* ===== STÄMMORNA: så låter folk när de pratar, och när en viktig person presenteras =====
-   Alla pratar genom ett instrument, lugnt och dovt. En ton per stavelse, paus vid mellanslag, komma och punkt, och sista tonen faller (stiger efter en fråga).
-   STAMK: vem som har vilket instrument. i: instrument, m: grundton (MIDI), v: styrka, g: hur fort de pratar (1 vanligt, högre är långsammare), t: tonerna de rör sig mellan i halvtoner.
+   Alla pratar genom ett instrument, lugnt och dovt. En replik är en till tre svaga toner och sedan tyst. Sista tonen faller (stiger efter en fråga).
+   STAMK: vem som har vilket instrument. i: instrument, m: grundton (MIDI), v: styrka, t: tonerna de rör sig mellan i halvtoner.
    Den som inte står där nynnar (hum) i sin egen tonhöjd, sp.v. Ny viktig person: en rad i STAMK och en i SKYLT.
-   SKYLT: melodin under namnskylten i film.js. [instrument, halvtoner från D, start, längd, styrka].
+   SKYLT: tonerna under namnskylten i film.js. [instrument, halvtoner från D, start, längd, styrka].
    Instrumenten räknas fram en gång var, första gången de behövs, och spelas sedan som inspelade toner. Allt går i moll från D. */
 const MOLL=[0,2,3,5,7],STAMK={
- roffe:{i:"bas",m:38,v:1,g:1.05,t:[0,3,5,7]},satan:{i:"cello",m:38,v:.8,g:1.35,t:[0,1,3,7]},maggan:{i:"piano",m:57,v:.8,g:1.1,t:[0,3,5,7,10]},grossen:{i:"tuba",m:33,v:1,g:1.2,t:[0,2,5]},
- benny:{i:"gitarr",m:50,v:.9,g:.9,t:[0,1,3,5,7]},borje:{i:"vibra",m:57,v:.75,g:1.5,t:[0]},kent:{i:"pizz",m:57,v:.95,g:.85,t:[0,0,0,2]},pant:{i:"klar",m:50,v:.75,g:1.1,t:[0,1,2,3,6]},
- polis:{i:"horn",m:45,v:.85,g:1.15,t:[0,5]},polis2:{i:"horn",m:50,v:.75,g:1.1,t:[0,5]},arne:{i:"drag",m:45,v:.7,g:1.2,t:[0,3,5,8]},hund:{i:"morr",m:26,v:1.1,g:1.5,t:[0,1,3]},gubben:{i:"glas",m:57,v:.7,g:1.7,t:[0,1,7]},
- prast:{i:"orgel",m:45,v:.75,g:1.4,t:[0,3,7]},bettan:{i:"cello",m:57,v:.65,g:1.1,t:[0,3,5,7]},micke:{i:"gitarr",m:45,v:.85,g:1.1,t:[0,3,5]},uffe:{i:"tuba",m:38,v:.9,g:1.1,t:[0,3,7]},lasse:{i:"drag",m:45,v:.65,g:1.15,t:[0,2,3,7]},kada:{i:"klar",m:57,v:.65,g:1,t:[0,3,5]},siv:{i:"vibra",m:62,v:.6,g:1.1,t:[0,3,7]}},
-SKYLT={
- satan:[["cello",0,.1,2.6,.9],["cello",1,2.1,1.1,.75],["cello",0,3,2.6,.8],["cello",-12,.1,4.8,.6],["glas",19,1.2,3.4,.22]],
- maggan:[["piano",7,.1,1.6,.7],["piano",3,.12,2,.5],["piano",5,.95,1.2,.55],["piano",3,1.5,1.4,.5],["piano",0,2.2,2.8,.75],["piano",-12,2.2,3,.6]],
- grossen:[["tuba",-5,.1,.8,.9],["tuba",-2,.95,.7,.75],["tuba",-5,1.7,.8,.8],["tuba",-12,2.5,2.2,1]],
- benny:[["gitarr",0,.1,2.4,.8],["gitarr",7,.42,2.2,.6],["gitarr",12,.74,2,.6],["gitarr",13,1.3,1,.6],["gitarr",12,1.8,1.4,.55],["gitarr",7,2.3,1.6,.55],["gitarr",3,2.8,2,.6],["gitarr",-12,2.8,2.6,.7]],
- borje:[["vibra",7,.25,2.6,.85],["vibra",7,1.45,3,.85]],
- kent:[["pizz",7,.1,.5,.8],["pizz",7,.55,.5,.6],["pizz",7,1,.5,.8],["pizz",8,1.45,.5,.7],["pizz",7,1.9,.5,.7],["pizz",0,2.6,1.2,1],["cello",-12,.1,3.8,.4]],
- pant:[["klar",0,.1,.5,.75],["klar",1,.55,.26,.5],["klar",3,.85,.8,.8],["klar",6,1.9,.5,.6],["klar",5,2.35,.3,.5],["klar",3,2.7,1.8,.7],["bas",-12,.1,1.4,.8],["bas",-5,1.9,1.2,.7],["bas",-12,2.7,2,.8]],
- polis:[["horn",7,.1,1.2,.75],["horn",2,1.15,1.2,.75],["horn",7,2.2,1,.5],["horn",2,3.1,1.8,.45],["cello",-12,.1,4.4,.4]],
- arne:[["drag",0,.1,3.8,.45],["drag",7,.1,1.3,.5],["drag",8,1.3,.7,.5],["drag",7,1.95,.7,.45],["drag",3,2.6,1.9,.55]],
- hund:[["morr",-12,0,3.4,1.1],["cello",1,.5,2.6,.7],["cello",0,.5,3,.7],["cello",-12,.5,3.4,.8]]};
+ roffe:{i:"bas",m:38,v:1,t:[0,3,5,7]},satan:{i:"cello",m:38,v:.8,t:[0,1,3,7]},maggan:{i:"piano",m:57,v:.8,t:[0,3,5,7,10]},grossen:{i:"tuba",m:33,v:1,t:[0,2,5]},
+ benny:{i:"gitarr",m:50,v:.9,t:[0,1,3,5,7]},borje:{i:"vibra",m:57,v:.75,t:[0]},kent:{i:"pizz",m:57,v:.95,t:[0,0,0,2]},pant:{i:"klar",m:50,v:.75,t:[0,1,2,3,6]},
+ polis:{i:"horn",m:45,v:.85,t:[0,5]},polis2:{i:"horn",m:50,v:.75,t:[0,5]},arne:{i:"drag",m:45,v:.7,t:[0,3,5,8]},hund:{i:"morr",m:26,v:1.1,t:[0,1,3]},gubben:{i:"glas",m:57,v:.7,t:[0,1,7]},
+ prast:{i:"orgel",m:45,v:.75,t:[0,3,7]},bettan:{i:"cello",m:57,v:.65,t:[0,3,5,7]},micke:{i:"gitarr",m:45,v:.85,t:[0,3,5]},uffe:{i:"tuba",m:38,v:.9,t:[0,3,7]},lasse:{i:"drag",m:45,v:.65,t:[0,2,3,7]},kada:{i:"klar",m:57,v:.65,t:[0,3,5]},siv:{i:"vibra",m:62,v:.6,t:[0,3,7]}},
+SKYLT={/* två eller tre toner, klart på drygt en sekund: ägaren tyckte att långa melodier var för mycket */
+ satan:[["cello",1,.05,.4,.7],["cello",0,.5,.6,.8]],maggan:[["piano",3,.05,.35,.6],["piano",0,.4,.7,.7]],grossen:[["tuba",-5,.05,.3,.8],["tuba",-12,.45,.6,.9]],
+ benny:[["gitarr",0,.05,.9,.7],["gitarr",7,.25,.8,.55],["gitarr",3,.48,.7,.6]],borje:[["vibra",7,.05,.4,.75],["vibra",7,.55,.6,.75]],kent:[["pizz",7,.05,.2,.8],["pizz",7,.3,.2,.6],["pizz",0,.6,.5,.9]],
+ pant:[["klar",1,.05,.16,.5],["klar",3,.25,.2,.6],["klar",0,.55,.5,.65]],polis:[["horn",7,.05,.4,.65],["horn",2,.5,.6,.6]],arne:[["drag",3,.05,.35,.5],["drag",0,.45,.6,.5]],hund:[["morr",-12,0,1,1],["cello",-12,.1,.9,.7]]};
 const STAM=(()=>{let kAC=null,UT=null,TON={},film_=null,nyss=new Map();const SR=22050,D0=50,hz=m=>440*Math.pow(2,(m-69)/12);
  /* --- instrumenten: [grundton, sekunder, räkna fram(f, antal)] --- */
  const brus=()=>Math.random()*2-1,stig=(t,a)=>t<a?.5-.5*Math.cos(Math.PI*t/a):1,
@@ -41,16 +34,19 @@ const STAM=(()=>{let kAC=null,UT=null,TON={},film_=null,nyss=new Map();const SR=
  const buss=v=>{const g=AC.createGain();g.gain.value=v;g.connect(ut());return g},tona=(g,s)=>{const t=AC.currentTime;g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(g.gain.value,t);g.gain.linearRampToValueAtTime(0,t+s)};
  function spela(B,i,m,at,d,v,ny=.012){const q=ton(i),s=AC.createBufferSource(),g=AC.createGain(),t=AC.currentTime+at,r=Math.pow(2,(m-q.m)/12),sl=Math.min(.5,.07+d*.3);d=Math.min(d,q.s/r-sl-.02);s.buffer=q.b;s.playbackRate.value=r;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+ny);g.gain.setValueAtTime(v,t+Math.max(ny,d));g.gain.linearRampToValueAtTime(0,t+Math.max(ny,d)+sl);s.connect(g).connect(B);s.start(t);s.stop(t+Math.max(ny,d)+sl+.03)}
  /* vem är det? Ferm har flera skepnader men alltid samma stämma */let VEM=null;const vem=sp=>{if(!VEM)VEM=new Map(Object.keys(STAMK).filter(k=>SP[k]).map(k=>[SP[k],STAMK[k]]));return VEM.get(sp)||VEM.get(sp.bas)||(sp===SP.badroffe||sp===SP.sjukroffe?STAMK.roffe:sp.n==="Ferm"||sp.n==="Satan"?STAMK.satan:null)};
- const MAXT=20,/* högst så många toner */LJUDA=/[aeiouyåäöé]+/gi;
- /* raden blir toner: [tid, längd, betoning, sist?] */
- function takt(txt,g){const L=[];let t=0;for(const o of txt.split(/\s+/)){const s=(o.match(LJUDA)||[1]).length;for(let i=0;i<s&&L.length<MAXT;i++){const d=(.135+.03*Math.random())*g;L.push([t,d,i?.72:1]);t+=d}t+=(/[.!?…]$/.test(o)?.26:/[,:;]$/.test(o)?.15:.035)*g}return L}
- function prata(sp,txt,lv=1,at=0){if(!AC||!txt)return;const k=vem(sp)||{i:"hum",m:cl(Math.round(69+12*Math.log2((sp.v||170)/440)),40,62),v:.62,g:1,t:MOLL},hog=Math.max(0,lv-1),L=takt(txt,k.g*(lv>3?.72:1-.05*hog));if(!L.length)return;ut();
-  /* samma person avbryter sig själv i stället för att prata i munnen på sig */const f=nyss.get(sp);if(f&&f.t>AC.currentTime)tona(f.B,.12);const B=buss(k.v*.34*Math.min(1.9,1+hog*.22)),n=L.length,fraga=/\?\s*$/.test(txt);let p=Math.min(k.t.length-1,1+(Math.random()*k.t.length|0));if(nyss.size>60)nyss.clear();nyss.set(sp,{B,t:AC.currentTime+at+L[n-1][0]+1});
-  L.forEach(([t,d,b],i)=>{const sist=i===n-1;if(sist)p=fraga?k.t.length-1:0;else if(b===1||Math.random()<.4)p=cl(p+(Math.random()<.55?-1:1),0,k.t.length-1);/* upprörd: högre och hårdare */const m=k.m+k.t[p]+(lv>3?12:lv>2?5:0)+(sist&&fraga&&k.t.length>1?2:0)+(Math.random()-.5)*.14;spela(B,k.i,m,at+t,sist?d*2.4:d*.86,b*(.85+.3*Math.random())*(lv>3?1.1:1),/^(cello|glas|orgel|drag|horn)$/.test(k.i)?.045:.01)});return B}
+ /* ägaren: en ton per stavelse blev väldigt irriterande. En replik är bara en mjuk liten gest, en till tre toner, och sedan tyst medan man läser.
+    PRAT: paus: så länge är samma person tyst efteråt ute i spelet (sekunder), folk: så länge är det tyst mellan vanligt folk, vem det än är, v: styrkan */
+ const PRAT={paus:7,folk:9,v:.15,hum:.07};let folkT=-99;
+ /* raden blir toner: [tid, längd, betoning] */
+ function takt(txt,lv=1){const n=txt.length<22?1:txt.length<60?2:3,d=lv>3?.26:.46;return Array.from({length:n},(_,i)=>[i*d,i===n-1?d*2.2:d*1.15,[1,.75,.6][i]])}
+ function prata(sp,txt,lv=1,at=0,film=0){if(!AC||!txt)return;const nu=AC.currentTime,eg=vem(sp),f=nyss.get(sp);ut();if(!film&&lv<3){if(eg){if(f&&nu-f.nu<PRAT.paus)return}else{if(nu-folkT<PRAT.folk)return;folkT=nu}}
+  const k=eg||{i:"hum",m:cl(Math.round(69+12*Math.log2((sp.v||170)/440)),40,62),t:MOLL};let L=takt(txt,lv);if(!eg&&lv<3)L=L.slice(0,1);
+  /* samma person avbryter sig själv i stället för att prata i munnen på sig */if(f&&f.t>nu)tona(f.B,.25);const B=buss((eg?PRAT.v*k.v:PRAT.hum)*(lv>3?2:lv>2?1.4:1)),n=L.length,fraga=/\?\s*$/.test(txt);let p=n===1?0:Math.min(k.t.length-1,1+(Math.random()*2|0));if(nyss.size>60)nyss.clear();nyss.set(sp,{B,nu,t:nu+at+L[n-1][0]+1.5});
+  L.forEach(([t,d,b],i)=>{if(i)p=i===n-1?(fraga?Math.min(k.t.length-1,p+1):0):Math.max(0,p-1);spela(B,k.i,k.m+k.t[p]+(lv>3?7:0),at+t,d,b,/^(cello|glas|orgel|drag|horn|hum|tuba|klar)$/.test(k.i)?.12:.03)});return B}
  /* repliker i film: nästa bild tystar den förra, så att den som hoppar framåt inte har röster på kö */
  const tyst=(s=.25)=>{if(film_&&kAC===AC)for(const b of film_)b&&tona(b,s);film_=null},
- replik=(sp,t,lv,at=0)=>{const b=prata(sp,t,lv,at);if(b)(film_=film_||[]).push(b)};
- /* namnskylten: en dov duns, luften i rummet, och så personens egen melodi */
- function skylt(w){if(!AC||!SKYLT[w])return false;ut();const B=buss(.5);tone(64,1.5,"sine",.34,36);noise(1.7,w==="hund"?190:330,.1,.02);for(const[i,h,t,d,v]of SKYLT[w])spela(B,i,D0+h,t,d,v*(.94+.12*Math.random()),/^(cello|glas|horn|drag|morr)$/.test(i)?.09:.008);return true}
+ replik=(sp,t,lv,at=0)=>{const b=prata(sp,t,lv,at,1);if(b)(film_=film_||[]).push(b)};
+ /* namnskylten: en mjuk duns och personens egna två eller tre toner */
+ function skylt(w){if(!AC||!SKYLT[w])return false;ut();const B=buss(.34);tone(60,.6,"sine",.16,40);for(const[i,h,t,d,v]of SKYLT[w])spela(B,i,D0+h,t,d,v*(.94+.12*Math.random()),/^(cello|glas|horn|drag|morr)$/.test(i)?.09:.008);return true}
  return{prata,replik,tyst,skylt,takt,vem,varm:ut,INS}})();
-/* sekunder som namnet står ensamt innan personen börjar prata */const SKYLTV=.95;
+/* sekunder som namnet står ensamt innan personen börjar prata */const SKYLTV=.6;
