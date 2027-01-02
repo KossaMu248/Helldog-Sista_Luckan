@@ -2,7 +2,7 @@
 # Varje person är två delar: <namn>_head och <namn>_pa (väst, hängselbyxor, förkläde). Kropp, ärmar, ben och händer är folkets (verktyg/folk).
 # Ansiktet målas av malaAnsikte() i figur.js: näsa, ögon och mun måste sitta kvar.
 exec(compile(open(f'{HAR}/delat.py',encoding='utf-8').read(),'delat','exec'))
-TAT={}   # det täta skinnet, innan punkterna glesas ut: håret formas på det
+YM={}; TAT={}   # det täta skinnet, innan punkterna glesas ut: håret formas på det
 def huvud(n,sp,alder=0,rynk=.6,form=None):
     """skinnet: öronhålen fylls, mjukare näsa, kindben och haka. alder 0-1 ger fåror"""
     d=n+'_head'; W=1.08 if sp.get('w',1)>1.08 else .94 if sp.get('w',1)<.9 else 1; hud=hx(sp['skin']); P,F,_,_=BAS[d]
@@ -15,7 +15,9 @@ def huvud(n,sp,alder=0,rynk=.6,form=None):
     dd+=bula(P,(0,2.6,9.4),(.8,1,1.5),-.25)
     if alder:
         for y,dj in((5.6,.24),(7,.28)): dd+=alder*veck(P,[(-4,y-.3,9),(-1.4,y+.2,9.4),(1.6,y,9.4),(4,y-.4,9)],.3,dj)
-    P=mjuka(P+N*dd[:,None],F,1); P=P if form is None else form(P); TAT[d]=(P,F); an=sm(2,6,P[:,2])*sm(-13,-9,P[:,1]); P,F=glesa(P,F,1500,np.clip(.1+an*.8,0,1)); Y=Yta(P,F); stycke(d,P,F,hud,1); return d,W,hud,Y,P,F
+    P=mjuka(P+N*dd[:,None],F,1); P=P if form is None else form(P); TAT[d]=(P,F); an=sm(2,6,P[:,2])*sm(-13,-9,P[:,1])
+    if form: YM[d]=Yta(P,F); P=ogonhal(P)
+    P,F=glesa(P,F,2900 if form else 1500,np.clip(.1+an*.8,0,1)); Y=Yta(P,F); stycke(d,P,F,hud,1); return d,W,hud,Y,P,F
 def harform(d,farg,linje,tjock,faror,antal=620,djup=.42,br=.42,ljus=()):
     """håret som en enda slät form på skallen: tunt vid hårfästet, tjockare uppåt. faror: kammade linjer, ljus: dagrar. Lösa tofsar hör bara hemma i kanterna"""
     P,F=TAT[d]; l=linje(P); m=l>-.1; f=F[m[F].all(1)]; u=np.unique(f); ix=np.full(len(P),-1); ix[u]=np.arange(len(u)); N=normaler(P,F)[u]; P=P[u]; l=l[u]; f=ix[f]; Y=Yta(P,f); t=sm(0,2.6,l); ut=.12+t*(tjock(P) if callable(tjock) else tjock); dd=np.zeros(len(P)); mork=np.zeros(len(P))
@@ -96,11 +98,13 @@ def bengt_(n,sp,alder=.6):
                     g=Y.ra((q*x*W,y,30),(0,0,-1)); K.append((q*x*W,y,(g[2] if g is not None else 7)+u_,r_*w_))
                 stycke(d,*ror(K,6,5,.6),m*slump(.75,1.35),2.4)
 # ================= fler frisyrer och huvudbonader =================
-def skal(d,P,F,farg,mt,antal,hal,kant=.6,djup=()):
+def skal(d,P,F,farg,mt,antal,hal,kant=.6,djup=(),jamn=0):
     """ett skal (hår eller tyg) med öppning för ansiktet. hal(P) > 0 är öppningen. Kanten viks in mot huvudet"""
     for L,b,dj in djup: N=normaler(P,F); P=P+N*veck(P,L,b,dj)[:,None]
     m=hal(P)<=0; f=F[m[F].all(1)]; u=np.unique(f); ix=np.full(len(P),-1); ix[u]=np.arange(len(u)); N=normaler(P,F)[u]; P=P[u]; f=ix[f]
-    e=np.sort(np.vstack([f[:,[0,1]],f[:,[1,2]],f[:,[2,0]]]),axis=1); q,c=np.unique(e,axis=0,return_counts=True); k=np.unique(q[c==1]); P[k]-=N[k]*kant; p,f=glesa(P,f,antal,.4+np.isin(np.arange(len(P)),k)*.5); stycke(d,p,f,farg,mt); return Yta(p,f)
+    e=np.sort(np.vstack([f[:,[0,1]],f[:,[1,2]],f[:,[2,0]]]),axis=1); q,c=np.unique(e,axis=0,return_counts=True); k=np.unique(q[c==1])
+    for _ in range(jamn): S_=np.zeros_like(P); c_=np.zeros(len(P)); r_=q[c==1]; np.add.at(S_,r_[:,0],P[r_[:,1]]); np.add.at(S_,r_[:,1],P[r_[:,0]]); np.add.at(c_,r_.ravel(),1); P[k]=P[k]*.5+.5*S_[k]/c_[k][:,None]
+    P[k]-=N[k]*kant; p,f=glesa(P,f,antal,.4+np.isin(np.arange(len(P)),k)*.5); stycke(d,p,f,farg,mt); return Yta(p,f)
 def lockar(d,W,Y,h,n,kring,r,antal,oppning,seed,fl=1.):
     """permanent: ett moln av lockar som växer ihop, med små fåror. kring(i) ger platsen för locken"""
     L=[ell((0,3.2,-2),(9.6*W,10.2,10.6),20,14)]; g=np.random.default_rng(seed)
@@ -136,35 +140,39 @@ def tompa(n,sp):
         if normaler(p,f2)[c][2]<0: f2=f2[:,::-1]
         stycke(d,p,np.vstack([f,f2]),A([.05,.05,.06]),3.3); stycke(d,*ror([(q*6.2*W,1.7,9.9,.38),(q*8.6*W,1.7,6,.36),(q*9.6*W,1.5,-.5,.36)],6,5),A([.09,.08,.08]),3.3)
     stycke(d,*ror([(-1.2,1.9,10.7,.4),(0,2.3,10.9,.4),(1.2,1.9,10.7,.4)],4,5),A([.09,.08,.08]),3.3)
+exec(compile(open(f'{HAR}/monaansikte.py',encoding='utf-8').read(),'monaansikte','exec'))
 def monaform(P):
     """mjukare ansikte: smal käke, kortare haka, högre kindben, liten näsa och fylliga läppar. Ögon och mun sitter kvar där de målas"""
     P=P.copy(); x,y,z=P.T; fr=sm(-1,4,z); k=np.abs(x); ned=sm(-3.5,-12,y)*sm(-19,-14,y); x=x*(1-.25*ned*sm(-6,1,z)); y=y+1.7*fr*sm(-7,-12,y)*sm(-19,-13.5,y); z=z-.9*fr*ned
     nas=sm(2.9,1.6,k)*sm(-4.6,-3.6,P[:,1])*sm(3.2,1.,P[:,1])*fr; z=np.where(z>8.3,8.3+(z-8.3)*(1-.42*nas),z); x=x*(1-.2*nas)
     kb=np.exp(-((k-5.6)/1.9)**2-((P[:,1]+1.3)/1.7)**2)*fr; x=x+np.sign(x)*.4*kb; z=z+.45*kb
-    lap=np.exp(-(k/2.1)**2)*fr; z=z+lap*(.55*np.exp(-((P[:,1]+5.55)/.55)**2)+.75*np.exp(-((P[:,1]+6.9)/.65)**2)-.25*np.exp(-((P[:,1]+6.2)/.3)**2)-.35*np.exp(-((P[:,1]+8.4)/.6)**2))
     return np.c_[x,y,z]
 def mona(n,sp):
     """långt kopparrött hår i stora vågor med djup sidbena: en våg sveper över pannan och ner intill ena ögat, resten faller över axlarna och svänger ut i topparna. Ringar i öronen och ett födelsemärke"""
-    d,W,hud,Y,P,F=huvud(n,sp,0,0,monaform); h=hx(sp['hair'])
+    d,W,hud,Y,P,F=huvud(n,sp,0,0,monaform); h=hx(sp['hair']); monadelar(n,sp,YM[d])
     def fa(s_,v=0,f=.40):                                                                        # tecknat hår: tre rena toner, ljuset ligger i band tvärs över vågorna
         def g(P): q=np.sin(P[:,1]*f+v+.5*np.sin(P[:,0]*.5)); return mix(mix(h*.56*s_,h*s_,sm(-.5,-.32,q)),h*1.5*s_,sm(.62,.76,q))
         return g
     P,F=voxel([ell((0,4.9,-2.6),(10.7*W,10.9,11.2),28,20),ell((-.6,11.4,.4),(9.4*W,5.6,8.4),24,14),ell((-3.6,13,1.6),(5.6*W,4.4,6.2),18,12),ell((0,-5.5,-6.6),(10.8*W,12.5,6.4),24,18),*[ell((q*9.1*W,-2.6,-2.2),(3.2,9.5,5.2),16,12) for q in(-1,1)]],.55,7)
     fo=[([(3.9,15.2,-5),(3.9+x*.5,15.4,1),(3.9+x*1.2,11.4,7.6)],.7,.55) for x in(-8.4,-6,-3.4,-.9,1.9)]+[([(3*math.copysign(1,math.sin(a)),14.6,-4),(math.sin(a)*11*W,5,math.cos(a)*11-3),(math.sin(a+.2)*11.6*W,-5,math.cos(a+.2)*10.5-4)],.8,.6) for a in np.linspace(1.7,4.6,10)]
-    YH=skal(d,P,F,fa(.86,1.,.3),2.4,1500,lambda P:np.where(P[:,2]>.2,1-np.hypot((P[:,0]-.9)/(7.6*W),(P[:,1]+2.6)/11.4),-1),.7,fo)
+    YH=skal(d,P,F,fa(.86,1.,.3),2.4,1900,lambda P:np.where(P[:,2]>.2,1-np.hypot((P[:,0]-.9)/(7.6*W),(P[:,1]+2.6)/11.4),-1),.7,fo,14)
     g=np.random.default_rng(6)
     for lag,(m,y1,rr,ut) in enumerate(((11,-25,2.6,.3),(8,-21,2.5,1.9))):                         # de långa vågorna: grannarna svänger nästan i takt, så att det blir stora S
         for i in range(m):
             a=math.pi+(i/(m-1)*2-1)*(2.0-.2*lag); sx,cz=math.sin(a),math.cos(a); e=y1+4.5*(abs(i/(m-1)*2-1)**2)*(1 if lag==0 else .5)+g.uniform(-1.4,1.4); f=i*.33+lag*1.5; K=[]
-            for k,y in enumerate(np.linspace(7-3*lag,e,13)):
-                t=k/12; w_=2.1*math.sin(t*10.5+f)*min(1,t*2.2); flik=1.9*max(0,(t-.78)/.22)**1.6; R_=10.6+ut+1.5*math.sin(t*10.5+f+1.2)*min(1,t*2)+(1.6*t if y<-12 else 0)+flik
-                K.append(((sx*R_+math.cos(a)*w_)*W,y+flik*.45,cz*(R_*.86)-3.1*(1-t*.3)-sx*w_*(1 if sx>0 else -1)*.5,np.interp(t,[0,.12,.3,.6,.82,1],[.9,1.8,2.3,2.4,1.9,.15])*rr/2.4))
-            stycke(d,*ror(K,26,9,.66,(sx,0,cz)),fa(g.uniform(.88,1.1),f*1.4),2.4)
+            for k,y in enumerate(np.linspace(12.5-1.5*lag,e,13)):
+                t=k/12; w_=2.1*math.sin(t*10.5+f)*min(1,t*2.2); flik=1.9*max(0,(t-.78)/.22)**1.6; R_=10.6+ut-5.2*(1-min(1,t/.30))**1.6+1.5*math.sin(t*10.5+f+1.2)*min(1,t*2)+(1.6*t if y<-12 else 0)+flik
+                K.append(((sx*R_+math.cos(a)*w_)*W,y+flik*.45,cz*(R_*.86)-3.1*(1-t*.3)-sx*w_*(1 if sx>0 else -1)*.5,np.interp(t,[0,.14,.34,.6,.82,1],[.5,1.7,2.4,2.5,1.9,.15])*rr/2.4))
+            stycke(d,*ror(K,28,9,.66,(sx,0,cz)),fa(g.uniform(.95,1.05),f*1.9+lag*1.1+i*.5),2.4)
+            for o in(-.38,.3):                                                                   # strån även här
+                C=kurva(K,44)[int(11+5*(i%3)):int(38-3*((i+1)%3))]; m_=len(C); stycke(d,*ror([(x+cz*o*r_+sx*r_*.62,y,z-sx*o*r_+cz*r_*.62,.17*math.sin(math.pi*(.04+.92*j/(m_-1)))**.6) for j,(x,y,z,r_) in enumerate(C)],0,4,.8,(sx,0,cz)),h*.50,.3)
     for i,(K,s_) in enumerate((                                                                  # svepet från benan: över pannan, nära ögat, in under kindbenet och ut igen
         ([(4.6,13.2,4.6,1.1),(2.2,14.3,7.4,2.3),(-2.2,13.0,9.9,3.0),(-6.2,9.0,10.0,3.1),(-8.5,3.6,8.6,2.9),(-9.0,-1.8,7.8,2.5),(-7.6,-6.6,8.6,2.3),(-8.2,-11.2,8.9,2.4),(-10.6,-15.4,8.,2.2),(-10.4,-19.8,8.2,1.7),(-7.6,-23.2,9.6,.15)],1.06),
         ([(4.8,14.6,1.8,1.4),(.4,16.2,4.6,2.8),(-5.4,14.0,6.2,3.1),(-9.9,8.2,5.4,3.),(-11.6,1,4.4,2.8),(-10.4,-5.4,5.2,2.5),(-11.9,-11.6,5.2,2.5),(-13.6,-17,4.4,2.1),(-11.6,-22,5.4,1.6),(-13.8,-25.4,6.,.15)],.9),
         ([(4.6,13.4,5.0,1.2),(7.6,12.2,6.2,2.3),(10.0,7.2,4.8,2.6),(10.9,1,3.4,2.5),(9.9,-5,4.2,2.4),(10.9,-10.8,5.0,2.5),(12.8,-15.8,4.2,2.2),(11.2,-20.6,5.4,1.6),(13.2,-24,6.2,.15)],1.0))):
-        stycke(d,*ror([(x*W,y,z,r_) for x,y,z,r_ in K],30,11,.62,(0,.15,1)),fa(s_,i*1.3),2.4)
+        stycke(d,*ror([(x*W,y,z,r_) for x,y,z,r_ in K],38,14,.62,(0,.15,1)),fa(s_,i*1.3),2.4)
+        for o,a_,b_ in((-.36,.10,.70),(.34,.04,.95)):                               # tuschade strån längs locken
+            C=kurva([(x*W,y,z,r_) for x,y,z,r_ in K],60)[int(a_*59):int(b_*59)+1]; m=len(C); stycke(d,*ror([(x+o*r_,y,z+r_*.62*math.sqrt(1-o*o)+.03,.19*math.sin(math.pi*(.04+.92*j/(m-1)))**.6) for j,(x,y,z,r_) in enumerate(C)],0,4,.8,(0,0,1)),h*.50,.3)
     for q in(-1,1): stycke(d,*ror([(q*9.0*W+math.sin(a)*.5*q,-7.4+math.cos(a)*2.5,6.0+math.sin(a)*2.5,.34) for a in np.linspace(0,6.2832,21)],0,6,runda=(0,0)),A([.86,.66,.26]),3.3)
     p=Y.ra((3.5*W,-4.3,40),(0,0,-1)); stycke(d,*ell(p,(.3,.3,.18),7,5),A([.14,.07,.06]),.3)
 def gote(n,sp):

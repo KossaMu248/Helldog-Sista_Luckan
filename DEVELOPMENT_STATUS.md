@@ -723,3 +723,4 @@ Inte provat: riktig telefon, ljudet.
 - Inte prövat: ljudet och en riktig dator.
 - Mona omgjord: mjukare ansikte, vågigt kopparrött hår, tunga ögonlock och halvt leende, blinkar, leker med håret och står med höften ut. Går med lite sväng.
 - Testet `rorelse` svänger mycket av sig självt (55 till 203, gränsen är 110), även på oförändrad kod. Mest gäster på puben som studsar mot varandra. Kör om det flera gånger innan något skylls på en ändring.
+- Monas ansikte är nu riktiga former i Blender: ögon som tittar, lock som stängs, fransar, bryn och läppar som rör sig. Sminket är fortfarande målat. Röda naglar.
