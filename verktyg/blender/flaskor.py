@@ -63,7 +63,7 @@ p,f=voxel(B_,.24,4)
 # handflatan följer flaskan
 d=np.hypot(p[:,1]-yc,p[:,2]-zc); inne=d<GR+.05; s=(GR+.05)/np.maximum(d,1e-6); p[inne,1]=yc+(p[inne,1]-yc)*s[inne]; p[inne,2]=zc+(p[inne,2]-zc)*s[inne]
 n=normaler(p,f); dd=np.zeros(len(p))
-for x in X: dd+=bula(p,(x*.97,-6.0,-1.3),(.75,.8,.8),.1)
+for x in X: dd+=bula(p,(x*.97,-5.7,-1.4),(.75,.8,.8),.24)
 p=p+n*dd[:,None]; p,f=glesa(p,f,620)
 def fa_(P):
     h=np.broadcast_to(HUD,(len(P),3)).copy()
@@ -72,7 +72,7 @@ def fa_(P):
 stycke('grepp',p,f,fa_,1)
 for i,x in enumerate(X):
     # knubbiga som gästernas knytnävar: korta, tjocka och tätt ihop. De håller om sidan och når aldrig längre än halva flaskan
-    r=[1.16,1.2,1.16,1.06][i]; slut=[1.5,1.6,1.55,1.36][i]
+    r=[1.16,1.2,1.16,1.06][i]; slut=[1.28,1.36,1.32,1.14][i]
     K=[(x*.96,-4.4,-.3,r*1.0),(x*.98,-5.7,-.3,r*1.08)]+[pa(slut*u,r*(1.06-.05*j),x,ut) for j,(u,ut) in enumerate(((.36,.15),(.6,.12),(.81,.05),(1,-.02)))]
     finger('grepp',K,(0,math.sin(slut)*-1,math.cos(slut)*-1),10,10)
 # tummen: går emot från andra hållet, snett uppåt längs halsen
