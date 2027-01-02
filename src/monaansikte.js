@@ -17,5 +17,5 @@ const MONAAN=(()=>{const del=BLMOD(LANDEL),K=k=>del("mona_"+k);
   const V=[.3,1,.1,0,0,0,0];let mu=0,pu=0,lx=0,ly=0;const mot=(a,b,f)=>Math.abs(b-a)<.004?b:a+(b-a)*f;
   m.an3=(s,dt)=>{const L=LAGE[s.mood]||LAGE.lugn,f=v=>1-Math.exp(-dt*v);for(let i=0;i<7;i++)V[i]=mot(V[i],L[i],f(9));mu=mot(mu,cl(s.mun>.05?s.mun:0,0,1.15),f(26));pu=mot(pu,s.puss||0,f(11));lx=mot(lx,s.lx||0,f(14));ly=mot(ly,s.ly||0,f(10));
    for(const e of O){const st=s.bl||s.vink&&e.k>0;e.s=mot(e.s,st?1:0,f(st?30:17));e.lock.satt([cl(V[0]+(1-V[0])*e.s-(e.k<0&&s.vink?.06:0),0,1)]);e.gl.visible=e.s<.45;e.b.rotation.set(-ly*.2,e.k*lx*.24+(-.035),0);/* brynet följer med ögat när hon blinkar */const upp=e.k<0?V[1]:V[2];e.bryn.satt([cl(upp*(1-V[3])-(s.vink&&e.k>0?.35*e.s:0),-.4,1.2),V[3]])}
-   const o=Math.min(1,mu)*(1-.5*pu),q=1-o*.75;lapp.satt([o,V[4]*q*(1-pu),V[5]*q,cl(V[6]*q+pu,0,1)]);tand.visible=o>.12||V[4]*q>.3};
+   const o=Math.min(1,mu)*(1-.5*pu),q=1-o*.75;lapp.satt([o,V[4]*q*(1-pu),V[5]*q,cl(V[6]*q+pu,0,1)]);tand.visible=pu<.35&&(o>.12||V[4]*q>.3)};
   m.an3({mood:"lugn",mun:0},9);return m.an3}})();
