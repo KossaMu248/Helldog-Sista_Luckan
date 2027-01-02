@@ -146,6 +146,8 @@ Tornet står i skogen vid gården, mellan spången och rejvet. Stegen går att k
 
 **Mellan byn och kyrkan** står likadana granar på vägen. De går bara att dra undan från byns håll (`S.by.oppen`). Tills dess ser den som kommer med bussen bara skog väster om församlingshemmet. Därefter kan man gå mellan dem åt båda håll.
 
+**Yxan**: granarna är för tunga för händerna. Roffe försöker, och får veta att det sitter en yxa i en huggkubbe någonstans i byn. Den sitter vid brunnen och lossnar på tredje rycket, men är slö. Slipstenen står utanför logen. Sedan hugger han undan de sex granarna en i taget och yxan hamnar i kubben igen. `S.by.yxa`: 0 inget, 1 vet, 2 slö, 3 vass. Man kan hitta kubben först också.
+
 ## Regler för byn och tornet
 - Mått och hinder i `BY`, aldrig egna siffror någon annanstans. En ny sak som står på marken ska in med `BY.sma()` eller i `BY.H_`.
 - Allt högt byggs med `tona:1`, så att det löses upp när det står mellan kameran och Roffe.

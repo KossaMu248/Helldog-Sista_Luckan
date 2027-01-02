@@ -21,6 +21,7 @@ Filerna slås ihop i en gemensam scope, i den här ordningen:
 - `blmodell.js`: packar upp dem (`BLMOD`). `ROFM()` ger allt för `SP.roffe`, huvud och händer för `badroffe` och `sjukroffe`, `HELM()` hela `SP.hund`. Ligger efter `figur.js` så att byggtrådarna slipper den
 - `lantform.js`: hur raggarna (Conny, Tompa, Mona), bönderna (Göte, Ingvar, Britta) och de åtta i Kyrkbyn ser ut (`LANTF`, läggs i `SP`). `landmodell.js`: deras huvuden och det de har ovanpå kläderna (`LANDEL`), skrivs av `verktyg/blender/bygg.py land`: ändra aldrig i filen. `LANDM()` i `blmodell.js` lägger det på folkets kroppar
 - `kvast.js`: kvasten (`KVASTG()` ger `KVG` i `gfx.js`) och dammet (`KVAST.damm()`). `kvastmodell.js`: formen (`KVDEL`), skrivs av `verktyg/blender/bygg.py kvast /tmp`: ändra aldrig i filen
+- `redskap.js`: spaden, yxan och högaffeln (`REDS` rörelserna, `REDK` tiderna, jorden, spånen och gnistorna som flyger, `REDSKG()` ger `REDG` i `gfx.js`). `redskapsmodell.js`: formerna (`REDDEL`), skrivs av `verktyg/blender/bygg.py redskap /tmp`: ändra aldrig i filen
 - `flaskor.js`: flaskorna Roffe dricker ur (`FLMATT` måtten, `FLASKOR.nasta()` väljer ett nytt märke varje gång, `FLASKG()` ger `FLG` i `gfx.js`: glas, vätska som sjunker, lapp, handen som griper). `flaskormodell.js`: formerna och handen (`FLDEL`), skrivs av `verktyg/blender/bygg.py flaskor /tmp`: ändra aldrig i filen
 - `folkmodell.js`: folkets former, gjorda i Blender (`FOLKM`). Skrivs av `verktyg/folk/folk.py`: ändra aldrig i filen. En form per plagg, byxa, sko och hand som delas av alla människor utom Roffe, och ett eget huvud för den som har `bl:"namn"` i `data.js`. Packas upp på huvudtråden när någon behöver det, ligger därför efter `figur.js`
 - `logga.js`: Helldogs märke. `HUNDI` är hunden med korven, utklippt ur ägarens egen bild (webp i filen). `emblem()` ritar hunden (färg eller enfärgad), `loggan()` hela märket med namn och klingor. Bilden avkodas innan `boot()` ritar något. `sliten()` och `stampel()` målar märket i en enda färg som flagnat. På röda vagnar är hunden samma benvita färg som bokstäverna, aldrig i eldfärger
@@ -82,6 +83,9 @@ Filerna slås ihop i en gemensam scope, i den här ordningen:
 - `torget.js`: den nya delen av stan i öster: torget, busskuren med kaffeautomaten, bion, hotellet, tvättomaten, färjan (`TORGPL` det man kan göra, `TORGG()` utseendet). Måtten i `TORG` i `draw.js`, husen i `B_` i `gfx.js`, skyltarna i `SIGNS`. Beskrivs i `CITY_WORLD.md`
 - `kyrkbacken.js`: området Kyrkbacken: `KYB` måtten och hindren, `iKB()` om Roffe är där, `iKBin()` vilket rum, `friKB()` var man får gå. Beskrivs i `CHURCH_HILL.md`
 - `kyrkgfx.js`: hur Kyrkbacken ser ut (`KYRKG()`), byggs vid första besöket och aldrig vid starten
+- `kyrkinre.js`: kyrkans möbler (`KYRKINRE()`): bänkarna, altaret med skåpet, predikstolen, dopfunten, biktstolen, harmoniet, ljusbäraren, pelarna
+- `soppkok.js`: församlingshemmet inne (`HEMG()`): köket, disken, långborden, gåvobordet, pianot, väggarna
+- `byhinder.js`: det fasta i kyrkan och byn som inget annat hinder täcker. Skrivs av `verktyg/byhinder.py`: ändra aldrig i filen, kör om den när ett hus, en möbel eller en sak flyttats där
 - `kyrkliv.js`: det man gör där (`KYBL`, inställningar i `KYBK`, läget i `S.kb`): bussen, mässan, bönen, bikten, ljusen, gravarna, Rosa, soppköket, gåvorna, sjukhuset och vakan. Texterna överst: `PREDIK`, `BONL`, `BIKT`, `BOTG`, `GOSTA`, `SOPPG`
 - `resval.js`: taxins fråga "Vart ska vi?" (`RESV`, målen i `MAL`, priserna i `RESVK`). Bussen ligger i `kyrkliv.js`
 - `banksits.js`: bänkarna man kan sitta på (`BNK`, inställningar i `BNKK`, det Roffe säger i `BNKR`). `BNK.L` är bänkarna, `plats()` närmaste lediga plats, `ned()` sätter en av de andra
@@ -437,3 +441,12 @@ Systemen och deras kopplingar: `GAME_SYSTEMS.md`. Staden: `CITY_WORLD.md`, `STRE
 - Spelet pausar inte när man klickar på en annan skärm, bara när fliken göms.
 - Vattentunnan: `DOPP` tiderna, `doppPose()` rörelsen. Huvudet flyttas till tunnans mitt (`dpW` i `gfx.js`), aldrig genom sidan, och det ryker ordentligt: han är glödhet.
 - `whoSp()` letar bland dem som står där först, sedan bland alla namngivna kunder: annars saknas bilden i dialogen.
+- Redskap med långt skaft hålls alltid med `red` på posen (`redskap.js`): redskapet har sin plats, båda händerna läggs på skaftet, tummarna mot arbetsänden. Rita aldrig en spade mellan två händer, och låt aldrig någon hugga, gräva eller sopa med tomma händer: ägaren ser det direkt.
+- En hand som ska nå något riktigt (en annan persons arm, ett fat, en kant): `hv` på figuren (`gfx.js`), en punkt i världen per hand. Gissa aldrig med en pose: doktor Tandberg höll i luften.
+- Den öppna graven blir djupare för varje kväll (`GRAVL.gravY()`), stegen står på botten och lutar mot västra väggen (`STX`, `STL`), och Roffe går ner och upp på den (`trappa()`). `BYL.lig` med `f` är en fri plats för Roffe, en funktion av tiden.
+- Det man äter ska ätas: saken i handen, bett för bett (`SJUV.at()`, `gap` öppnar munnen).
+- Ljus kan tändas på alla stenar, också hos Pihl och Stina (`GRAVL.tandE()`, plats 0 till 2 efter `GRAVAR`). Gösta får ett ljus bara om han är förlåten. De tre räknas inte i "alla ljusen".
+- Yxan i byn (`S.by.yxa` 0 till 3): granarna mot kyrkan går bara att hugga med den, den sitter i huggkubben vid brunnen och slipas vid logen. Den syns över axeln när han bär den och i kubben annars.
+- Sitsar i byn: `bank` med höjd och rygg, som på Kyrkbacken. Måtten står i `BY` (`sitsB`, `stolS`, `stolR`, `KS`). Kärrans bock är bred nog för två, och hästen går 142 framför.
+- Inga nakna lådor och cylindrar som möbler: svarva (`LatheGeometry`), runda (`mjukLada()`) eller gör det i Blender. Det som kommer från `PR` får inte gå genom `smalt()`, då blir det svart. Ett piano eller en orgel ska stå mot norra väggen, annars ser man bara baksidan.
+- Skyltar i byn: `skylt()` och `malad()` i `bygfx.js`, riktiga plankor med ram, stolpar och flagnad färg. Minsta text 7.

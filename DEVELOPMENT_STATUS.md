@@ -701,3 +701,11 @@ Inte provat: riktig telefon, ljudet.
 - Ljuset på figurerna är mjukare. Jackans nedre text syns. Bilder saknas inte längre på de namngivna kunderna.
 - Slå till, ketchuptanten mer sällan, lockelserna bara en gång, ingen paus när man byter skärm.
 - Inte prövat: ljudet (bara att det inte finns brus i koden) och en riktig dator med grafikkort.
+
+## Kyrkbacken och Kyrkbyn, andra genomgången (2 januari 2027)
+- Nya redskap gjorda i Blender: spade, yxa och högaffel, hållna med båda händerna. Roffe går ner i graven på stegen, gräver, slänger upp jorden och klättrar upp. Samma spade på gårdens potatisland.
+- Blodcentralen: doktorn står intill, håller om handleden och sätter nålen i den uppkavlade armen. Påsen bärs i båda händerna. Bullen äts i tre bett.
+- Ljus hos Pihl, Stina och (om han är förlåten) Gösta.
+- Soppköket och kyrkans möbler är ombyggda. Gåvobordet visar de riktiga sakerna från vagnen.
+- Byn: yxan, nya skyltar, bänk vid brunnen, bredare kuskbock, pallen och stolarna i rätt höjd, och omkring 800 små hinder uppmätta i bilden så att Roffe inte går genom trappor, trävirke och lådor.
+- Inte prövat: en riktig dator, rörelserna i full fart (bara bild för bild) och ljudet.
