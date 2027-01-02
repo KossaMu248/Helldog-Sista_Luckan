@@ -62,7 +62,7 @@ const GOR=(()=>{
   /* det han gör innan dagen börjar, i stan (dagstart.js) */start(q,dt){DAGS.tick(q,dt)},
   salj(q){if(q.fas==="ga")fas("ge");if(q.t>1.2)slut()}};
  const ut_=q=>{fas("oppUt",q);noise(.35,320,.22);noise(.9,2400,.16)};
- return{start,slut,planta,FLOT,mj,
+ return{start,slut,planta,FLOT,mj,ga,
   tick(dt){if(P.anga>0)P.anga-=dt;const q=P.gor;/* handduken är på tills han slutat ryka, eller ska göra något annat */if(P.rock&&!(q&&q.k==="bastu")&&(q||!(P.anga>0)||P.in||P.beast>0||G.lag||!iSkog()))P.rock=0;if(!q)return;if(P.in||P.lock||P.beast>0||P.fall>0||P.gomd||P.boja||G.slakt||G.kl||G.kok||G.lag||G.over||G.supt||iSkog()===(q.k==="start"))return slut(1);q.t+=dt;T_[q.k](q,dt)},
   nara(){const q=P.gor;if(!q)return;const f=q.fas;
    if(q.k==="start")return f==="sitt"?{n:q.p.sitt?"Res dig":"Klar",f:DAGS.res}:null;

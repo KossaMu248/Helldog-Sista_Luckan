@@ -26,7 +26,7 @@ T=r'''()=>{const fel=window.FEL_S=[],ut={},ok=(v,t)=>{if(!v&&fel.length<40)fel.p
  /* 10 tunnan: huvudet hamnar i den, inte genom den */
  {ny();P.x=WX+TUNNA.X-40;P.y=412+TUNNA.Z/KZ;G.kok={t:30,ok:0,n:0};doppa();let m=99,d=0;for(let i=0;i<50;i++){update(.05);render();if(G.dopp&&G.dopp.t>1.2&&G.dopp.t<2.8){const h=R3.huvud?R3.huvud():null;if(h)d=Math.max(d,Math.hypot(h.x-TUNNA.X,h.z-TUNNA.Z))}}ok(d<6,"huvudet utanför tunnan "+d);vant(5);ok(!G.dopp,"fastnar i tunnan");P.lock=false;G.kok=null}
  /* 11 stolen: han reser sig på en stund, inte i ett ryck */
- {ny();P.x=WX+STOLP[0]-50;P.y=412+(STOLP[1]+10)/KZ;DAGS.sitt();vant(1);ok(P.gor,"sitter inte");DAGS.res();let h=0,x=P.x,y=P.y;for(let i=0;i<40;i++){update(.05);h=Math.max(h,Math.hypot(P.x-x,(P.y-y)*KZ));x=P.x;y=P.y}ok(!P.gor&&h<14,"rycker upp ur stolen "+h)}
+ {ny();P.x=WX+STOLP[0]-50;P.y=412+(STOLP[1]+10)/KZ;DAGS.sitt();{/* går dit och sätter sig, teleporteras inte */let h=0,x=P.x,y=P.y;const f=new Set();for(let i=0;i<120&&P.gor&&P.gor.fas!=="sitt";i++){update(.05);f.add(P.gor&&P.gor.fas);h=Math.max(h,Math.hypot(P.x-x,(P.y-y)*KZ));x=P.x;y=P.y}ok(h<9&&f.has("ga")&&f.has("ner"),"teleporteras till stolen "+h+[...f])}vant(1);ok(P.gor&&P.gor.fas==="sitt","sitter inte");DAGS.res();let h=0,x=P.x,y=P.y;for(let i=0;i<40;i++){update(.05);h=Math.max(h,Math.hypot(P.x-x,(P.y-y)*KZ));x=P.x;y=P.y}ok(!P.gor&&h<14,"rycker upp ur stolen "+h)}
  if(window.ERR&&ERR.length)fel.push(ERR.join().slice(0,300));return JSON.stringify({fel:fel.length?fel:"inga",ut})}'''
 if __name__=="__main__":
   with sync_playwright() as p:
