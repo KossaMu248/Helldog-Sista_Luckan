@@ -3,7 +3,7 @@
 # Ansiktet målas av malaAnsikte() i figur.js: näsa, ögon och mun måste sitta kvar.
 exec(compile(open(f'{HAR}/delat.py',encoding='utf-8').read(),'delat','exec'))
 TAT={}   # det täta skinnet, innan punkterna glesas ut: håret formas på det
-def huvud(n,sp,alder=0,rynk=.6):
+def huvud(n,sp,alder=0,rynk=.6,form=None):
     """skinnet: öronhålen fylls, mjukare näsa, kindben och haka. alder 0-1 ger fåror"""
     d=n+'_head'; W=1.08 if sp.get('w',1)>1.08 else .94 if sp.get('w',1)<.9 else 1; hud=hx(sp['skin']); P,F,_,_=BAS[d]
     P,F=voxel([(P,F),*[ell((k*8.72*W,-.3,-1),(1.65,3.9,3.1),20,12) for k in(-1,1)],*[ell((k*3.3*W,.9,7.5),(1.7,1.4,1.7)) for k in(-1,1)],*[ell((k*1.35,-2.45,9.7),(.95,.85,1.15)) for k in(-1,1)]],.36,4)
@@ -15,7 +15,7 @@ def huvud(n,sp,alder=0,rynk=.6):
     dd+=bula(P,(0,2.6,9.4),(.8,1,1.5),-.25)
     if alder:
         for y,dj in((5.6,.24),(7,.28)): dd+=alder*veck(P,[(-4,y-.3,9),(-1.4,y+.2,9.4),(1.6,y,9.4),(4,y-.4,9)],.3,dj)
-    P=mjuka(P+N*dd[:,None],F,1); TAT[d]=(P,F); an=sm(2,6,P[:,2])*sm(-13,-9,P[:,1]); P,F=glesa(P,F,1500,np.clip(.1+an*.8,0,1)); Y=Yta(P,F); stycke(d,P,F,hud,1); return d,W,hud,Y,P,F
+    P=mjuka(P+N*dd[:,None],F,1); P=P if form is None else form(P); TAT[d]=(P,F); an=sm(2,6,P[:,2])*sm(-13,-9,P[:,1]); P,F=glesa(P,F,1500,np.clip(.1+an*.8,0,1)); Y=Yta(P,F); stycke(d,P,F,hud,1); return d,W,hud,Y,P,F
 def harform(d,farg,linje,tjock,faror,antal=620,djup=.42,br=.42,ljus=()):
     """håret som en enda slät form på skallen: tunt vid hårfästet, tjockare uppåt. faror: kammade linjer, ljus: dagrar. Lösa tofsar hör bara hemma i kanterna"""
     P,F=TAT[d]; l=linje(P); m=l>-.1; f=F[m[F].all(1)]; u=np.unique(f); ix=np.full(len(P),-1); ix[u]=np.arange(len(u)); N=normaler(P,F)[u]; P=P[u]; l=l[u]; f=ix[f]; Y=Yta(P,f); t=sm(0,2.6,l); ut=.12+t*(tjock(P) if callable(tjock) else tjock); dd=np.zeros(len(P)); mork=np.zeros(len(P))
@@ -136,22 +136,37 @@ def tompa(n,sp):
         if normaler(p,f2)[c][2]<0: f2=f2[:,::-1]
         stycke(d,p,np.vstack([f,f2]),A([.05,.05,.06]),3.3); stycke(d,*ror([(q*6.2*W,1.7,9.9,.38),(q*8.6*W,1.7,6,.36),(q*9.6*W,1.5,-.5,.36)],6,5),A([.09,.08,.08]),3.3)
     stycke(d,*ror([(-1.2,1.9,10.7,.4),(0,2.3,10.9,.4),(1.2,1.9,10.7,.4)],4,5),A([.09,.08,.08]),3.3)
+def monaform(P):
+    """mjukare ansikte: smal käke, kortare haka, högre kindben, liten näsa och fylliga läppar. Ögon och mun sitter kvar där de målas"""
+    P=P.copy(); x,y,z=P.T; fr=sm(-1,4,z); k=np.abs(x); ned=sm(-3.5,-12,y)*sm(-19,-14,y); x=x*(1-.25*ned*sm(-6,1,z)); y=y+1.7*fr*sm(-7,-12,y)*sm(-19,-13.5,y); z=z-.9*fr*ned
+    nas=sm(2.9,1.6,k)*sm(-4.6,-3.6,P[:,1])*sm(3.2,1.,P[:,1])*fr; z=np.where(z>8.3,8.3+(z-8.3)*(1-.42*nas),z); x=x*(1-.2*nas)
+    kb=np.exp(-((k-5.6)/1.9)**2-((P[:,1]+1.3)/1.7)**2)*fr; x=x+np.sign(x)*.4*kb; z=z+.45*kb
+    lap=np.exp(-(k/2.1)**2)*fr; z=z+lap*(.55*np.exp(-((P[:,1]+5.55)/.55)**2)+.75*np.exp(-((P[:,1]+6.9)/.65)**2)-.25*np.exp(-((P[:,1]+6.2)/.3)**2)-.35*np.exp(-((P[:,1]+8.4)/.6)**2))
+    return np.c_[x,y,z]
 def mona(n,sp):
-    """långt rött hår i stora vågor med sidbena: en våg faller ner intill ena ögat, resten ligger över axlarna. Ringar i öronen och ett födelsemärke"""
-    d,W,hud,Y,P,F=huvud(n,sp,0,.1); h=hx(sp['hair']); fa=lambda s_,v=0:lambda P:mix(h*.74*s_,h*1.3*s_,.5+.5*np.sin(P[:,0]*.9+np.sin(P[:,1]*.45+v)*2.2+v))
-    P,F=voxel([ell((0,4.8,-2.4),(11.0*W,11.0,11.4),28,20),ell((1.6,11.6,1.2),(8.6*W,5.2,8.2),22,14),ell((0,-5.5,-6.4),(11.2*W,12.5,6.6),24,18),*[ell((q*9.4*W,-2.6,-1.4),(3.4,9.5,5.6),16,12) for q in(-1,1)]],.55,7)
-    fo=[([(3.4,15.6,-4),(3.4+x*.55,15,2),(3.4+x*1.25,11,8.4)],.8,.6) for x in(-7.5,-5,-2.6,0,2.4)]+[([(3*math.copysign(1,math.sin(a)),14.6,-4),(math.sin(a)*11*W,5,math.cos(a)*11-3),(math.sin(a+.2)*11.6*W,-5,math.cos(a+.2)*10.5-4)],.8,.6) for a in np.linspace(1.7,4.6,10)]
-    YH=skal(d,P,F,fa(1),2.4,1500,lambda P:np.where(P[:,2]>.2,1-np.hypot((P[:,0]-.3)/(7.3*W),(P[:,1]+3.2)/9.6),-1),.7,fo)
+    """långt kopparrött hår i stora vågor med djup sidbena: en våg sveper över pannan och ner intill ena ögat, resten faller över axlarna och svänger ut i topparna. Ringar i öronen och ett födelsemärke"""
+    d,W,hud,Y,P,F=huvud(n,sp,0,0,monaform); h=hx(sp['hair'])
+    def fa(s_,v=0,f=.40):                                                                        # tecknat hår: tre rena toner, ljuset ligger i band tvärs över vågorna
+        def g(P): q=np.sin(P[:,1]*f+v+.5*np.sin(P[:,0]*.5)); return mix(mix(h*.56*s_,h*s_,sm(-.5,-.32,q)),h*1.5*s_,sm(.62,.76,q))
+        return g
+    P,F=voxel([ell((0,4.9,-2.6),(10.7*W,10.9,11.2),28,20),ell((-.6,11.4,.4),(9.4*W,5.6,8.4),24,14),ell((-3.6,13,1.6),(5.6*W,4.4,6.2),18,12),ell((0,-5.5,-6.6),(10.8*W,12.5,6.4),24,18),*[ell((q*9.1*W,-2.6,-2.2),(3.2,9.5,5.2),16,12) for q in(-1,1)]],.55,7)
+    fo=[([(3.9,15.2,-5),(3.9+x*.5,15.4,1),(3.9+x*1.2,11.4,7.6)],.7,.55) for x in(-8.4,-6,-3.4,-.9,1.9)]+[([(3*math.copysign(1,math.sin(a)),14.6,-4),(math.sin(a)*11*W,5,math.cos(a)*11-3),(math.sin(a+.2)*11.6*W,-5,math.cos(a+.2)*10.5-4)],.8,.6) for a in np.linspace(1.7,4.6,10)]
+    YH=skal(d,P,F,fa(.86,1.,.3),2.4,1500,lambda P:np.where(P[:,2]>.2,1-np.hypot((P[:,0]-.9)/(7.6*W),(P[:,1]+2.6)/11.4),-1),.7,fo)
     g=np.random.default_rng(6)
-    for lag,(m,y1,rr,ut) in enumerate(((11,-25,2.5,.2),(9,-20,2.3,1.5))):                          # de långa vågorna: runt nacken och fram över axlarna
+    for lag,(m,y1,rr,ut) in enumerate(((11,-25,2.6,.3),(8,-21,2.5,1.9))):                         # de långa vågorna: grannarna svänger nästan i takt, så att det blir stora S
         for i in range(m):
-            a=math.pi+(i/(m-1)*2-1)*(2.02-.2*lag); sx,cz=math.sin(a),math.cos(a); e=y1+4.5*(abs(i/(m-1)*2-1)**2)*(1 if lag==0 else .5)+g.uniform(-1,1); f=g.uniform(0,6.28) if lag else i*1.1; K=[]
-            for k,y in enumerate(np.linspace(7-3*lag,e,9)): t=k/8; w_=1.25*math.sin(t*9+f)*min(1,t*2.5); R_=(10.6+ut+.9*math.sin(t*3.1)+(1.6*t if y<-12 else 0)); K.append(((sx*R_+math.cos(a)*w_)*W,y,cz*(R_*.86)-3.1*(1-t*.3)-sx*w_*(1 if sx>0 else -1)*.5,(.9,1.6,2.1,2.4,2.5,2.4,2.1,1.5,.25)[k]*rr/2.4))
-            stycke(d,*ror(K,20,9,.72,(sx,0,cz)),fa(g.uniform(.86,1.14),i*1.7),2.4)
-    for i,(K,s_) in enumerate((([(4.2,13.6,5.4,1.5),(.6,13.4,8.6,2.5),(-4.4,10.2,10.3,2.8),(-7.9,4.6,9.0,2.6),(-8.9,-2,7.4,2.3),(-7.7,-8.6,7.5,2.2),(-9.4,-15,7.4,2.1),(-8.2,-20.5,8.2,.3)],1.12),([(4.6,14.6,3,1.6),(-.8,15,6.2,2.7),(-6.6,12,7.2,2.9),(-9.8,5.6,6,2.7),(-10.9,-2,4.6,2.5),(-10,-10,4.6,2.4),(-11.6,-17,5,2.1),(-10.6,-23,5.6,.3)],.95),([(4.4,13.4,5.6,1.3),(7.2,11.6,7.2,2.1),(9.,6.4,5.8,2.2),(9.7,0,3.4,1.9),(9.3,-5,2,.3)],1.05))):
-        stycke(d,*ror([(x*W if abs(x)<9.5 else x*W,y,z,r_) for x,y,z,r_ in K],24,11,.66,(0,.15,1)),fa(s_,i*2.3),2.4)                                                    # vågen från benan
-    for q in(-1,1): stycke(d,*ror([(q*9.9*W+math.sin(a)*.5*q+(1.2 if q<0 else 0)*0,-7.4+math.cos(a)*2.7,4.2+math.sin(a)*2.7,.34) for a in np.linspace(0,6.2832,21)],0,6,runda=(0,0)),A([.86,.66,.26]),3.3)
-    p=Y.ra((3.9*W,-4.2,40),(0,0,-1)); stycke(d,*ell(p,(.34,.34,.2),7,5),A([.14,.07,.06]),.3)
+            a=math.pi+(i/(m-1)*2-1)*(2.0-.2*lag); sx,cz=math.sin(a),math.cos(a); e=y1+4.5*(abs(i/(m-1)*2-1)**2)*(1 if lag==0 else .5)+g.uniform(-1.4,1.4); f=i*.33+lag*1.5; K=[]
+            for k,y in enumerate(np.linspace(7-3*lag,e,13)):
+                t=k/12; w_=2.1*math.sin(t*10.5+f)*min(1,t*2.2); flik=1.9*max(0,(t-.78)/.22)**1.6; R_=10.6+ut+1.5*math.sin(t*10.5+f+1.2)*min(1,t*2)+(1.6*t if y<-12 else 0)+flik
+                K.append(((sx*R_+math.cos(a)*w_)*W,y+flik*.45,cz*(R_*.86)-3.1*(1-t*.3)-sx*w_*(1 if sx>0 else -1)*.5,np.interp(t,[0,.12,.3,.6,.82,1],[.9,1.8,2.3,2.4,1.9,.15])*rr/2.4))
+            stycke(d,*ror(K,26,9,.66,(sx,0,cz)),fa(g.uniform(.88,1.1),f*1.4),2.4)
+    for i,(K,s_) in enumerate((                                                                  # svepet från benan: över pannan, nära ögat, in under kindbenet och ut igen
+        ([(4.6,13.2,4.6,1.1),(2.2,14.3,7.4,2.3),(-2.2,13.0,9.9,3.0),(-6.2,9.0,10.0,3.1),(-8.5,3.6,8.6,2.9),(-9.0,-1.8,7.8,2.5),(-7.6,-6.6,8.6,2.3),(-8.2,-11.2,8.9,2.4),(-10.6,-15.4,8.,2.2),(-10.4,-19.8,8.2,1.7),(-7.6,-23.2,9.6,.15)],1.06),
+        ([(4.8,14.6,1.8,1.4),(.4,16.2,4.6,2.8),(-5.4,14.0,6.2,3.1),(-9.9,8.2,5.4,3.),(-11.6,1,4.4,2.8),(-10.4,-5.4,5.2,2.5),(-11.9,-11.6,5.2,2.5),(-13.6,-17,4.4,2.1),(-11.6,-22,5.4,1.6),(-13.8,-25.4,6.,.15)],.9),
+        ([(4.6,13.4,5.0,1.2),(7.6,12.2,6.2,2.3),(10.0,7.2,4.8,2.6),(10.9,1,3.4,2.5),(9.9,-5,4.2,2.4),(10.9,-10.8,5.0,2.5),(12.8,-15.8,4.2,2.2),(11.2,-20.6,5.4,1.6),(13.2,-24,6.2,.15)],1.0))):
+        stycke(d,*ror([(x*W,y,z,r_) for x,y,z,r_ in K],30,11,.62,(0,.15,1)),fa(s_,i*1.3),2.4)
+    for q in(-1,1): stycke(d,*ror([(q*9.0*W+math.sin(a)*.5*q,-7.4+math.cos(a)*2.5,6.0+math.sin(a)*2.5,.34) for a in np.linspace(0,6.2832,21)],0,6,runda=(0,0)),A([.86,.66,.26]),3.3)
+    p=Y.ra((3.5*W,-4.3,40),(0,0,-1)); stycke(d,*ell(p,(.3,.3,.18),7,5),A([.14,.07,.06]),.3)
 def gote(n,sp):
     """kal med krans, grön foderkeps högt på huvudet, stora öron"""
     d,W,hud,Y,P,F=huvud(n,sp,1,1.1); oron(d,W,hud,Y,n_=1.2); h=hx(sp['hair']); hc=hx(sp['hc']); under_mossa(d,W,Y,P,F,h,5,-3.5,2.4)
@@ -360,7 +375,7 @@ def pa_tompa(n,sp):
 def pa_mona(n,sp):
     """svart skinn: kort jacka, smala byxor, rött skärp och röda klackskor. Hela figuren är egen: bål, armar, ben och skor"""
     d=n+'_bal'; hud=hx(sp['skin']); SK=A([.115,.105,.125]); ROD_=A([.66,.09,.09]); GULD=A([.86,.66,.26])
-    P,F=kropp_(n,[ell((0,35.5,-.8),(10.4,10,7.2),24,16),ror([(0,30,-.4,9.2),(0,23,-.3,7.9),(0,17,-.3,7.2),(0,10,-.6,9.),(0,4,-.8,10.8)],16,24,.80,(0,0,1)),ell((0,.5,-1.),(12.3,8.6,9.4),24,16),ror([(0,43,-1.4,4.2),(0,52,.2,3.9)],8,14)]+[ell((q*4.5,32.8,4.7),(5.5,5.3,5.1),16,12) for q in(-1,1)]+[ror([(q*3,44,-1.3,3.3),(q*8,42.6,-1.2,3.8),(q*12.6,40.6,-1,4.2)],10,12) for q in(-1,1)],.62,5)
+    P,F=kropp_(n,[ell((0,35.5,-.8),(10.4,10,7.2),24,16),ror([(0,30,-.4,9.2),(0,23,-.3,7.6),(0,17,-.3,6.8),(0,10,-.6,8.9),(0,4,-.8,11.2)],16,24,.80,(0,0,1)),ell((0,.5,-1.),(12.9,8.8,9.7),24,16),ror([(0,43,-1.4,4.2),(0,52,.2,3.9)],8,14)]+[ell((q*4.5,32.8,4.7),(5.5,5.3,5.1),16,12) for q in(-1,1)]+[ror([(q*3,44,-1.3,3.3),(q*8,42.6,-1.2,3.8),(q*12.6,40.6,-1,4.2)],10,12) for q in(-1,1)],.62,5)
     p,f=glesa(P,F,1100); stycke(d,p,f,hud,1); Y=Yta(P,F)
     skaldel(d,n,lambda P:np.minimum(P[:,1]-7,40.2-np.abs(P[:,0])*.06-P[:,1]),A([.075,.07,.085]),.3,900,.35,.4)                                # svart topp, rak upptill
     skaldel(d,n,lambda P:9.6-P[:,1],SK,3.3,700,.45,.5)

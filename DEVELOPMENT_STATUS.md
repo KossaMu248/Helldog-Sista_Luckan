@@ -721,3 +721,4 @@ Inte provat: riktig telefon, ljudet.
 - Omgjorda: käken öppnas på riktigt och skägget följer med, tänder, svalg, en tunga som rullar ut, mjuka skaft, ögonlock som spänns, hjärtan som slår och bryn som flyger av. Tre bilder i stället för en. Roffes svar är bytt till "Jag vet. De brukar komma tillbaka."
 - Böjda former i närbilder uppdaterades aldrig efter första bilden. Rättat i `R3.scen()`.
 - Inte prövat: ljudet och en riktig dator.
+- Mona omgjord: mjukare ansikte, vågigt kopparrött hår, tunga ögonlock och halvt leende, blinkar, leker med håret och står med höften ut. Går med lite sväng.
