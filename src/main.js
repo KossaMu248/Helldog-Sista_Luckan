@@ -22,10 +22,10 @@ document.addEventListener("visibilitychange",()=>{if(!AC||!document.body.classLi
 function audio(){ljudVag();if(AC){AC.resume();return}try{AC=new(window.AudioContext||webkitAudioContext)();AC.resume();MG=AC.createGain();const cp=AC.createDynamicsCompressor();LJF=AC.createBiquadFilter();LJF.type="lowpass";LJF.frequency.value=20000;LJF.Q.value=.3;DUCK=AC.createGain();MG.connect(DUCK).connect(LJF).connect(cp).connect(AC.destination);MG.gain.value=S.vol;
  NB=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate);const d=NB.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
  const loop=slinga=(f,q,ty)=>{const s=AC.createBufferSource();s.buffer=NB;s.loop=true;const fl=AC.createBiquadFilter();fl.type=ty;fl.frequency.value=f;fl.Q.value=q;const g=AC.createGain();g.gain.value=0;s.connect(fl).connect(g).connect(MG);s.start();g.fl=fl;return g};
- rainG=loop(850,.2,"lowpass");sizG=loop(5200,.7,"highpass")}catch(e){AC=null}}
+ rainG=loop(850,.2,"lowpass");sizG=loop(5200,.7,"highpass");STAM.varm()}catch(e){AC=null}}
 function tone(f,d,ty="sine",v=.1,f2,at=0){if(!AC)return;const t=AC.currentTime+at,o=AC.createOscillator(),g=AC.createGain();o.type=ty;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(.0006,t+d);o.connect(g).connect(MG);o.start(t);o.stop(t+d+.02)}
 function noise(d,f,v,at=0){if(!AC)return;const t=AC.currentTime+at,s=AC.createBufferSource(),g=AC.createGain(),b=AC.createBiquadFilter();s.buffer=NB;b.type="bandpass";b.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0006,t+d);s.connect(b).connect(g).connect(MG);s.start(t,Math.random());s.stop(t+d)}
-function voice(sp,txt,lv){if(!AC)return;const n=Math.min(26,txt.length*.55|0),st=.072;for(let i=0;i<n;i++){if(txt[i*2]===" ")continue;tone((sp.v||170)*(1+(lv>1?lv*.07:0))*rnd(.9,1.14),.075,lv>3?"sawtooth":"triangle",Math.min(.2,.045+lv*.025),undefined,i*st)}}
+/* hur var och en låter står i stamma.js */function voice(sp,txt,lv){STAM.prata(sp,txt,lv)}
 const kassa=()=>{tone(1250,.09,"square",.05);tone(1680,.2,"square",.05,undefined,.08)};
 let mT=0,mI=0;
 function music(dt){if(!AC)return;PUB.ljud(dt);if(BIO.ljud(dt)){STADM.tick(dt,0);return}if(G.hell>0&&!hellUt()){STADM.tick(dt,0);if(mode==="spel")hellMusic();rainG.gain.value*=.9;sizG.gain.value*=.9;return}LJB.regn(dt);const hot=G.slots.filter(Boolean).length;sizG.gain.value+=((G.combo||!P.in&&(dist(P.x,WX)>500||Z0(P.y)<-500)?0:hot*.006)-sizG.gain.value)*.08;

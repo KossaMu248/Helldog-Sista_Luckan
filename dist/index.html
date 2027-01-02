@@ -211,7 +211,7 @@ let hist=[];try{hist=JSON.parse(las(D))||[]}catch(e){}if(!Array.isArray(hist))hi
 /* en start som varken blev lämnad eller gömd avbröts av webbläsaren, oftast för att minnet tog slut */
 let kraschar=0;for(let i=hist.length-1;i>=0;i--){const h=hist[i];if(h.ut||Date.now()-h.t>6e5)break;kraschar++}
 const rec={id:Math.random().toString(36).slice(2,8),t:Date.now(),steg:"start",g:namn,ut:0,klar:0,fel:""};hist.push(rec);hist=hist.slice(-5);const spara=()=>skriv(D,JSON.stringify(hist));spara();
-const t0=performance.now(),DG=window.DG={v:"04192e61",id:rec.id,kraschar,boot:0,tider:[],fel:[],nfel:0,forlorad:0,omstart:0,trad:0,klara:0,alla:0,sist:"",nu:"",misslyckade:[],bild:0,fps:0,kv:[],
+const t0=performance.now(),DG=window.DG={v:"6ba23449",id:rec.id,kraschar,boot:0,tider:[],fel:[],nfel:0,forlorad:0,omstart:0,trad:0,klara:0,alla:0,sist:"",nu:"",misslyckade:[],bild:0,fps:0,kv:[],
  /* när bildens storlek ändras under spelet, och varför */kval(t){DG.kv.push(Math.round((performance.now()-t0)/1000)+" s: "+t);if(DG.kv.length>8)DG.kv.shift()},
  steg(n){const t=performance.now()-t0;DG.tider.push([n,Math.round(t)]);if(DG.tider.length>40)DG.tider.shift();rec.steg=n;spara()},
  klar(){rec.klar=1;spara()},
@@ -237,7 +237,7 @@ addEventListener("pagehide",()=>{rec.ut=1;spara()});addEventListener("pageshow",
 DG.hindra=kraschar>=2&&GP.id!=="saker"&&!window.TEST;
 })();
 </script>
-<script src="three.min.js?v=04192e61" onerror="DG.felet('three.js','filen three.min.js gick inte att hämta')"></script>
+<script src="three.min.js?v=6ba23449" onerror="DG.felet('three.js','filen three.min.js gick inte att hämta')"></script>
 <script>
 "use strict";
 /* ===== FIGURER ===== */
@@ -3447,6 +3447,62 @@ const MORAL=(()=>{
  function slutProv(){if(iProv())S.moral=M().akta}
  const satt=(k,v)=>{prov();andra(k,v)};
  return{handla,last,forvandlad,eld,oskyldig,forsvarslos,steg,lista,antal,grupp,flagga,flaggor,svar,mojliga,preliminart,borjaSista,prov,slutProv,iProv,satt}})();
+/* ===== STÄMMORNA: så låter folk när de pratar, och när en viktig person presenteras =====
+   Alla pratar genom ett instrument, lugnt och dovt. En ton per stavelse, paus vid mellanslag, komma och punkt, och sista tonen faller (stiger efter en fråga).
+   STAMK: vem som har vilket instrument. i: instrument, m: grundton (MIDI), v: styrka, g: hur fort de pratar (1 vanligt, högre är långsammare), t: tonerna de rör sig mellan i halvtoner.
+   Den som inte står där nynnar (hum) i sin egen tonhöjd, sp.v. Ny viktig person: en rad i STAMK och en i SKYLT.
+   SKYLT: melodin under namnskylten i film.js. [instrument, halvtoner från D, start, längd, styrka].
+   Instrumenten räknas fram en gång var, första gången de behövs, och spelas sedan som inspelade toner. Allt går i moll från D. */
+const MOLL=[0,2,3,5,7],STAMK={
+ roffe:{i:"bas",m:38,v:1,g:1.05,t:[0,3,5,7]},satan:{i:"cello",m:38,v:.8,g:1.35,t:[0,1,3,7]},maggan:{i:"piano",m:57,v:.8,g:1.1,t:[0,3,5,7,10]},grossen:{i:"tuba",m:33,v:1,g:1.2,t:[0,2,5]},
+ benny:{i:"gitarr",m:50,v:.9,g:.9,t:[0,1,3,5,7]},borje:{i:"vibra",m:57,v:.75,g:1.5,t:[0]},kent:{i:"pizz",m:57,v:.95,g:.85,t:[0,0,0,2]},pant:{i:"klar",m:50,v:.75,g:1.1,t:[0,1,2,3,6]},
+ polis:{i:"horn",m:45,v:.85,g:1.15,t:[0,5]},polis2:{i:"horn",m:50,v:.75,g:1.1,t:[0,5]},arne:{i:"drag",m:45,v:.7,g:1.2,t:[0,3,5,8]},hund:{i:"morr",m:26,v:1.1,g:1.5,t:[0,1,3]},gubben:{i:"glas",m:57,v:.7,g:1.7,t:[0,1,7]},
+ prast:{i:"orgel",m:45,v:.75,g:1.4,t:[0,3,7]},bettan:{i:"cello",m:57,v:.65,g:1.1,t:[0,3,5,7]},micke:{i:"gitarr",m:45,v:.85,g:1.1,t:[0,3,5]},uffe:{i:"tuba",m:38,v:.9,g:1.1,t:[0,3,7]},lasse:{i:"drag",m:45,v:.65,g:1.15,t:[0,2,3,7]},kada:{i:"klar",m:57,v:.65,g:1,t:[0,3,5]},siv:{i:"vibra",m:62,v:.6,g:1.1,t:[0,3,7]}},
+SKYLT={
+ satan:[["cello",0,.1,2.6,.9],["cello",1,2.1,1.1,.75],["cello",0,3,2.6,.8],["cello",-12,.1,4.8,.6],["glas",19,1.2,3.4,.22]],
+ maggan:[["piano",7,.1,1.6,.7],["piano",3,.12,2,.5],["piano",5,.95,1.2,.55],["piano",3,1.5,1.4,.5],["piano",0,2.2,2.8,.75],["piano",-12,2.2,3,.6]],
+ grossen:[["tuba",-5,.1,.8,.9],["tuba",-2,.95,.7,.75],["tuba",-5,1.7,.8,.8],["tuba",-12,2.5,2.2,1]],
+ benny:[["gitarr",0,.1,2.4,.8],["gitarr",7,.42,2.2,.6],["gitarr",12,.74,2,.6],["gitarr",13,1.3,1,.6],["gitarr",12,1.8,1.4,.55],["gitarr",7,2.3,1.6,.55],["gitarr",3,2.8,2,.6],["gitarr",-12,2.8,2.6,.7]],
+ borje:[["vibra",7,.25,2.6,.85],["vibra",7,1.45,3,.85]],
+ kent:[["pizz",7,.1,.5,.8],["pizz",7,.55,.5,.6],["pizz",7,1,.5,.8],["pizz",8,1.45,.5,.7],["pizz",7,1.9,.5,.7],["pizz",0,2.6,1.2,1],["cello",-12,.1,3.8,.4]],
+ pant:[["klar",0,.1,.5,.75],["klar",1,.55,.26,.5],["klar",3,.85,.8,.8],["klar",6,1.9,.5,.6],["klar",5,2.35,.3,.5],["klar",3,2.7,1.8,.7],["bas",-12,.1,1.4,.8],["bas",-5,1.9,1.2,.7],["bas",-12,2.7,2,.8]],
+ polis:[["horn",7,.1,1.2,.75],["horn",2,1.15,1.2,.75],["horn",7,2.2,1,.5],["horn",2,3.1,1.8,.45],["cello",-12,.1,4.4,.4]],
+ arne:[["drag",0,.1,3.8,.45],["drag",7,.1,1.3,.5],["drag",8,1.3,.7,.5],["drag",7,1.95,.7,.45],["drag",3,2.6,1.9,.55]],
+ hund:[["morr",-12,0,3.4,1.1],["cello",1,.5,2.6,.7],["cello",0,.5,3,.7],["cello",-12,.5,3.4,.8]]};
+const STAM=(()=>{let kAC=null,UT=null,TON={},film_=null,nyss=new Map();const SR=22050,D0=50,hz=m=>440*Math.pow(2,(m-69)/12);
+ /* --- instrumenten: [grundton, sekunder, räkna fram(f, antal)] --- */
+ const brus=()=>Math.random()*2-1,stig=(t,a)=>t<a?.5-.5*Math.cos(Math.PI*t/a):1,
+ /* en sträng som knäpps: bruset vandrar runt i strängen och mjuknar. dov: hur mörkt fingret är, hall: hur länge den klingar */strang=(dov,hall,kropp)=>(f,n)=>{const ut=new Float32Array(n),L=SR/f-.5,N=Math.floor(L),fr=L-N,b=new Float32Array(N+1);let l=0,l2=0;for(let i=0;i<=N;i++){l+=(brus()-l)*dov;l2+=(l-l2)*dov;b[i]=l2}let m=0;for(const v of b)m+=v/(N+1);for(let i=0;i<=N;i++)b[i]-=m;/* knäppt en bit in på strängen */const pl=Math.max(1,N*.21|0),c=b.slice();for(let i=0;i<=N;i++)b[i]=c[i]-c[(i+pl)%(N+1)];let p=0,fo=0,k1=0;for(let i=0;i<n;i++){const q=(p+1)%(N+1),x=b[p]*(1-fr)+b[q]*fr,y=(x*.5+fo*.5)*hall;fo=x;ut[i]=x;b[p]=y;p=q;k1+=(ut[i]-k1)*.06;ut[i]+=k1*kropp}return ut},
+ /* en ton som hålls: övertoner med egen styrka, darr som kommer efter hand, luft eller stråke i bruset */hallen=(ot,{a=.07,darr=.004,df=4.8,luft=0,lf=.2,sv=0,ost=0}={})=>(f,n)=>{const ut=new Float32Array(n);let l=0,l2=0;const fa=ot.map(()=>Math.random()*6.28);for(let i=0;i<n;i++){const t=i/SR,d=1+0*t,fas=6.2832*f*t+darr*f/df*Math.sin(6.2832*df*t)*stig(t,.9);let y=0;for(let k=0;k<ot.length;k++)if(ot[k])y+=ot[k]*Math.sin(fas*(k+1)+fa[k]*.3)*(1+(sv?sv*Math.sin(t*(1.3+k*.37)+fa[k]):0));if(ost)y*=1+ost*Math.sin(6.2832*ost*26*t+fa[0]);l+=(brus()-l)*lf;l2+=(l-l2)*lf;ut[i]=(y*d+l2*luft)*stig(t,a)}return ut},
+ /* en klang som slås an och dör: [frekvens, styrka, hur länge] */slagen=(D,a=.004,du=0)=>(f,n)=>{const ut=new Float32Array(n);let l=0;for(let i=0;i<n;i++){const t=i/SR;let y=0;for(const[r,v,d]of D)y+=v*Math.exp(-t/d)*Math.sin(6.2832*f*r*t);l+=(brus()-l)*.12;y+=l*du*Math.exp(-t/.018);ut[i]=y*stig(t,a)}return ut},
+ saga=(n,k,tak)=>Array.from({length:n},(_,i)=>Math.pow(i+1,-k)*(i+1>tak?.3:1)),
+ /* en röst som nynnar med stängd mun */hum=(f,n)=>hallen(saga(12,1.5,20).map((v,i)=>{const h=f*(i+1);return v*(.25+1.5*Math.exp(-Math.pow((h-260)/130,2))+.35*Math.exp(-Math.pow((h-950)/260,2)))}),{a:.05,darr:.006,df:4.6,luft:.16,lf:.12,sv:.12})(f,n),
+ INS={bas:[38,2.4,strang(.34,.9965,2.2)],gitarr:[50,3,strang(.5,.9975,1.1)],pizz:[57,1,strang(.36,.975,1.6)],
+  cello:[45,5.4,hallen([1,.62,.5,.24,.3,.14,.09,.1,.05,.035,.03,.02],{a:.16,darr:.0055,df:4.9,luft:.5,lf:.22,sv:.16})],tuba:[38,2.6,hallen([1,.7,.34,.16,.07,.03],{a:.07,darr:.002,luft:.3,lf:.1,sv:.05})],horn:[50,3.2,hallen([1,.66,.4,.2,.1,.05,.02],{a:.12,darr:.003,df:4.2,luft:.18,lf:.14,sv:.06})],
+  klar:[50,2.6,hallen([1,.05,.5,.04,.26,.03,.12,.02,.05],{a:.05,darr:.003,df:4.4,luft:.26,lf:.3,sv:.05})],drag:[50,4.2,(f,n)=>{const o=[.8,.5,.42,.3,.2,.16,.1,.07,.05],a=hallen(o,{a:.09,darr:.0008,luft:.2,lf:.3,sv:.05})(f,n),b=hallen(o,{a:.11,darr:.0008,sv:.05})(f*1.0042,n);return a.map((v,i)=>v+b[i]*.8)}],
+  orgel:[50,3.4,hallen([1,.4,.12,.22,.02,.05,0,.08],{a:.11,darr:.001,luft:.3,lf:.25,sv:.02})],glas:[69,4,(f,n)=>{const a=hallen([1,.1,.05],{a:.32,darr:.002,df:3.4,luft:.04})(f,n),b=hallen([1,.06],{a:.4,darr:.001})(f*1.0031,n);return a.map((v,i)=>v+b[i]*.85)}],
+  piano:[57,3.4,(f,n)=>{/* filt mellan hammare och sträng, och två strängar som inte riktigt är överens */const B=.0005,d=[1,2,3,4,5,6].map(k=>[k*Math.sqrt(1+B*k*k),[1,.42,.16,.1,.035,.02][k-1],[1.5,1,.7,.5,.35,.25][k-1]]);return slagen([...d,...d.map(([r,v,t])=>[r*1.0011,v*.7,t*1.3])],.007,.9)(f,n)}],
+  vibra:[62,4,slagen([[1,1,1.7],[1.0018,.4,2],[3.98,.16,.5],[9.2,.02,.1]],.003,.35)],
+  morr:[33,4,(f,n)=>{/* morret: en låg ton som hackar, och andetaget ovanpå */const a=hallen([1,.8,.66,.5,.4,.28,.2,.14,.1,.06],{a:.35,darr:.012,df:3.1,luft:2.4,lf:.08,sv:.3})(f,n);return a.map((v,i)=>v*(.62+.38*Math.sin(6.2832*23*i/SR+2*Math.sin(i/SR*5))))}],hum:[50,2.2,hum]};
+ const ton=i=>{if(TON[i])return TON[i];const[m,s,f]=INS[i],n=s*SR|0,d=f(hz(m),n);let p=0,e=0;const ne=Math.min(n,SR*.5|0);for(let j=0;j<n;j++)p=Math.max(p,Math.abs(d[j]));for(let j=0;j<ne;j++)e+=d[j]*d[j];/* lika starka för örat, men aldrig över taket */const k=Math.min(.95/p,.22/Math.sqrt(e/ne)),b=AC.createBuffer(1,n,SR),u=b.getChannelData(0),sl=SR*.08;for(let j=0;j<n;j++)u[j]=d[j]*k*Math.min(1,(n-j)/sl);return TON[i]={b,m,s}};
+ /* gemensam utgång: ett mörkt filter och ett litet tomt rum */
+ function ut(){if(kAC===AC)return UT;kAC=AC;TON={};film_=null;nyss=new Map();const g=AC.createGain(),f=AC.createBiquadFilter(),c=AC.createConvolver(),r=AC.createGain(),n=AC.sampleRate*1.9|0,b=AC.createBuffer(2,n,AC.sampleRate);f.type="lowpass";f.frequency.value=2300;f.Q.value=.3;for(let k=0;k<2;k++){const d=b.getChannelData(k);let l=0;for(let i=0;i<n;i++){const t=i/n;l+=(brus()-l)*(.34-.27*t);d[i]=i<AC.sampleRate*.014?0:l*Math.pow(1-t,3.2)}}c.buffer=b;r.gain.value=.55;g.connect(f);f.connect(MG);f.connect(c).connect(r).connect(MG);/* de andra instrumenten räknas fram ett i taget i lugn och ro, så att inget hackar när någon ny börjar prata */const ac=AC;Object.keys(INS).forEach((k,i)=>setTimeout(()=>{if(AC===ac)ton(k)},400+i*350));return UT=g}
+ const buss=v=>{const g=AC.createGain();g.gain.value=v;g.connect(ut());return g},tona=(g,s)=>{const t=AC.currentTime;g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(g.gain.value,t);g.gain.linearRampToValueAtTime(0,t+s)};
+ function spela(B,i,m,at,d,v,ny=.012){const q=ton(i),s=AC.createBufferSource(),g=AC.createGain(),t=AC.currentTime+at,r=Math.pow(2,(m-q.m)/12),sl=Math.min(.5,.07+d*.3);d=Math.min(d,q.s/r-sl-.02);s.buffer=q.b;s.playbackRate.value=r;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+ny);g.gain.setValueAtTime(v,t+Math.max(ny,d));g.gain.linearRampToValueAtTime(0,t+Math.max(ny,d)+sl);s.connect(g).connect(B);s.start(t);s.stop(t+Math.max(ny,d)+sl+.03)}
+ /* vem är det? Ferm har flera skepnader men alltid samma stämma */let VEM=null;const vem=sp=>{if(!VEM)VEM=new Map(Object.keys(STAMK).filter(k=>SP[k]).map(k=>[SP[k],STAMK[k]]));return VEM.get(sp)||VEM.get(sp.bas)||(sp===SP.badroffe||sp===SP.sjukroffe?STAMK.roffe:sp.n==="Ferm"||sp.n==="Satan"?STAMK.satan:null)};
+ const MAXT=20,/* högst så många toner */LJUDA=/[aeiouyåäöé]+/gi;
+ /* raden blir toner: [tid, längd, betoning, sist?] */
+ function takt(txt,g){const L=[];let t=0;for(const o of txt.split(/\s+/)){const s=(o.match(LJUDA)||[1]).length;for(let i=0;i<s&&L.length<MAXT;i++){const d=(.135+.03*Math.random())*g;L.push([t,d,i?.72:1]);t+=d}t+=(/[.!?…]$/.test(o)?.26:/[,:;]$/.test(o)?.15:.035)*g}return L}
+ function prata(sp,txt,lv=1,at=0){if(!AC||!txt)return;const k=vem(sp)||{i:"hum",m:cl(Math.round(69+12*Math.log2((sp.v||170)/440)),40,62),v:.62,g:1,t:MOLL},hog=Math.max(0,lv-1),L=takt(txt,k.g*(lv>3?.72:1-.05*hog));if(!L.length)return;ut();
+  /* samma person avbryter sig själv i stället för att prata i munnen på sig */const f=nyss.get(sp);if(f&&f.t>AC.currentTime)tona(f.B,.12);const B=buss(k.v*.34*Math.min(1.9,1+hog*.22)),n=L.length,fraga=/\?\s*$/.test(txt);let p=Math.min(k.t.length-1,1+(Math.random()*k.t.length|0));if(nyss.size>60)nyss.clear();nyss.set(sp,{B,t:AC.currentTime+at+L[n-1][0]+1});
+  L.forEach(([t,d,b],i)=>{const sist=i===n-1;if(sist)p=fraga?k.t.length-1:0;else if(b===1||Math.random()<.4)p=cl(p+(Math.random()<.55?-1:1),0,k.t.length-1);/* upprörd: högre och hårdare */const m=k.m+k.t[p]+(lv>3?12:lv>2?5:0)+(sist&&fraga&&k.t.length>1?2:0)+(Math.random()-.5)*.14;spela(B,k.i,m,at+t,sist?d*2.4:d*.86,b*(.85+.3*Math.random())*(lv>3?1.1:1),/^(cello|glas|orgel|drag|horn)$/.test(k.i)?.045:.01)});return B}
+ /* repliker i film: nästa bild tystar den förra, så att den som hoppar framåt inte har röster på kö */
+ const tyst=(s=.25)=>{if(film_&&kAC===AC)for(const b of film_)b&&tona(b,s);film_=null},
+ replik=(sp,t,lv,at=0)=>{const b=prata(sp,t,lv,at);if(b)(film_=film_||[]).push(b)};
+ /* namnskylten: en dov duns, luften i rummet, och så personens egen melodi */
+ function skylt(w){if(!AC||!SKYLT[w])return false;ut();const B=buss(.5);tone(64,1.5,"sine",.34,36);noise(1.7,w==="hund"?190:330,.1,.02);for(const[i,h,t,d,v]of SKYLT[w])spela(B,i,D0+h,t,d,v*(.94+.12*Math.random()),/^(cello|glas|horn|drag|morr)$/.test(i)?.09:.008);return true}
+ return{prata,replik,tyst,skylt,takt,vem,varm:ut,INS}})();
+/* sekunder som namnet står ensamt innan personen börjar prata */const SKYLTV=.95;
 /* ===== TILLSTÅND ===== */
 const $=i=>document.getElementById(i),cx=$("c").getContext("2d");
 const S0=()=>({v:3,night:1,kap:1,mal:{},dag:null,sista:null,hist:[],tot:{},cash:EKO.startkassa,xp:0,rep:0,komm:0,live:liveNy(),up:{},vagn:window.VAGN0||1,sas:sasNy(),pub:{},keb:{rel:0,spion:0,skylt:0,fred:0,svar:0},pase:0,vak:null,aff:{},ach:{},ban:{},flagg:{},moral:moralNy(),satan:satanNy_(),kommun:kommunNy_(),bio:bioNy_(),rus:rusNy_(),grupp:grNy_(),minns:minnsNy_(),gubben:gubbNy_(),hos:hosNy_(),ingen:ingenNy_(),nerv:nervNy_(),kb:kbNy_(),tak:takNy_(),by:byNy_(),psy:{},km:{},served:0,tyst:0,odd:0,cans:0,neka:0,met:{},film:{},vol:.6,stock:{...VAGN[window.VAGN0||1].lager}});
@@ -3471,10 +3527,10 @@ document.addEventListener("visibilitychange",()=>{if(!AC||!document.body.classLi
 function audio(){ljudVag();if(AC){AC.resume();return}try{AC=new(window.AudioContext||webkitAudioContext)();AC.resume();MG=AC.createGain();const cp=AC.createDynamicsCompressor();LJF=AC.createBiquadFilter();LJF.type="lowpass";LJF.frequency.value=20000;LJF.Q.value=.3;DUCK=AC.createGain();MG.connect(DUCK).connect(LJF).connect(cp).connect(AC.destination);MG.gain.value=S.vol;
  NB=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate);const d=NB.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
  const loop=slinga=(f,q,ty)=>{const s=AC.createBufferSource();s.buffer=NB;s.loop=true;const fl=AC.createBiquadFilter();fl.type=ty;fl.frequency.value=f;fl.Q.value=q;const g=AC.createGain();g.gain.value=0;s.connect(fl).connect(g).connect(MG);s.start();g.fl=fl;return g};
- rainG=loop(850,.2,"lowpass");sizG=loop(5200,.7,"highpass")}catch(e){AC=null}}
+ rainG=loop(850,.2,"lowpass");sizG=loop(5200,.7,"highpass");STAM.varm()}catch(e){AC=null}}
 function tone(f,d,ty="sine",v=.1,f2,at=0){if(!AC)return;const t=AC.currentTime+at,o=AC.createOscillator(),g=AC.createGain();o.type=ty;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(.0006,t+d);o.connect(g).connect(MG);o.start(t);o.stop(t+d+.02)}
 function noise(d,f,v,at=0){if(!AC)return;const t=AC.currentTime+at,s=AC.createBufferSource(),g=AC.createGain(),b=AC.createBiquadFilter();s.buffer=NB;b.type="bandpass";b.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0006,t+d);s.connect(b).connect(g).connect(MG);s.start(t,Math.random());s.stop(t+d)}
-function voice(sp,txt,lv){if(!AC)return;const n=Math.min(26,txt.length*.55|0),st=.072;for(let i=0;i<n;i++){if(txt[i*2]===" ")continue;tone((sp.v||170)*(1+(lv>1?lv*.07:0))*rnd(.9,1.14),.075,lv>3?"sawtooth":"triangle",Math.min(.2,.045+lv*.025),undefined,i*st)}}
+/* hur var och en låter står i stamma.js */function voice(sp,txt,lv){STAM.prata(sp,txt,lv)}
 const kassa=()=>{tone(1250,.09,"square",.05);tone(1680,.2,"square",.05,undefined,.08)};
 let mT=0,mI=0;
 function music(dt){if(!AC)return;PUB.ljud(dt);if(BIO.ljud(dt)){STADM.tick(dt,0);return}if(G.hell>0&&!hellUt()){STADM.tick(dt,0);if(mode==="spel")hellMusic();rainG.gain.value*=.9;sizG.gain.value*=.9;return}LJB.regn(dt);const hot=G.slots.filter(Boolean).length;sizG.gain.value+=((G.combo||!P.in&&(dist(P.x,WX)>500||Z0(P.y)<-500)?0:hot*.006)-sizG.gain.value)*.08;
@@ -12298,9 +12354,9 @@ function pipNext(){const F=PIP;if(!F)return;if(++F.i>=F.L.length)return pipSlut(
 function pipSlut(){PIP=null;document.body.classList.remove("pip","narb")}
 function pipTick(dt){if(G.slakt&&PIP)pipSlut();if(!PIP)return;PIP.t+=dt;PIP.u+=dt;if(PIP.t>PIP.d)pipNext()}
 /* text, rubrik, ljud och röst när en bild börjar. Används av både rutan och helskärmen */
-function bildStart(F,id,fart=1){const s=F.L[F.i],t=s.t||"";if(s.bio){/* bio.js: pauser före och efter repliken */F.d=s.d||s.fore+cl(1.2+t.length*.062,1.7,6.5)+s.efter;$("fiN").textContent=t?s.namn||"":"";$("fiN").hidden=!t;$("fiT").textContent="";document.body.classList.toggle("tyst",!t);return}F.d=(s.d||cl(1.5+t.length*.062,2.1,6))*fart;$("fiN").hidden=false;$(id+"N").textContent=t&&s.w?s.w==="hund"?"Helldog":SP_(s.w).n:id==="pi"&&s.r?s.r:"";$(id+"T").textContent=t||(id==="pi"&&s.r2)||"";
- if(s.kl&&id==="fi"){/* fyra rivljud, ett per klo */for(let i=0;i<4;i++){noise(.13,1500-i*170,.34,.1+i*.075);tone(210-i*26,.12,"sawtooth",.05,70,.1+i*.075)}if(s.r){tone(58,1.2,"sawtooth",.18,36,.12);noise(.6,420,.3,.12)}}else if(s.rigg)DESO.ljud(s.rigg);else if(s.smäll){tone(s.w==="hund"?85:62,1.1,"sawtooth",.2,34);noise(.7,s.w==="hund"?300:700,.35)}else if(F.i===0){tone(55,2.4,"triangle",.14,49);tone(82,2.4,"triangle",.07,73)}
- if(t&&s.w)voice(SP_(s.w),t,s.lv||1)}
+function bildStart(F,id,fart=1){const s=F.L[F.i],t=s.t||"",namn=s.kl&&s.r&&SKYLT[s.w]?SKYLTV:0;STAM.tyst();if(s.bio){/* bio.js: pauser före och efter repliken */F.d=s.d||s.fore+cl(1.2+t.length*.062,1.7,6.5)+s.efter;$("fiN").textContent=t?s.namn||"":"";$("fiN").hidden=!t;$("fiT").textContent="";document.body.classList.toggle("tyst",!t);return}F.d=(s.d||cl(1.5+t.length*.062,2.1,6))*fart+(t?namn:0);$("fiN").hidden=false;$(id+"N").textContent=t&&s.w?s.w==="hund"?"Helldog":SP_(s.w).n:id==="pi"&&s.r?s.r:"";$(id+"T").textContent=t||(id==="pi"&&s.r2)||"";
+ if(namn)STAM.skylt(s.w);if(s.kl&&id==="fi"&&!s.klo);else if(s.kl&&id==="fi"){/* fyra rivljud, ett per klo */for(let i=0;i<4;i++){noise(.13,1500-i*170,.34,.1+i*.075);tone(210-i*26,.12,"sawtooth",.05,70,.1+i*.075)}if(s.r){tone(58,1.2,"sawtooth",.18,36,.12);noise(.6,420,.3,.12)}}else if(s.rigg)DESO.ljud(s.rigg);else if(s.oga){/* blicken: två dova hjärtslag */for(const[h,d]of[[.3,0],[.2,.24]])tone(58,.34,"sine",h,38,d)}else if(s.smäll){tone(s.w==="hund"?85:62,1.1,"sawtooth",.2,34);noise(.7,s.w==="hund"?300:700,.35)}else if(F.i===0){tone(55,2.4,"triangle",.14,49);tone(82,2.4,"triangle",.07,73)}
+ if(t&&s.w)STAM.replik(SP_(s.w),t,s.lv||1,namn)}
 /* introt: man kan inte röra sig förrän kameran är ute och alla figurer är laddade */
 const last=()=>mode==="spel"&&G.iz<1;
 function film(L,done,hel,bio){if(!R3||!L.length||window.TEST&&!window.FILMTEST&&!bio){done&&done();return}
@@ -12312,7 +12368,7 @@ function filmNext(){const F=FILM;if(!F)return;if(++F.i>=F.L.length)return filmSl
 function sagaPapper(){const c=$("fiK"),w=c.clientWidth,h=c.clientHeight;if(!w||c.n===w+"x"+h)return;c.n=w+"x"+h;const D=Math.min(2,devicePixelRatio||1),x=c.getContext("2d"),q=sr(41),m=innerHeight*.026,b=h-innerHeight*.2;c.width=w*D;c.height=h*D;x.scale(D,D);x.fillStyle="#e0d3ae";x.fillRect(0,0,w,h);
  const L=[],kant=(x0,y0,x1,y1)=>{const l=Math.hypot(x1-x0,y1-y0),n=Math.ceil(l/9),nx=(y1-y0)/l,ny=-(x1-x0)/l;let d=0;for(let i=0;i<n;i++){d+=(q()-.5)*3.4-d*.12;const e=d+(q()-.5)*2.2,t=i/n;L.push([x0+(x1-x0)*t+nx*e,y0+(y1-y0)*t+ny*e])}};kant(m,m,w-m,m);kant(w-m,m,w-m,b);kant(w-m,b,m,b);kant(m,b,m,m);const bana=()=>{x.beginPath();L.forEach((p,i)=>x[i?"lineTo":"moveTo"](p[0],p[1]));x.closePath()};bana();x.strokeStyle="#a98b5566";x.lineWidth=7;x.stroke();x.globalCompositeOperation="destination-out";x.fill();x.globalCompositeOperation="source-over";x.strokeStyle="#3a2a1ccc";x.lineWidth=1.6;x.stroke()}
 function filmStang(){valVisa(null);document.body.classList.remove("film","svart","klof","oga","bio","saga");$("film").hidden=true}
-function filmSlut(){const F=FILM;if(!F)return;if(F.avt&&$("avJ"))$("cl")&&unsheet();FILM=null;mode=F.m;filmStang();F.done&&F.done()}
+function filmSlut(){const F=FILM;if(!F)return;STAM.tyst(.5);if(F.avt&&$("avJ"))$("cl")&&unsheet();FILM=null;mode=F.m;filmStang();F.done&&F.done()}
 /* --- BIO: val, papper och att hoppa över. Se bio.js --- */
 function valVisa(s){const e=$("fiV");e.hidden=!s;e.classList.toggle("manga",!!s&&s.val.length>4);e.innerHTML=s?(s.fraga?`<p>${s.fraga}</p>`:"")+s.val.map((v,i)=>`<button data-fv="${i}"${v[3]?" disabled":""}><kbd>${i+1}</kbd>${v[0]}${v[3]?`<small>${v[3]}</small>`:""}</button>`).join(""):"";document.body.classList.toggle("fival",!!s)}
 /* byter ut det som är kvar av scenen mot svarets steg */
@@ -12324,9 +12380,9 @@ function avtalKlar(){const F=FILM,s=F.L[F.i],A=F.avt;F.avt=null;document.body.cl
 /* hoppa över: följderna körs ändå, och varje val väntar på spelaren */
 function filmHoppa(){const F=FILM;if(!F)return;if(!F.bio){/* en film kan ha ett avslut (stopp) som man hoppar till först, så att den inte bara tar slut */const n=F.L.findIndex((s,i)=>i>F.i&&s.stopp);if(n<0)return filmSlut();F.i=n-1;return filmNext()}const n=F.L[F.i];if(F.avt||n&&n.val)return;for(let j=F.i+1;j<F.L.length;j++){const s=F.L[j];if(s.val||s.avtal||s.stopp){F.i=j-1;return filmNext()}if(s.gor&&!s.gjort){s.gjort=1;s.gor()}}filmSlut()}
 /* undertexten skrivs ut bokstav för bokstav. Resten ligger osynlig, så att raden inte hoppar */
-function skriv(){const F=FILM,s=F&&F.L[F.i],e=$("fiT");if(!s||!s.t)return;const n=s.bio?F.t<s.fore?0:RM?s.t.length:Math.min(s.t.length,Math.ceil((F.t-s.fore)*38)):RM?s.t.length:Math.min(s.t.length,Math.ceil(Math.max(0,F.t-(s.kl?.25:.05))*Math.max(30,s.t.length/Math.max(.5,F.d-1))));if(F.n===n&&F.ni===F.i)return;F.n=n;F.ni=F.i;const a=document.createElement("span"),b=document.createElement("span");a.textContent=s.t.slice(0,n);b.textContent=s.t.slice(n);b.style.opacity=0;e.replaceChildren(a,b)}
+function skriv(){const F=FILM,s=F&&F.L[F.i],e=$("fiT");if(!s||!s.t)return;const n=s.bio?F.t<s.fore?0:RM?s.t.length:Math.min(s.t.length,Math.ceil((F.t-s.fore)*38)):RM?s.t.length:Math.min(s.t.length,Math.ceil(Math.max(0,F.t-(s.kl?s.r&&SKYLT[s.w]?SKYLTV:.25:.05))*Math.max(30,s.t.length/Math.max(.5,F.d-1-(s.kl&&s.r&&SKYLT[s.w]?SKYLTV:0)))));if(F.n===n&&F.ni===F.i)return;F.n=n;F.ni=F.i;const a=document.createElement("span"),b=document.createElement("span");a.textContent=s.t.slice(0,n);b.textContent=s.t.slice(n);b.style.opacity=0;e.replaceChildren(a,b)}
 function filmTick(dt){const F=FILM;if(F.still)return;T+=dt;if(F.avt){if(!$("avJ"))avtalKlar();return}F.t+=dt;F.u+=dt;const s=F.L[F.i];if(s&&s.saga)sagaPapper();if(s&&s.ladda&&!s.klar&&F.u<20&&!window.TEST)F.t=0;if(s&&s.bio)bioLjud(F,s);skriv();if(F.t>F.d&&!s.val)filmNext()}
-/* vad som har låtit minns bilden själv, inte ljudraden: raderna delas mellan bilder (SK_ i avratt.js), och då blev alla skott efter det första tysta */function bioLjud(F,s){if(s.ljud){if(s.ljF!==F){s.ljF=F;s.ljN=new Set()}s.ljud.forEach((l,i)=>{if(!s.ljN.has(i)&&F.t>=l[0]){s.ljN.add(i);BIOL[l[1]]&&BIOL[l[1]]()}})}if(s.t&&!s.sagt&&F.t>=s.fore){s.sagt=1;if(s.sp)voice(s.sp,s.t,s.lv||1)}}
+/* vad som har låtit minns bilden själv, inte ljudraden: raderna delas mellan bilder (SK_ i avratt.js), och då blev alla skott efter det första tysta */function bioLjud(F,s){if(s.ljud){if(s.ljF!==F){s.ljF=F;s.ljN=new Set()}s.ljud.forEach((l,i)=>{if(!s.ljN.has(i)&&F.t>=l[0]){s.ljN.add(i);BIOL[l[1]]&&BIOL[l[1]]()}})}if(s.t&&!s.sagt&&F.t>=s.fore){s.sagt=1;if(s.sp)STAM.replik(s.sp,s.t,s.lv||1)}}
 function filmTryck(){const F=FILM,s=F&&F.L[F.i];if(!F||F.avt||s&&(s.val||s.ladda))return;if(F.u>.6&&F.t>.2)filmNext()}
 const SP_=w=>SP[w]||TY[w].sp;
 function*scen(L){film(L);if(FILM)yield()=>!FILM}
