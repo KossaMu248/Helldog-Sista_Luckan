@@ -51,9 +51,10 @@ const BYL=(()=>{
  const avst=(x,z)=>Math.hypot(px()-x,pz()-z),sp_=(bas,n,pal,o={})=>{let c=null;return()=>c||(c=Object.assign({},bas,{n,bas,pal:pal(bas),utanAc:1},o))};
  /* folket: egna figurer (lantform.js) */const FO=Object.fromEntries(["bror","hedvig","evald","oskar","holger","signe","elsa","verner"].map(k=>[k,()=>SP[k]]));
  /* var de är. Dag och natt är nästan lika: här sover ingen särskilt bra */
+ const VERNP=[KYB.oppen[0]-64,KYB.oppen[1]+58];
  const gardV=()=>iDag()?[-2776,548]:[-3076,470];
  function folkIn(){const dold=byDold(),ny=(id,x,z,o)=>dold&&x<BY.xo?null:KYBL.ny(id,"ute",x,z,FO[id](),o),dag=iDag();const b=BY.bank,sy=[BY.syren[0]+80,BY.syren[1]+6];
-  ny("bror",b[0]-14,b[1]+4,{sitt:1,h:BY.H(...b)-3,ry3:.1,arm:"belly",arm2:"belly"});ny("hedvig",-1052,784,{ry3:Math.PI,arm:"up",arm2:"up"});const e=gardV();ny("evald",e[0],e[1],dag?{ry3:-1,arm:"skaft",arm2:"skaft",sk:[4,-16,22,1.2,20]}:{ry3:1.2,arm:"ficka",arm2:"ficka"});ny("holger",...(dag?[-744,-148]:[-1092,-116]),{ry3:.5,arm:"hold",item:dag?"kvast":null,arm2:"hold"});ny("signe",sy[0]+42,sy[1]-7,{sitt:1,h:BY.H(...sy)-2,ry3:-1.35,arm:"belly",arm2:"belly"});ny("verner",KYB.oppen[0]-58,KYB.oppen[1]+34,{ry3:1.2,arm:"skaft",arm2:"skaft",sk:[4,-14,22,1.45,22]});
+  ny("bror",b[0]-14,b[1]+4,{sitt:1,h:BY.H(...b)-3,ry3:.1,arm:"belly",arm2:"belly"});ny("hedvig",-1052,784,{ry3:Math.PI,arm:"up",arm2:"up"});const e=gardV();ny("evald",e[0],e[1],dag?{ry3:-1,arm:"down",arm2:"down",red:REDS.vila("grep",1)}:{ry3:1.2,arm:"ficka",arm2:"ficka"});ny("holger",...(dag?[-744,-148]:[-1092,-116]),{ry3:.5,arm:"hold",item:dag?"kvast":null,arm2:"hold"});ny("signe",sy[0]+42,sy[1]-7,{sitt:1,h:BY.H(...sy)-2,ry3:-1.35,arm:"belly",arm2:"belly"});ny("verner",...VERNP,{ry3:1.35,arm:"down",arm2:"down",red:REDS.vila("spade",1)});
   if(dag){const v=BYDJ.V;ny("oskar",-1290,40,{sitt:1,h:0,ry3:0,arm:"styre",arm2:"styre"})}
   if(dold)return;/* några som är ute och går. Alla hälsar */const L=LANT.gangare(dag?3:1);L.forEach((p,i)=>{const a=KYBL.ny("gang"+i,"ute",[-1960,-1100,-300][i],[70,34,54][i],p.sp,{sd:46+i*7});if(a){a.gang=i;a.mal_=i%2;a.by_=1}})}
  const VAGP=[[-190,52],[-300,50],[-600,52],[-900,42],[-1190,34],[-1430,40],[-1640,50],[-1950,68],[-2300,108],[-2520,190]];
@@ -129,5 +130,5 @@ const BYL=(()=>{
  function reset(){po=verk=hand_=ak=mj_=lig=null;frukt=[];brT=-1;hoT=-1;halsat.clear();if(BYDJ.V)BYDJ.V.ak=0;BYDJ.bur=null}
  /* Roffes ställning: ändrar g och svarar med vändning och saker. Ritas i draw() i gfx.js */
  const posera=g=>{const o=typeof po==="function"?po(T-pt0):po;if(!o){if(BYDJ.bur){g.arm=g.arm2="hold";g.hop=g.stomp=g.tap=0;return{}}if(hand_==="hink"){g.arm2="hink";return{}}if(hand_&&!P.mov){g.arm="hold";return{}}return null}g.hop=g.stomp=g.tap=g.rock=0;Object.assign(g,o);return{ry:o.ry??P.kb_}};
- /* på rygg i höet */const ligPos=()=>({X:lig.X,Z:lig.Z,y:lig.y,ry:lig.ry,o:Object.assign({golv:1,lean:-1.02,hdx:.34,look3:Math.sin(T*.4)*.25,arm:"down",arm2:"down",mood:"lugn"},lig.o)});
+ /* på rygg i höet */const ligPos=()=>lig.f?lig.f():({X:lig.X,Z:lig.Z,y:lig.y,ry:lig.ry,o:Object.assign({golv:1,lean:-1.02,hdx:.34,look3:Math.sin(T*.4)*.25,arm:"down",arm2:"down",mood:"lugn"},lig.o)});
  return{get los(){return s_().oppen?1:losU},granar,K_,ligPos,prata,nara,naraU,tick,reset,folkIn,posera,handel,kaffe,oppet,ta,slapp,akMed,akAv,mjolka,tryck,mjSlut,PLB,FO,pose,slutPose,avst,stigN:()=>TORNET.stigN(),stigF:()=>TORNET.stigF(),get po(){return po},get pt(){return T-pt0},get verk(){return verk},get hand(){return hand_},set hand(v){hand_=v},get ak(){return ak},get mj(){return mj_},get lig(){return lig},set lig(v){lig=v},get frukt(){return frukt},get skak(){return skak},get br(){return brT},get kl(){return klT},get ho(){return hoT}}})();
