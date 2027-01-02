@@ -5,7 +5,7 @@
 const LJBK={regn:.05,vind:.07,vana:.32,vantid:14,vagn:.45,inne:.1,meny:.3,paus:.25};
 const LJB=(()=>{let buss={},vindG=null,va=1,forra="",pT={gard:0,skog:0,stuga:0,kyrka:0,tak:0,torn:0,byn:0},pI={gard:0,skog:0,stuga:0,kyrka:0,tak:0,torn:0,byn:0},spr=2,fagel=5;
  const m2=m=>440*Math.pow(2,(m-69)/12),volM=()=>S&&S.volM!=null?S.volM:1,volR=()=>S&&S.volR!=null?S.volR:1;
- const plats=()=>{if(S&&mode!=="meny"&&iKB()){const v=iKBin();return v==="tak"||v==="loft"?"tak":v==="klock"||v==="verk"?"torn":v==="handel"||iBy()?"byn":"kyrka"}if(!S||mode==="meny"||!iSkog()||G.final&&!SLUT.frid())return"stad";if(P.in)return"gard";const X=P.x-WX,Z=Z0(P.y);return iStuga(X,Z)?"stuga":iSkogen(X,Z)?"skog":"gard"};
+ const plats=()=>{if(S&&mode!=="meny"&&iKB()){const v=iKBin();return v==="tak"||v==="loft"?"tak":v==="klock"||v==="verk"?"torn":v==="handel"||v==="hus"||iBy()?"byn":"kyrka"}if(!S||mode==="meny"||!iSkog()||G.final&&!SLUT.frid())return"stad";if(P.in)return"gard";const X=P.x-WX,Z=Z0(P.y);return iStuga(X,Z)?"stuga":iSkogen(X,Z)?"skog":"gard"};
  function niva(dt=0){const n=VAD.nu,meny=mode==="meny",key=(meny?"":VAD.k)+(S&&S.omr);if(key!==forra){forra=key;va=1}va+=(LJBK.vana-va)*(1-Math.exp(-dt/LJBK.vantid));
   if(!meny&&(G.slutscen||G.final&&G.final.k==="A"))return[0,0,500];/* slut A har sin egen musik, och inget brus under den */const inne=!meny&&(plats()==="stuga"||P.dold)?1:meny?0:PUB.dov(),tak=(1-inne*(1-(!meny&&PUB.inU()>.5?0:LJBK.inne)))*(P.in&&!meny?LJBK.vagn:1),k=(meny?LJBK.meny:mode==="spel"?1:LJBK.paus)*volR(),by=.5+.5*Math.sin(T*.37)*Math.sin(T*.113+1);
   return[LJBK.regn*(meny?.75:n.regn)*va*tak*k*(.8+.2*by),meny?0:LJBK.vind*Math.max(0,n.vind-.3)*by*by*tak*k*(.5+va*.5),inne>.5?320:P.in?520:850]}

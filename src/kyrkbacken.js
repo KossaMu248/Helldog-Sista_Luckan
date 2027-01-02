@@ -13,7 +13,7 @@ const KYB={gr:5400,X:9000,x1:3190,/* gatan där ute: X från 9000, x1 bred. Byn 
  /* kyrkan är lika stor som taket ovanpå (taket.js, 1100 x 560) och så hög (kh) att taket aldrig syns från marken */kh:640,
  hall:[170,196],/* hållplatsen */hem:[80,400,-430,-236],kyrka:[440,1540,-822,-262],gard:[1640,2440,-812,-236],sjuk:[2580,3120,-500,-236],
  /* dörrarna ute: X, Z */dorr:{hem:[240,-236],kyrka:[770,-222],sjuk:[2820,-236]},grind:[1994,2086],
- /* rummen: mittpunkt, bredd och djup. Söderkanten är Z 0 */rum:{kyrka:{X:13000,b:600,d:800},hem:{X:14600,b:740,d:460},sjuk:{X:16200,b:1340,d:480,in:-300},/* ovanpå kyrkan (taket.js): tak är ute, resten inne */tak:{X:18000,b:1100,d:560},loft:{X:19600,b:470,d:320},klock:{X:21200,b:360,d:330},verk:{X:22800,b:400,d:330},/* i byn */handel:{X:24400,b:560,d:420}},
+ /* rummen: mittpunkt, bredd och djup. Söderkanten är Z 0 */rum:{kyrka:{X:13000,b:600,d:800},hem:{X:14600,b:740,d:460},sjuk:{X:16200,b:1340,d:480,in:-300},/* ovanpå kyrkan (taket.js): tak är ute, resten inne */tak:{X:18000,b:1100,d:560},loft:{X:19600,b:470,d:320},klock:{X:21200,b:360,d:330},verk:{X:22800,b:400,d:330},/* i byn */handel:{X:24400,b:560,d:420},hus:{X:26000,b:400,d:320}},
  bank:[-180,-260,-340,-420,-500],/* bänkraderna i kyrkan */
  /* gravarna står i gravar.js: GRAVAR, en person per sten. De här har egna platser */
  gosta:[1786,-420],evert:[2292,-420],rut:[2300,-700],tom:[[1694,-764],[1756,-764],[1818,-764],[1880,-764]],lund:[2040,-752],bankG:[2292,-672],

@@ -6,7 +6,7 @@ sys.path.insert(0,ROT+'/tests')
 from common import *
 from playwright.sync_api import sync_playwright
 C=8
-RUTOR={'ute':[(-3300,-1660,-960,930),(-1668,-60,-960,930),(-60,3180,-760,240)],'kyrka':[(-296,296,-800,-44)],'hem':[(-368,368,-460,-44)],'sjuk':[(-668,668,-480,-44)],'handel':[(-278,278,-420,-44)]}
+RUTOR={'ute':[(-3300,-1660,-960,930),(-1668,-60,-960,930),(-60,3180,-760,240)],'kyrka':[(-296,296,-800,-44)],'hem':[(-368,368,-460,-44)],'sjuk':[(-668,668,-480,-44)],'handel':[(-278,278,-420,-44)],'hus':[(-196,196,-316,-44)]}
 JS=open(ROT+'/verktyg/byhinder.js',encoding='utf-8').read()
 with sync_playwright() as p:
     b,pg=page(p,{'width':300,'height':240},alla=True);pg.evaluate("window.TEST=1;requestAnimationFrame=()=>0;document.getElementById('nytt').click();for(const h in BYHIN)BYHIN[h].length=0")

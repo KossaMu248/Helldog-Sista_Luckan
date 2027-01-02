@@ -148,13 +148,32 @@ Tornet står i skogen vid gården, mellan spången och rejvet. Stegen går att k
 
 **Yxan**: granarna är för tunga för händerna. Roffe försöker, och får veta att det sitter en yxa i en huggkubbe någonstans i byn. Den sitter vid brunnen och lossnar på tredje rycket, men är slö. Slipstenen står utanför logen. Sedan hugger han undan de sex granarna en i taget och yxan hamnar i kubben igen. `S.by.yxa`: 0 inget, 1 vet, 2 slö, 3 vass. Man kan hitta kubben först också.
 
+## Huset vid bäcken: "Allt i huset ingår"
+Filer: `src/byhus.js` (`HUSET`, `HUSK`), `src/byhusgfx.js` (rummet `hus`), `tests/huset.py`. Läget i `S.hus`.
+
+1. **Numret på skylten.** Inget pris står där. Roffe ringer, och en röst säger 6 000 kr. Allt i huset ingår.
+2. **Tre svar.** Bror, Hedvig och Signe vet vem som bodde där, och alla säger olika (`HUSH`).
+3. **Dörren.** Två brädor, spikade från insidan. Den tredje gången går dörren upp av sig själv. Inne är det dukat för en och soppan är varm.
+4. **Kontraktet.** Sex rader (`HUSR`). Man får stryka en. "Priset avser huset. Bordet hyrs." är den som kostar något: 40 kr per måltid, tills någon annan i huset säger upp den efter tre kvitton.
+5. **Betala**, 500 eller 1 000 kr åt gången eller allt på en gång.
+6. **Laga.** Brädorna från fönstren lagar taket, ved huggs vid brunnen med yxan, skorstenen sotas och spisen tänds.
+7. **Vems blir det?**
+
+| Val | Vad som händer |
+|---|---|
+| Jag | Bord med mat en gång om dagen, vila en gång om dagen, sova till nästa dag (`S.sov` 3, vagnen står kvar). En ny liten sak för varje besök (`HUSB`) |
+| Rosa Pantern | Går bara om han är förlåten (`S.kb.rosa` 1). Han är hemma på natten, pratar (`HUSP`) och lägger något stulet på trappan varannan dag (`HUSG`) |
+| Ingen | Skylten tas ner. Natten efter står där en ny: "INTE TILL SALU. Tack." Dörren går bara att knacka på |
+
+Kammaren står på glänt och det är svart där inne. Den som är där svarar på knackningar, andas och dukar. Mer än så får ingen veta.
+
 ## Regler för byn och tornet
 - Mått och hinder i `BY`, aldrig egna siffror någon annanstans. En ny sak som står på marken ska in med `BY.sma()` eller i `BY.H_`.
 - Allt högt byggs med `tona:1`, så att det löses upp när det står mellan kameran och Roffe.
 - `skiva()` i `kyrkfasad.js` vänder själv en kontur som går åt fel håll. En yta som går att se igenom är nästan alltid vänd åt fel håll.
 - Utsikten får bara röra sådant som `satt()` i `torngfx.js` ställer tillbaka.
 - Vem som bor på taket besvaras inte här heller. Uppifrån tornet syns bara att det lyser.
-- Ferm finns i byn bara på skylten vid huset till salu och på räkningen för stenen.
+- Ferm finns i byn bara på skylten vid huset till salu, i luren när man ringer numret på den, på husets papper och på räkningen för stenen.
 
 ## Inte provat
 Riktig telefon och riktigt grafikkort, och musiken med öronen. Utsikten byggs första gången man kommer upp (knappt tre sekunder i testmiljön, bakom svart).

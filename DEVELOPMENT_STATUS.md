@@ -709,3 +709,10 @@ Inte provat: riktig telefon, ljudet.
 - Soppköket och kyrkans möbler är ombyggda. Gåvobordet visar de riktiga sakerna från vagnen.
 - Byn: yxan, nya skyltar, bänk vid brunnen, bredare kuskbock, pallen och stolarna i rätt höjd, och omkring 800 små hinder uppmätta i bilden så att Roffe inte går genom trappor, trävirke och lådor.
 - Inte prövat: en riktig dator, rörelserna i full fart (bara bild för bild) och ljudet.
+
+## Huset vid bäcken (2 januari 2027)
+- Det igenspikade huset i Kyrkbyn går att köpa för 6 000 kr: ring, fråga tre i byn, bryt upp dörren, läs kontraktet, betala i delar, laga. Sedan blir det Roffes, Rosas eller ingens. `src/byhus.js`, `src/byhusgfx.js`, `tests/huset.py`.
+- Roffe kan sova där till nästa dag. Skylten är flyttad till vänster om huset och granarna framför är lägre, så att huset syns.
+- Hålet i taket låg inne i taket och syntes aldrig. Nu syns det, och lagningen också.
+- `tests/byn.py` föll två gånger på yxan och slipstenen men har sedan gått igenom fem gånger i rad. Orsaken är inte hittad.
+- Inte prövat: en riktig dator, rörelserna i full fart och ljudet.
