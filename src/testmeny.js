@@ -60,7 +60,7 @@ const RUST=()=>[["Puben: dans, bord och toalett",[["Dansa",pubIn(676,-1300,()=>{
 function beredd(){/* Roffe i vagnen, luckan öppen, inget som blockerar */if(G.strid){G.tasks=G.tasks.filter(t=>t.amb);G.actors=G.actors.filter(a=>a!==G.strid.c);G.hold=0;G.gral=G.mote=null;stridSlut()}if(G.slakt)slutSlakt();P.lock=false;P.in=true;P.x=WX+18;P.dir=-1;G.over=false;if(!G.open)hatch();if(G.ask&&G.ask.res===null)G.ask.res=-1;G.combo=G.kok=G.dopp=null;P.led=null;G.meter=null;renderCook()}
 /* reser utan att fråga om det passar */
 /* en lockelse: rätt område, natt, och det som krävs för den */function lockT(l){beredd();P.beast=0;P.gor=null;P.sitt=null;S.pass="natt";if(!S.satan.presented)S.satan.presented=1;if(l.skog)S.bil=1;if(l.id==="garage")S.bil=0;if(l.id==="gard")S.bil=1;if(!!l.skog!==iSkog()){testRes(l.skog?"skog":"stad");G.iz=1;beredd()}if(G.time<22*60||G.time>24.5*60)G.time=22.5*60;G.storT=-1e9;G.snart=null;for(const c of[...G.queue])if(G.order&&G.order.c===c&&G.ask)G.ask.res=-1;if(!LOCKA.borja(l.id))toast("En är redan på väg.")}
-function testRes(o){const f=S.omr||"stad";if(f===o)return;S.omr=o;save();RESA=f;start()}
+function testRes(o){const f=S.omr||"stad";if(f===o)return;S.omr=o;S.vomr=null;save();RESA={fran:f,med:1};start()}
 /* beaglarna finns bara på gården: åk dit först */
 function hundG(){if(!iSkog()){beredd();S.bil=1;testRes("skog");G.iz=1}HUNDAR.tick(.01);return HUNDAR.L}
 function testVrede(f){beredd();P.beast=0;if(!G.queue.length)run(cust("sture"));run((function*(){yield()=>G.queue[0]&&at(G.queue[0]);if(G.ask)G.ask.res=-1;yield()=>!G.ask;yield*f()})())}
@@ -81,6 +81,8 @@ const gatL=v=>Object.keys(GATL.HEND).filter(k=>k!=="korven"&&!GATL.HEND[k].mn&&!
 function provSlut(){const s=load();RUSPROV=0;rusVal=null;GUBBE.reset();GUBBE.prov=null;if(s){S=s;start()}toast("Provet är slut. Sparfilen är orörd.")}
 /* huvudmenyerna (en sträng) och under var och en dess flikar: [namn, [[knapp, vad den gör]]]. Varje flik hör till strängen närmast ovanför. Namnen är unika */
 const TEST=()=>[
+ "Granska nära",
+ ["Roffe, sakerna, rörelserna och bilen",[["Vila och cigg",()=>GRANSKA.oppna("vila")],["Alla saker i händerna",()=>GRANSKA.oppna("saker")],["Rörelser, geväret och danser",()=>GRANSKA.oppna("rorelser")],["Alla poser",()=>GRANSKA.oppna("poser")],["Ansiktet",()=>GRANSKA.oppna("humor")],["Bilen",()=>GRANSKA.oppna("bil")]]],
  "Tid, väder och dagen",
  ["Klockan",[["30 minuter framåt",()=>G.time+=30],["Fram en timme",()=>{G.time=Math.min(G.time+60,EKO.stanger-6);FOLK.tidF=null}],...[21,22,23,24,25,26,27,28,29,29.8].map(t=>[`Klockan ${String(t%24|0).padStart(2,"0")}${t%1?".45":""}`,()=>{gatT(t)}]),["Till strax före midnatt",()=>G.time=24*60-4],["Till stängning",()=>G.time=EKO.stanger-2],...[[26.75,"02.45"],[27.25,"03.15"],[28.5,"04.30"]].map(([t,n])=>[`Gatan som ${n} (bara folket)`,()=>{gatT(25.5,t)}])]],
  ["Vilken dag",[["Vardag (dag 5)",()=>{S.night=5;gatT(23)}],["Fredag (dag 1)",()=>{S.night=1;gatT(23)}],["Lördag (dag 2)",()=>{S.night=2;gatT(23)}]]],
@@ -92,7 +94,7 @@ const TEST=()=>[
  "Berättelsen och filmerna",
  ["Kapitel",[["Klara kapitlets mål",()=>{for(const m of kapNu().mal)S.mal[m[0]]=m[1];toast("Kapitlet går vidare vid dagsavslutet.")}],["Nästa kapitel nu",()=>{S.kap=Math.min(SISTAKAP,S.kap+1);S.mal={};G.tl=timeline(S.kap);toast(kapNu().n)}]]],
  ["Stora scener",[["Börjes stora scen (kapitel 3)",()=>{beredd();S.kap=3;delete S.flagg[BORJE_KLAR];G.time=Math.min(G.time,EKO.stanger-90);run(vasten())}],["Sista kunden",()=>{beredd();S.kap=SISTAKAP;S.epilog=0;S.mal={servera:KAPITEL[SISTAKAP-1].mal[0][1],satan:1,kent:1};delete S.flagg[SLUT_KLAR];G.time=EKO.stanger;G.tl=[];G.hold=0;if(!G.closing)run(sistaKund())}]]],
- ["Filmscener",[["Början på kvällen",()=>{if(P.in)leave();P.x=WX+230;P.y=440;intro()}],["Bilen kommer med vagnen",()=>film(DESO.inFilm(),0,1)],["Bilen kör iväg med vagnen",()=>film(DESO.utFilm(),0,1)],["Gatan är uppgrävd",()=>film(UTUR.gardFilm(),0,1)],["Mannen vid vagnen",()=>{UTUR.klart();film(UTUR.manFilm(),0,1)}],["Somnar i busskuren",()=>{beredd();if(P.in)leave();KYBL.somna()}],["Slutet på kvällen",()=>film(slutFilm(veckodag(),S.cash-G.start),0,1)],["Gasmasken",()=>film(maskFilm(),0,1)],["Gripen: förhör i polisbilen",()=>gripenFilm(veckodag())]]],
+ ["Filmscener",[["Början på kvällen",()=>{if(P.in)leave();P.x=WX+230;P.y=440;intro()}],["Bilen kommer med vagnen",()=>film(DESO.inFilm(),0,1)],["Bilen kör iväg med vagnen",()=>film(DESO.utFilm(),0,1)],["Bilen kör iväg utan vagnen",()=>film(DESO.utFilm(0,0,1,1),0,1)],["Bilen kommer utan vagnen",()=>film(DESO.inFilm(0,1,0),0,1)],["Gatan är uppgrävd",()=>film(UTUR.gardFilm(),0,1)],["Mannen vid vagnen",()=>{UTUR.klart();film(UTUR.manFilm(),0,1)}],["Somnar i busskuren",()=>{beredd();if(P.in)leave();KYBL.somna()}],["Slutet på kvällen",()=>film(slutFilm(veckodag(),S.cash-G.start),0,1)],["Gasmasken",()=>film(maskFilm(),0,1)],["Gripen: förhör i polisbilen",()=>gripenFilm(veckodag())]]],
  ["Personer i närbild",[["Hunden",()=>film(hundFilm())],["Börje",()=>film(borjeFilm())],["Kommun-Kent",()=>film(kentFilm())],["Polisen",()=>film(polisFilm())],["Grossen",()=>film(grossenFilm())],["Benny",()=>film(bennyFilm())],["Maggan",()=>film(magganFilm())],["Arne",()=>film(arneFilm())],["Rosa Pantern",()=>film(pantFilm())],["Satan",()=>film(satanFilm())]]],
  ["Alla filmer",[["Spela alla i rad",allaScener],["Visa alla scener på nytt i spelet",()=>{S.film={};G.sedd={};toast("Alla scener räknas som osedda.")}]]],
  "Roffe och vagnen",
@@ -280,4 +282,4 @@ function testmeny(){const L=TEST(),H=[];L.forEach((g,i)=>typeof g==="string"?H.p
  $("tAlla").onclick=()=>{if(D.some(d=>d.open))for(const d of D)d.open=false;else for(const d of U)d.open=true};for(const d of D)d.ontoggle=()=>{TOPP_[d.open?"add":"delete"](d.dataset.g);alla()};
  $("tKor").onclick=()=>{const v=val.map(b=>b.dataset.t.split(","));unsheet();if(v.some(([i,j])=>L[i][1][j][1]!==bioVisa&&!LASER_.has(L[i][0])))MORAL.prov(),SAT.prov(),KOM.prov();for(const[i,j]of v)L[i][1][j][1]()};
  $("ark").querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{const n=val.indexOf(b);n<0?val.push(b):val.splice(n,1);b.classList.toggle("vald",n<0);rita()})}
-/* flikar som bara visar något: de startar inget prov */const LASER_=new Set(["Läs av läget","Visa ovanpå bilden","Grafik och felsökning"]);
+/* flikar som bara visar något: de startar inget prov */const LASER_=new Set(["Roffe, sakerna, rörelserna och bilen","Läs av läget","Visa ovanpå bilden","Grafik och felsökning"]);

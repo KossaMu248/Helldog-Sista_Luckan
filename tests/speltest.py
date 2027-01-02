@@ -10,8 +10,8 @@ T=r'''()=>{const fel=window.FEL_S=[],ut={},ok=(v,t)=>{if(!v&&fel.length<40)fel.p
  const iko=(n,id="trev")=>{const c=enter(id);c.x=c.tx=WX-75;c.y=c.ty=440;G.queue.push(c);nyKund(c);return c};
  {ny();iko();iko(1,"sture");G.order={c:G.queue[0],k:"korv",s:[],bread:true,n:1,left:1,wrong:0,t:50,max:75,bet:35};const kr=S.cash,rep=S.rep;ok(kanResa()==="","får inte resa: "+kanResa());ok(!lamnaKo_()&&G.queue.length===2,"åker utan att fråga");ok(lamnaKo_()&&!G.queue.length&&!G.order,"kön är kvar");ok(S.cash===kr-35&&S.rep===rep-2,"pengarna tillbaka "+(S.cash-kr)+" "+(S.rep-rep));kor(()=>0,3);ok(!G.order,"beställningen kommer tillbaka");
   ny();iko();S.stock.korv=S.stock.burgare=0;const r2=S.rep;ok(lamnaKo_()&&!G.queue.length&&S.rep===r2,"utan mat frågar han ändå");
-  ny();S.stock.korv=S.stock.burgare=0;iko();ok(res("skog")&&iSkog(),"åker inte till gården med tom vagn");
-  ny();iko();res("skog");ok(!iSkog(),"åkte direkt");ok(res("skog")&&iSkog(),"åker inte andra gången");
+  ny();S.stock.korv=S.stock.burgare=0;iko();ok(res("skog",1)&&iSkog(),"åker inte till gården med tom vagn");
+  ny();iko();res("skog",1);ok(!iSkog(),"åkte direkt");ok(res("skog",1)&&iSkog(),"åker inte andra gången");
   ny();const b=act("kent",WX-75,440);G.queue.push(b);ok(kanResa()!=="","kommunen går att smita från")}
  /* 4 räkningen: delad först, sedan hela */
  {ny("stad",5,{cash:60});window.KOMTEST=1;testSkuld(180,3,75);const o=KOM.oppna()[0];ok(o&&!KOM.kanPlan(o),"får ingen plan "+(o&&KOM.kanPlan(o)));KOM.skapaPlan(o);KOM.visa("fakturor");$("ark").querySelector(`[data-ko="${o.id}"]`).click();ok($("kBet").disabled&&!$("kDel1").disabled,"knapparna utan pengar");S.cash=1000;KOM.visa("fakturor");ok($("kAllt")&&!$("kAllt").disabled,"ingen betala allt");$("ark").querySelector(`[data-ko="${o.id}"]`).click();const b=$("kBet");ok(b&&!b.disabled&&/hela resten/.test(b.textContent)&&b.compareDocumentPosition($("kDel1"))&4,"hela resten ligger inte först");b.click();ok(!o.remainingAmount&&S.cash===1000-180,"inte betald "+S.cash+" "+o.remainingAmount);unsheet();

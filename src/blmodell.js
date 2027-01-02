@@ -24,14 +24,13 @@ const BLMOD=L=>{const K={},SK=1/64;
   for(let i=0;i<n*3;i+=3){const l=Math.sqrt(N[i]**2+N[i+1]**2+N[i+2]**2)||1;N[i]/=l;N[i+1]/=l;N[i+2]/=l}
   return{I,P,C,M,N}}
  const geo=(q,sp)=>{const g=new THREE.BufferGeometry(),x=a=>sp?a.map((v,i)=>i%3?v:-v):a,I=sp?q.I.slice():q.I;if(sp)for(let i=0;i<I.length;i+=3){const t=I[i];I[i]=I[i+1];I[i+1]=t}for(const[k,a,n]of[["position",x(q.P),3],["normal",x(q.N),3],["color",q.C,3],["mt",q.M,1]])g.setAttribute(k,new THREE.BufferAttribute(a,n));g.setIndex(new THREE.BufferAttribute(I,1));return g};
- return d=>K[d]||(K[d]=(q=>/^(up|fo|ha|fi|pe|kn|gr|grepp|tag_[ts])$/.test(d)?[geo(q),geo(q,1)]:geo(q))(las(d)))},
+ return d=>K[d]||(K[d]=(q=>/^(up|fo|ha|ci|av|pu|fi|pe|kn|gr|grepp|tag_[ts])$/.test(d)?[geo(q),geo(q,1)]:geo(q))(las(d)))},
  blD=(g,d,D)=>{for(const e of[].concat(g))if(!("D"in e)){let f;Object.defineProperty(e,"D",{get:()=>f||(f=[].concat(D(d))[0]),set:v=>{f=v},configurable:true})}return g};
-const ROFM=(()=>{const del=BLMOD(ROFDEL);return(sp,R,D)=>{for(const d of sp===SP.roffe?Object.keys(ROFDEL).filter(k=>k!=="st"):["head","ha","fi","pe","kn"]){const g=del(d);if(sp===SP.roffe)blD(g,d,D);R[d]=g}return R}})();
+const ROFM=(()=>{const del=BLMOD(ROFDEL);return(sp,R,D)=>{for(const d of sp===SP.roffe?Object.keys(ROFDEL).filter(k=>k!=="st"&&k!=="ka"):["head","ha","fi","pe","kn"]){const g=del(d);if(sp===SP.roffe)blD(g,d,D);R[d]=g}return R}})();
 /* ägarens beaglar. Benen ligger som vänster övre, vänster nedre, höger övre, höger nedre */
 const BEAM=(()=>{const del=BLMOD(BEADEL);return i=>{const d=k=>del("d"+i+k);return{torso:d("t"),head:d("h"),ogon:d("e"),lock:d("l"),ora:d("o"),svans:d("s"),fram:["f0","g0","f1","g1"].map(d),bak:["b0","c0","b1","c1"].map(d),harr:del("m")}}})();
 const HELM=(()=>{const del=BLMOD(HELDEL);return D=>{const R={};for(const d in HELDEL)R[d]=blD(del(d),d,D);return R}})();
 /* strumpan han har på foten när en sko är borta */const ROFSTR=()=>ROFSTR.g||(ROFSTR.g=BLMOD(ROFDEL)("st"));
-/* Roffes känga för sig: kängorna han hittar (klader.js) är samma form i andra färger */const ROFBO=()=>BLMOD(ROFDEL)("bo");
 /* målade naglar: varje nagel är ett eget litet stycke på femton punkter */const NAGEL=(g,f)=>{const I=g.index.array,C=g.attributes.color.array,n=C.length/3,u=Int32Array.from({length:n},(_,i)=>i),r=i=>{while(u[i]!==i)i=u[i]=u[u[i]];return i},N=new Int32Array(n);for(let i=0;i<I.length;i+=3){u[r(I[i])]=r(I[i+1]);u[r(I[i+1])]=r(I[i+2])}for(let i=0;i<n;i++)N[r(i)]++;for(let i=0;i<n;i++)if(N[r(i)]===15)C.set(f,i*3)};
 /* lantfolket och raggarna (lantform.js): kroppen har de av FOLKM, här läggs huvudet på, det de bär ovanpå kläderna, och stövlar i egen färg */
 /* RAGGM(namn): former med lägen i en bakad bild (raggarmodell.js). Normalerna slås ihop över bildens skarvar, annars ritas tusch i dem. at är bilderna, h huvudets skinn */

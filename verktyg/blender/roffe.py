@@ -230,34 +230,91 @@ def sulring(y,ut,mon=0):
     return R
 def lock_(R,y,upp_):
     c=np.mean(R,axis=0); c[1]=y; m=len(R); return np.vstack([R,[c]]),A([[i,(i+1)%m,m] if upp_ else [(i+1)%m,i,m] for i in range(m)])
+# Roffes egna (ägaren: folket hade nästan samma skor): grova svarta bikerstövlar, slitna ner till tåhättan av stål, med rem, spänne och mörkröd söm
+LAD=hx('#2b2829'); LADL=hx('#574539'); STAL=hx('#84888b'); STALM=hx('#5d6063'); ROD=hx('#8e2a20'); GUM=hx('#4a4341')
+p,f=vand(*varv([sulring(-4.0,-.7),sulring(-4.1,.35),sulring(-5.2,.45),sulring(-5.35,.1),sulring(-5.9,.1,1),sulring(-7.35,0,1),sulring(-7.4,-.5)]))
+stycke('bo',p,f,lambda P:np.where((P[:,1]>-5.28)[:,None],GUM*1.15,GUM*.66),3.3); stycke('bo',*lock_(sulring(-7.4,-.5),-7.2,False),GUM*.5,3.3)
+# randsömmen: röda stygn runt hela sulan
+R_=sulring(-3.98,.02)
+for i in range(0,n,1):
+    q,w=R_[i],R_[(i+1)%n]; stycke('bo',*ror([(*mix(q,w,.14),.23),(*mix(q,w,.74),.23)],2,4),ROD,3.3)
+# lädret: hög rund tå, kraftig vrist
+L=[ror([(0,6.6,-.6,5.0),(0,2.5,-.8,5.0),(0,-1,-1.1,5.1),(0,-3,-.9,5.0)],10,20),ell((-.2,-2.2,-2.2),(5.0,3.8,4.4),20,14),ror([(0,1.3,1.8,4.9),(-.2,-.4,5.2,4.9),(-.5,-1.8,8.4,4.7),(-.7,-2.6,10.4,4.5)],10,20,.9,(0,1,.35)),ell((-.7,-2.5,10.6),(5.3,3.5,4.6),22,16)]
+p,f=voxel(L,.5,6); nn=normaler(p,f); d=np.zeros(len(p))
+d+=veck(p,[(-5,-2.6,8.0),(-.5,2.4,8.5),(4.8,-2.6,7.9)],.5,.5)+veck(p,[(-5,-1,1.4),(-.3,4.4,2.6),(4.8,-1,1.2)],.55,.5)+veck(p,[(5.2,1,-1),(3,.4,-5.5),(-3,.4,-5.5),(-5.2,1,-1)],.6,.4)
+p=p+nn*d[:,None]; p[:,1]=np.maximum(p[:,1],-4.3); pp,ff=p,f; n0=normaler(pp,ff)
+def brus_(P,k=1.): return np.sin(P[:,0]*1.3*k+1.1)*np.sin(P[:,2]*1.7*k+.4)+.6*np.sin(P[:,0]*2.9*k+P[:,1]*2.3*k)+.4*np.sin(P[:,2]*3.7*k-P[:,1]*3.1*k)
+def lader(P):
+    c=np.broadcast_to(LAD,(len(P),3)).copy(); c=mix(c,LADL,.75*sm(.75,1.15,brus_(P))*sm(-1.5,-3.6,P[:,1]))                 # skavt nertill
+    c=mix(c,LADL,.7*sm(-5.6,-6.4,P[:,2])*sm(.1,.6,brus_(P,.8))); return mix(c,LAD*.5,sm(-3.7,-4.25,P[:,1])*.7)
+p,f=glesa(p,f,1100); stycke('bo',p,f,lader,3.3)
+# tåhättan: lädret är bortslitet så att stålet syns
+def hatta(P):
+    c=lader(P); q=np.linalg.norm((P-A([-.9,.6,13.4]))/A([4.1,2.9,3.1]),axis=1)+.13*brus_(P,1.2)
+    c=mix(c,LADL*1.05,sm(1.16,1.06,q)); c=mix(c,STAL,sm(1.0,.95,q)); return mix(c,STAL*1.25,.8*sm(.5,.2,np.linalg.norm((P-A([.2,1.0,13.2]))/A([3.2,1.2,1.6]),axis=1))*(q<.95))
+def skal(ut,k,nor,antal,farg,k2=None):
+    q=pp+n0*ut; p,f=snitt(q,ff,k,nor)
+    if k2 is not None: p,f=snitt(p,f,k2,-A(nor))
+    kd=(np.abs((p-A(k))@A(nor))<2e-3)|((np.abs((p-A(k2))@A(nor))<2e-3) if k2 is not None else False); p,f=glesa(p,f,antal,np.where(kd,1,.1)); stycke('bo',p,f,farg,3.3)
+def runt_(ut,z,lut,a0=1.8,m=21):
+    """punkter runt foten i ett plan genom (0,-2,z) som lutar bakåt med lut, lagda mot lädret"""
+    Y=Yta(pp+n0*ut,ff); R=[]
+    for a in np.linspace(-a0,a0,m):
+        v=A([math.sin(a),math.cos(a),-lut*math.cos(a)]); c=A([-.4,-2.2,z]); h=Y.ra(tuple(c+v*12),tuple(-v/np.linalg.norm(v)))
+        if h is not None: R.append((A(h),v/np.linalg.norm(v)))
+    return R
+skal(.36,(0,0,11),(0,0,1),900,hatta)
+def rad_(ut,z,lut,r,farg,streck=0):
+    K=[q for q,_ in runt_(ut,z,lut)]
+    if not streck: stycke('bo',*ror([(*q,r) for q in K],0,6),farg,3.3); return
+    for i in range(len(K)-1): stycke('bo',*ror([(*mix(K[i],K[i+1],.15),r),(*mix(K[i],K[i+1],.75),r)],2,4),farg,3.3)
+rad_(.34,11,0,.26,LAD*.6); rad_(.42,11.6,0,.22,ROD,1)
+# remmen tvärs över vristen
+LU=-.55; nr=A([0,LU,1.]); nr=nr/np.linalg.norm(nr); k0=A([0,-2.2,5.5]); k1=k0+nr*2.7
+skal(.75,tuple(k0),tuple(nr),420,lambda P:mix(np.broadcast_to(LAD*.78,(len(P),3)),LADL,.6*sm(.8,1.2,brus_(P,1.4))),tuple(k1))
+for k in(k0,k1): rad_(.66,k[2]+(k[1]+2.2)*LU,LU,.22,LAD*.55)
+rem=runt_(.8,5.5+1.35*nr[2]+1.35*nr[1]*LU,LU,1.7,25)
+for i in(3,6,9,21): q,v=rem[min(i,len(rem)-1)]; stycke('bo',*ell(tuple(q),(.5,.5,.5),8,6),STAL,3.3)
+# spännet sitter på utsidan, där det syns
+q,v=rem[min(16,len(rem)-1)]; t_=A(rem[min(17,len(rem)-1)][0])-A(rem[15][0]); t_/=np.linalg.norm(t_); w_=np.cross(t_,v); w_/=np.linalg.norm(w_); c=q+v*.45
+R4=[c+t_*x*1.75+w_*y*2.15 for x,y in((-1,-.8),(-.8,-1),(.8,-1),(1,-.8),(1,.8),(.8,1),(-.8,1),(-1,.8),(-1,-.8),(-.8,-1))]
+stycke('bo',*ror([(*x,.42) for x in R4],0,6,runda=(0,0)),STAL,3.3); stycke('bo',*ror([(*(c-t_*1.7+v*.1),.32),(*(c+v*.35),.32),(*(c+t_*1.8+v*.15),.26)],6,6),STAL*.9,3.3)
+# hälkappan och skaftets krage
+skal(.34,(0,-.6,-3.4),(0,-.35,-.94),380,lader)
+p,f=vand(*varv([[A([math.sin(a)*r,y,-.6+math.cos(a)*r]) for a in np.arange(20)/20*2*math.pi] for y,r in((5.0,4.9),(5.4,5.5),(6.4,5.7),(7.2,5.3),(7.3,4.6),(5.4,4.4))])); stycke('bo',p,f,LAD*1.15,3.3)
+
+# så stora att de bär honom: uppvikta byxan är 16 bred, och skon ska synas framför och på sidan om den
+DEL['bo']=[(P*A([1.3,1,1.17]),F,c,m) for P,F,c,m in DEL['bo']]
+
+# vinterkängorna han hittar (klader.js): vanlig snörkänga
 p,f=vand(*varv([sulring(-4.3,-.7),sulring(-4.45,.25),sulring(-5.3,.3),sulring(-5.45,0),sulring(-6.0,0,1),sulring(-7.35,-.1,1),sulring(-7.4,-.5)])); 
-stycke('bo',p,f,lambda P:np.where((P[:,1]>-5.38)[:,None],SULA*1.35,SULA*.72),3); stycke('bo',*lock_(sulring(-7.4,-.5),-7.2,False),SULA*.6,3)
+stycke('ka',p,f,lambda P:np.where((P[:,1]>-5.38)[:,None],SULA*1.35,SULA*.72),3); stycke('ka',*lock_(sulring(-7.4,-.5),-7.2,False),SULA*.6,3)
 # lädret
 L=[ror([(0,6,-.6,4.6),(0,2.5,-.8,4.7),(0,-1,-1.1,5.0),(0,-3,-.9,5.0)],10,20),ell((-.2,-2.2,-2.2),(5.0,3.6,4.3),20,14),ror([(0,.3,1.8,4.6),(-.2,-1.6,5.2,4.7),(-.5,-2.9,8.6,4.7),(-.7,-3.6,10.8,4.4)],10,20,.86,(0,1,.35)),ell((-.7,-3.5,10.9),(5.0,2.9,4.2),20,14)]
 p,f=voxel(L,.5,6); nn=normaler(p,f); d=np.zeros(len(p))
 d+=veck(p,[(-5,-3,7.2),(-.5,1.5,7.6),(4.6,-3,7)],.5,.45)+veck(p,[(-5,-2.5,5.4),(-.3,2.6,5.6),(4.8,-2.5,5.2)],.55,.45)+veck(p,[(5.2,1,-1),(3,.4,-5.5),(-3,.4,-5.5),(-5.2,1,-1)],.6,.35)
 p=p+nn*d[:,None]; p[:,1]=np.maximum(p[:,1],-4.6); LY=Yta(p,f); pp,ff=p,f
-p,f=glesa(p,f,850); stycke('bo',p,f,SKO,3)
+p,f=glesa(p,f,850); stycke('ka',p,f,SKO,3)
 # tåhättan: ett eget skal utanpå, med söm
-p,f=snitt(pp+nn*0+normaler(pp,ff)*.34,ff,(0,0,11),(0,.0,1)); ka=np.abs(p[:,2]-11)<1e-3; p,f=glesa(p,f,420,np.where(ka,1,.1)); stycke('bo',p,f,TA,3)
+p,f=snitt(pp+nn*0+normaler(pp,ff)*.34,ff,(0,0,11),(0,.0,1)); ka=np.abs(p[:,2]-11)<1e-3; p,f=glesa(p,f,420,np.where(ka,1,.1)); stycke('ka',p,f,TA,3)
 q=pp+normaler(pp,ff)*.3; rand_=[]
 for a in np.linspace(-1.75,1.75,19):
     h=Yta(q,ff).ra((-.6+math.sin(a)*12,-3.6+math.cos(a)*12,11),(-math.sin(a),-math.cos(a),0))
     if h is not None: rand_.append((*h,.36))
-stycke('bo',*ror(rand_,0,6),TA*.55,3)
+stycke('ka',*ror(rand_,0,6),TA*.55,3)
 # hällappen, kragen, plösen
-p,f=vand(*varv([[A([math.sin(a)*r,y+.9*math.cos(a)*0,-.6+math.cos(a)*r]) for a in np.arange(18)/18*2*math.pi] for y,r in((4.6,4.5),(5,5.0),(6,5.15),(6.8,4.8),(6.9,4.2),(5,4))])); stycke('bo',p,f,SKO*1.5,3)
+p,f=vand(*varv([[A([math.sin(a)*r,y+.9*math.cos(a)*0,-.6+math.cos(a)*r]) for a in np.arange(18)/18*2*math.pi] for y,r in((4.6,4.5),(5,5.0),(6,5.15),(6.8,4.8),(6.9,4.2),(5,4))])); stycke('ka',p,f,SKO*1.5,3)
 # snörning: kors över plösen och öljetter, det som syns nedanför byxan
 def pa(x,z): h=LY.ra((x,14,z+3),(0,-1,-.25)); return h if h is not None else A([x,0,z])
 rad=[(2.3,7.1),(2.45,8.6),(2.4,10)]
 for i,(x,z) in enumerate(rad):
     for s in(-1,1):
-        p=pa(s*x,z); stycke('bo',*ell(p,(.55,.45,.55),8,6),A([.50,.45,.34]),3)
-        if i: a=pa(s*rad[i-1][0],rad[i-1][1]); m_=pa(0,(z+rad[i-1][1])/2); b=pa(-s*x,z); stycke('bo',*ror([(*a+A([0,.3,0]),.4),(*m_+A([0,.55+.25*(s>0),0]),.42),(*b+A([0,.3,0]),.4)],7,6),SNORE,3)
-a=pa(-rad[0][0],rad[0][1]);b=pa(rad[0][0],rad[0][1]);c=pa(0,rad[0][1]); stycke('bo',*ror([(*a+A([0,.3,0]),.4),(*c+A([0,.6,0]),.42),(*b+A([0,.3,0]),.4)],6,6),SNORE,3)
+        p=pa(s*x,z); stycke('ka',*ell(p,(.55,.45,.55),8,6),A([.50,.45,.34]),3)
+        if i: a=pa(s*rad[i-1][0],rad[i-1][1]); m_=pa(0,(z+rad[i-1][1])/2); b=pa(-s*x,z); stycke('ka',*ror([(*a+A([0,.3,0]),.4),(*m_+A([0,.55+.25*(s>0),0]),.42),(*b+A([0,.3,0]),.4)],7,6),SNORE,3)
+a=pa(-rad[0][0],rad[0][1]);b=pa(rad[0][0],rad[0][1]);c=pa(0,rad[0][1]); stycke('ka',*ror([(*a+A([0,.3,0]),.4),(*c+A([0,.6,0]),.42),(*b+A([0,.3,0]),.4)],6,6),SNORE,3)
 
-# hela kängan lite större än den gamla skon, så att han står stadigt
-DEL['bo']=[(P*A([1.17,1,1.1]),F,c,m) for P,F,c,m in DEL['bo']]
+# lika stor som stöveln
+DEL['ka']=[(P*A([1.3,1,1.17]),F,c,m) for P,F,c,m in DEL['ka']]
 
 # hela figuren uppställd i .blend-filen
 def uppstall(satt):

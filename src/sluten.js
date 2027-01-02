@@ -106,7 +106,7 @@ const SLUT=(()=>{
  function prata(L,sen){const F=G.final;F.dlg={L,i:0,t:0,sen};F.las=1;P.mov=false}
  function dlgTick(dt){const F=G.final,d=F.dlg;if(!d)return;d.t-=dt;if(d.t>0)return;const q=d.L[d.i++];if(!q){F.dlg=null;F.las=0;d.sen&&d.sen();return}if(q[0])d.t=say(q[0],q[1],{d:q[2]||Math.max(1.9,q[1].length*.075),lv:q[3]||1})+.35;else d.t=q[2]||1}
  /* inne hos Styggen gäller hans egna regler: sitta, läsa, titta i grytan. Inget annat går att använda där */
- function stugKn(){if(P.gor)return GOR.nara()||null;const X=X_(P),Z=Z_(P);let b=null,m=99;for(const p of GARDPL){if(!p.b||p.omr!=="skog")continue;const cx_=(p.b[0]+p.b[1])/2,cz=(p.b[2]+p.b[3])/2;if(!STIG.iTomt(cx_,cz,0)||p.ej&&p.ej())continue;const d=avL(p.b,X,Z);if(d<p.r&&d<m&&p.n){m=d;b=p}}return b?{n:b.n,f:b.f}:null}
+ function stugKn(){if(P.gor)return GOR.nara()||null;const X=X_(P),Z=Z_(P);let b=null,m=99;for(const p of GARDPL){if(!p.b||p.omr!=="skog")continue;const cx_=(p.b[0]+p.b[1])/2,cz=(p.b[2]+p.b[3])/2;if(!STIG.iTomt(cx_,cz,0)||p.ej&&p.ej())continue;const d=avL(p.b,X,Z);if(d<p.r&&d<m&&p.n){m=d;b=p}}return b?{n:b.n,f:b.f,tyst:HUV.pa()&&!BOKF.sedd()&&/vid bordet/.test(typeof b.n==="function"?b.n():b.n)}:null}
  /* bilen till den andra kartan */
  const vidBil=()=>avst(DESO.X,DESO.Z+30)<130;
  /* ---- en bildruta ---- */
@@ -121,7 +121,7 @@ const SLUT=(()=>{
  /* det man ska till lyser i världen (malRita i slutgfx.js). Är det utanför bild visar en liten lapp i kanten åt vilket håll det ligger. Inget ligger på marken och inget mitt i bilden */
  function hudR(){const F=G.final,m=D().uppdrag(F,E),H=D().hud(F,E);F.mal_=null;F.malL=[];if(m&&!F.las&&!frid()){F.mal_={...m,d:Math.hypot(m.X-X_(P),m.Z-Z_(P))};F.malL=[{...m,val:1},...(D().malen?D().malen(F,E):[]).filter(q=>Math.hypot(q.X-m.X,q.Z-m.Z)>60)].slice(0,10)}if(!F.mal_)$("slN").hidden=true;
   $("slB").hidden=!H;if(H){$("slA").textContent=H.n;$("slI").style.width=cl(H.v,0,100)+"%";$("slG").hidden=!H.n2;if(H.n2){$("slGn").textContent=H.n2;$("slJ").style.width=cl(H.v2,0,100)+"%"}}
-  const k=!F.las&&(frid()?stugKn():D().kontext(F,E)),b=$("slC");F.kn=k||null;b.hidden=!k;if(k){b.innerHTML="";const e=document.createElement("kbd");e.textContent="E";if(!pek())b.append(e,document.createTextNode(k.n));else b.textContent=k.n}const pr=D().primar(F,E);$("slS").hidden=!pr||frid();if(pr)$("slS").textContent=pr}
+  const k=!F.las&&(frid()?stugKn():D().kontext(F,E)),b=$("slC");F.kn=k||null;/* vid hans minnen står det ingenting: man hör hjärtat (hjarta.js). På pekskärm behövs en knapp, men den säger inget */b.hidden=!k||!!k.tyst&&!pek();if(k){b.innerHTML="";const e=document.createElement("kbd");e.textContent="E";if(!pek())b.append(e,document.createTextNode(k.n));else b.textContent=k.tyst?"♥":k.n}const pr=D().primar(F,E);$("slS").hidden=!pr||frid();if(pr)$("slS").textContent=pr}
  /* lappen i kanten. Räknas varje bild så att den inte hackar */
  function kantR(){const F=G.final,m=F.mal_,n=$("slN");if(!m||!R3||!R3.proj||F.las||frid()){n.hidden=true;return}const Y=markH(m.X,m.Z)+(m.hus?70:60),p=R3.proj(m.X+WX,Y,m.Z),o=R3.proj(P.x,60,Z_(P));let x=p[0],y=p[1];const ute=x<.07||x>.93||y<.1||y>.9;m.syns=!ute;F.nyM=F.nyMn===m.n?(F.nyM||0)+1:0;F.nyMn=m.n;if(!ute&&m.d<150){n.hidden=true;return}n.hidden=false;
   if(ute){const dx=x-o[0],dy=y-o[1],k=Math.min(dx>0?(.92-o[0])/dx:dx<0?(.08-o[0])/dx:9,dy>0?(.86-o[1])/dy:dy<0?(.14-o[1])/dy:9);x=o[0]+dx*k;y=o[1]+dy*k;const r=$("stage").getBoundingClientRect();$("slNp").style.transform=`rotate(${Math.round(Math.atan2(dy*r.height,dx*r.width)*57.3)}deg)`}else y=Math.max(.1,y-.13);

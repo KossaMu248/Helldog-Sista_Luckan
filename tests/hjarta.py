@@ -1,0 +1,14 @@
+"""Hjärtat på gården i slut A (hjarta.js): vid Roffes minnen och bordet hos Styggen visas ingen knapp och inget E, hjärtat hörs starkare ju närmare man är och hårdare ju mer han förstått, och boden går att lyssna på från stigen utan att gå runt den. Vindfället öster om den gamla luckan stänger vägen dit, och rejvet är täckt."""
+from common import *
+JS=r'''()=>{const fel=[];let t=performance.now()+1e3;performance.now=()=>t;const steg=(n,d=.05)=>{for(let i=0;i<n;i++){t+=d*1000;update(d);render()}};window.SLUTTEST=1;
+ SLUT.prov("A",{fas:"world",inst(E){E.introt=1;E.currentEndingMap="land";E.pos=[1600,-60]}});steg(60);if(FILM)fel.push("en film i vägen");const E=SLUT.E,F=G.final;if(!E||!F)return JSON.stringify({fel:["slut A startar inte"]});
+ const dit=(x,z)=>{P.x=WX+x;P.y=412+z/KZ;P.gor=null;steg(4);/* ljudet är inte igång i testet */HJART.tick(.05,F,E)},M=SLA.MINNE,tal={};
+ for(const[id,x,z,namn]of M){const p=NEM.fri(x,z)?[x,z]:[x,z+30];dit(p[0]+380,p[1]);const a=HJART.sist&&HJART.sist.v||0;dit(p[0]+150,p[1]);const b=HJART.sist&&HJART.sist.v||0;dit(...p);const c=HJART.sist&&HJART.sist.v||0,k=SLA.kontext(F,E);tal[id]=[a,b,c].map(v=>+v.toFixed(2));if(!(c>b&&b>a))fel.push(namn+": hjärtat växer inte när man går närmare "+tal[id]);if(!k||!k.tyst)fel.push(namn+": går inte att trycka på, eller har en knapp "+(k&&k.n));
+  const kn=[...document.querySelectorAll("#slH button,#slP button")].filter(o=>!o.hidden&&o.offsetParent&&k&&o.textContent.includes(k.n));if(kn.length)fel.push(namn+": knappen syns")}
+ /* boden från stigen */{const B=M.find(m=>m[0]==="AL3");let n=0;for(let i=0;i<=8;i++){const z=-480+i*20;for(const x of[-1812,-1822,-1835])if(NEM.fri(x,z)){dit(x,z);const k=SLA.kontext(F,E);if(k&&k.tyst&&k.n===B[4])n++}}if(!n)fel.push("boden går inte att lyssna på från stigen");tal.stig=n}
+ /* ju mer han förstått, desto hårdare och fortare */{const m=M[4];dit(m[1]+60,m[2]);const a={...HJART.sist};E.completedCinematics.push("AL1","AL2","AL3");HJART.tick(.05,F,E);const b={...HJART.sist};E.completedCinematics.length-=3;if(!(b.v>a.v&&b.puls>a.puls+8))fel.push("hjärtat blir inte hårdare av det han förstått "+[a.v,b.v,a.puls,b.puls]);tal.puls=[a.puls|0,b.puls|0]}
+ /* ingen väg in till luckan österifrån, och rundan är fri */for(let z=-1400;z<=-1080;z+=20)if(NEM.fri(1540,z))fel.push("man kommer in österifrån vid "+z);for(let i=1;i<STIG.runda.length;i++)for(let u=0;u<1;u+=.1){const a=STIG.runda[i-1],b=STIG.runda[i],x=a[0]+(b[0]-a[0])*u,z=a[1]+(b[1]-a[1])*u;if(!NEM.fri(x,z))fel.push("rundan är spärrad vid "+[x|0,z|0])}
+ if(DG.fel.length)fel.push(...DG.fel.slice(0,4));return JSON.stringify({fel:fel.length?fel.slice(0,20):"inga",tal})}'''
+if __name__=="__main__":
+  with sync_playwright() as p:
+    b,pg=page(p,{'width':320,'height':200});pg.evaluate("window.TEST=1;requestAnimationFrame=()=>0;document.getElementById('nytt').click()");print(pg.evaluate(JS));b.close()

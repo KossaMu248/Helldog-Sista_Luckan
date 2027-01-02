@@ -14,7 +14,7 @@ const SIK=(()=>{let p=null,t=9,ner=0,kn=0,el=null;const spelar=()=>{const F=G&&G
  const fram=()=>{if(el)return el;el=document.createElement("div");el.id="sikte";el.innerHTML='<svg viewBox="-50 -50 100 100"><g class="k"><circle r="25"/><path d="M0-38V-15M0 38V15M-38 0H-15M38 0H15"/></g><g class="v"><circle r="25"/><path d="M0-38V-15M0 38V15M-38 0H-15M38 0H15"/></g><circle class="p" r="3.4"/><circle class="l" r="44" pathLength="100"/></svg>';$("stage").append(el);return el};
  function tick(dt,F,E){t+=dt;kn=Math.max(0,kn-dt*5);const on=!!p&&F.lage==="varld"&&!F.las&&!P.gor&&!SLUT.frid()&&!SLA.inne()&&!(F.boss&&F.boss.ph==="ord");
   if(on){F.mp=p;F.mus=mark(p,60);F.musE=1}else if(F.musE){F.mp=F.mus=null;F.musE=0}
-  const pk=on?SLA.pekad(F,SLA.malL(F)):null,x=SLUT.X_(P),z=SLUT.Z_(P);F.pk=pk;const spring=K.shift&&P.mov&&!(F.syfte>.2)&&!F.bil;F.sikA=on&&!spring&&(t<5||!!pk);
+  const pk=on?SLA.pekad(F,SLA.malL(F)):null,x=SLUT.X_(P),z=SLUT.Z_(P);F.pk=pk;const spring=K.shift&&P.mov&&!(F.syfte>.2)&&!F.bil;F.sikA=on&&!spring&&(t<3||!!pk);
   if(F.sikA&&F.mus&&!(F.rek_>0)){const m=pk?Math.atan2(SLUT.X_(pk)-x,SLUT.Z_(pk)-z):Math.atan2(F.mus[0]-x,F.mus[1]-z),d=Math.atan2(Math.sin(m-F.ry),Math.cos(m-F.ry));F.ry+=d*Math.min(1,dt*20)}
   /* högt eller lågt: ju närmare, desto mer lutar pipan mot det han siktar på */{const d=pk?Math.max(50,Math.hypot(SLUT.X_(pk)-x,SLUT.Z_(pk)-z)):0,y=pk?(pk.dod?12:(pk.sar?70:122)*(F.tu??.6)):0,h=pk?Math.atan2(y+(F.bil?-46:0)-86,d):F.bil?-.2:0;F.lutn=(F.lutn||0)+(cl(h,-.75,.35)-(F.lutn||0))*Math.min(1,dt*14)}
   const v=F.syfte>0||F.sikA?F.lad>0?.55:1:spring?0:F.boss||F.bil||F.het>.45?.5:0;F.sik=(F.sik||0)+(v-(F.sik||0))*Math.min(1,dt*(v>(F.sik||0)?17:7));

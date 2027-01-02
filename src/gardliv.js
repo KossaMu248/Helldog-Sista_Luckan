@@ -67,7 +67,7 @@ const GOR=(()=>{
   nara(){const q=P.gor;if(!q)return;const f=q.fas;
    if(q.k==="start")return f==="sitt"?{n:q.p.sitt?"Res dig":"Klar",f:DAGS.res}:null;
    if(q.k==="fiska")return f==="vanta"?{n:"Vänta tills flötet dyker",f(){if(q.t<.3)return;fas("tidig");plask(.12);roffe(pick(["För tidigt. Den tittade på mig.","Tålamod. Det är just det jag inte har."]))}}:f==="napp"?{n:"DRA UPP!",f(){fas("dra");plask(.4);tone(300,.25,"sawtooth",.05,700)}}:f==="klar"?{n:"Kasta igen",f(){fas("kast");noise(.3,1500,.12)}}:null;
-   if(q.k==="stol")return f==="sitt"&&q.u>=1?STIG.sits[q.s].bord?{n:"Titta på bordet",f:bordet}:{n:"Res dig",f(){fas("res")}}:null;
+   if(q.k==="stol")return f==="sitt"&&q.u>=1?STIG.sits[q.s].bord?{n:"Titta på bordet",tyst:HUV.pa()&&!BOKF.sedd(),f:bordet}:{n:"Res dig",f(){fas("res")}}:null;
    if(q.k==="laga")return f==="sla"?{n:`Slå (pinne ${Math.min(TORNK.pin,S.by.pin+1)} av ${TORNK.pin}, slag ${q.n+1} av ${TORNK.slag})`,f:TORNET.sla}:null;
    if(q.k==="svamp")return f==="dans"&&q.t>4?{n:"Sluta dansa",f(){if(!(P.sayT>0))roffe(pick(["Jag försöker. Det är benen.","Det går inte. Knappen är inte min längre.","Sluta? Vi har knappt börjat."]));G.shake=2}}:null;
    if(q.k==="rejv")return q.t>.4?{n:"Sluta dansa",f(){slut()}}:null;
@@ -79,7 +79,7 @@ const GOR=(()=>{
    if(q.k==="fiska"){const F=FLOT();o.ry=Math.atan2(F[0]-X_(),F[1]-Z_());let a=.62+Math.sin(T*1.3)*.02;if(f==="kast")a=t<.42?.62+mj(t/.42)*1.5:t<.6?2.12-mj((t-.42)/.18)*1.85:.27+mj((t-.6)/.35)*.35;else if(f==="napp")a=.5+Math.sin(T*34)*.05;else if(f==="dra")a=.5+mj(t/.4)*.95;else if(f==="tidig")a=.62+Math.sin(cl(t/.7,0,1)*3.14)*.6;
     if(f==="visa"){o.arm="offer";o.arm2="hips";o.lean=-.04;o.mood=q.s==="abborre"||q.s==="flaska"?"glad":"irr"}else{q.a=a;o.sk=[5,-19,22,a,11];o.lean=f==="dra"?-.16*mj(t/.3):f==="kast"&&t<.42?-.08:.04;if(f==="napp")o.mood="arg"}return o}
    if(q.k==="sten")return KAL.pose(q);if(q.k==="svamp")return SVAMP.pose(q);if(q.k==="rejv")return REJV.pose({},1,AZ);
-   if(q.k==="stol"&&HUV.pa())return Object.assign(o,{ry:STIG.stuga.ry+STIG.sits[q.s].ry,sitt:mj(q.u||0)},BOKF.pose(q,STIG.sits[q.s].bord));if(q.k==="stol"){const e=mj(q.u||0);return Object.assign(o,{arm:"belly",arm2:"belly",ry:STIG.stuga.ry+STIG.sits[q.s].ry,sitt:e,mood:"lugn",look3:Math.sin(T*.4)*.25,sigh:Math.max(0,Math.sin(T*.4)-.88)*8})}
+   if(q.k==="stol"&&HUV.pa())return Object.assign(o,{ry:STIG.stuga.ry+STIG.sits[q.s].ry,bank:STIG.sits[q.s].bank,sitt:mj(q.u||0)},BOKF.pose(q,STIG.sits[q.s].bord));if(q.k==="stol"){const e=mj(q.u||0);return Object.assign(o,{arm:"belly",arm2:"belly",ry:STIG.stuga.ry+STIG.sits[q.s].ry,bank:STIG.sits[q.s].bank,sitt:e,mood:"lugn",look3:Math.sin(T*.4)*.25,sigh:Math.max(0,Math.sin(T*.4)-.88)*8})}
    if(q.k==="eld"){const e=mj(q.u||0),b=q.t%13>9;return Object.assign(o,{arm:b?"belly":"varm",arm2:b?"belly":"varm",ry:Math.atan2(SYD.eld.X-X_(),SYD.eld.Z-Z_()),sitt:e,mood:"lugn",look3:Math.sin(T*.4)*.25,sigh:Math.max(0,Math.sin(T*.4)-.88)*8})}
    if(q.k==="bastu")return{arm:"down",arm2:"down",ry:f==="opp"?Math.PI:f==="byt"?AZ:0,mood:f==="byt"?"glad":"lugn"};
    if(q.k==="salj")return{arm:"offer",arm2:"hink",ry:Math.PI,mood:"glad",lean:.12*Math.sin(cl(t/1.2,0,1)*3.14)};
