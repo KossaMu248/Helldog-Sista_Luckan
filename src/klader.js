@@ -96,7 +96,7 @@ function KLADERG({sc,mk,ms,mat,tm,tmN,torrM,tex,G3,steel,FN,BW,tryckR,FF,kropp})
  function jacka(m,D){JG=JG||jackForm(D);mR=mR||dek(ryggT());mB=mB||dek(brostT());const g=new THREE.Group(),L=[g];m.bod.add(g);const o=ms(JG.skal,LA_,g);o.castShadow=true;ms(JG.resar,LM,g);LA_.side=LM.side=2;for(const[k,z,Z,n]of JG.K){ms(k,FA,g);ms(G3.SPH,FA,g,n.x,n.y,n.z,1.55,1.9,1.55);mk(z,ZI,g);const q=Z[Z.length-3];ms(G3.BOX,ZI,g,q.x,q.y-2,q.z+.7,1.1,3.4,.9)}g.krage=ms(JG.krage,FA,g);
   LM.side=ZI.side=2;for(const[a,z]of JG.fickor){ms(a,LM,g);mk(z,ZI,g)}
   for(const[k,t]of[[JG.rygg,mR],[JG.brost,mB]]){const d=mk(k,t,g);d.castShadow=false}
-  /* muddarna */for(const a of m.arms){const c=new THREE.Group();c.position.y=-m.L2+3.2;a.e.add(c);ms(G3.CYL,LM,c,0,0,0,5.5,5.4,5.3);for(let i=0;i<16;i++){const v=i/16*6.283;mk(G3.BOX,LA_,c,Math.sin(v)*5.5,0,Math.cos(v)*5.3,.8,5,.8).rotation.y=v}L.push(c)}
+  /* muddarna */for(const a of m.arms){const c=new THREE.Group();c.position.y=-m.L2+4.3;a.e.add(c);ms(G3.CYL,LM,c,0,0,0,5.3,5.2,5.1);for(let i=0;i<16;i++){const v=i/16*6.283;mk(G3.BOX,LA_,c,Math.sin(v)*5.3,0,Math.cos(v)*5.1,.8,4.8,.8).rotation.y=v}L.push(c)}
   g.satt=v=>{for(const q of L)q.visible=v};return g}
  const V={},ny=(k,f)=>{const g=V[k]=new THREE.Group();f(g);g.visible=false;sc.add(g)};
  ny("kanga",g=>{const D=KLADPL.kanga;for(const k of[-1,1]){const q=new THREE.Group();q.position.set(D.X+k*7.5,markH(D.X,D.Z)+1.6,D.Z+(k>0?3:0));q.rotation.y=k*.16+.25;kanga(q);g.add(q)}});

@@ -66,7 +66,7 @@ def sortera(P,F):
                     if not sedd[g.index]: sedd[g.index]=True; st.append(g)
     bm.free(); q=o.data; bpy.data.objects.remove(o); bpy.data.meshes.remove(q); return ut
 ut={d:base64.b64encode(zlib.compress(packa(P,sortera(P,F),c,m),9)[2:-4]).decode() for d,(P,F,c,m,N) in FARDIG.items()}
-NAMN={'roffe':'ROFDEL','hund':'HELDEL','land':'LANDEL','raggarbil':'RAGDEL','kvast':'KVDEL','mask':'MASKDEL','sar':'SARDEL','flaskor':'FLDEL','redskap':'REDDEL','pop':'POPDEL','kupe':'KUPDEL','desoto':'DESDEL','mossa':'MOSDEL','stuga':'STUDEL','gard':'GARDEL','beagle':'BEADEL','syssla':'SYSDEL','tradg':'TRADEL','spill':'SPIDEL','raggmat':'RAMDEL','monahand':'MONHDEL','ragghand':'RAHDEL','fjall':'FJADEL','dj':'DJDEL','bettan':'BETDEL'}[FIG]; ut_=f'{ROT}/src/{FIG+('s' if FIG=='redskap' else '')}modell.js'
+NAMN={'roffe':'ROFDEL','hund':'HELDEL','land':'LANDEL','raggarbil':'RAGDEL','kvast':'KVDEL','mask':'MASKDEL','sar':'SARDEL','flaskor':'FLDEL','redskap':'REDDEL','pop':'POPDEL','kupe':'KUPDEL','desoto':'DESDEL','mossa':'MOSDEL','stuga':'STUDEL','gard':'GARDEL','beagle':'BEADEL','syssla':'SYSDEL','tradg':'TRADEL','spill':'SPIDEL','raggmat':'RAMDEL','monahand':'MONHDEL','ragghand':'RAHDEL','fjall':'FJADEL','dj':'DJDEL','bettan':'BETDEL','rast':'RASTDEL'}[FIG]; ut_=f'{ROT}/src/{FIG+('s' if FIG=='redskap' else '')}modell.js'
 # BARA=del,del i miljön gör bara de delarna. Då kan flera köras samtidigt: var och en sparar sitt i mappen och den som blir klar skriver ihop allt som finns
 if os.environ.get('BARA'):
     import glob
@@ -90,7 +90,7 @@ def sikta(m,d,v,hojd=0,fov=20):
 sikta(*BILDER['hel']); sc.render.film_transparent=False; sc.view_settings.view_transform='Standard'
 if not os.environ.get('BARA'): bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(f'{MAPP}/{FIG}.blend'),compress=True)
 if BILD:
-    sc.render.resolution_x,sc.render.resolution_y=(960,560) if FIG in('kupe','desoto','stuga','gard','syssla','tradg','spill','dj') else (900,700) if FIG=='beagle' else (560,640); sc.render.resolution_percentage=100
+    sc.render.resolution_x,sc.render.resolution_y=(960,560) if FIG in('kupe','desoto','stuga','gard','syssla','tradg','spill','dj','rast') else (900,700) if FIG=='beagle' else (560,640); sc.render.resolution_percentage=100
     for n,a in BILDER.items():
         if os.environ.get('VY') and n not in os.environ['VY']: continue
         sikta(*a); sc.render.filepath=os.path.abspath(f'{MAPP}/{FIG}_{n}.png'); bpy.ops.render.render(write_still=True)

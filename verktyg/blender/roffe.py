@@ -96,7 +96,7 @@ def nedre(y,ut,am,yy=None):
         n=A([math.sin(a),0,math.cos(a)]); H_=(y,) if am==0 and yy is not None and yy>y else np.linspace(y,min(y,yy if yy is not None else y),4)
         p=max((LAR.runt((0,1),a,h) for h in H_),key=lambda p:(p-A([0,p[1],1]))@n) if am else TY.runt((0,1),a,y); q=p+n*ut; q[1]=yy if yy is not None else y; return q,n,am
     return r
-ribb([nedre(-.6,-.3,0,-.4),nedre(-1.2,.55,.6,-1.3),nedre(-2.4,.85,1,-3.2),nedre(-3.4,.8,1,-5.4),nedre(-4.2,.45,.6,-7),nedre(-5,-1.0,0,-7.5),nedre(-5,-5,0,-6)],TYG*.92,'torso',40,.24)
+ribb([nedre(-.6,-.3,0,-.4),nedre(-1.2,.55,.6,-1.3),nedre(-2.4,.85,1,-3.8),nedre(-3.4,.85,1,-6.8),nedre(-4.2,.55,.6,-9),nedre(-5,-.9,0,-9.5),nedre(-5,-5,0,-7)],TYG*.92,'torso',40,.24)
 # kragen: ribbad, ligger an mot halsen och följer axlarna
 def hals(a,r):
     x,z=math.sin(a)*r*1.02,2.0+math.cos(a)*r; h=TY.ra((x,80,z),(0,-1,0)); return x,z,(h[1] if h is not None else 40)
@@ -115,17 +115,24 @@ ribb([krage(10.9,-1,0),krage(10.75,-.05,.5),krage(10.3,.8,1),krage(9.6,1.3,1),kr
 def cyl(Y,v,y): return Y.runt((0,0),v,y)
 def kapa(P,F,y): return snitt(P,F,(0,y,0),(0,1,0)) if y>-90 else (P,F)
 def arm(namn,ut,VE,antal,kap=-99):
-    P,F,_,_=BAS[namn]; Y=Yta(P,F); N=normaler(P,F); d=np.zeros(len(P))
+    P,F,_,_=BAS[namn]
+    if namn=='fo': P=P.copy(); P[:,[0,2]]*=(1-.20*sm(-3,-14,P[:,1]))[:,None]   # ärmen smalnar mot handleden
+    Y=Yta(P,F); N=normaler(P,F); d=np.zeros(len(P))
     for L,b,dj in VE: d+=veck(P,[cyl(Y,v,y) for v,y in L],b,dj)
     P=P+N*d[:,None]; P,F=kapa(P,F,kap); p,f=glesa(P,F,antal,.3+.6*sm(.1,.7,np.linalg.norm(P-mjuka(P,F,6),axis=1)*3)); stycke(ut,p,f,TYG,0); return Y
 arm('up','up',[([(-.9,3),(-.2,-1.5),(.6,-4)],1.1,.8),([(2.2,3),(2.9,-2),(3.6,-5)],1.1,.8),([(-1.6,-7),(-.7,-9.5),(.3,-10)],1.,.75),
   ([(-1.2,-15),(-.2,-17.2),(1,-16)],.85,1.0),([(-1.5,-19.5),(0,-20.3),(1.5,-18.8)],.85,1.1),([(-1.0,-23),(.3,-23.2),(1.3,-22)],.8,.8),([(1.6,-12),(2.5,-14),(3.4,-13)],1.,.7),([(1.8,-18),(2.8,-20),(3.9,-18.5)],1.,.7)],1150)
 # sömmen vid axeln
 arm('fo','fo',[([(-1.3,1),(-.1,.2),(1.2,1.2)],.8,.9),([(-1.5,-2.4),(0,-3.4),(1.4,-2)],.85,1.),([(-1.2,-7),(-.2,-6.4),(1,-7.6)],.9,.6),([(1.7,-3),(2.7,-5),(3.7,-4)],.9,.6),
-  ([(-1.2,-11.8),(.3,-12.6),(1.6,-11.6)],.8,.9),([(1.9,-12.6),(3.1,-13.3),(4.3,-12.4)],.8,.9),([(-.3,-14.8),(1.2,-15.2),(2.8,-14.6)],.7,.8),([(3.1,-14.6),(4.2,-15.2),(5.6,-14.8)],.7,.8),([(-1.4,-16.4),(0,-17),(1.5,-16.2)],.7,.8)],1000,-20.2)
+  ([(-1.2,-11.8),(.3,-12.6),(1.6,-11.6)],.8,.9),([(1.9,-12.6),(3.1,-13.3),(4.3,-12.4)],.8,.9),([(-.3,-14.8),(1.2,-15.2),(2.8,-14.6)],.7,.8),([(3.1,-14.6),(4.2,-15.2),(5.6,-14.8)],.7,.8),([(-1.4,-16.4),(0,-17),(1.5,-16.2)],.7,.8)],1000,-14.2)
 FY=Yta(*BAS['fo'][:2])
 def mudd(y,r,am): return lambda a:(A([math.sin(a)*r,y,math.cos(a)*r]),A([math.sin(a),0,math.cos(a)]),am)
-ribb([mudd(-17.3,5.3,0),mudd(-17.4,6.35,0),mudd(-18.0,6.35,.3),mudd(-18.6,6.15,1),mudd(-20.4,6.0,1),mudd(-21.8,5.85,1),mudd(-22.5,5.4,.5),mudd(-22.4,4.7,0),mudd(-19,4.3,0)],TYG*.95,'fo',20,.2)
+# muddan sluter om handleden och slutar strax ovanför den: då går aldrig tummen eller handen genom stickningen, och man ser inte rakt in i en tom ärm (ägaren)
+ribb([mudd(-11.9,4.3,0),mudd(-12.0,5.2,0),mudd(-12.6,5.25,.3),mudd(-13.1,5.0,1),mudd(-14.3,4.75,1),mudd(-15.4,4.55,1),mudd(-16.0,4.25,.5),mudd(-15.95,3.7,0),mudd(-13.5,3.5,0)],TYG*.95,'fo',18,.17)
+# led: underarmen i bar hud inne i ärmen, ut genom muddan till kulan i handleden. Den sitter på underarmen och fyller ut böjen vilken hand han än har (y -21 är leden, som Monas)
+def _led():
+    p,f=voxel([ror([(0,-8,0,3.5),(0,-13,0,3.5),(0,-17,0,3.38),(0,-19.3,0,3.22),(0,-21,0,3.15)],18,20),ell((0,-21,0),(3.2,3.1,3.05),18,14)],.3,4); p[:,2]*=.95; stycke('led',*glesa(p,f,420),HUD,1)
+_led()
 
 # ================= HÄNDERNA (tummen åt -x, handryggen åt -z) =================
 NAG=mix(HUD,A([1,.88,.8]),.38)
@@ -169,7 +176,7 @@ def hand(d,lage):
     if opp: finger(d,[(-1.9,-2.5,.9,.95),(-3.7,-3.9,1.9,1.18),(-4.2,-5.2,2.9,1.05),(-3.5,-6.5,3.8,.9)],(-1,-.2,-.5),8,8)
     else: finger(d,[(-2.1,-2.5,1.2,1.0),(-3.5,-4.05,3,1.15),(-2.3,-5.2,4.4,1.02),(.3,-5.6,4.9,.86)],(0,-.45,1),8,8)
 exec(compile(open(f'{HAR}/monahand.py',encoding='utf-8').read(),f'{HAR}/monahand.py','exec'),dict(globals()))   # ha: handen i vila, i ett enda skinn
-hand('kn',None); hand('pe',0); hand('fi',1)
+hand('fi',1)   # kn och pe görs i monahand.py
 
 # ================= JEANSEN (+x är utsidan) =================
 def denim(P,sl,y0,y1):

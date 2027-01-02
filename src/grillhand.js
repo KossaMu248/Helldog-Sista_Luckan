@@ -14,7 +14,7 @@ function grUpp(l,gp){const a=gp(l.i,l.n),v=l.t/GRH.upp,h=mjuk((v-GRH.griff)/(GRH
 /* biten på väg ner på grillen */
 const grNer=(a,v)=>{const b=grHem(),e=mjuk(v/.68);return[b[0]+(a[0]-b[0])*e,b[1]+(a[1]-b[1])*e+Math.sin(e*3.1416)*7,b[2]+(a[2]-b[2])*e]};
 /* var han vill stå för att nå. null om det inte spelar någon roll */
-function grStall(gp){const M=P.mal;if(!(P.actT>0)||!M||M.i===undefined)return null;const x=gp(M.i,M.n)[0];return Math.abs(CK[0]+GRH.sida-x)<12?null:cl(x-GRH.sida,Math.max(LA.r0,ST.grill[1]),LA.r1)}
+function grStall(gp){const M=P.mal;if(!(P.actT>0)||!M)return null;/* det färdiga, brödet och såserna: armarna är korta, så han tar ett halvt steg dit */if(M.i===undefined){if(!M.p)return null;const d=M.p[0]-CK[0]-GRH.sida;return Math.abs(d)<22?null:cl(CK[0]+d-Math.sign(d)*20,LA.r0,LA.r1)}const x=gp(M.i,M.n)[0];return Math.abs(CK[0]+GRH.sida-x)<12?null:cl(x-GRH.sida,Math.max(LA.r0,ST.grill[1]),LA.r1)}
 function GRIPH(K_){const{gp}=K_,st={M:null,fr:null,tip:null,val:-1,byt:0,verk:"tong"};
  const verk=k=>NEM.verktyg(k)?k==="burgare"?"spad":"tong":"hand",inn=(a,b,e)=>a.map((c,i)=>c+(b[i]-c)*e),
   /* var på biten verktyget tar: tången runt änden närmast honom, spaden under, fingrarna ovanpå */pa=(p,w)=>[p[0],p[1]+(w==="spad"?-2.7:w==="hand"?4.4:1.9),p[2]-(w==="spad"?2:5.5)];

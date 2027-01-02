@@ -3,7 +3,7 @@
    På toalettstolen sitter han med P.sitt (p.wc), så att figuren ritas som när han sitter annars. Han är alltid klädd, och dörren är stängd.
    Det går att göra hur många gånger som helst, men det hjälper bara en gång i WCK.vila sekunder. PUBWC.dorr() är 0 till 1 för båsdörren (pubgfx.js) */
 const WCK={vila:90,sitt:9,pis:5.2,tvatt:3.4,kliv:120/* enheter i sekunden */};
-const WCP={bas:{X:226,Z:WCM.bas[1],ry:Math.PI/2,v:[[WCM.xb+30,WCM.bas[1]],[256,WCM.bas[1]]]},pis:Z=>({X:229,Z,ry:-Math.PI/2,v:[[262,Z]]}),tvatt:X=>({X,Z:-1256,ry:Math.PI,v:[[X,-1236]]}),/* tvättrännan vid västra väggen: samma sak som handfatet */ranna:Z=>({X:243,Z,ry:-Math.PI/2,v:[[264,Z]]})};
+const WCP={bas:{X:226-WCX,Z:WCM.bas[1],ry:Math.PI/2,v:[[WCM.xb+30,WCM.bas[1]],[256-WCX,WCM.bas[1]]]},pis:Z=>({X:229-WCX,Z,ry:-Math.PI/2,v:[[262-WCX,Z]]}),tvatt:X=>({X,Z:-1256,ry:Math.PI,v:[[X,-1236]]}),/* tvättrännan vid västra väggen: samma sak som handfatet */ranna:Z=>({X:243-WCX,Z,ry:-Math.PI/2,v:[[264-WCX,Z]]})};
 const PUBWC=(()=>{
  const SUCK=["Äntligen ett rum utan kunder.","Lyset blinkar i takt med mitt liv.","Någon har ristat in ett klockslag. Jag vill inte veta.","Pappret är slut. Kvittot får duga.","Det drar. Från en vägg utan fönster."],KLAR=["Så. Ny människa. Nästan.","Lättare. Spolningen lät som en färja.","Det där blev kvällens lugnaste stund."],PISS=["Sikta. Stå still. Det är som att lägga senap.","Kakelplattan har en spricka. Jag brukar följa den.","Någon har skrivit ”du skulle ha gått hem”. I ögonhöjd."],TVATT=["Kallt vatten. Det finns bara kallt.","Spegeln är sprucken på rätt ställe.","Handdukarna är slut. Byxorna är inte det."],BANK=[["Är det någon där?","Nej."],["Skynda dig!","Jag har betalat för hela kvällen."],["Upptaget?","Vad tror du, Sherlock?"]];
  let d=0,dm=0;const px=()=>P.x-WX,pz=()=>Z0(P.y),satt=(X,Z)=>{P.x=WX+X;P.y=412+Z/KZ},fri=()=>!P.wc&&!P.lock&&!G.ask&&!P.dorr&&!(P.fall>0);
@@ -20,7 +20,7 @@ const PUBWC=(()=>{
    satt(w.p.X,w.p.Z);if(w.k==="pis"){if((w.r-=dt)<0&&w.t>.7&&w.t<WCK.pis-.7){w.r=.17;strila(.022)}if(!w.a&&w.t>1.2){w.a=1;if(Math.random()<.7)roffe(pick(PISS))}if(w.t>WCK.pis)klar()}
    else{if((w.r-=dt)<0&&w.t<WCK.tvatt-.4){w.r=.2;strila(.05)}if(!w.a&&w.t>1){w.a=1;toast(pick(TVATT))}if(w.t>WCK.tvatt)klar()}return}
   /* klar: spola, res sig, ut */if(w.t<.1&&!w.s){w.s=1;if(w.k!=="tvatt")PUB.spol();hjalp(w)}if(w.k==="bas"){if(w.t<.8)return;if(P.sitt){const q=P.sitt;P.sitt=null;satt(w.p.v[1][0],w.p.v[1][1]);void q}w.fas="ut";w.v=[w.p.v[0].slice()];w.t=0;if(!BIO.wc()&&Math.random()<.8)roffe(pick(KLAR));return}
-  if(w.k==="pis"){if(w.t<.5)return;const Z=w.p.Z;P.wc=null;satt(258,Z);/* han glömmer händerna */if(!G.wcH){G.wcH=1;toast("Handfaten står längst in.")}return}P.wc=null}
+  if(w.k==="pis"){if(w.t<.5)return;const Z=w.p.Z;P.wc=null;satt(258-WCX,Z);/* han glömmer händerna */if(!G.wcH){G.wcH=1;toast("Handfaten står längst in.")}return}P.wc=null}
  function pose(){const w=P.wc;if(!w||P.sitt)return null;if(P.mov)return null;const g=w.fas==="gor",p=w.p;if(w.k==="pis")return{ry:p.ry,arm:"knappt",arm2:"knappt",lean:-.05,rock:RM?0:Math.sin(T*1.3)*.03,hdx:g?.16:0};if(w.k==="tvatt")return{ry:p.ry,arm:"tend",arm2:"tend",tend:[Math.sin(T*9)*3,28],lean:.2,hdx:.2,twist:RM?0:Math.sin(T*9)*.03};return{ry:p.ry}}
  const nara=()=>{const w=P.wc;return w?w.fas==="gor"?{n:"Klar",f:klar}:null:undefined};
  return{borja,klar,slut,tick,pose,nara,dorr:()=>d,BANK}})();

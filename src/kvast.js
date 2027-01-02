@@ -16,7 +16,7 @@ function KVASTG({sc,mk,mat,FF,smT,G3}){const del=BLMOD(KVDEL),V=()=>new THREE.Ve
  /* före kroppen: hur mycket den vrider sig med draget */
  function kropp(m,a,t,dt){const s=m.kvS=fas(m,a,t),g=spets(m,s),K=m.kvP||(m.kvP=g.clone());K.lerp(g,Math.min(1,dt*(s==null?7:20)));return s==null?0:K.x/24*.3}
  /* efter kroppen: kvasten på plats, och var händerna tar */
- function satt(m){const s_=m.sp.short?.84:1;let o=m.kv;if(!o){o=m.kv=mk(del("kvast"),FF,m.g);o.scale.setScalar(s_)}o.visible=true;m.bod.updateMatrix();mi.copy(m.bod.matrix).invert();
+ function satt(m){const s_=m.sp.short?.84:1;let o=m.kvast;if(!o){o=m.kvast=mk(del("kvast"),FF,m.g);o.scale.setScalar(s_)}o.visible=true;m.bod.updateMatrix();mi.copy(m.bod.matrix).invert();
   const g=m.kvP,sov=m.kvS;H.set(sov==null?4-4*(m.wk||0):g.x*.12-2,m.sy-(m.sp.short?9:12),(m.sp.short?21:15)+(m.sp.b||0)*.9).applyMatrix4(m.bod.matrix);G.set(g.x,g.y+15.5*s_,g.z);A.copy(H).sub(G);const l=A.length();A.divideScalar(l);
   const th=Math.acos(cl(A.y,-1,1)),y=Math.atan2(-A.x,-A.z);o.quaternion.copy(qy.setFromAxisAngle(YX,y)).multiply(qx.setFromAxisAngle(XX,KVLUT-th));o.position.set(g.x,g.y,g.z);
   U.copy(A).transformDirection(mi);m.arms.forEach((r,i)=>{const u=ut[i],k=r.k;u.t.copy(G).addScaledVector(A,l-(k>0?(m.sp.short?19:27):0)).applyMatrix4(mi);n.set(U.x*k,U.y,U.z);f.set(-.72,.05,.68);f.addScaledVector(n,-f.dot(n)).normalize();u.f[0]=f.x;u.f[1]=f.y;u.f[2]=f.z;f.cross(n);u.n[0]=f.x;u.n[1]=f.y;u.n[2]=f.z;if(r.hq){const q=r.ha.scale.x;u.t.sub(f.set(0,-5.7,2.2).multiplyScalar(q).applyQuaternion(r.hq))}});
@@ -24,4 +24,4 @@ function KVASTG({sc,mk,mat,FF,smT,G3}){const del=BLMOD(KVDEL),V=()=>new THREE.Ve
  function rita(dt,me){const M=KVAST.moln,F=KVAST.flagor;for(let i=M.length;i--;){const p=M[i];p.t+=dt;if(p.t>p.d)M.splice(i,1);else{p.X+=p.vx*dt;p.Z+=p.vz*dt;p.y+=p.vy*dt;p.vx*=Math.exp(-2.4*dt);p.vy*=Math.exp(-1.3*dt)}}for(let i=F.length;i--;){const p=F[i];p.t+=dt;p.vy-=190*dt;p.X+=p.vx*dt;p.Z+=p.vz*dt;p.y+=p.vy*dt;if(p.y<0){p.y=0;p.vy=0;p.vx*=.2;p.vz*=.2}if(p.t>1.5)F.splice(i,1)}
   sp.forEach((s,i)=>{const p=me?null:M[i];s.visible=!!p;if(!p)return;const u=p.t/p.d;s.position.set(p.X,markH(p.X,p.Z)+p.y+4,p.Z);const z=p.s*(.55+u*1.5);s.scale.set(z,z*.82,1);s.material.color.set(p.m?"#8d857b":"#9a8f80");s.material.opacity=p.a*Math.min(1,p.t*9)*(1-u)*(1-u*.3);s.material.rotation=p.X+u*.8});
   fl.forEach((o,i)=>{const p=me?null:F[i];o.visible=!!p;if(!p)return;o.position.set(p.X,markH(p.X,p.Z)+p.y+.6,p.Z);o.scale.set(p.s*1.4,p.s*.5,p.s);o.rotation.set(p.r+p.t*5*(p.y>0?1:0),p.r*2,p.r)})}
- return{kropp,satt,rita,bort(m){if(m.kv)m.kv.visible=false;m.kvP=null;m.kvF=null}}}
+ return{kropp,satt,rita,bort(m){if(m.kvast)m.kvast.visible=false;m.kvP=null;m.kvF=null}}}
