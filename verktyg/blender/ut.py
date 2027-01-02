@@ -60,7 +60,7 @@ def sortera(P,F):
                     if not sedd[g.index]: sedd[g.index]=True; st.append(g)
     bm.free(); q=o.data; bpy.data.objects.remove(o); bpy.data.meshes.remove(q); return ut
 ut={d:base64.b64encode(zlib.compress(packa(P,sortera(P,F),c,m),9)[2:-4]).decode() for d,(P,F,c,m,N) in FARDIG.items()}
-NAMN={'roffe':'ROFDEL','hund':'HELDEL','land':'LANDEL','raggarbil':'RAGDEL','kvast':'KVDEL','mask':'MASKDEL','sar':'SARDEL','flaskor':'FLDEL','redskap':'REDDEL'}[FIG]; ut_=f'{ROT}/src/{FIG+('s' if FIG=='redskap' else '')}modell.js'
+NAMN={'roffe':'ROFDEL','hund':'HELDEL','land':'LANDEL','raggarbil':'RAGDEL','kvast':'KVDEL','mask':'MASKDEL','sar':'SARDEL','flaskor':'FLDEL','redskap':'REDDEL','pop':'POPDEL'}[FIG]; ut_=f'{ROT}/src/{FIG+('s' if FIG=='redskap' else '')}modell.js'
 open(ut_,'w',encoding='utf-8').write(f'/* Formen på {FIG}, gjord i Blender. Skrivs av verktyg/blender/bygg.py: ändra i verktyg/blender/{FIG}.py och gör om den, aldrig här. Packas upp av BLMOD i blmodell.js */\nconst {NAMN}={{\n'+',\n'.join(f' {d}:"{s}"' for d,s in ut.items())+'};\n')
 print(os.path.basename(ut_),os.path.getsize(ut_)//1024,'kB')
 # ---------- .blend: hela Roffe uppställd, en del per objekt, färgerna som "Farg" ----------

@@ -716,3 +716,8 @@ Inte provat: riktig telefon, ljudet.
 - Hålet i taket låg inne i taket och syntes aldrig. Nu syns det, och lagningen också.
 - `tests/byn.py` föll två gånger på yxan och slipstenen men har sedan gått igenom fem gånger i rad. Orsaken är inte hittad.
 - Inte prövat: en riktig dator, rörelserna i full fart och ljudet.
+
+## Ögonen på skaft (2 januari 2027)
+- Omgjorda: käken öppnas på riktigt och skägget följer med, tänder, svalg, en tunga som rullar ut, mjuka skaft, ögonlock som spänns, hjärtan som slår och bryn som flyger av. Tre bilder i stället för en. Roffes svar är bytt till "Jag vet. De brukar komma tillbaka."
+- Böjda former i närbilder uppdaterades aldrig efter första bilden. Rättat i `R3.scen()`.
+- Inte prövat: ljudet och en riktig dator.
