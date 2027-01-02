@@ -30,7 +30,9 @@ def vint(b,v):
     v=int(v); v=(v<<1)^(v>>31)
     while v>127: b.append(v&127|128); v>>=7
     b.append(v)
-PAL=[]
+PAL=[]; GAMMAL={}
+if '--delvis' in sys.argv:                                                                  # bara det som byggdes om byts: resten och paletten behålls ur filen
+    import re; g_=open(ROT+'/src/folkmodell.js',encoding='utf-8').read(); PAL=json.loads(re.search(r'\},PA=(\[.*?\]);',g_).group(1)); GAMMAL=dict(re.findall(r'^ (\w+):"([^"]*)"',g_,re.M))
 def pal(n):
     if n not in PAL: PAL.append(n)
     return PAL.index(n)
@@ -63,5 +65,5 @@ for d,L in DEL.items():
     b=packa(L,64 if d[:3]=='hv_' or d in('ha','fi','pe','kn') else 40); c=zlib.compressobj(9,zlib.DEFLATED,-15); z=c.compress(b)+c.flush(); ut[d]=base64.b64encode(z).decode(); tot[0]+=n; tot[1]+=len(ut[d]); print(f'{d:12s} {n:6d} punkter {len(b):7d} byte {len(ut[d])//1024:4d} kB i filen')
 print('totalt',tot[0],'punkter',tot[1]//1024,'kB',round(time.time()-T0,1),'s')
 if not VAL.get('bara') or '--delvis' in sys.argv:
-    mall=open(HAR+'/modell.mall.js',encoding='utf-8').read(); open(ROT+'/src/folkmodell.js','w',encoding='utf-8').write(mall.replace('/*DATA*/',',\n'.join(f' {d}:"{s}"' for d,s in ut.items())).replace('/*PAL*/',json.dumps(PAL,separators=(',',':'))))
+    mall=open(HAR+'/modell.mall.js',encoding='utf-8').read(); open(ROT+'/src/folkmodell.js','w',encoding='utf-8').write(mall.replace('/*DATA*/',',\n'.join(f' {d}:"{s}"' for d,s in {**GAMMAL,**ut}.items())).replace('/*PAL*/',json.dumps(PAL,separators=(',',':'))))
     print('src/folkmodell.js',os.path.getsize(ROT+'/src/folkmodell.js')//1024,'kB')

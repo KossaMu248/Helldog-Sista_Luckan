@@ -7,6 +7,7 @@ class Huvud:
         for k in('skin','hair','hc','must'):
             if sp.get(k): FARG[k]=hx(sp[k])
         FARG.setdefault('hc',hx('#333333')); FARG.setdefault('must',FARG['hair'])
+        for k in('p1','p2'): FARG[k+'_']=hx(sp.get(k) or '#808080')
         for i,c in enumerate((sp.get('goat') or sp.get('skagg') or ['#888888','#aaaaaa'])): FARG[f'g{i}']=hx(c)
         h.hud(); h.oron()
     # ---------- hud ----------
@@ -498,6 +499,7 @@ HV=dict(borje=(borje,dict(ora=dict(st=.9,ut=.5,br=1.12,hj=.88,lob=1.3,fri=.2,kan
  vTopp=(vTopp,dict(ora=dict(st=0.96,ut=1.0,br=0.98,hj=1.02,lob=1.1,fri=0.8,kant=1.0,lut=0.22),hals=0.84,nasa=(0.4, 1.05, 0.2),kind=0.6,panna=0.45,ring='#b9bcc2',enring=1,hudp=1150,orap=230)),
  vFlat=(vFlat,dict(ora=dict(st=0.82,ut=0.7,br=0.9,hj=1.04,lob=0.8,fri=0.9,kant=0.9,lut=0.24),hals=0.68,kak=0.92,nasa=(0, 1.15, -0.05),kind=0.8,haka=0.2,hudp=1150,orap=230)),
  vHood=(vHood,dict(ora=dict(st=0.86,ut=1.3,br=0.9,hj=0.94,lob=0.6,fri=0.2,kant=0.85),hals=0.7,kak=0.92,nasa=(-0.2, 0.85, -0.1),kind=0.6,haka=0.1,hudp=1150,orap=230)))
+las('slutfolk')   # folket i slut A: fler rader i HV
 for n,(f,o) in HV.items():
     if VAL.get('figur') and n not in VAL['figur'].split(','): continue
     h=Huvud(n,o)

@@ -10,7 +10,8 @@ def ur_roffe(fran,till,par):
     HUD=FARG['skin']; ns=dict(globals(),HUD=HUD,DEL=D2,SKO=FARG['sko'],TA=hx('#75604a'),SULA=hx('#5d4c3c'),SNORE=hx('#a58d68'),NAG=mix(HUD,A([1,.88,.8]),.38),JEANS=hx('#2d3038'),W=1)
     def st(d,P,F,farg,mt):
         P=A(P,float); c=A(np.broadcast_to(farg(P) if callable(farg) else A(farg,float),(len(P),3))); D2.setdefault(d,[]).append((P,A(F),c,mt))
-    ns['stycke']=st; exec(compile(s[i:j],'blender/roffe.py','exec'),ns)
+    import re; kod=re.sub(r"(?m)^exec\(compile\(open\(f'\{HAR\}/monahand.*$","hand('ha','opp')",s[i:j])               # Roffes egen vilande hand (monahand.py) är bara hans
+    ns['stycke']=st; exec(compile(kod,'blender/roffe.py','exec'),ns)
     for d,L in D2.items():
         if d not in('ha','fi','pe','kn','bo'): continue                                      # Roffes strumpa och annat som bara är hans
         for P,F,c,mt in L:
@@ -262,7 +263,8 @@ def ben(ty):
                 stycke(d,*vand(*varv([R(-19.4,-.3),R(-19.5,.75),R(-20.2,1.05),R(-20.9,1.05,-23.2),R(-20.9,.8,-24.4),R(-20.9,0,-24.6),R(-20.9,-1.2,-21.5)])),'leg',4,'#b2bfcc',.42)
                 for y in(-20.2,-23.5): q=R(-20.6,1.2,y); stycke(d,*ror([(*v,.17) for v in q+[q[0]]],0,4,runda=(0,0)),'#80603c',3.1)
             else: stycke(d,*vand(*varv([R(-23.2,-.3),R(-23.4,.35),R(-25,.55,-25.4),R(-25,.3,-26.),R(-25,-1.6,-25)])),'leg*.9',4)
-for ty in BAS['ben']: ben(ty)
+for ty in BAS['ben']:
+    if ty!='strump': ben(ty)                                                               # strumpbenen görs i finklader.py
 # ================= SKORNA =================
 def sula(y,ut,bredd,tt): return [(lambda z,x:(-.35-(.35*float(sm(4,12,A(z[0]))))+z[1]*x+np.sign(x)*ut*abs(x),y,z[0]))((4.4+10.7*np.sign(math.cos(t))*abs(math.cos(t))**.9+np.sign(math.cos(t))*ut*abs(math.cos(t)),float(np.interp(4.4+10.7*np.sign(math.cos(t))*abs(math.cos(t))**.9,[-6.5,-3,2.5,8.5,12.5,15.1],bredd))),abs(math.sin(t))**.8*np.sign(math.sin(t))) for t in tt]
 def lock_(R,y,upp):
