@@ -37,7 +37,7 @@ function filmHoppa(){const F=FILM;if(!F)return;if(!F.bio){/* en film kan ha ett 
 /* undertexten skrivs ut bokstav för bokstav. Resten ligger osynlig, så att raden inte hoppar */
 function skriv(){const F=FILM,s=F&&F.L[F.i],e=$("fiT");if(!s||!s.t)return;const n=s.bio?F.t<s.fore?0:RM?s.t.length:Math.min(s.t.length,Math.ceil((F.t-s.fore)*38)):RM?s.t.length:Math.min(s.t.length,Math.ceil(Math.max(0,F.t-(s.kl?.25:.05))*Math.max(30,s.t.length/Math.max(.5,F.d-1))));if(F.n===n&&F.ni===F.i)return;F.n=n;F.ni=F.i;const a=document.createElement("span"),b=document.createElement("span");a.textContent=s.t.slice(0,n);b.textContent=s.t.slice(n);b.style.opacity=0;e.replaceChildren(a,b)}
 function filmTick(dt){const F=FILM;if(F.still)return;T+=dt;if(F.avt){if(!$("avJ"))avtalKlar();return}F.t+=dt;F.u+=dt;const s=F.L[F.i];if(s&&s.saga)sagaPapper();if(s&&s.ladda&&!s.klar&&F.u<20&&!window.TEST)F.t=0;if(s&&s.bio)bioLjud(F,s);skriv();if(F.t>F.d&&!s.val)filmNext()}
-function bioLjud(F,s){if(s.ljud)for(const l of s.ljud)if(!l[2]&&F.t>=l[0]){l[2]=1;BIOL[l[1]]&&BIOL[l[1]]()}if(s.t&&!s.sagt&&F.t>=s.fore){s.sagt=1;if(s.sp)voice(s.sp,s.t,s.lv||1)}}
+/* vad som har låtit minns bilden själv, inte ljudraden: raderna delas mellan bilder (SK_ i avratt.js), och då blev alla skott efter det första tysta */function bioLjud(F,s){if(s.ljud){if(s.ljF!==F){s.ljF=F;s.ljN=new Set()}s.ljud.forEach((l,i)=>{if(!s.ljN.has(i)&&F.t>=l[0]){s.ljN.add(i);BIOL[l[1]]&&BIOL[l[1]]()}})}if(s.t&&!s.sagt&&F.t>=s.fore){s.sagt=1;if(s.sp)voice(s.sp,s.t,s.lv||1)}}
 function filmTryck(){const F=FILM,s=F&&F.L[F.i];if(!F||F.avt||s&&(s.val||s.ladda))return;if(F.u>.6&&F.t>.2)filmNext()}
 const SP_=w=>SP[w]||TY[w].sp;
 function*scen(L){film(L);if(FILM)yield()=>!FILM}
@@ -59,7 +59,7 @@ function bilFragor(){const alla=[...BILQ,...BILHUND],m=S.fr=(S.fr||[]).filter(i=
 /* kvällen slutar i polisbilen: bilderna ligger i BIOX.GRIPEN (bio.js) */const gripenFilm=(n,klar)=>BIO.extra("GRIPEN",klar||(()=>{}),{n,fragor:bilFragor(),slut:pick(BILSLUT)});
 /* visas EFTER första förvandlingen, när allt lugnat sig (hundTick()): själva händelsen ska komma som en överraskning. Klösmärkena är bara hans */
 const hundFilm=()=>[KL("roffe",-1,"…Vad fan var det som hände?",{mood:"ledsen",kam:KAM.gata}),KL("hund",1,"GRRRAAAH!",{klo:1,bg:"ilska",z:74,dy:3,sk:1,lv:5,smäll:1,d:3.2,kam:KAM.tak,r:"HELLDOG",r2:"Roffe, fast utan tålamod."}),KL("roffe",-1,"Varför luktar det blöt hund?",{mood:"irr",kam:KAM.vagn})];
-const maskFilm=()=>[{w:"roffe",z:40,dy:-1,bg:"gift",mood:"irr",ry:-.25,t:"Håll i korven."},{w:"roffe",z:36,bg:"gift",mood:"arg",gm:1,dy:3,smäll:1,d:1.7},{w:"roffe",z:84,dy:-14,bg:"gift",gm:2,arm:"cheer",arm2:"cheer",mood:"rasande",sk:1,push:3,lv:4,t:"NU KÖR VI!",d:1.6}];
+/* först av med tröjan, sedan på med masken. Tatueringen ska synas innan showen börjar */const maskFilm=()=>[{w:"roffe",z:40,dy:-1,bg:"gift",mood:"irr",ry:-.25,t:"Håll i korven."},{w:"roffe",z:92,dy:-32,bg:"gift",mood:"arg",bar:1,av:1,arm:"up",arm2:"up",smäll:1,d:2.3,push:3},{w:"roffe",z:40,bg:"gift",mood:"arg",bar:1,gm:1,dy:1,smäll:1,d:1.7},{w:"roffe",z:118,dy:-36,bg:"gift",gm:2,bar:1,arm:"cheer",arm2:"cheer",mood:"rasande",sk:1,push:3,lv:4,t:"NU KÖR VI!",d:1.6}];
 /* ===== INTRODUKTIONERNA: så presenteras viktiga personer =====
    Spelet stannar och personen kommer in stor i närbild på ena sidan (kl:1 höger, kl:-1 vänster). r/r2 är namnskylten. KL(vem, sida, replik, mer) är en sådan bild, OGA(vem) ett hårt klipp till ögonen.
    Bakom personen, välj efter vem det är och låt inte alla se likadana ut:

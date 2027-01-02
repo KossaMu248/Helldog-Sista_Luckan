@@ -1,4 +1,5 @@
 # Skuggning i vecken och filen till spelet.
+import base64, zlib
 def ao(P,N,Y,n=22,l=4.5):
     """hur öppet det är runt varje punkt (0 i djupa veck, 1 fritt)"""
     g=(1+5**.5)/2; i=np.arange(n); z=1-(i+.5)/n*.92; r=np.sqrt(1-z*z); D=np.c_[r*np.cos(2*pi*i/g),r*np.sin(2*pi*i/g),z]

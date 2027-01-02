@@ -34,6 +34,8 @@ Skadan i `E.environmentDamage` går 0 till 100: hel, skadad (20), svårt skadad 
 
 **Elden.** Intill ett hus står det "Tänd på" (E): Roffe kastar en flaska (`kastaF()`, `flaskT()`). Skott som ger 20 i skada tänder också. Sedan brinner det av sig självt (`brinn()`, `SLK.A.brand` per sekund, ungefär 25 sekunder) tills huset faller, även om han går därifrån. Filmen visas bara om han står i närheten. Lågorna, glöden och raset ligger i `src/elden.js` (`ELDG()`): en instansierad yta med egen shader i platta färgsteg, inga nya lampor. Fasaden delas i block som lossnar uppifrån. Skala aldrig ihop ett hus.
 
+Lågorna, röken, eldklotet och fasadens bitar är former från Blender (`verktyg/blender/mask.py`). En bred eld är flera tungor bredvid varandra. Bitarna faller, landar platt i ett moln av damm, och några ligger kvar i högen (`hog()`).
+
 ## Ljudet
 Inget regn och ingen vind. Musiken görs i `SLA.ljud()` i fyra lägen: stan, bilen, slutstriden och gården. I stan driver skotten upp den (`F.het`) och den sjunker till en puls när det är lugnt.
 
@@ -66,3 +68,6 @@ Inställningar: `SLK.A`. Möjliga ändringar: hur mycket som krävs (`kvarStad`,
 ## Siktet och avrättningarna
 Musen styr siktet (`sikte.js`): rött på den som går att träffa, blått på någon Roffe känner (då blir det ett möte), matt om det är för långt. Huvud, mage, armar och ben är olika träffar (`BB.traffa`, `prick()`). Utan mus väljer spelet själv den han är vänd mot.
 En avrättning är en lista med skott (`avratt.js`). Varje skott är en bild med ljud, och kameran räknar själv ut att båda får plats.
+
+## Hemresan (1 januari 2027)
+Första gången de kör från gården till stan står klockan i bilen på 6:66 och en egen låt går igång (`hogvag.js`, `HOGV`): ägarens egen inspelning, först genom bilradion och sedan för full hals, klippt med `verktyg/ljud/billat.py`, 116 slag i minuten, som spelar vidare 95 sekunder i stan (`F.latT`). Båda gungar med huvudet i takt (`bang()`). Han heter Ferm hela vägen.

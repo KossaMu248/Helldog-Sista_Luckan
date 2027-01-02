@@ -42,3 +42,11 @@ Himlen i filmerna ligger i `himmel.js`: blå och rosa med strålar, tuschade mol
 
 ## När korgen är tom
 Ljuset som visar vägen går till vagnen, inte till nästa gäst, tills korgen är fylld. Den fylls av sig själv när man står vid vagnen.
+
+## Det som lever (1 januari 2027)
+- **Vagnen** är ommålad hela slutet (`syn().vit`): vit kropp, pastellmarkis med blommor (`vagnB()`), GRATIS-skylten sitter på den gamla menytavlan. Den gungar en enhet, inte mer (`Y` i `syn()`), och kör i stan på Z 178 så att den går fri från Bennys däck.
+- **Bilen** (`bilLiv()` i `slutgfx.js`): samma bil, lacken omräknad till pastell, HEAVENDOG på sidorna och två ögon på framskärmarna som följer Roffe. Tar han bilen visar resan bilen (`SLRESA(...,2)`).
+- **Gömställena** i stan (`gomLiv()`): containern har väggar, botten och innehåll i slut B, ögonen sitter i plåten och blinkar. Båten guppar långsamt. `gomDod()` återställer. På gården lever höskrindorna, höstacken och utedassen (`gomLand()`): ögonen sitter i höet och på dörren.
+- **Skyltarna på gården** sitter 125 högre än i stan: lägre skymmer de.
+- **Leendet** ritas i ansiktet (`mun` under noll i `figur.js`), aldrig som en egen lapp framför.
+- **Rummet**: teckningen måste hänga framför väggen (z över -79,5), och sköterskan är utanför bild när Roffe är i närbild.
