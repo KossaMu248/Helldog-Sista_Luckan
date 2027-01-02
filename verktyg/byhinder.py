@@ -11,8 +11,8 @@ JS=open(ROT+'/verktyg/byhinder.js',encoding='utf-8').read()
 with sync_playwright() as p:
     b,pg=page(p,{'width':300,'height':240},alla=True);pg.evaluate("window.TEST=1;requestAnimationFrame=()=>0;document.getElementById('nytt').click();for(const h in BYHIN)BYHIN[h].length=0")
     ALLT={}
-    for natt,tid in((4,22.2),(9,14)):
-        pg.evaluate("""([n,t])=>{S.night=n;S.kap=3;S.dag=nyDag();start();G.iz=1;P.in=false;G.time=t*60;G.nemCd=1e9;G.spawnT=1e9;S.by=byNy_();if(!iKB())KYBL.ak();BYL.reset&&0;S.by.oppen=1;S.by.grav=3;NEM.nyHin();P.lock=false}""",[natt,tid])
+    for natt,tid,kap in((4,22.2,1),(9,14,5)): # två kvällar: det som flyttar sig och det som hör till ett enda kapitel räknas inte
+        pg.evaluate("""([n,t,k])=>{S.night=n;S.kap=k;S.dag=nyDag();start();G.iz=1;P.in=false;G.time=t*60;G.nemCd=1e9;G.spawnT=1e9;S.by=byNy_();if(!iKB())KYBL.ak();BYL.reset&&0;S.by.oppen=1;S.by.grav=3;NEM.nyHin();P.lock=false}""",[natt,tid,kap])
         for v,L in RUTOR.items():
             pg.evaluate("v=>{const n=KYBL.var_();if(n!==v){if(n!=='ute')KYBL.dorr(n,1);if(v!=='ute')KYBL.dorr(v)}for(let i=0;i<20;i++)update(.05)}",v)
             for r in L:

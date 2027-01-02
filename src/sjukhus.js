@@ -41,7 +41,7 @@ const SJUV=(()=>{const ax=x=>KYBL.ax("sjuk",x),PI=Math.PI,F=()=>KYBL.F,rep=L=>KY
   if(b.fas==="hand"||b.fas==="klar"){/* han tar ner påsen och bär den mot bröstet */const k=b.h||0,s=SJH.stall;t.lean=.2*(1-k);t.hv=k<.5?[{w:[ax(s[0]+4),104,s[1]+4],n:[.3,0,-.9],f:[.5,.85,0],form:"gr"},null]:[{w:[t.x-WX+20,86,Z0(t.y)-5],n:[-.5,.8,0],f:[.3,.1,1],form:"ha"},{w:[t.x-WX+21,82,Z0(t.y)+8],n:[-.6,.75,0],f:[.2,.1,-1],form:"ha"}];t.arm=t.arm2="belly";return}
   const st=n?cl((b.t-.7)/.5,0,1):1,d=n?9*(1-st):0;/* nålen förs in */t.arm=t.arm2="belly";
   t.hv=[{w:[V[0]-4-d*.6,V[1]+4.6+d,V[2]-4-d*.3],n:[.45,-.9,.1],f:[.75,-.45,.5],form:n||b.u<.08?"gr":"ha"},{w:[L[0]-1,L[1]+4.6,L[2]-2],n:[.1,-1,0],f:[.95,-.1,-.25],form:"gr"}]}
- function tick(dt){if(!b)return;b.t+=dt;if(P.sitt&&P.sitt.p.o)P.sitt.p.o.hv=[null,ARMST()];hander(dt);if(b.fas==="rinner"){b.u=Math.min(1,b.u+dt/21);if((b.pT=(b.pT||0)-dt)<0){b.pT=.86;tone(52,.13,"sine",.05,44)}const t=F().tand;if(t&&!t.gone){t.lean=.16+.12*b.u;t.hdx=.24+.16*b.u;t.look3=-.12*b.u}}}
+ function tick(dt){if(!b)return;b.t+=dt;if(P.sitt&&P.sitt.p.o)P.sitt.p.o.hv=[null,ARMST()];hander(dt);if(b.fas==="rinner"){b.u=Math.min(1,b.u+dt/21);if((b.pT=(b.pT||0)-dt)<0){b.pT=.86;tone(52,.13,"sine",.05,44)}const t=F().tand;if(t&&!t.gone){t.lean=.16+.2*b.u;t.hdx=.24+.16*b.u;t.look3=-.12*b.u}}}
  /* ===== DET ANNAT MAN KAN GÖRA ===== */
  const pk=(x,z,h,d,r,n,f,kan)=>KYBL.PLK.push({k:"sjuk",b:[x-h,x+h,z-d,z+d],r,n,f,kan}),en=(k,f)=>()=>{const v=G.vila;if(v[k])return roffe(NYRAD("sjukigen",["Det har inte ändrat sig.","Samma som nyss."],1));v[k]=1;f()};
  pk(...SJH.akv,20,46,36,"Titta i akvariet",en("sjakv",()=>{toast("En fisk. Den simmar på sidan. Lappen: ”Hon vilar.”");roffe("Hon har kommit längst i kön.")}));
