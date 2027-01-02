@@ -22,9 +22,13 @@ def ur_roffe(fran,till,par):
             e,a,b,q=bast; s_=q.sum(1); stycke(d,P,F,a,mt,b,q[:,1]/np.maximum(s_,1e-6) if a!=b else 0,s_)
             if e>.03: print('  färg som inte passar paletten',d,round(float(e),3))
 ur_roffe('# ================= HÄNDERNA','# ================= JEANSEN',[('skin','skin*.97,.72,.66'),('skin','#ffe0cc')])
+# tåhättan följer kängans färg (sko), bara lite mer nött: med en fast färg såg alla ut att ha samma skor
 ur_roffe('# ================= KÄNGORNA',None,[('sko','sko'),('#75604a','#75604a'),('#5d4c3c','#5d4c3c'),('#a58d68','#a58d68'),('#807357','#807357')])
 DEL['kanga']=DEL.pop('bo')
-for s in DEL['kanga']: s['P']=s['P']*A([.9,1,.94])
+for s in DEL['kanga']:
+    s['P']=s['P']*A([.9,1,.94])
+    for k in 'ab':
+        if s[k]=='#75604a': s[k]='sko*1.22,1.2,1.14'
 # ================= BÅLEN =================
 def ribb(d,ringar,a,n,djup=.3,mork=.62,mt=0,tagg=0):
     """ringar av (punkter, utåt, hur mycket ribba). n ribbor, tre punkter per ribba"""
