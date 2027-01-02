@@ -442,7 +442,7 @@ Systemen och deras kopplingar: `GAME_SYSTEMS.md`. Staden: `CITY_WORLD.md`, `STRE
 - Vattentunnan: `DOPP` tiderna, `doppPose()` rörelsen. Huvudet flyttas till tunnans mitt (`dpW` i `gfx.js`), aldrig genom sidan, och det ryker ordentligt: han är glödhet.
 - `whoSp()` letar bland dem som står där först, sedan bland alla namngivna kunder: annars saknas bilden i dialogen.
 - Redskap med långt skaft hålls alltid med `red` på posen (`redskap.js`): redskapet har sin plats, båda händerna läggs på skaftet, tummarna mot arbetsänden. Rita aldrig en spade mellan två händer, och låt aldrig någon hugga, gräva eller sopa med tomma händer: ägaren ser det direkt.
-- En hand som ska nå något riktigt (en annan persons arm, ett fat, en kant): `hv` på figuren (`gfx.js`), en punkt i världen per hand. Gissa aldrig med en pose: doktor Tandberg höll i luften.
+- En hand som ska nå något riktigt (en annan persons arm, ett fat, en kant): `handV` på figuren (`gfx.js`; `hv` är redan upptaget av kropparna i slut A), en punkt i världen per hand. Gissa aldrig med en pose: doktor Tandberg höll i luften.
 - Den öppna graven blir djupare för varje kväll (`GRAVL.gravY()`), stegen står på botten och lutar mot västra väggen (`STX`, `STL`), och Roffe går ner och upp på den (`trappa()`). `BYL.lig` med `f` är en fri plats för Roffe, en funktion av tiden.
 - Det man äter ska ätas: saken i handen, bett för bett (`SJUV.at()`, `gap` öppnar munnen).
 - Ljus kan tändas på alla stenar, också hos Pihl och Stina (`GRAVL.tandE()`, plats 0 till 2 efter `GRAVAR`). Gösta får ett ljus bara om han är förlåten. De tre räknas inte i "alla ljusen".
