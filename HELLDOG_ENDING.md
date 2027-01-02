@@ -56,7 +56,7 @@ Gården är något Roffe har i huvudet. I den gamla luckan (`AL4`) ser han sig s
 
 ## Avdelning 7B
 
-Båda sluten börjar i svart. Någon ropar "Roffe? Hallååå, Roffe?" nära och i ett svep, med eko. Det är sköterskan, men det står inget namn. Ekot hänger kvar in i första bilden av rummet.
+Båda sluten börjar i svart. Någon ropar "Roffe? Hallåå, Roffe?" nära och i ett svep, med eko. Det är sköterskan, men det står inget namn. Ekot hänger kvar in i första bilden av rummet.
 Rakt klipp, ingen musik. Roffe håller en hoprullad tidning som han höll geväret. Mannen i kostym står i dörren och är borta när någon går förbi.
 
 Inställningar: `SLK.A`. Möjliga ändringar: hur mycket som krävs (`kvarStad`, `kvarLand`, `minnen`), hur många skott ett hus tål (`skada`).
