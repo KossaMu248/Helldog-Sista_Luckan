@@ -33,7 +33,7 @@ const BY=(()=>{
    [[240,-30],[240,-200]],[[770,-20],[770,-190]],[[2040,-20],[2040,-700]],[[1690,-468],[2400,-468]],[[1690,-722],[2380,-722]],[[2820,-20],[2820,-200]]],
   /* gårdsplaner av grus: mitt och halvaxlar */
   plan:[[-2860,410,230,170],[-1290,-120,190,74],[-1560,250,86,60],[-860,-120,150,60]],
-  brunn:[-1560,250],pall:[-1815,292],flagga:[-676,-118],klocka:[-1048,-128],bank:[-1462,206],tvatt:[[-1120,742],[-962,742]],appel:[-1062,566],syren:[-2010,-196],
+  brunn:[-1560,250],pall:[-1815,292],flagga:[-676,-118],klocka:[-1048,-128],bank:[-1462,206],tvatt:[[-1120,742],[-962,742]],appel:[-1062,566],kubb:[-1366,222],slip:[-2792,236],/* sitserna: bänken vid brunnen, Signes och Roffes stolar (från bordets mitt: x, z, vridning), kuskbocken (framåt från kärrans mitt, Oskar åt vänster, Roffe åt höger, höjd, ryggstöd) */sitsB:24,ryggB:7,stolS:[44,-8,-1.35],stolR:[-60,10,1.45],KS:{x:39,o:19,r:20,y:47.6,b:7},/* stammarna på de lösa granarna (z) */los:[-14,14,40,66,92,118],syren:[-2010,-196],
   /* hässjorna: mitt, längd och vridning */hassja:[[-2240,592,170,.22],[-2060,706,170,.3],[-2330,768,150,.12]],
   hovagn:[-2842,452,.35],/* grönsakslandet */land:{x0:-1480,x1:-1160,z0:742,z1:882},
   /* hagen: korna */hage:{x0:-3370,x1:-2520,z0:690,z1:905},stan:[-2690,560],
@@ -77,12 +77,12 @@ const BY=(()=>{
  /* --- hinder. [x, z, halva bredden, halva djupet, vridning] --- */
  const HI=B.H_=[];for(const k in H_){const h=H_[k];HI.push([h.x,h.z,h.w/2+3,h.d/2+3,h.ry])}
  const hu=B.vid=(k,a,b)=>{/* en punkt i husets egna mått till byns */const h=H_[k];return[h.x+a*h.c+b*h.s,h.z-a*h.s+b*h.c]},hh=(k,a,b,w,d)=>{const p=hu(k,a,b);HI.push([p[0],p[1],w,d,H_[k].ry])};
- HI.push([...B.brunn,30,30],[...B.pall,34,14],[...B.flagga,5,5],[...B.klocka,14,10],[B.bank[0],B.bank[1],44,12]);for(const[x,z,l,r]of B.hassja)HI.push([x,z,l/2+4,18,r]);
+ HI.push([...B.kubb,13,13],[B.kubb[0],B.kubb[1]-34,36,13],[...B.slip,21,13],[...B.brunn,30,30],[...B.pall,34,14],[...B.flagga,5,5],[...B.klocka,14,10],[B.bank[0],B.bank[1],44,12]);for(const[x,z,l,r]of B.hassja)HI.push([x,z,l/2+4,18,r]);
  {const[x,z,r]=B.hovagn;HI.push([x,z,66,32,r],[x+128*Math.cos(r),z-128*Math.sin(r),52,18,r])}
  for(const s of B.sten)HI.push([s[0],s[1],s[2]*.9,s[2]*.62]);for(const p of B.tvatt)HI.push([...p,4,4]);
  /* farstukvistar, lådor, tunnor och bänkar intill husen */
  hh("gard1",6,116,46,26);hh("gard2",-10,110,40,23);hh("gard3",20,104,36,20);hh("handel",-104,142,38,16);hh("handel",104,142,38,16);hh("loge",-104,128,26,12);hh("bod",0,70,30,12);hh("torp1",-70,96,22,9);hh("prast",10,100,34,18);hh("ladugard",106,-120,12,40);
- HI.push([-1930,-190,58,34]);/* bersån */
+ HI.push([-1940,-190,72,34]);/* bersån */
  /* träden som står där man går */const TN=new Map();for(const t of B.tr){if(t[0]<B.x0-60||t[1]<B.zn-60||t[1]>B.zs+80)continue;const i=Math.floor(t[0]/160),j=Math.floor(t[1]/160);for(let a=i-1;a<=i+1;a++)for(let b=j-1;b<=j+1;b++){const k=a+"|"+b;if(!TN.has(k))TN.set(k,[]);TN.get(k).push(t)}}
  B.trad=(x,z,r=15)=>{const L=TN.get(Math.floor(x/160)+"|"+Math.floor(z/160));if(L)for(const t of L)if(Math.hypot(t[0]-x,t[1]-z)<t[3]*.8+r*.8)return true;return false};
  const HN=new Map();B.nyttHinder=()=>{HN.clear();for(const h of HI){const R_=Math.hypot(h[2],h[3])+40;for(let a=Math.floor((h[0]-R_)/200);a<=Math.floor((h[0]+R_)/200);a++)for(let b=Math.floor((h[1]-R_)/200);b<=Math.floor((h[1]+R_)/200);b++){const k=a+"|"+b;if(!HN.has(k))HN.set(k,[]);HN.get(k).push(h)}}};B.nyttHinder();
